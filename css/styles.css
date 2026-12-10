@@ -2598,6 +2598,119 @@ body.is-offline [data-requires-online="true"] {
   #examSubmitBtn { min-height: 34px; padding: 0 10px; font-size: 0.78rem; }
 }
 
+/* Subject & Test Folder Rows (Line-by-Line under SSC & Railway) */
+.subsection-folders {
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.folder-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.folder-row + .folder-row {
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.folder-row-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--well);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.folder-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.folder-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--well);
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-snappy), border-color 180ms ease, background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.folder-chip svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.folder-chip:hover {
+  border-color: var(--ssc-border);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.subsection-folders[data-section="railway"] .folder-chip:hover {
+  border-color: var(--rail-border);
+}
+
+.folder-chip.active {
+  background: linear-gradient(135deg, var(--ssc-accent), var(--ssc-accent-end));
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+}
+
+.subsection-folders[data-section="railway"] .folder-chip.active {
+  background: linear-gradient(135deg, var(--rail-accent), var(--rail-accent-end));
+}
+
+.folder-chip-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: rgba(15, 23, 42, 0.08);
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .folder-chip-count {
+  background: rgba(248, 250, 252, 0.12);
+  color: var(--text-secondary);
+}
+
+.folder-chip.active .folder-chip-count {
+  background: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mg-enter {
     opacity: 1 !important;
