@@ -1,4 +1,116 @@
 {
+  "sectionStructures": {
+    "ssc": [
+      {
+        "rowLabel": "GK",
+        "group": "gk",
+        "folders": [
+          {
+            "id": "polity",
+            "label": "Polity",
+            "group": "gk"
+          },
+          {
+            "id": "history",
+            "label": "History",
+            "group": "gk"
+          },
+          {
+            "id": "economics",
+            "label": "Economics",
+            "group": "gk"
+          },
+          {
+            "id": "static",
+            "label": "Static",
+            "group": "gk"
+          },
+          {
+            "id": "geography",
+            "label": "Geography",
+            "group": "gk"
+          }
+        ]
+      },
+      {
+        "rowLabel": null,
+        "group": "science",
+        "folders": [
+          {
+            "id": "science",
+            "label": "Science",
+            "group": "science"
+          }
+        ]
+      },
+      {
+        "rowLabel": null,
+        "group": "sectional",
+        "folders": [
+          {
+            "id": "sectional-test",
+            "label": "Sectional Test",
+            "group": "sectional"
+          }
+        ]
+      }
+    ],
+    "railway": [
+      {
+        "rowLabel": "GK",
+        "group": "gk",
+        "folders": [
+          {
+            "id": "polity",
+            "label": "Polity",
+            "group": "gk"
+          },
+          {
+            "id": "history",
+            "label": "History",
+            "group": "gk"
+          },
+          {
+            "id": "economics",
+            "label": "Economics",
+            "group": "gk"
+          },
+          {
+            "id": "static",
+            "label": "Static",
+            "group": "gk"
+          },
+          {
+            "id": "geography",
+            "label": "Geography",
+            "group": "gk"
+          }
+        ]
+      },
+      {
+        "rowLabel": null,
+        "group": "science",
+        "folders": [
+          {
+            "id": "science",
+            "label": "Science",
+            "group": "science"
+          }
+        ]
+      },
+      {
+        "rowLabel": null,
+        "group": "sectional",
+        "folders": [
+          {
+            "id": "sectional-test",
+            "label": "Sectional Test",
+            "group": "sectional"
+          }
+        ]
+      }
+    ]
+  },
   "tests": [
     {
       "id": "ssc-cgl-set-1",
@@ -6,7 +118,7 @@
       "title": "SSC CGL SET 1",
       "category": "SSC",
       "group": "sectional",
-  "subSection": "sectional-test",
+      "subSection": "sectional-test",
       "durationMinutes": 15,
       "positiveMarks": 2,
       "negativeMarks": 0.5,
@@ -518,6 +630,8 @@
       "section": "ssc",
       "title": "SSC CGL SET 2",
       "category": "SSC",
+      "group": "sectional",
+      "subSection": "sectional-test",
       "durationMinutes": 15,
       "positiveMarks": 2,
       "negativeMarks": 0.5,
@@ -1029,6 +1143,8 @@
       "section": "ssc",
       "title": "SSC CGL SET 3",
       "category": "SSC",
+      "group": "sectional",
+      "subSection": "sectional-test",
       "durationMinutes": 15,
       "positiveMarks": 2,
       "negativeMarks": 0.5,
@@ -1540,6 +1656,8 @@
       "section": "railway",
       "title": "RAILWAY SET 1",
       "category": "Railway",
+      "group": "sectional",
+      "subSection": "sectional-test",
       "durationMinutes": 30,
       "positiveMarks": 1,
       "negativeMarks": 0.33,
@@ -2151,6 +2269,8 @@
       "section": "railway",
       "title": "RAILWAY SET 2",
       "category": "Railway",
+      "group": "sectional",
+      "subSection": "sectional-test",
       "durationMinutes": 30,
       "positiveMarks": 1,
       "negativeMarks": 0.33,
@@ -2754,6 +2874,519 @@
           "correctIndex": 2,
           "explanation_en": "Both statements are correct. UPI is an instant real-time payment system developed by NPCI regulated by the Reserve Bank of India.",
           "explanation_hi": "दोनों कथन सही हैं। UPI भारतीय रिज़र्व बैंक द्वारा विनियमित NPCI द्वारा विकसित एक त्वरित रीयल-टाइम भुगतान प्रणाली है।"
+        }
+      ]
+    },
+    {
+      "id": "ssc-polity-making-of-constitution-set-1",
+      "section": "ssc",
+      "title": "Making Of Constitution",
+      "category": "SSC",
+      "group": "gk",
+      "subSection": "polity",
+      "durationMinutes": 20,
+      "positiveMarks": 2,
+      "negativeMarks": 0.5,
+      "questions": [
+        {
+          "id": 1,
+          "question_en": "Consider the following statements regarding the demand for a Constituent Assembly for India:\nStatement I: M. N. Roy first put forward the idea of a Constituent Assembly in 1934.\nStatement II: The Indian National Congress officially demanded a Constituent Assembly to frame the Constitution of India for the first time in 1935.",
+          "question_hi": "भारत के लिए संविधान सभा की मांग के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\nकथन I: एम. एन. रॉय ने सबसे पहले 1934 में संविधान सभा का विचार प्रस्तुत किया था।\nकथन II: भारतीय राष्ट्रीय कांग्रेस ने पहली बार 1935 में भारत का संविधान बनाने के लिए संविधान सभा की आधिकारिक मांग की थी।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. M. N. Roy proposed the idea of a Constituent Assembly in 1934, and the INC officially demanded it for the first time in 1935.",
+          "explanation_hi": "दोनों कथन सही हैं। एम. एन. रॉय ने 1934 में संविधान सभा का विचार रखा था और कांग्रेस ने 1935 में पहली बार इसकी आधिकारिक मांग की थी।"
+        },
+        {
+          "id": 2,
+          "question_en": "Consider the following statements about the August Offer of 1940:\nStatement I: For the first time, the British government explicitly accepted that framing a new constitution should be primarily the responsibility of Indians themselves.\nStatement II: The Muslim League accepted the August Offer unconditionally.",
+          "question_hi": "1940 के अगस्त प्रस्ताव के बारे में निम्नलिखित कथनों पर विचार कीजिए:\nकथन I: ब्रिटिश सरकार ने पहली बार स्पष्ट रूप से स्वीकार किया कि नया संविधान बनाना मुख्य रूप से स्वयं भारतीयों की जिम्मेदारी होनी चाहिए।\nकथन II: मुस्लिम लीग ने अगस्त प्रस्ताव को बिना शर्त स्वीकार कर लिया था।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Statement I is correct. The Muslim League rejected the August Offer as it did not concede a separate Pakistan.",
+          "explanation_hi": "कथन I सही है। मुस्लिम लीग ने अगस्त प्रस्ताव को अस्वीकार कर दिया था क्योंकि उसमें अलग पाकिस्तान की मांग नहीं मानी गई थी।"
+        },
+        {
+          "id": 3,
+          "question_en": "Consider the following statements regarding the Cabinet Mission Plan (1946):\nStatement I: It rejected the demand for a separate Pakistan.\nStatement II: It proposed a Constituent Assembly elected completely by universal adult franchise.",
+          "question_hi": "कैबिनेट मिशन योजना (1946) के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\nकथन I: इसने अलग पाकिस्तान की मांग को अस्वीकार कर दिया।\nकथन II: इसने पूरी तरह वयस्क मताधिकार द्वारा निर्वाचित संविधान सभा का प्रस्ताव रखा।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Statement I is correct. Members of the Constituent Assembly were indirectly elected by members of provincial assemblies, not by universal adult franchise.",
+          "explanation_hi": "कथन I सही है। संविधान सभा के सदस्य प्रांतीय विधानसभाओं के सदस्यों द्वारा अप्रत्यक्ष रूप से चुने गए थे, सार्वभौमिक वयस्क मताधिकार से नहीं।"
+        },
+        {
+          "id": 4,
+          "question_en": "Which of the following statements about the composition of the Constituent Assembly under the Cabinet Mission Plan is/are correct?\n1. Total strength was fixed at 389.\n2. 296 seats were allotted to British India and 93 seats to Princely States.\n3. Seats in British India were distributed among Muslims, Sikhs, and General in proportion to their population.",
+          "question_hi": "कैबिनेट मिशन योजना के तहत संविधान सभा की संरचना के बारे में निम्नलिखित में से कौन-सा/से कथन सही है/हैं?\n1. कुल सदस्य संख्या 389 निर्धारित की गई थी।\n2. 296 सीटें ब्रिटिश भारत को और 93 सीटें देशी रियासतों को आवंटित की गईं।\n3. ब्रिटिश भारत की सीटों का वितरण जनसंख्या के अनुपात में मुस्लिम, सिख और सामान्य में किया गया।",
+          "options_en": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "options_hi": [
+            "केवल 1 और 2",
+            "केवल 2 और 3",
+            "केवल 1 और 3",
+            "1, 2 और 3"
+          ],
+          "correctIndex": 3,
+          "explanation_en": "All three statements are correct under the Cabinet Mission Plan of 1946.",
+          "explanation_hi": "1946 की कैबिनेट मिशन योजना के अनुसार तीनों कथन सही हैं।"
+        },
+        {
+          "id": 5,
+          "question_en": "Consider the following statements about seats in the Constituent Assembly:\nStatement I: Seats allotted to each British province were to be divided among three principal communities—Muslims, Sikhs, and General.\nStatement II: Representatives of princely states were to be nominated by the heads of the princely states.",
+          "question_hi": "संविधान सभा की सीटों के बारे में निम्नलिखित कथनों पर विचार कीजिए:\nकथन I: प्रत्येक ब्रिटिश प्रांत को आवंटित सीटों को तीन प्रमुख समुदायों—मुस्लिम, सिख और सामान्य—में विभाजित किया जाना था।\nकथन II: देशी रियासतों के प्रतिनिधियों को रियासतों के प्रमुखों द्वारा मनोनीत किया जाना था।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. Provincial representatives were indirectly elected by proportional representation with single transferable vote, while princely state members were nominated by rulers.",
+          "explanation_hi": "दोनों कथन सही हैं। प्रांतीय प्रतिनिधि एकल संक्रमणीय मत के माध्यम से आनुपातिक प्रतिनिधित्व द्वारा अप्रत्यक्ष रूप से चुने गए, जबकि देशी रियासतों के सदस्य शासकों द्वारा मनोनीत थे।"
+        },
+        {
+          "id": 6,
+          "question_en": "Consider the following statements regarding the first meeting of the Constituent Assembly:\nStatement I: It met for the first time on December 9, 1946.\nStatement II: Dr. Rajendra Prasad was elected as the temporary President of the first meeting.",
+          "question_hi": "संविधान सभा की पहली बैठक के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\nकथन I: इसकी पहली बैठक 9 दिसंबर 1946 को हुई थी।\nकथन II: डॉ. राजेंद्र प्रसाद को पहली बैठक का अस्थायी अध्यक्ष चुना गया था।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Statement I is correct. Dr. Sachchidananda Sinha was elected temporary President on December 9, 1946; Dr. Rajendra Prasad was elected permanent President on December 11, 1946.",
+          "explanation_hi": "कथन I सही है। 9 दिसंबर 1946 को डॉ. सच्चिदानंद सिन्हा अस्थायी अध्यक्ष बने थे; डॉ. राजेंद्र प्रसाद 11 दिसंबर 1946 को स्थायी अध्यक्ष चुने गए।"
+        },
+        {
+          "id": 7,
+          "question_en": "Consider the following statements about key office-bearers of the Constituent Assembly:\nStatement I: H. C. Mukherjee was elected as a Vice-President of the Constituent Assembly.\nStatement II: Sir B. N. Rau was appointed as the Constitutional Advisor to the Assembly.",
+          "question_hi": "संविधान सभा के प्रमुख पदाधिकारियों के बारे में निम्नलिखित कथनों पर विचार कीजिए:\nकथन I: एच. सी. मुखर्जी को संविधान सभा का उपाध्यक्ष चुना गया था।\nकथन II: सर बी. एन. राव को सभा का संवैधानिक सलाहकार नियुक्त किया गया था।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. Later V. T. Krishnamachari also became a Vice-President alongside H. C. Mukherjee.",
+          "explanation_hi": "दोनों कथन सही हैं। बाद में एच. सी. मुखर्जी के साथ वी. टी. कृष्णमाचारी भी उपाध्यक्ष बने थे।"
+        },
+        {
+          "id": 8,
+          "question_en": "Consider the following statements regarding the Objectives Resolution:\nStatement I: It was moved by Jawaharlal Nehru on December 13, 1946.\nStatement II: It was unanimously adopted by the Constituent Assembly on January 22, 1947.",
+          "question_hi": "उद्देश्य प्रस्ताव के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\nकथन I: इसे 13 दिसंबर 1946 को जवाहरलाल नेहरू ने प्रस्तुत किया था।\nकथन II: इसे संविधान सभा ने 22 जनवरी 1947 को सर्वसम्मति से स्वीकार किया।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. Its modified version later formed the Preamble of the Indian Constitution.",
+          "explanation_hi": "दोनों कथन सही हैं। इसका संशोधित रूप आगे चलकर भारतीय संविधान की प्रस्तावना बना।"
+        },
+        {
+          "id": 9,
+          "question_en": "Consider the following statements about the impact of the Indian Independence Act, 1947 on the Constituent Assembly:\nStatement I: The Assembly became a fully sovereign body.\nStatement II: When the Assembly met as a legislative body, it was chaired by Dr. Rajendra Prasad.",
+          "question_hi": "भारतीय स्वतंत्रता अधिनियम, 1947 के संविधान सभा पर प्रभाव के बारे में निम्नलिखित कथनों पर विचार कीजिए:\nकथन I: सभा एक पूर्णतः संप्रभु निकाय बन गई।\nकथन II: जब सभा विधायी निकाय के रूप में मिलती थी, तो उसकी अध्यक्षता डॉ. राजेंद्र प्रसाद करते थे।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Statement I is correct. When meeting as a constituent body it was chaired by Dr. Rajendra Prasad, and when meeting as a legislative body (Dominion Parliament) it was chaired by G. V. Mavalankar.",
+          "explanation_hi": "कथन I सही है। संविधान निर्माण के समय इसकी अध्यक्षता डॉ. राजेंद्र प्रसाद करते थे और विधायी निकाय के रूप में बैठक की अध्यक्षता जी. वी. मावलंकर करते थे।"
+        },
+        {
+          "id": 10,
+          "question_en": "Which of the following statements about the functions performed by the Constituent Assembly is/are correct?\n1. It ratified India's membership of the Commonwealth in May 1949.\n2. It adopted the National Flag on July 22, 1947.\n3. It adopted the National Anthem and National Song on January 24, 1950.",
+          "question_hi": "संविधान सभा द्वारा किए गए कार्यों के बारे में निम्नलिखित में से कौन-सा/से कथन सही है/हैं?\n1. इसने मई 1949 में राष्ट्रमंडल में भारत की सदस्यता का अनुमोदन किया।\n2. इसने 22 जुलाई 1947 को राष्ट्रीय ध्वज अपनाया।\n3. इसने 24 जनवरी 1950 को राष्ट्रगान और राष्ट्रीय गीत अपनाया।",
+          "options_en": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "options_hi": [
+            "केवल 1 और 2",
+            "केवल 2 और 3",
+            "केवल 1 और 3",
+            "1, 2 और 3"
+          ],
+          "correctIndex": 3,
+          "explanation_en": "All three statements are correct.",
+          "explanation_hi": "तीनों कथन सही हैं।"
+        },
+        {
+          "id": 11,
+          "question_en": "Consider the following pairs of Constituent Assembly committees and their chairmen:\nStatement I: Union Powers Committee was chaired by Jawaharlal Nehru.\nStatement II: Provincial Constitution Committee was chaired by Sardar Vallabhbhai Patel.",
+          "question_hi": "संविधान सभा की समितियों और उनके अध्यक्षों के निम्नलिखित युग्मों पर विचार कीजिए:\nकथन I: संघ शक्ति समिति के अध्यक्ष जवाहरलाल नेहरू थे।\nकथन II: प्रांतीय संविधान समिति के अध्यक्ष सरदार वल्लभभाई पटेल थे।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both pairs are correct.",
+          "explanation_hi": "दोनों युग्म सही हैं।"
+        },
+        {
+          "id": 12,
+          "question_en": "Consider the following statements regarding the Advisory Committee on Fundamental Rights, Minorities and Tribal and Excluded Areas:\nStatement I: It was chaired by Sardar Vallabhbhai Patel.\nStatement II: Fundamental Rights Sub-Committee was chaired by J. B. Kripalani.",
+          "question_hi": "मौलिक अधिकारों, अल्पसंख्यकों और जनजातीय व बहिष्कृत क्षेत्रों संबंधी सलाहकार समिति के बारे में निम्नलिखित कथनों पर विचार कीजिए:\nकथन I: इसके अध्यक्ष सरदार वल्लभभाई पटेल थे।\nकथन II: मौलिक अधिकार उप-समिति के अध्यक्ष जे. बी. कृपलानी थे।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. Minorities Sub-Committee was chaired by H. C. Mukherjee.",
+          "explanation_hi": "दोनों कथन सही हैं। अल्पसंख्यक उप-समिति के अध्यक्ष एच. सी. मुखर्जी थे।"
+        },
+        {
+          "id": 13,
+          "question_en": "Consider the following statements about the Drafting Committee:\nStatement I: It was set up on August 29, 1947 under the chairmanship of Dr. B. R. Ambedkar.\nStatement II: It consisted of seven members in total including the Chairman.",
+          "question_hi": "प्रारूप समिति के बारे में निम्नलिखित कथनों पर विचार कीजिए:\nकथन I: इसका गठन 29 अगस्त 1947 को डॉ. बी. आर. अम्बेडकर की अध्यक्षता में किया गया था।\nकथन II: अध्यक्ष सहित इसमें कुल सात सदस्य थे।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. The 7 members were Dr. B. R. Ambedkar, N. Gopalaswamy Ayyangar, Alladi Krishnaswamy Ayyar, Dr. K. M. Munshi, Syed Mohammad Saadullah, N. Madhava Rau (replaced B. L. Mitter), and T. T. Krishnamachari (replaced D. P. Khaitan).",
+          "explanation_hi": "दोनों कथन सही हैं। इसमें डॉ. बी. आर. अम्बेडकर, एन. गोपालस्वामी अयंगर, अल्लादी कृष्णास्वामी अय्यर, डॉ. के. एम. मुंशी, सैयद मोहम्मद सादुल्ला, एन. माधव राव (बी. एल. मित्तर के स्थान पर) और टी. टी. कृष्णमाचारी (डी. पी. खेतान के स्थान पर) शामिल थे।"
+        },
+        {
+          "id": 14,
+          "question_en": "Consider the following replacements in the Drafting Committee:\nStatement I: N. Madhava Rau replaced B. L. Mitter due to ill health.\nStatement II: T. T. Krishnamachari replaced D. P. Khaitan after his death in 1948.",
+          "question_hi": "प्रारूप समिति में हुए बदलावों के बारे में निम्नलिखित कथनों पर विचार कीजिए:\nकथन I: खराब स्वास्थ्य के कारण बी. एल. मित्तर के स्थान पर एन. माधव राव आए।\nकथन II: 1948 में डी. पी. खेतान की मृत्यु के बाद टी. टी. कृष्णमाचारी उनके स्थान पर आए।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are factually accurate.",
+          "explanation_hi": "दोनों कथन तथ्यपरक रूप से सही हैं।"
+        },
+        {
+          "id": 15,
+          "question_en": "Consider the following statements regarding the timeline of drafting the Constitution:\nStatement I: The Drafting Committee took less than six months to prepare its first draft.\nStatement II: The Constitution was adopted and enacted on November 26, 1949.",
+          "question_hi": "संविधान निर्माण की समय-सीमा के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\nकथन I: प्रारूप समिति ने अपना पहला प्रारूप तैयार करने में छह महीने से कम समय लिया।\nकथन II: संविधान को 26 नवंबर 1949 को अंगीकृत और अधिनियमित किया गया।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. The first draft was published in February 1948, and the Constitution was adopted on November 26, 1949.",
+          "explanation_hi": "दोनों कथन सही हैं। पहला प्रारूप फरवरी 1948 में प्रकाशित हुआ था और संविधान 26 नवंबर 1949 को अंगीकृत किया गया।"
+        },
+        {
+          "id": 16,
+          "question_en": "Consider the following statements about provisions that came into force on November 26, 1949:\nStatement I: Articles related to citizenship, elections, and provisional Parliament came into force on November 26, 1949.\nStatement II: The remaining major provisions of the Constitution came into force on January 26, 1950.",
+          "question_hi": "26 नवंबर 1949 को लागू हुए प्रावधानों के बारे में निम्नलिखित कथनों पर विचार कीजिए:\nकथन I: नागरिकता, चुनाव और अस्थायी संसद से संबंधित अनुच्छेद 26 नवंबर 1949 को लागू हुए।\nकथन II: संविधान के शेष प्रमुख प्रावधान 26 जनवरी 1950 को लागू हुए।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. Certain articles (such as 5, 6, 7, 8, 9, 60, 324, 366, 367, 379, 380, 388, 391, 392, 393) took effect on November 26, 1949.",
+          "explanation_hi": "दोनों कथन सही हैं। कुछ अनुच्छेद (जैसे 5, 6, 7, 8, 9, 60, 324, 366, 367, 379, 380, 388, 391, 392, 393) 26 नवंबर 1949 को प्रभावी हुए थे।"
+        },
+        {
+          "id": 17,
+          "question_en": "Consider the following statements regarding January 26 as the date of commencement:\nStatement I: January 26 was chosen because of the historical importance of Purna Swaraj Day celebrated in 1930 following the Lahore Session (December 1929).\nStatement II: The Constituent Assembly held its final session on January 26, 1950.",
+          "question_hi": "प्रारंभ की तिथि के रूप में 26 जनवरी को चुनने के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\nकथन I: दिसंबर 1929 के लाहौर अधिवेशन के बाद 1930 में मनाए गए पूर्ण स्वराज दिवस के ऐतिहासिक महत्व के कारण 26 जनवरी को चुना गया।\nकथन II: संविधान सभा का अंतिम सत्र 26 जनवरी 1950 को आयोजित हुआ था।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Statement I is correct. The Constituent Assembly held its final session on January 24, 1950, and members signed the Constitution on that day.",
+          "explanation_hi": "कथन I सही है। संविधान सभा का अंतिम सत्र 24 जनवरी 1950 को हुआ था और उसी दिन सदस्यों ने संविधान पर हस्ताक्षर किए थे।"
+        },
+        {
+          "id": 18,
+          "question_en": "Which of the following statements regarding the making of the Indian Constitution is/are correct?\n1. The Constituent Assembly took 2 years, 11 months, and 18 days to frame the Constitution.\n2. It held 11 sessions in total.\n3. The total expenditure incurred on making the Constitution was approximately ₹64 lakh.",
+          "question_hi": "भारतीय संविधान के निर्माण के संबंध में निम्नलिखित में से कौन-सा/से कथन सही है/हैं?\n1. संविधान बनाने में संविधान सभा को 2 वर्ष, 11 महीने और 18 दिन लगे।\n2. इसके कुल 11 सत्र आयोजित हुए।\n3. संविधान निर्माण पर लगभग ₹64 लाख का व्यय हुआ।",
+          "options_en": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "options_hi": [
+            "केवल 1 और 2",
+            "केवल 2 और 3",
+            "केवल 1 और 3",
+            "1, 2 और 3"
+          ],
+          "correctIndex": 3,
+          "explanation_en": "All three statements are correct according to standard Indian Polity facts.",
+          "explanation_hi": "भारतीय राजव्यवस्था के मानक तथ्यों के अनुसार तीनों कथन सही हैं।"
+        },
+        {
+          "id": 19,
+          "question_en": "Consider the following statements about the elephant symbol and calligraphers of the Constitution:\nStatement I: The elephant was adopted as the symbol (seal) of the Constituent Assembly.\nStatement II: Prem Behari Narain Raizada was the calligrapher of the original Constitution in flowing italic style.",
+          "question_hi": "संविधान के प्रतीक हाथी और सुलेखकों के बारे में निम्नलिखित कथनों पर विचार कीजिए:\nकथन I: हाथी को संविधान सभा की मुहर (प्रतीक) के रूप में अपनाया गया था।\nकथन II: मूल संविधान को प्रवाहमय इटैलिक शैली में सुलेखित करने वाले प्रेम बिहारी नारायण रायज़ादा थे।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. Nandalal Bose and Beohar Rammanohar Sinha decorated/illuminated the pages of the original Constitution.",
+          "explanation_hi": "दोनों कथन सही हैं। नंदलाल बोस और बेउहर राममनोहर सिन्हा ने मूल संविधान के पृष्ठों को सजाया/अलंकृत किया था।"
+        },
+        {
+          "id": 20,
+          "question_en": "Consider the following statements regarding criticisms leveled against the Constituent Assembly:\nStatement I: Critics argued that it was not a representative body because its members were not directly elected by the people of India on the basis of adult franchise.\nStatement II: It is often described as a 'lawyer's paradise' or dominated by lawyers and politicians.",
+          "question_hi": "संविधान सभा की आलोचनाओं के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\nकथन I: आलोचकों का तर्क था कि यह एक प्रतिनिधि निकाय नहीं थी क्योंकि इसके सदस्य वयस्क मताधिकार के आधार पर जनता द्वारा सीधे नहीं चुने गए थे।\nकथन II: इसे अक्सर वकीलों और राजनेताओं के वर्चस्व के कारण आलोचना का सामना करना पड़ा।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements reflect standard criticisms of the Constituent Assembly studied for SSC CGL.",
+          "explanation_hi": "दोनों कथन एसएससी सीजीएल के लिए पढ़ी जाने वाली संविधान सभा की प्रमुख आलोचनाओं को दर्शाते हैं।"
+        },
+        {
+          "id": 21,
+          "question_en": "Consider the following statements about the Cripps Mission (1942):\nStatement I: It proposed an elected body to be set up in India after World War II to frame a new constitution.\nStatement II: The Indian National Congress and the Muslim League both accepted the Cripps proposals in full.",
+          "question_hi": "क्रिप्स मिशन (1942) के बारे में निम्नलिखित कथनों पर विचार कीजिए:\nकथन I: इसने द्वितीय विश्व युद्ध के बाद नया संविधान बनाने के लिए भारत में एक निर्वाचित निकाय स्थापित करने का प्रस्ताव रखा।\nकथन II: भारतीय राष्ट्रीय कांग्रेस और मुस्लिम लीग दोनों ने क्रिप्स प्रस्तावों को पूर्णतः स्वीकार कर लिया था।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Statement I is correct. Both the INC and the Muslim League rejected the Cripps Mission proposals.",
+          "explanation_hi": "कथन I सही है। कांग्रेस और मुस्लिम लीग दोनों ने क्रिप्स मिशन के प्रस्तावों को अस्वीकार कर दिया था।"
+        },
+        {
+          "id": 22,
+          "question_en": "Consider the following statements regarding the Mountbatten Plan (June 3, 1947) and the Constituent Assembly:\nStatement I: After partition, the strength of the Constituent Assembly was reduced from 389 to 299.\nStatement II: The representation of princely states after partition was reduced from 93 to 70.",
+          "question_hi": "माउंटबेटन योजना (3 जून 1947) और संविधान सभा के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\nकथन I: विभाजन के बाद संविधान सभा की सदस्य संख्या 389 से घटकर 299 रह गई।\nकथन II: विभाजन के बाद देशी रियासतों का प्रतिनिधित्व 93 से घटकर 70 हो गया।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. After partition, total strength became 299 (229 provinces + 70 princely states).",
+          "explanation_hi": "दोनों कथन सही हैं। विभाजन के बाद कुल संख्या 299 (229 प्रांत + 70 देशी रियासतें) हो गई।"
+        },
+        {
+          "id": 23,
+          "question_en": "Consider the following statements about committees of the Constituent Assembly:\nStatement I: The Rules of Procedure Committee was chaired by Dr. Rajendra Prasad.\nStatement II: The States Committee (Committee for Negotiating with States) was chaired by Sardar Vallabhbhai Patel.",
+          "question_hi": "संविधान सभा की समितियों के बारे में निम्नलिखित कथनों पर विचार कीजिए:\nकथन I: प्रक्रिया नियम समिति के अध्यक्ष डॉ. राजेंद्र प्रसाद थे।\nकथन II: राज्यों के लिए समिति के अध्यक्ष सरदार वल्लभभाई पटेल थे।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Statement I is correct. The States Committee (for negotiating with states) was chaired by Jawaharlal Nehru.",
+          "explanation_hi": "कथन I सही है। राज्यों से वार्ता करने वाली समिति के अध्यक्ष जवाहरलाल नेहरू थे।"
+        },
+        {
+          "id": 24,
+          "question_en": "Consider the following statements regarding the Draft Constitution debates:\nStatement I: The Draft Constitution was considered clause-by-clause during the second reading.\nStatement II: Hundreds of amendments were proposed and discussed before the third reading.",
+          "question_hi": "प्रारूप संविधान पर बहसों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\nकथन I: दूसरे वाचन के दौरान प्रारूप संविधान पर खंड-दर-खंड विचार किया गया।\nकथन II: तीसरे वाचन से पहले सैकड़ों संशोधन प्रस्तावित किए गए और उन पर चर्चा हुई।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct.",
+          "explanation_hi": "दोनों कथन सही हैं।"
+        },
+        {
+          "id": 25,
+          "question_en": "Consider the following statements about the adoption of the Constitution on November 26, 1949:\nStatement I: The Preamble was enacted after the rest of the Constitution was enacted.\nStatement II: 284 members of the Constituent Assembly were actually present and signed the Constitution on that day.",
+          "question_hi": "26 नवंबर 1949 को संविधान अंगीकृत किए जाने के बारे में निम्नलिखित कथनों पर विचार कीजिए:\nकथन I: प्रस्तावना को शेष संविधान के अधिनियमित होने के बाद अधिनियमित किया गया।\nकथन II: उस दिन संविधान सभा के 284 सदस्य वास्तव में उपस्थित थे और उन्होंने संविधान पर हस्ताक्षर किए।",
+          "options_en": [
+            "Only Statement I is correct",
+            "Only Statement II is correct",
+            "Both Statement I and Statement II are correct",
+            "Neither Statement I nor Statement II is correct"
+          ],
+          "options_hi": [
+            "केवल कथन I सही है",
+            "केवल कथन II सही है",
+            "कथन I और कथन II दोनों सही हैं",
+            "न तो कथन I और न ही कथन II सही है"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct.",
+          "explanation_hi": "दोनों कथन सही हैं।"
         }
       ]
     }
