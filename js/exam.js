@@ -184,11 +184,12 @@ export function syncSegmentedSlider(container) {
 }
 
 export class ExamEngine {
-  constructor({ onNavigateView, onAttemptSaved, onNotify, onRequestGoogleLogin }) {
+  constructor({ onNavigateView, onAttemptSaved, onNotify, onRequestGoogleLogin, onOverlayChange }) {
     this.onNavigateView = onNavigateView;
     this.onAttemptSaved = onAttemptSaved;
     this.onNotify = onNotify;
     this.onRequestGoogleLogin = onRequestGoogleLogin;
+    this.onOverlayChange = onOverlayChange;
 
     this.pendingTest = null;
     this.selectedLang = CONFIG.features.defaultLanguage || "en";
@@ -282,7 +283,9 @@ export class ExamEngine {
   }
 
   _bindEvents() {
-    this.dom.instrBackBtn.addEventListener("click", () => this.onNavigateView("dashboard"));
+    this.dom.instrBackBtn.addEventListener("click", () =>
+      this.onNavigateView("dashboard", { preferHistoryBack: true })
+    );
 
     document.querySelectorAll("[data-instr-lang]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -332,12 +335,14 @@ export class ExamEngine {
 
     // Submit confirmation
     const openSubmit = () => {
-      this._togglePaletteDrawer(false);
-      this._openSubmitModal();
+      const wasDrawerOpen = this.dom.questionPaletteDrawer.classList.contains("open");
+      this._togglePaletteDrawer(false, { syncHistory: false });
+      this._openSubmitModal({ replaceOverlay: wasDrawerOpen });
     };
     this.dom.examSubmitBtn.addEventListener("click", openSubmit);
     this.dom.drawerSubmitBtn.addEventListener("click", openSubmit);
     this.dom.cancelSubmitBtn.addEventListener("click", () => {
+      if (this.onOverlayChange?.("submit", false)) return;
       this.dom.submitModal.hidden = true;
     });
     this.dom.confirmSubmitBtn.addEventListener("click", async () => {
@@ -368,7 +373,7 @@ export class ExamEngine {
   /* -----------------------------------------------------------------------
    * Module B: Pre-Test Instructions & Language Setup
    * --------------------------------------------------------------------- */
-  openInstructions(test) {
+  openInstructions(test, { historyMode = "push" } = {}) {
     this.pendingTest = test;
     this.selectedLang = CONFIG.features.defaultLanguage || "en";
     const rules = getTestRules(test);
@@ -397,7 +402,7 @@ export class ExamEngine {
     this.dom.instrReadyCheck.checked = true;
     this.dom.startExamBtn.disabled = !isAppOnline();
 
-    this.onNavigateView("instructions");
+    this.onNavigateView("instructions", { historyMode, testId: test.id });
     window.requestAnimationFrame(() => this._syncInstructionLangButtons());
   }
 
@@ -412,7 +417,7 @@ export class ExamEngine {
   /* -----------------------------------------------------------------------
    * Module C: Exam Simulation Interface
    * --------------------------------------------------------------------- */
-  startExam(test, lang = "en") {
+  startExam(test, lang = "en", { historyMode = "push" } = {}) {
     this._stopTimer();
     const rules = getTestRules(test);
     const totalSeconds = rules.durationMinutes * 60;
@@ -443,9 +448,18 @@ export class ExamEngine {
     this._updateTimerDisplay();
     this._renderExamQuestion(true);
     this._renderPalette();
-    this.onNavigateView("exam");
+    this.onNavigateView("exam", { historyMode, testId: test.id });
 
     this.timerInterval = window.setInterval(() => this._tickTimer(), 1000);
+  }
+
+  abortSession() {
+    this._stopTimer();
+    this.pendingAutoSubmit = false;
+    this.session = null;
+    this._setPausedState(false);
+    this.dom.submitModal.hidden = true;
+    this._togglePaletteDrawer(false, { syncHistory: false });
   }
 
   _stopTimer() {
@@ -678,12 +692,18 @@ export class ExamEngine {
     }
   }
 
-  _togglePaletteDrawer(open) {
+  _togglePaletteDrawer(open, { syncHistory = true } = {}) {
+    if (!open && syncHistory && this.onOverlayChange?.("palette", false)) {
+      return;
+    }
     this.dom.questionPaletteDrawer.classList.toggle("open", open);
     this.dom.paletteBackdrop.classList.toggle("open", open);
+    if (open && syncHistory) {
+      this.onOverlayChange?.("palette", true);
+    }
   }
 
-  _openSubmitModal() {
+  _openSubmitModal({ syncHistory = true, replaceOverlay = false } = {}) {
     if (!this.session) return;
     const counts = this._getPaletteCounts();
     this.dom.submitSummaryGrid.innerHTML = `
@@ -693,6 +713,9 @@ export class ExamEngine {
       <div class="metric-box"><span>Not Visited</span><strong>${counts["not-visited"]}</strong></div>
     `;
     this.dom.submitModal.hidden = false;
+    if (syncHistory) {
+      this.onOverlayChange?.("submit", true, { replaceOverlay });
+    }
   }
 
   async finishExam(autoSubmitted = false) {
@@ -773,13 +796,13 @@ export class ExamEngine {
     if (this.onAttemptSaved) this.onAttemptSaved(attemptRecord);
     if (autoSubmitted) this.onNotify("Time is up! Test auto-submitted.");
 
-    this.showAnalytics(attemptRecord, completedTest);
+    this.showAnalytics(attemptRecord, completedTest, { historyMode: "replace" });
   }
 
   /* -----------------------------------------------------------------------
    * Module D: Post-Test Analytics & Solution Review
    * --------------------------------------------------------------------- */
-  showAnalytics(attempt, test) {
+  showAnalytics(attempt, test, { historyMode = "push" } = {}) {
     this.activeAnalyticsAttempt = attempt;
     this.activeAnalyticsTest = test;
     this.solutionFilter = "all";
@@ -847,7 +870,7 @@ export class ExamEngine {
     renderLeaderboardRows(this.dom.analyticsLeaderboardList, lb, attempt.maxScore);
 
     this._renderSolutions();
-    this.onNavigateView("analytics");
+    this.onNavigateView("analytics", { historyMode, testId: test.id });
   }
 
   refreshAuthBanner() {
