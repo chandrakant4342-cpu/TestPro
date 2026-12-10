@@ -78,8 +78,8 @@
 
   --font-ui: 'Inter', 'Hind', 'Noto Sans Devanagari', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-hi: 'Hind', 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Inter', system-ui, -apple-system, sans-serif;
-  --font-math: 'JetBrains Mono', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Inter", system-ui, sans-serif;
+  --font-math: "JetBrains Mono", "Inter", system-ui, sans-serif;
   --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
   --radius-sm: 10px;
   --radius-md: 14px;
@@ -1748,7 +1748,9 @@ body.exam-candidate-visible .exam-header {
   place-items: center;
   font-size: 0.75rem;
   font-weight: 700;
-  font-family: var(--font-mono);
+  font-family: var(--font-math);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
   flex-shrink: 0;
   position: relative;
 }
@@ -2105,7 +2107,9 @@ body.exam-candidate-visible .exam-header {
   place-items: center;
   font-weight: 700;
   font-size: 0.86rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-math);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
   flex-shrink: 0;
   transition: background-color 160ms var(--ease-snappy), color 160ms var(--ease-snappy), border-color 160ms var(--ease-snappy);
 }
@@ -2166,7 +2170,9 @@ body.exam-candidate-visible .exam-header {
   height: 44px;
   border-radius: 10px;
   border: 1.5px solid transparent;
-  font-family: var(--font-mono);
+  font-family: var(--font-math);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
   font-weight: 700;
   font-size: 0.88rem;
   cursor: pointer;
