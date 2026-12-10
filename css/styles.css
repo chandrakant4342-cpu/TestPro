@@ -78,8 +78,8 @@
 
   --font-ui: 'Inter', 'Hind', 'Noto Sans Devanagari', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-hi: 'Hind', 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "Inter", system-ui, sans-serif;
-  --font-math: "JetBrains Mono", "Inter", system-ui, sans-serif;
+  --font-mono: "Inter", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+  --font-math: "Inter", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
   --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
   --radius-sm: 10px;
   --radius-md: 14px;
@@ -249,8 +249,6 @@ button, input {
   font-family: var(--font-math);
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
-  font-size: 0.96em;
-  letter-spacing: -0.01em;
   white-space: normal;
   overflow-wrap: anywhere;
 }
