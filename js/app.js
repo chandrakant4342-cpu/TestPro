@@ -66,8 +66,6 @@ class TestProApp {
       brandLogoIcon: document.getElementById("brandLogoIcon"),
       brandName: document.getElementById("brandName"),
       brandSubtext: document.getElementById("brandSubtext"),
-      streakBadgeBtn: document.getElementById("streakBadgeBtn"),
-      streakBadgeText: document.getElementById("streakBadgeText"),
       themeToggleBtn: document.getElementById("themeToggleBtn"),
       examThemeToggleBtn: document.getElementById("examThemeToggleBtn"),
       installAppBtn: document.getElementById("installAppBtn"),
@@ -227,7 +225,6 @@ class TestProApp {
       }
       this.navigateView("dashboard");
     });
-    this.dom.streakBadgeBtn.addEventListener("click", () => this.openMyAnalytics("history"));
 
     this.dom.navbarProfileChip?.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -1156,12 +1153,6 @@ class TestProApp {
   }
 
   _refreshDashboardData() {
-    const stats = authService.getStats();
-
-    this.dom.streakBadgeText.textContent = stats.streak > 0
-      ? `${stats.streak}d Streak`
-      : `${stats.uniqueTests} Tests`;
-
     this._renderSubSectionFolders();
     this._renderTestsGrid(false);
   }
@@ -1292,9 +1283,6 @@ class TestProApp {
     }
     if (this.dom.navbarProfileWrap) {
       this.dom.navbarProfileWrap.hidden = !(authState.isLoggedIn && Boolean(this.currentProfile));
-    }
-    if (this.dom.streakBadgeBtn) {
-      this.dom.streakBadgeBtn.hidden = !(authState.isLoggedIn && Boolean(this.currentProfile));
     }
 
     if (authState.isLoggedIn && authState.user && !this.currentProfile) {
