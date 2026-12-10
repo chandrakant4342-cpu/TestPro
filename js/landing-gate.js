@@ -10,9 +10,9 @@ export function initLandingGate({ onAfterUnlock } = {}) {
   const heroBand = document.getElementById("dashboardHeroBand");
   const testsSection = document.getElementById("testsCatalogSection");
 
-  const triggerEntrance = () => {
-    if (!landingSection) return;
-    const nodes = landingSection.querySelectorAll(".mg-enter");
+  const triggerEntrance = (container) => {
+    if (!container) return;
+    const nodes = container.querySelectorAll(".mg-enter");
     nodes.forEach((el) => {
       el.classList.remove("mg-ready");
       void el.offsetWidth;
@@ -22,15 +22,21 @@ export function initLandingGate({ onAfterUnlock } = {}) {
 
   const setGateUnlocked = (unlocked) => {
     const isUnlocked = Boolean(unlocked);
+    const wasUnlocked = Boolean(heroBand && !heroBand.hidden);
+    const wasLocked = Boolean(landingSection && !landingSection.hidden);
+
     if (landingSection) landingSection.hidden = isUnlocked;
     if (heroBand) heroBand.hidden = !isUnlocked;
     if (testsSection) testsSection.hidden = !isUnlocked;
     document.body.classList.toggle("is-landing-gated", !isUnlocked);
 
     if (isUnlocked) {
-      if (onAfterUnlock) window.requestAnimationFrame(() => onAfterUnlock());
-    } else {
-      window.requestAnimationFrame(triggerEntrance);
+      window.requestAnimationFrame(() => {
+        if (!wasUnlocked) triggerEntrance(heroBand);
+        if (onAfterUnlock) onAfterUnlock();
+      });
+    } else if (!wasLocked) {
+      window.requestAnimationFrame(() => triggerEntrance(landingSection));
     }
   };
 
