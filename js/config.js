@@ -135,12 +135,13 @@ export const CONFIG = {
   // Leave values blank ("") to run seamlessly in local Guest Mode.
   firebaseSdkVersion: "10.14.1",
   firebase: {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: ""
+    apiKey: "AIzaSyCJ687OeOTrhosw4TddYKU_yyM5Y1flYiY",
+    authDomain: "testpro-69be6.firebaseapp.com",
+    projectId: "testpro-69be6",
+    storageBucket: "testpro-69be6.firebasestorage.app",
+    messagingSenderId: "918761553720",
+    appId: "1:918761553720:web:5bad8cef7b2f578dd10bcd",
+    measurementId: "G-5YQ1PS3HPH"
   },
 
   authSettings: {
@@ -151,3 +152,5 @@ export const CONFIG = {
     userCachePrefix: "testpro_user_cache_v1_"
   }
 };
+
+export const firebaseConfig = CONFIG.firebase;
