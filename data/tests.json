@@ -3389,6 +3389,803 @@
           "explanation_hi": "दोनों कथन सही हैं।"
         }
       ]
+    },
+    {
+  "id": "railway-polity-making-of-constitution-set-1",
+  "title": "Making Of Constitution",
+  "exam": "Railway",
+  "section": "GK",
+  "subject": "Polity",
+  "folder": "Polity",
+  "setNumber": 1,
+  "durationMinutes": 25,
+  "marking": {
+    "correct": 1,
+    "wrong": -0.33,
+    "unattempted": 0
+  },
+  "questions": [
+    {
+      "id": 1,
+      "en": {
+        "prompt": "Who first put forward the idea of a Constituent Assembly for India in 1934?",
+        "options": [
+          "Jawaharlal Nehru",
+          "M. N. Roy",
+          "Mahatma Gandhi",
+          "B. R. Ambedkar"
+        ]
+      },
+      "hi": {
+        "prompt": "1934 में भारत के लिए संविधान सभा का विचार सबसे पहले किसने प्रस्तुत किया था?",
+        "options": [
+          "जवाहरलाल नेहरू",
+          "एम. एन. रॉय",
+          "महात्मा गांधी",
+          "बी. आर. अम्बेडकर"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "M. N. Roy, a pioneer of the communist movement in India, first proposed the idea of a Constituent Assembly in 1934.",
+        "hi": "भारत में वामपंथी आंदोलन के अग्रणी एम. एन. रॉय ने 1934 में सबसे पहले संविधान सभा का विचार रखा था।"
+      }
+    },
+    {
+      "id": 2,
+      "en": {
+        "prompt": "In which year did the Indian National Congress officially demand a Constituent Assembly to frame the Constitution of India?",
+        "options": [
+          "1930",
+          "1935",
+          "1940",
+          "1942"
+        ]
+      },
+      "hi": {
+        "prompt": "भारतीय राष्ट्रीय कांग्रेस ने भारत का संविधान बनाने के लिए संविधान सभा की आधिकारिक मांग किस वर्ष की थी?",
+        "options": [
+          "1930",
+          "1935",
+          "1940",
+          "1942"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The Indian National Congress officially demanded a Constituent Assembly for the first time in 1935.",
+        "hi": "भारतीय राष्ट्रीय कांग्रेस ने पहली बार 1935 में संविधान सभा की आधिकारिक मांग की थी।"
+      }
+    },
+    {
+      "id": 3,
+      "en": {
+        "prompt": "Under which plan was the Constituent Assembly of India constituted in 1946?",
+        "options": [
+          "Cripps Mission Plan",
+          "Mountbatten Plan",
+          "Cabinet Mission Plan",
+          "Wavell Plan"
+        ]
+      },
+      "hi": {
+        "prompt": "1946 में भारत की संविधान सभा का गठन किस योजना के तहत किया गया था?",
+        "options": [
+          "क्रिप्स मिशन योजना",
+          "माउंटबेटन योजना",
+          "कैबिनेट मिशन योजना",
+          "वेवेल योजना"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "The Constituent Assembly was constituted in November 1946 under the scheme formulated by the Cabinet Mission Plan.",
+        "hi": "संविधान सभा का गठन नवंबर 1946 में कैबिनेट मिशन योजना के तहत किया गया था।"
+      }
+    },
+    {
+      "id": 4,
+      "en": {
+        "prompt": "What was the total strength of the Constituent Assembly fixed under the Cabinet Mission Plan?",
+        "options": [
+          "296",
+          "299",
+          "389",
+          "412"
+        ]
+      },
+      "hi": {
+        "prompt": "कैबिनेट मिशन योजना के तहत संविधान सभा की कुल सदस्य संख्या कितनी निर्धारित की गई थी?",
+        "options": [
+          "296",
+          "299",
+          "389",
+          "412"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Under the Cabinet Mission Plan, the total strength of the Constituent Assembly was fixed at 389.",
+        "hi": "कैबिनेट मिशन योजना के अनुसार संविधान सभा की कुल संख्या 389 तय की गई थी।"
+      }
+    },
+    {
+      "id": 5,
+      "en": {
+        "prompt": "Out of 389 members under the Cabinet Mission Plan, how many seats were allotted to British India?",
+        "options": [
+          "93",
+          "229",
+          "296",
+          "310"
+        ]
+      },
+      "hi": {
+        "prompt": "कैबिनेट मिशन योजना के तहत 389 सदस्यों में से ब्रिटिश भारत को कितनी सीटें आवंटित की गई थीं?",
+        "options": [
+          "93",
+          "229",
+          "296",
+          "310"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "296 seats were allotted to British India and 93 seats were allotted to the Princely States.",
+        "hi": "296 सीटें ब्रिटिश भारत को और 93 सीटें देशी रियासतों को आवंटित की गई थीं।"
+      }
+    },
+    {
+      "id": 6,
+      "en": {
+        "prompt": "How many seats were allotted to the Princely States in the Constituent Assembly originally?",
+        "options": [
+          "70",
+          "73",
+          "93",
+          "102"
+        ]
+      },
+      "hi": {
+        "prompt": "संविधान सभा में देशी रियासतों को मूल रूप से कितनी सीटें आवंटित की गई थीं?",
+        "options": [
+          "70",
+          "73",
+          "93",
+          "102"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Originally, 93 seats were allotted to the Princely States.",
+        "hi": "मूल रूप से देशी रियासतों को 93 सीटें आवंटित की गई थीं।"
+      }
+    },
+    {
+      "id": 7,
+      "en": {
+        "prompt": "Roughly how many population did one seat in the Constituent Assembly represent?",
+        "options": [
+          "1 lakh",
+          "5 lakh",
+          "10 lakh (1 million)",
+          "50 lakh"
+        ]
+      },
+      "hi": {
+        "prompt": "संविधान सभा में एक सीट लगभग कितनी जनसंख्या का प्रतिनिधित्व करती थी?",
+        "options": [
+          "1 लाख",
+          "5 लाख",
+          "10 लाख",
+          "50 लाख"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Each seat in British provinces and princely states was allotted roughly in proportion to one seat per million (10 lakh) population.",
+        "hi": "प्रत्येक सीट लगभग 10 लाख (1 मिलियन) की जनसंख्या के अनुपात में आवंटित की गई थी।"
+      }
+    },
+    {
+      "id": 8,
+      "en": {
+        "prompt": "When did the Constituent Assembly hold its first meeting?",
+        "options": [
+          "26 November 1946",
+          "9 December 1946",
+          "11 December 1946",
+          "13 December 1946"
+        ]
+      },
+      "hi": {
+        "prompt": "संविधान सभा की पहली बैठक कब हुई थी?",
+        "options": [
+          "26 नवंबर 1946",
+          "9 दिसंबर 1946",
+          "11 दिसंबर 1946",
+          "13 दिसंबर 1946"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The Constituent Assembly met for the first time on December 9, 1946.",
+        "hi": "संविधान सभा की पहली बैठक 9 दिसंबर 1946 को हुई थी।"
+      }
+    },
+    {
+      "id": 9,
+      "en": {
+        "prompt": "Who was elected as the temporary President of the Constituent Assembly at its first meeting?",
+        "options": [
+          "Dr. Rajendra Prasad",
+          "Dr. Sachchidananda Sinha",
+          "Dr. B. R. Ambedkar",
+          "Jawaharlal Nehru"
+        ]
+      },
+      "hi": {
+        "prompt": "पहली बैठक में संविधान सभा का अस्थायी अध्यक्ष किसे चुना गया था?",
+        "options": [
+          "डॉ. राजेंद्र प्रसाद",
+          "डॉ. सच्चिदानंद सिन्हा",
+          "डॉ. बी. आर. अम्बेडकर",
+          "जवाहरलाल नेहरू"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Dr. Sachchidananda Sinha, the oldest member, was elected temporary President on December 9, 1946.",
+        "hi": "सबसे वरिष्ठ सदस्य डॉ. सच्चिदानंद सिन्हा को 9 दिसंबर 1946 को अस्थायी अध्यक्ष चुना गया था।"
+      }
+    },
+    {
+      "id": 10,
+      "en": {
+        "prompt": "Who was elected as the permanent President of the Constituent Assembly on December 11, 1946?",
+        "options": [
+          "Sardar Vallabhbhai Patel",
+          "Dr. Rajendra Prasad",
+          "H. C. Mukherjee",
+          "K. M. Munshi"
+        ]
+      },
+      "hi": {
+        "prompt": "11 दिसंबर 1946 को संविधान सभा का स्थायी अध्यक्ष किसे चुना गया था?",
+        "options": [
+          "सरदार वल्लभभाई पटेल",
+          "डॉ. राजेंद्र प्रसाद",
+          "एच. सी. मुखर्जी",
+          "के. एम. मुंशी"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Dr. Rajendra Prasad was elected as the permanent President of the Constituent Assembly on December 11, 1946.",
+        "hi": "डॉ. राजेंद्र प्रसाद 11 दिसंबर 1946 को संविधान सभा के स्थायी अध्यक्ष चुने गए थे।"
+      }
+    },
+    {
+      "id": 11,
+      "en": {
+        "prompt": "Who moved the historic 'Objectives Resolution' in the Constituent Assembly on December 13, 1946?",
+        "options": [
+          "Dr. B. R. Ambedkar",
+          "Jawaharlal Nehru",
+          "Dr. Rajendra Prasad",
+          "C. Rajagopalachari"
+        ]
+      },
+      "hi": {
+        "prompt": "13 दिसंबर 1946 को संविधान सभा में ऐतिहासिक 'उद्देश्य प्रस्ताव' किसने प्रस्तुत किया था?",
+        "options": [
+          "डॉ. बी. आर. अम्बेडकर",
+          "जवाहरलाल नेहरू",
+          "डॉ. राजेंद्र प्रसाद",
+          "सी. राजगोपालाचारी"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Jawaharlal Nehru moved the Objectives Resolution on December 13, 1946, and it was adopted on January 22, 1947.",
+        "hi": "जवाहरलाल नेहरू ने 13 दिसंबर 1946 को उद्देश्य प्रस्ताव रखा था और इसे 22 जनवरी 1947 को अपनाया गया।"
+      }
+    },
+    {
+      "id": 12,
+      "en": {
+        "prompt": "On which date did the Constituent Assembly adopt the Objectives Resolution?",
+        "options": [
+          "26 January 1947",
+          "22 January 1947",
+          "15 August 1947",
+          "22 July 1947"
+        ]
+      },
+      "hi": {
+        "prompt": "संविधान सभा ने उद्देश्य प्रस्ताव को किस तिथि को स्वीकार किया था?",
+        "options": [
+          "26 जनवरी 1947",
+          "22 जनवरी 1947",
+          "15 अगस्त 1947",
+          "22 जुलाई 1947"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The Constituent Assembly unanimously adopted the Objectives Resolution on January 22, 1947.",
+        "hi": "संविधान सभा ने 22 जनवरी 1947 को सर्वसम्मति से उद्देश्य प्रस्ताव को स्वीकार किया।"
+      }
+    },
+    {
+      "id": 13,
+      "en": {
+        "prompt": "Who was the Constitutional Advisor to the Constituent Assembly of India?",
+        "options": [
+          "Sir B. N. Rau",
+          "Alladi Krishnaswamy Ayyar",
+          "Dr. B. R. Ambedkar",
+          "K. M. Munshi"
+        ]
+      },
+      "hi": {
+        "prompt": "भारतीय संविधान सभा के संवैधानिक सलाहकार कौन थे?",
+        "options": [
+          "सर बी. एन. राव",
+          "अल्लादी कृष्णास्वामी अय्यर",
+          "डॉ. बी. आर. अम्बेडकर",
+          "के. एम. मुंशी"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Sir B. N. Rau (Benegal Narsing Rau) was appointed as the Constitutional Advisor to the Constituent Assembly.",
+        "hi": "सर बी. एन. राव (बेनेगल नरसिंह राव) संविधान सभा के संवैधानिक सलाहकार नियुक्त किए गए थे।"
+      }
+    },
+    {
+      "id": 14,
+      "en": {
+        "prompt": "When was the Drafting Committee set up under the chairmanship of Dr. B. R. Ambedkar?",
+        "options": [
+          "15 August 1947",
+          "29 August 1947",
+          "26 November 1947",
+          "4 November 1948"
+        ]
+      },
+      "hi": {
+        "prompt": "डॉ. बी. आर. अम्बेडकर की अध्यक्षता में प्रारूप समिति का गठन कब किया गया था?",
+        "options": [
+          "15 अगस्त 1947",
+          "29 अगस्त 1947",
+          "26 नवंबर 1947",
+          "4 नवंबर 1948"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The Drafting Committee was set up on August 29, 1947, with seven members including Dr. B. R. Ambedkar as Chairman.",
+        "hi": "प्रारूप समिति का गठन 29 अगस्त 1947 को डॉ. बी. आर. अम्बेडकर की अध्यक्षता में सात सदस्यों के साथ किया गया था।"
+      }
+    },
+    {
+      "id": 15,
+      "en": {
+        "prompt": "How many members were in the Drafting Committee including the Chairman?",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      },
+      "hi": {
+        "prompt": "अध्यक्ष सहित प्रारूप समिति में कुल कितने सदस्य थे?",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "The Drafting Committee had 7 members in total including Dr. B. R. Ambedkar.",
+        "hi": "डॉ. बी. आर. अम्बेडकर सहित प्रारूप समिति में कुल 7 सदस्य थे।"
+      }
+    },
+    {
+      "id": 16,
+      "en": {
+        "prompt": "Who chaired the Union Constitution Committee of the Constituent Assembly?",
+        "options": [
+          "Sardar Vallabhbhai Patel",
+          "Jawaharlal Nehru",
+          "Dr. Rajendra Prasad",
+          "J. B. Kripalani"
+        ]
+      },
+      "hi": {
+        "prompt": "संविधान सभा की संघ संविधान समिति के अध्यक्ष कौन थे?",
+        "options": [
+          "सरदार वल्लभभाई पटेल",
+          "जवाहरलाल नेहरू",
+          "डॉ. राजेंद्र प्रसाद",
+          "जे. बी. कृपलानी"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Jawaharlal Nehru chaired both the Union Constitution Committee and the Union Powers Committee.",
+        "hi": "संघ संविधान समिति और संघ शक्ति समिति दोनों के अध्यक्ष जवाहरलाल नेहरू थे।"
+      }
+    },
+    {
+      "id": 17,
+      "en": {
+        "prompt": "Who chaired the Provincial Constitution Committee?",
+        "options": [
+          "Jawaharlal Nehru",
+          "Sardar Vallabhbhai Patel",
+          "Dr. B. R. Ambedkar",
+          "G. V. Mavalankar"
+        ]
+      },
+      "hi": {
+        "prompt": "प्रांतीय संविधान समिति के अध्यक्ष कौन थे?",
+        "options": [
+          "जवाहरलाल नेहरू",
+          "सरदार वल्लभभाई पटेल",
+          "डॉ. बी. आर. अम्बेडकर",
+          "जी. वी. मावलंकर"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Sardar Vallabhbhai Patel chaired the Provincial Constitution Committee.",
+        "hi": "प्रांतीय संविधान समिति के अध्यक्ष सरदार वल्लभभाई पटेल थे।"
+      }
+    },
+    {
+      "id": 18,
+      "en": {
+        "prompt": "Who chaired the Constituent Assembly when it met as a legislative body (Dominion Parliament)?",
+        "options": [
+          "Dr. Rajendra Prasad",
+          "G. V. Mavalankar",
+          "H. C. Mukherjee",
+          "Sachchidananda Sinha"
+        ]
+      },
+      "hi": {
+        "prompt": "जब संविधान सभा विधायी निकाय के रूप में मिलती थी, तो उसकी अध्यक्षता कौन करते थे?",
+        "options": [
+          "डॉ. राजेंद्र प्रसाद",
+          "जी. वी. मावलंकर",
+          "एच. सी. मुखर्जी",
+          "सच्चिदानंद सिन्हा"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "G. V. Mavalankar chaired the Assembly when it met as a legislative body, while Dr. Rajendra Prasad chaired it as a constituent body.",
+        "hi": "विधायी निकाय के रूप में बैठक की अध्यक्षता जी. वी. मावलंकर करते थे, जबकि संविधान निर्माण की बैठक की अध्यक्षता डॉ. राजेंद्र प्रसाद करते थे।"
+      }
+    },
+    {
+      "id": 19,
+      "en": {
+        "prompt": "On which date did the Constituent Assembly adopt the National Flag of India?",
+        "options": [
+          "15 August 1947",
+          "22 July 1947",
+          "26 January 1950",
+          "24 January 1950"
+        ]
+      },
+      "hi": {
+        "prompt": "संविधान सभा ने भारत के राष्ट्रीय ध्वज को किस तिथि को अपनाया था?",
+        "options": [
+          "15 अगस्त 1947",
+          "22 जुलाई 1947",
+          "26 जनवरी 1950",
+          "24 जनवरी 1950"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The Constituent Assembly adopted the National Flag on July 22, 1947.",
+        "hi": "संविधान सभा ने 22 जुलाई 1947 को राष्ट्रीय ध्वज अपनाया था।"
+      }
+    },
+    {
+      "id": 20,
+      "en": {
+        "prompt": "In which month and year did the Constituent Assembly ratify India's membership of the Commonwealth?",
+        "options": [
+          "August 1947",
+          "May 1949",
+          "November 1949",
+          "January 1950"
+        ]
+      },
+      "hi": {
+        "prompt": "संविधान सभा ने किस माह और वर्ष में राष्ट्रमंडल में भारत की सदस्यता का अनुमोदन किया था?",
+        "options": [
+          "अगस्त 1947",
+          "मई 1949",
+          "नवंबर 1949",
+          "जनवरी 1950"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The Constituent Assembly ratified India's membership of the Commonwealth in May 1949.",
+        "hi": "संविधान सभा ने मई 1949 में राष्ट्रमंडल में भारत की सदस्यता का अनुमोदन किया था।"
+      }
+    },
+    {
+      "id": 21,
+      "en": {
+        "prompt": "How many sessions of the Constituent Assembly were held in total?",
+        "options": [
+          "9",
+          "10",
+          "11",
+          "12"
+        ]
+      },
+      "hi": {
+        "prompt": "संविधान सभा के कुल कितने सत्र आयोजित हुए थे?",
+        "options": [
+          "9",
+          "10",
+          "11",
+          "12"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "The Constituent Assembly held 11 sessions in total over 2 years, 11 months, and 18 days.",
+        "hi": "2 वर्ष, 11 महीने और 18 दिनों में संविधान सभा के कुल 11 सत्र आयोजित हुए।"
+      }
+    },
+    {
+      "id": 22,
+      "en": {
+        "prompt": "How much time did the Constituent Assembly take to frame the Constitution of India?",
+        "options": [
+          "2 years, 9 months, 18 days",
+          "2 years, 11 months, 18 days",
+          "3 years, 1 month, 18 days",
+          "2 years, 11 months, 28 days"
+        ]
+      },
+      "hi": {
+        "prompt": "भारतीय संविधान बनाने में संविधान सभा को कुल कितना समय लगा?",
+        "options": [
+          "2 वर्ष, 9 महीने, 18 दिन",
+          "2 वर्ष, 11 महीने, 18 दिन",
+          "3 वर्ष, 1 महीना, 18 दिन",
+          "2 वर्ष, 11 महीने, 28 दिन"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "It took 2 years, 11 months, and 18 days to frame the Indian Constitution.",
+        "hi": "भारतीय संविधान बनाने में 2 वर्ष, 11 महीने और 18 दिन का समय लगा।"
+      }
+    },
+    {
+      "id": 23,
+      "en": {
+        "prompt": "On which date was the Constitution of India adopted, enacted, and given to themselves by the people?",
+        "options": [
+          "15 August 1947",
+          "26 November 1949",
+          "24 January 1950",
+          "26 January 1950"
+        ]
+      },
+      "hi": {
+        "prompt": "भारत का संविधान किस तिथि को अंगीकृत, अधिनियमित और आत्मार्पित किया गया था?",
+        "options": [
+          "15 अगस्त 1947",
+          "26 नवंबर 1949",
+          "24 जनवरी 1950",
+          "26 जनवरी 1950"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The Constitution was adopted and enacted on November 26, 1949.",
+        "hi": "संविधान को 26 नवंबर 1949 को अंगीकृत और अधिनियमित किया गया था।"
+      }
+    },
+    {
+      "id": 24,
+      "en": {
+        "prompt": "How many members of the Constituent Assembly signed the Constitution on November 26, 1949?",
+        "options": [
+          "275",
+          "284",
+          "296",
+          "299"
+        ]
+      },
+      "hi": {
+        "prompt": "26 नवंबर 1949 को संविधान सभा के कितने सदस्यों ने संविधान पर हस्ताक्षर किए थे?",
+        "options": [
+          "275",
+          "284",
+          "296",
+          "299"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "284 members were actually present on November 26, 1949, and appended their signatures to the Constitution.",
+        "hi": "26 नवंबर 1949 को 284 सदस्य उपस्थित थे और उन्होंने संविधान पर हस्ताक्षर किए थे।"
+      }
+    },
+    {
+      "id": 25,
+      "en": {
+        "prompt": "When did the Constitution of India come into force as a whole (commencement)?",
+        "options": [
+          "26 November 1949",
+          "24 January 1950",
+          "26 January 1950",
+          "15 August 1950"
+        ]
+      },
+      "hi": {
+        "prompt": "भारत का संविधान पूर्ण रूप से कब लागू हुआ?",
+        "options": [
+          "26 नवंबर 1949",
+          "24 जनवरी 1950",
+          "26 जनवरी 1950",
+          "15 अगस्त 1950"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "The major part of the Constitution came into force on January 26, 1950, celebrated as Republic Day.",
+        "hi": "संविधान का प्रमुख भाग 26 जनवरी 1950 को लागू हुआ, जिसे गणतंत्र दिवस के रूप में मनाया जाता है।"
+      }
+    },
+    {
+      "id": 26,
+      "en": {
+        "prompt": "Which animal was adopted as the symbol (seal) of the Constituent Assembly?",
+        "options": [
+          "Lion",
+          "Tiger",
+          "Elephant",
+          "Peacock"
+        ]
+      },
+      "hi": {
+        "prompt": "संविधान सभा के प्रतीक (मुहर) के रूप में किस पशु को अपनाया गया था?",
+        "options": [
+          "शेर",
+          "बाघ",
+          "हाथी",
+          "मोर"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "The elephant was adopted as the symbol (seal) of the Constituent Assembly.",
+        "hi": "हाथी को संविधान सभा के प्रतीक (मुहर) के रूप में अपनाया गया था।"
+      }
+    },
+    {
+      "id": 27,
+      "en": {
+        "prompt": "Who was the calligrapher of the original Constitution of India?",
+        "options": [
+          "Nandalal Bose",
+          "Prem Behari Narain Raizada",
+          "Beohar Rammanohar Sinha",
+          "Sir B. N. Rau"
+        ]
+      },
+      "hi": {
+        "prompt": "मूल भारतीय संविधान के सुलेखक कौन थे?",
+        "options": [
+          "नंदलाल बोस",
+          "प्रेम बिहारी नारायण रायज़ादा",
+          "बेउहर राममनोहर सिन्हा",
+          "सर बी. एन. राव"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Prem Behari Narain Raizada calligraphed the original Constitution in flowing italic style.",
+        "hi": "प्रेम बिहारी नारायण रायज़ादा ने प्रवाहमय इटैलिक शैली में मूल संविधान का सुलेखन किया था।"
+      }
+    },
+    {
+      "id": 28,
+      "en": {
+        "prompt": "After partition under the Mountbatten Plan, what became the total strength of the Constituent Assembly?",
+        "options": [
+          "296",
+          "299",
+          "324",
+          "389"
+        ]
+      },
+      "hi": {
+        "prompt": "माउंटबेटन योजना के तहत विभाजन के बाद संविधान सभा की कुल सदस्य संख्या कितनी हो गई थी?",
+        "options": [
+          "296",
+          "299",
+          "324",
+          "389"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "After partition, the total strength of the Constituent Assembly became 299.",
+        "hi": "विभाजन के बाद संविधान सभा की कुल सदस्य संख्या 299 हो गई थी।"
+      }
+    },
+    {
+      "id": 29,
+      "en": {
+        "prompt": "On which date did the Constituent Assembly adopt the National Anthem and National Song?",
+        "options": [
+          "26 November 1949",
+          "24 January 1950",
+          "26 January 1950",
+          "15 August 1947"
+        ]
+      },
+      "hi": {
+        "prompt": "संविधान सभा ने राष्ट्रगान और राष्ट्रगीत को किस तिथि को अपनाया था?",
+        "options": [
+          "26 नवंबर 1949",
+          "24 जनवरी 1950",
+          "26 जनवरी 1950",
+          "15 अगस्त 1947"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The Constituent Assembly adopted the National Anthem and National Song on January 24, 1950.",
+        "hi": "संविधान सभा ने 24 जनवरी 1950 को राष्ट्रगान और राष्ट्रगीत को स्वीकार किया।"
+      }
+    },
+    {
+      "id": 30,
+      "en": {
+        "prompt": "Who replaced D. P. Khaitan in the Drafting Committee after his death in 1948?",
+        "options": [
+          "N. Madhava Rau",
+          "T. T. Krishnamachari",
+          "K. M. Munshi",
+          "B. L. Mitter"
+        ]
+      },
+      "hi": {
+        "prompt": "1948 में डी. पी. खेतान की मृत्यु के बाद प्रारूप समिति में उनके स्थान पर कौन आए थे?",
+        "options": [
+          "एन. माधव राव",
+          "टी. टी. कृष्णमाचारी",
+          "के. एम. मुंशी",
+          "बी. एल. मित्तर"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "T. T. Krishnamachari replaced D. P. Khaitan following his death in 1948.",
+        "hi": "1948 में डी. पी. खेतान की मृत्यु के बाद टी. टी. कृष्णमाचारी प्रारूप समिति में उनके स्थान पर आए।"
+      }
     }
+  ]
+}
   ]
 }
