@@ -369,6 +369,7 @@ export async function initGoogleAuthWithProfile({
       if (isProfileComplete(profile)) {
         activeProfile = profile;
         activeProfileComplete = true;
+        authService._profileFullName = profile.fullName || "";
         hideProfileModal();
         if (onAuthUserChanged) onAuthUserChanged(activeUser, profile);
         if (onProfileReady) onProfileReady(profile);
