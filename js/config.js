@@ -176,6 +176,7 @@ export const CONFIG = {
     firestoreUsersCollection: "users",
     firestoreLeaderboardCollection: "leaderboard",
     firestoreTestResultsCollection: "testResults",
+    firestoreTestRankingsCollection: "testRankings",
     attemptsSubcollection: "attempts",
     mergeGuestOnLogin: true,
     guestStorageKey: "testpro_guest_data_v1",
