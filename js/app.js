@@ -1406,6 +1406,8 @@ class TestProApp {
   _renderMyHubContent() {
     const container = this.dom.myHubContent;
     container.innerHTML = "";
+    this._hubRenderToken = (this._hubRenderToken || 0) + 1;
+    const renderToken = this._hubRenderToken;
 
     if (this.hubTab === "history") {
       const attempts = authService.getAttempts();
@@ -1419,6 +1421,7 @@ class TestProApp {
         return;
       }
 
+      const rankElsByTest = new Map();
       attempts.forEach((attempt) => {
         const test = this.tests.find((t) => t.id === attempt.testId);
         const section = getSectionMeta(attempt.section || attempt.category);
@@ -1434,7 +1437,7 @@ class TestProApp {
           </div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <div class="metric-box tone-blue"><span>Score</span><strong>${formatMarks(attempt.score)} / ${formatMarks(attempt.maxScore)}</strong></div>
-            <div class="metric-box tone-amber"><span>Rank</span><strong>#${lb.rank}</strong></div>
+            <div class="metric-box tone-amber"><span>Rank</span><strong data-history-rank>#${lb.rank}</strong></div>
             <div class="metric-box tone-emerald"><span>Accuracy</span><strong>${attempt.accuracy}%</strong></div>
             <button type="button" class="btn btn-primary btn-sm" ${test ? "" : "disabled"}>View Analysis</button>
           </div>
@@ -1444,7 +1447,23 @@ class TestProApp {
         if (test) {
           viewBtn.addEventListener("click", () => this.examEngine.showAnalytics(attempt, test));
         }
+        if (!rankElsByTest.has(attempt.testId)) rankElsByTest.set(attempt.testId, []);
+        rankElsByTest.get(attempt.testId).push({ attempt, test, el: row.querySelector("[data-history-rank]") });
         container.appendChild(row);
+      });
+
+      rankElsByTest.forEach((items, testId) => {
+        authService
+          .fetchRealLeaderboardEntries(testId)
+          .then((realEntries) => {
+            if (renderToken !== this._hubRenderToken) return;
+            items.forEach(({ attempt, test, el }) => {
+              if (!el) return;
+              const realLb = computeLeaderboard(attempt, test, realEntries);
+              el.textContent = `#${realLb.rank}`;
+            });
+          })
+          .catch(() => {});
       });
       return;
     }
@@ -1455,7 +1474,7 @@ class TestProApp {
         container.innerHTML = `
           <div class="surface-card" style="padding:28px; text-align:center;">
             <strong>Complete a mock test to unlock your Leaderboard rank!</strong>
-            <p class="muted-text" style="margin-top:6px;">Your Rank, Percentile, and live standing against peers appear here right after your first attempt.</p>
+            <p class="muted-text" style="margin-top:6px;">Your Rank, Percentile, and live standing from real Firestore attempts appear here right after your first attempt.</p>
           </div>
         `;
         return;
@@ -1467,7 +1486,6 @@ class TestProApp {
         seenTests.add(attempt.testId);
         const test = this.tests.find((t) => t.id === attempt.testId);
         const bestAttempt = authService.getBestAttempt(attempt.testId) || attempt;
-        const lb = computeLeaderboard(bestAttempt, test);
         const section = getSectionMeta(bestAttempt.section || bestAttempt.category);
 
         const card = document.createElement("section");
@@ -1477,15 +1495,34 @@ class TestProApp {
             <div>
               <span class="badge ${section.id === "railway" ? "badge-railway" : "badge-soft"} cat-badge-with-icon" style="margin-bottom:6px;">${section.logoSvg}<span>${section.label}</span></span>
               <h3></h3>
-              <p class="muted-text">${lb.totalParticipants} Aspirants • Best Score: ${formatMarks(bestAttempt.score)} / ${formatMarks(bestAttempt.maxScore)}</p>
+              <p class="muted-text" data-lb-sub></p>
             </div>
-            <span class="badge badge-amber mono-num">Rank #${lb.rank} • ${lb.percentile}%ile</span>
+            <span class="badge badge-amber mono-num" data-lb-pill></span>
           </div>
           <div class="leaderboard-list"></div>
         `;
         card.querySelector("h3").textContent = bestAttempt.testTitle || bestAttempt.testId;
-        renderLeaderboardRows(card.querySelector(".leaderboard-list"), lb, bestAttempt.maxScore);
+        const subEl = card.querySelector("[data-lb-sub]");
+        const pillEl = card.querySelector("[data-lb-pill]");
+        const listEl = card.querySelector(".leaderboard-list");
+
+        const updateCard = (lb) => {
+          const pText = lb.totalParticipants === 1 ? "1 Participant" : `${lb.totalParticipants} Participants`;
+          subEl.textContent = `${pText} • Best Score: ${formatMarks(bestAttempt.score)} / ${formatMarks(bestAttempt.maxScore)}`;
+          pillEl.textContent = `Rank #${lb.rank} • ${lb.percentile}%ile`;
+          renderLeaderboardRows(listEl, lb, bestAttempt.maxScore);
+        };
+
+        updateCard(computeLeaderboard(bestAttempt, test));
         container.appendChild(card);
+
+        authService
+          .fetchRealLeaderboardEntries(attempt.testId)
+          .then((realEntries) => {
+            if (renderToken !== this._hubRenderToken) return;
+            updateCard(computeLeaderboard(bestAttempt, test, realEntries));
+          })
+          .catch(() => {});
       });
       return;
     }
@@ -1574,3 +1611,7 @@ class TestProApp {
 
 const app = new TestProApp();
 app.bootstrap();
+window.addEventListener("beforeunload", () => {
+  app.examEngine?._stopTimer?.();
+  app.profileAuth?.destroy?.();
+});
