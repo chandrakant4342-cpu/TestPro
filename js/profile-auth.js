@@ -61,6 +61,18 @@ export async function initGoogleAuthWithProfile({
   const heroLoginBtn = document.getElementById("heroGoogleLoginBtn");
   const logoutBtn = document.getElementById("logoutBtn");
   const modal = document.getElementById("profileSetupModal");
+  const modalTitle = document.getElementById("profileModalTitle");
+  const modalSubtitle = document.getElementById("profileModalSubtitle");
+  const editProfileViewBtn = document.getElementById("editProfileViewBtn");
+  const closeProfileViewBtn = document.getElementById("closeProfileViewBtn");
+  const readOnlyView = document.getElementById("profileReadOnlyView");
+  const pvName = document.getElementById("pvName");
+  const pvEmail = document.getElementById("pvEmail");
+  const pvTargetExam = document.getElementById("pvTargetExam");
+  const pvState = document.getElementById("pvState");
+  const pvCountry = document.getElementById("pvCountry");
+  const pvDob = document.getElementById("pvDob");
+  const cancelEditBtn = document.getElementById("cancelProfileEditBtn");
   const form = document.getElementById("profileSetupForm");
   const modalUserHeader = document.getElementById("profileModalUserHeader");
   const modalAvatar = document.getElementById("profileModalAvatar");
@@ -79,6 +91,7 @@ export async function initGoogleAuthWithProfile({
   let lastHandledUid = undefined;
   let isSigningIn = false;
   let isModalOpenedAsOverlay = false;
+  let modalMode = "setup";
 
   const loginButtons = [loginBtn, heroLoginBtn].filter(Boolean);
   const originalLabels = new Map(
@@ -126,16 +139,64 @@ export async function initGoogleAuthWithProfile({
     modalUserHeader.hidden = false;
   };
 
-  const showProfileModal = (prefill = {}) => {
-    if (!modal || !form) return;
-    renderModalUserHeader(prefill);
-    if (nameInput) {
-      nameInput.value = prefill.fullName || activeUser?.displayName || "";
-    }
+  const formatExamLabel = (examId) => {
+    const val = String(examId || "").trim().toLowerCase();
+    if (val === "ssc") return "SSC";
+    if (val === "railway") return "Railway";
+    return examId ? String(examId).toUpperCase() : "-";
+  };
+
+  const renderReadOnlyDetails = (profile = {}) => {
+    if (pvName) pvName.textContent = profile.fullName || activeUser?.displayName || "-";
+    if (pvEmail) pvEmail.textContent = profile.email || activeUser?.email || "-";
+    if (pvTargetExam) pvTargetExam.textContent = formatExamLabel(profile.targetExam);
+    if (pvState) pvState.textContent = profile.state || "-";
+    if (pvCountry) pvCountry.textContent = profile.country || "-";
+    if (pvDob) pvDob.textContent = profile.dob || "-";
+  };
+
+  const fillProfileForm = (prefill = {}) => {
+    if (nameInput) nameInput.value = prefill.fullName || activeUser?.displayName || "";
     if (dobInput) dobInput.value = prefill.dob || "";
     if (countrySelect) countrySelect.value = prefill.country || "India";
     if (stateSelect) stateSelect.value = prefill.state || "";
     if (targetExamSelect) targetExamSelect.value = prefill.targetExam || "";
+  };
+
+  const setModalMode = (mode, profileData = {}) => {
+    modalMode = mode;
+    renderModalUserHeader(profileData);
+    renderReadOnlyDetails(profileData);
+    fillProfileForm(profileData);
+
+    const isView = mode === "view";
+    const isEdit = mode === "edit";
+
+    if (modalTitle) {
+      modalTitle.textContent = isView
+        ? "My Profile"
+        : isEdit
+          ? "Edit Profile"
+          : "Complete Your Profile";
+    }
+    if (modalSubtitle) {
+      modalSubtitle.textContent = isView
+        ? "Your saved account and exam details synced with Firestore."
+        : isEdit
+          ? "Update your details below and click Save to sync."
+          : "Apni basic details fill karein taaki aapka dashboard aur test experience set ho sake.";
+    }
+    if (editProfileViewBtn) editProfileViewBtn.hidden = !isView;
+    if (closeProfileViewBtn) closeProfileViewBtn.hidden = !(isView || isEdit);
+    if (readOnlyView) readOnlyView.hidden = !isView;
+    if (form) form.hidden = isView;
+    if (cancelEditBtn) cancelEditBtn.hidden = !isEdit;
+    if (saveBtn) saveBtn.textContent = isEdit ? "Save" : "Save Profile";
+  };
+
+  const showProfileModal = (prefill = {}, mode = "setup") => {
+    if (!modal || !form) return;
+    setModalMode(mode, prefill);
     modal.classList.remove("hidden");
   };
 
@@ -176,7 +237,7 @@ export async function initGoogleAuthWithProfile({
         updatedAt: new Date().toISOString()
       };
 
-      const originalLabel = saveBtn ? saveBtn.textContent : "Save Profile";
+      const originalLabel = saveBtn ? saveBtn.textContent : "Save";
       if (saveBtn) {
         saveBtn.disabled = true;
         saveBtn.textContent = "Saving...";
@@ -188,9 +249,16 @@ export async function initGoogleAuthWithProfile({
         const wasEditingOverlay = isModalOpenedAsOverlay;
         activeProfile = profileData;
         activeProfileComplete = true;
-        hideProfileModal();
-        if (onNotify) onNotify("Profile saved to cloud!");
-        if (onProfileReady) onProfileReady(profileData, { wasEditingOverlay });
+
+        if (wasEditingOverlay) {
+          setModalMode("view", profileData);
+          if (onNotify) onNotify("Profile updated!");
+          if (onProfileReady) onProfileReady(profileData, { wasEditingOverlay: true, keepModalOpen: true });
+        } else {
+          hideProfileModal();
+          if (onNotify) onNotify("Profile saved!");
+          if (onProfileReady) onProfileReady(profileData, { wasEditingOverlay: false });
+        }
       } catch (err) {
         console.error("[TestPro Profile] Failed to save profile to Firestore:", err?.message || err);
         if (onNotify) onNotify("Unable to save profile to Firestore. Please check connection and try again.");
@@ -203,14 +271,41 @@ export async function initGoogleAuthWithProfile({
     });
   }
 
-  // Only allow backdrop click to dismiss when editing an already completed profile
+  const dismissEditableModal = () => {
+    if (!activeProfileComplete) return;
+    if (isModalOpenedAsOverlay && onOverlayChange?.("profile", false)) {
+      return;
+    }
+    hideProfileModal();
+  };
+
+  if (editProfileViewBtn) {
+    editProfileViewBtn.addEventListener("click", () => {
+      if (!activeUser) return;
+      setModalMode("edit", activeProfile || {
+        fullName: activeUser.displayName,
+        email: activeUser.email,
+        photoURL: activeUser.photoURL
+      });
+    });
+  }
+
+  if (cancelEditBtn) {
+    cancelEditBtn.addEventListener("click", () => {
+      if (!activeProfileComplete || !activeProfile) return;
+      setModalMode("view", activeProfile);
+    });
+  }
+
+  if (closeProfileViewBtn) {
+    closeProfileViewBtn.addEventListener("click", dismissEditableModal);
+  }
+
+  // Only allow backdrop click to dismiss when viewing/editing an already completed profile
   if (modal) {
     modal.addEventListener("click", (e) => {
       if (e.target === modal && activeProfileComplete) {
-        if (isModalOpenedAsOverlay && onOverlayChange?.("profile", false)) {
-          return;
-        }
-        hideProfileModal();
+        dismissEditableModal();
       }
     });
   }
@@ -273,8 +368,10 @@ export async function initGoogleAuthWithProfile({
       showProfileModal(
         partialCloudProfile || {
           fullName: activeUser.displayName,
+          email: activeUser.email,
           photoURL: activeUser.photoURL
-        }
+        },
+        "setup"
       );
     }
   };
@@ -340,11 +437,14 @@ export async function initGoogleAuthWithProfile({
     logout: performLogout,
     openProfileModal: async () => {
       if (!activeUser) return;
+      const initialMode = activeProfileComplete ? "view" : "setup";
       showProfileModal(
         activeProfile || {
           fullName: activeUser.displayName,
+          email: activeUser.email,
           photoURL: activeUser.photoURL
-        }
+        },
+        initialMode
       );
       if (activeProfileComplete) {
         isModalOpenedAsOverlay = true;
@@ -356,8 +456,8 @@ export async function initGoogleAuthWithProfile({
           const normalized = normalizeCloudProfile(cloudData, activeUser);
           if (normalized && (normalized.fullName || normalized.state || normalized.targetExam)) {
             if (isProfileComplete(normalized)) activeProfile = normalized;
-            if (modal && !modal.classList.contains("hidden")) {
-              showProfileModal(normalized);
+            if (modal && !modal.classList.contains("hidden") && modalMode === "view") {
+              setModalMode("view", normalized);
             }
           }
         }
