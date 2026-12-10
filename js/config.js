@@ -174,6 +174,7 @@ export const CONFIG = {
 
   authSettings: {
     firestoreUsersCollection: "users",
+    firestoreLeaderboardCollection: "leaderboard",
     attemptsSubcollection: "attempts",
     mergeGuestOnLogin: true,
     guestStorageKey: "testpro_guest_data_v1",
