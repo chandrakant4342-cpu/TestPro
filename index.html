@@ -90,17 +90,16 @@
             <div id="navbarProfileWrap" class="profile-badge-wrap" hidden>
               <button type="button" id="navbarProfileChip" class="corner-profile-chip" aria-haspopup="menu" aria-expanded="false">
                 <span id="chipAvatar" class="chip-avatar"></span>
-                <div class="chip-info">
+                <span class="chip-info">
                   <strong id="chipName" class="chip-name"></strong>
-                  <span id="chipMeta" class="chip-meta"></span>
-                </div>
+                </span>
                 <svg class="chip-caret" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </button>
               <div id="navbarProfileMenu" class="profile-popover-menu" role="menu" aria-label="Profile options" hidden>
                 <button type="button" id="menuUpdateProfileBtn" class="popover-menu-item" role="menuitem">
-                  <span>Update Profile</span>
+                  <span>Profile</span>
                 </button>
                 <button type="button" id="logoutBtn" class="popover-menu-item danger" role="menuitem">
                   <span>Logout</span>
@@ -723,17 +722,16 @@
   <div id="examCandidateBadge" class="exam-candidate-wrap" hidden aria-live="polite">
     <button type="button" id="examCandidateBadgeBtn" class="exam-candidate-badge glass-surface" aria-haspopup="menu" aria-expanded="false">
       <span id="examBadgeAvatar" class="chip-avatar"></span>
-      <div class="chip-info">
+      <span class="chip-info">
         <strong id="examBadgeName" class="chip-name"></strong>
-        <span id="examBadgeMeta" class="chip-meta"></span>
-      </div>
+      </span>
       <svg class="chip-caret" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
     </button>
     <div id="examProfileMenu" class="profile-popover-menu" role="menu" aria-label="Candidate profile options" hidden>
       <button type="button" id="examMenuUpdateProfileBtn" class="popover-menu-item" role="menuitem">
-        <span>Update Profile</span>
+        <span>Profile</span>
       </button>
       <button type="button" id="examMenuLogoutBtn" class="popover-menu-item danger" role="menuitem">
         <span>Logout</span>
@@ -770,6 +768,17 @@
   <div id="profileSetupModal" class="profile-modal hidden" role="dialog" aria-modal="true"
     aria-labelledby="profileModalTitle">
     <div class="profile-modal-card">
+      <div class="profile-modal-top">
+        <div class="profile-modal-heading">
+          <h2 id="profileModalTitle">My Profile</h2>
+          <p id="profileModalSubtitle" class="profile-subtext">Apni basic details fill karein taaki aapka dashboard aur test experience set ho sake.</p>
+        </div>
+        <div class="profile-modal-top-actions">
+          <button type="button" id="editProfileViewBtn" class="btn btn-soft btn-sm" hidden>Edit</button>
+          <button type="button" id="closeProfileViewBtn" class="profile-close-btn" aria-label="Close Profile" title="Close" hidden>&times;</button>
+        </div>
+      </div>
+
       <div id="profileModalUserHeader" class="profile-modal-user-header" hidden>
         <span id="profileModalAvatar" class="chip-avatar"></span>
         <div class="profile-modal-user-meta">
@@ -777,9 +786,33 @@
           <span id="profileModalGoogleEmail" class="muted-text"></span>
         </div>
       </div>
-      <h2 id="profileModalTitle">Complete Your Profile</h2>
-      <p class="profile-subtext">Apni basic details fill karein taaki aapka dashboard aur test experience set ho sake.
-      </p>
+
+      <div id="profileReadOnlyView" class="profile-details-view" hidden>
+        <div class="profile-detail-row">
+          <span class="detail-label">Name</span>
+          <strong id="pvName" class="detail-value">-</strong>
+        </div>
+        <div class="profile-detail-row">
+          <span class="detail-label">Gmail</span>
+          <strong id="pvEmail" class="detail-value detail-email">-</strong>
+        </div>
+        <div class="profile-detail-row">
+          <span class="detail-label">Target Exam</span>
+          <strong id="pvTargetExam" class="detail-value">-</strong>
+        </div>
+        <div class="profile-detail-row">
+          <span class="detail-label">State / UT</span>
+          <strong id="pvState" class="detail-value">-</strong>
+        </div>
+        <div class="profile-detail-row">
+          <span class="detail-label">Country</span>
+          <strong id="pvCountry" class="detail-value">-</strong>
+        </div>
+        <div class="profile-detail-row">
+          <span class="detail-label">Date of Birth</span>
+          <strong id="pvDob" class="detail-value mono-num">-</strong>
+        </div>
+      </div>
 
       <form id="profileSetupForm">
         <div class="form-group">
@@ -850,7 +883,8 @@
         </div>
 
         <div class="profile-actions">
-          <button type="submit" id="saveProfileBtn" class="btn-primary">Save Profile</button>
+          <button type="button" id="cancelProfileEditBtn" class="btn btn-outline" hidden>Cancel</button>
+          <button type="submit" id="saveProfileBtn" class="btn-primary">Save</button>
         </div>
       </form>
     </div>
