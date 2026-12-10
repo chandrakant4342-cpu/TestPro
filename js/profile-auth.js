@@ -1,12 +1,13 @@
 /**
- * TestPro Google Auth & Mandatory Firestore Profile Module (js/profile-auth.js)
+ * TestPro Candidate Profile & Auth UI Wiring (js/profile-auth.js)
  * ---------------------------------------------------------------------------
- * Handles direct Google Sign-In (signInWithPopup with signInWithRedirect
- * fallback + prompt: 'select_account'), mandatory Firestore users/{uid}
- * profile setup (#profileSetupModal), localStorage cache per uid, and Logout.
+ * Subscribes to js/auth.js (single Firebase Auth + GoogleAuthProvider +
+ * signInWithPopup source), manages mandatory Firestore users/{uid} profile
+ * setup (#profileSetupModal), localStorage cache per uid, and Logout.
  */
 
 import { CONFIG } from "./config.js";
+import { authService } from "./auth.js";
 
 const PROFILE_CACHE_PREFIX = "testpro_profile_v1_";
 
@@ -80,11 +81,7 @@ export async function initGoogleAuthWithProfile({
 
   let activeUser = null;
   let activeProfileComplete = false;
-  let fb = null;
-  let auth = null;
-  let db = null;
-  let provider = null;
-  let isFirebaseReady = false;
+  let lastHandledUid = undefined;
   let isSigningIn = false;
 
   const loginButtons = [loginBtn, heroLoginBtn].filter(Boolean);
@@ -191,11 +188,7 @@ export async function initGoogleAuthWithProfile({
         const cacheKey = `${PROFILE_CACHE_PREFIX}${activeUser.uid}`;
         writeCachedProfile(cacheKey, profileData);
 
-        if (db && fb) {
-          const { doc, setDoc } = fb.fsMod;
-          const userRef = doc(db, CONFIG.authSettings.firestoreUsersCollection, activeUser.uid);
-          await setDoc(userRef, { profile: profileData, ...profileData }, { merge: true });
-        }
+        await authService.saveUserProfile(activeUser.uid, profileData);
 
         activeProfileComplete = true;
         hideProfileModal();
@@ -224,135 +217,91 @@ export async function initGoogleAuthWithProfile({
     });
   }
 
-  // Initialize Firebase Modular v10 if credentials are configured in js/config.js
-  const fbCfg = CONFIG.firebase || {};
-  const hasKeys = Boolean(
-    CONFIG.features.enableGoogleLogin &&
-    fbCfg.apiKey &&
-    fbCfg.authDomain &&
-    fbCfg.projectId &&
-    fbCfg.appId
-  );
+  const handleAuthState = async (authState) => {
+    const user = authState?.isLoggedIn ? authState.user : null;
+    const nextUid = user?.uid || null;
 
-  if (hasKeys) {
-    try {
-      const ver = CONFIG.firebaseSdkVersion || "10.14.1";
-      const base = `https://www.gstatic.com/firebasejs/${ver}`;
-      const [appMod, authMod, fsMod] = await Promise.all([
-        import(`${base}/firebase-app.js`),
-        import(`${base}/firebase-auth.js`),
-        import(`${base}/firebase-firestore.js`)
-      ]);
+    setAuthLoading(false);
+    updateNavbarAuthButtons(user);
 
-      const app = appMod.getApps().length
-        ? appMod.getApps()[0]
-        : appMod.initializeApp(fbCfg);
-
-      auth = authMod.getAuth(app);
-      db = fsMod.getFirestore(app);
-      provider = new authMod.GoogleAuthProvider();
-      provider.setCustomParameters({ prompt: "select_account" });
-      fb = { appMod, authMod, fsMod };
-      isFirebaseReady = true;
-
-      try {
-        await authMod.getRedirectResult(auth);
-      } catch (redirectErr) {
-        console.warn("[TestPro Profile] Redirect check notice:", redirectErr?.message || redirectErr);
-      }
-
-      authMod.onAuthStateChanged(auth, async (user) => {
-        setAuthLoading(false);
-
-        activeUser = user
-          ? {
-              uid: user.uid,
-              displayName: user.displayName || "TestPro Learner",
-              email: user.email || "",
-              photoURL: user.photoURL || ""
-            }
-          : null;
-
-        updateNavbarAuthButtons(activeUser);
-
-        if (!activeUser) {
-          activeProfileComplete = false;
-          hideProfileModal();
-          if (onAuthUserChanged) onAuthUserChanged(null, null);
-          return;
-        }
-
-        const cacheKey = `${PROFILE_CACHE_PREFIX}${activeUser.uid}`;
-        let profile = readCachedProfile(cacheKey);
-
-        try {
-          const userRef = fsMod.doc(db, CONFIG.authSettings.firestoreUsersCollection, activeUser.uid);
-          const snap = await fsMod.getDoc(userRef);
-          if (snap.exists()) {
-            const data = snap.data();
-            const cloudProfile = data.profile || data;
-            if (isProfileComplete(cloudProfile)) {
-              profile = {
-                ...cloudProfile,
-                photoURL: cloudProfile.photoURL || activeUser.photoURL || ""
-              };
-              writeCachedProfile(cacheKey, profile);
-            }
-          }
-        } catch (err) {
-          console.warn("[TestPro Profile] Firestore profile fetch fallback:", err?.message || err);
-        }
-
-        if (isProfileComplete(profile)) {
-          activeProfileComplete = true;
-          hideProfileModal();
-          if (onAuthUserChanged) onAuthUserChanged(activeUser, profile);
-          if (onProfileReady) onProfileReady(profile);
-        } else {
-          activeProfileComplete = false;
-          if (onAuthUserChanged) onAuthUserChanged(activeUser, null);
-          showProfileModal({
-            fullName: activeUser.displayName,
-            photoURL: activeUser.photoURL
-          });
-        }
-      });
-    } catch (err) {
-      console.warn("[TestPro Profile] Firebase unavailable:", err?.message || err);
-      isFirebaseReady = false;
+    if (nextUid === lastHandledUid) {
+      return;
     }
-  }
+    lastHandledUid = nextUid;
 
-  if (!isFirebaseReady) {
-    updateNavbarAuthButtons(null);
-  }
+    activeUser = user
+      ? {
+          uid: user.uid,
+          displayName: user.displayName || "TestPro Learner",
+          email: user.email || "",
+          photoURL: user.photoURL || ""
+        }
+      : null;
 
-  const triggerDirectGoogleLogin = async () => {
+    if (!activeUser) {
+      activeProfileComplete = false;
+      hideProfileModal();
+      if (onAuthUserChanged) onAuthUserChanged(null, null);
+      return;
+    }
+
+    const cacheKey = `${PROFILE_CACHE_PREFIX}${activeUser.uid}`;
+    let profile = readCachedProfile(cacheKey);
+
+    try {
+      const data = await authService.getUserProfile(activeUser.uid);
+      if (data) {
+        const cloudProfile = data.profile || data;
+        if (isProfileComplete(cloudProfile)) {
+          profile = {
+            ...cloudProfile,
+            photoURL: cloudProfile.photoURL || activeUser.photoURL || ""
+          };
+          writeCachedProfile(cacheKey, profile);
+        }
+      }
+    } catch (err) {
+      console.warn("[TestPro Profile] Firestore profile fetch fallback:", err?.message || err);
+    }
+
+    if (isProfileComplete(profile)) {
+      activeProfileComplete = true;
+      hideProfileModal();
+      if (onAuthUserChanged) onAuthUserChanged(activeUser, profile);
+      if (onProfileReady) onProfileReady(profile);
+    } else {
+      activeProfileComplete = false;
+      if (onAuthUserChanged) onAuthUserChanged(activeUser, null);
+      showProfileModal({
+        fullName: activeUser.displayName,
+        photoURL: activeUser.photoURL
+      });
+    }
+  };
+
+  authService.onAuthChange((authState) => {
+    handleAuthState(authState);
+  });
+  await handleAuthState(authService.getAuthState());
+
+  const triggerGoogleLogin = async () => {
     if (!CONFIG.features.enableGoogleLogin || isSigningIn) return;
 
-    if (!isFirebaseReady || !auth || !provider || !fb) {
+    const authState = authService.getAuthState();
+    if (!authState.isConfigured) {
       if (onUnconfigured) onUnconfigured();
       return;
     }
 
     setAuthLoading(true);
     try {
-      await fb.authMod.signInWithPopup(auth, provider);
-    } catch (err) {
-      const code = err?.code || "";
-      if (
-        code === "auth/popup-blocked" ||
-        code === "auth/operation-not-supported-in-this-browser" ||
-        code === "auth/cancelled-popup-request"
-      ) {
-        try {
-          await fb.authMod.signInWithRedirect(auth, provider);
-          return;
-        } catch (redirectErr) {
-          if (onNotify) onNotify(redirectErr?.message || "Google Sign-In redirect failed.");
+      const res = await authService.signInWithGoogle();
+      if (!res.ok) {
+        if (res.reason === "firebase_unconfigured") {
+          if (onUnconfigured) onUnconfigured();
+        } else if (res.reason === "error" && onNotify) {
+          onNotify(res.message || "Google Sign-In failed.");
         }
-      } else if (code !== "auth/popup-closed-by-user" && onNotify) {
-        onNotify(err?.message || "Google Sign-In failed.");
       }
     } finally {
       setAuthLoading(false);
@@ -360,20 +309,19 @@ export async function initGoogleAuthWithProfile({
   };
 
   loginButtons.forEach((btn) => {
-    btn.addEventListener("click", triggerDirectGoogleLogin);
+    btn.addEventListener("click", triggerGoogleLogin);
   });
 
   const performLogout = async () => {
     const prevUid = activeUser?.uid;
     activeProfileComplete = false;
+    lastHandledUid = null;
     hideProfileModal();
 
-    if (auth && fb) {
-      try {
-        await fb.authMod.signOut(auth);
-      } catch (err) {
-        console.warn("[TestPro Profile] Sign-out warning:", err?.message || err);
-      }
+    try {
+      await authService.signOutUser();
+    } catch (err) {
+      console.warn("[TestPro Profile] Sign-out warning:", err?.message || err);
     }
 
     if (prevUid) removeCachedProfile(`${PROFILE_CACHE_PREFIX}${prevUid}`);
@@ -389,7 +337,7 @@ export async function initGoogleAuthWithProfile({
   }
 
   return {
-    triggerGoogleLogin: triggerDirectGoogleLogin,
+    triggerGoogleLogin,
     logout: performLogout,
     openProfileModal: () => {
       if (!activeUser) return;
