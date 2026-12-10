@@ -20,6 +20,7 @@ import {
   getSectionMeta,
   getTestRules,
   renderLeaderboardRows,
+  renderMathAwareText,
   syncSegmentedSlider
 } from "./exam.js";
 
@@ -1598,15 +1599,15 @@ class TestProApp {
         `;
         const stemEl = card.querySelector(".question-stem");
         stemEl.setAttribute("lang", lang);
-        stemEl.textContent = getLocalizedText(question, "question", lang) || "";
+        renderMathAwareText(stemEl, getLocalizedText(question, "question", lang) || "");
 
         const ansEl = card.querySelector(".ans-text");
         ansEl.setAttribute("lang", lang);
-        ansEl.textContent = options[question.correctIndex] ?? "";
+        renderMathAwareText(ansEl, options[question.correctIndex] ?? "");
 
         const expEl = card.querySelector(".exp-text");
         expEl.setAttribute("lang", lang);
-        expEl.textContent = getLocalizedText(question, "explanation", lang) || "";
+        renderMathAwareText(expEl, getLocalizedText(question, "explanation", lang) || "");
         card.querySelector("button").addEventListener("click", async () => {
           await authService.toggleBookmark(test.id, question.id);
           this._renderMyHubContent();
