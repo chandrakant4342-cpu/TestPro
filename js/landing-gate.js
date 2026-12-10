@@ -20,7 +20,7 @@ export function initLandingGate({ onAfterUnlock } = {}) {
     });
   };
 
-  const setGateUnlocked = (unlocked) => {
+  const setGateUnlocked = (unlocked, { forceEntrance = false } = {}) => {
     const isUnlocked = Boolean(unlocked);
     const wasUnlocked = Boolean(heroBand && !heroBand.hidden);
     const wasLocked = Boolean(landingSection && !landingSection.hidden);
@@ -32,11 +32,19 @@ export function initLandingGate({ onAfterUnlock } = {}) {
 
     if (isUnlocked) {
       window.requestAnimationFrame(() => {
-        if (!wasUnlocked) triggerEntrance(heroBand);
+        if (!wasUnlocked || forceEntrance || heroBand?.querySelector(".mg-enter:not(.mg-ready)")) {
+          triggerEntrance(heroBand);
+        }
         if (onAfterUnlock) onAfterUnlock();
       });
-    } else if (!wasLocked) {
-      window.requestAnimationFrame(() => triggerEntrance(landingSection));
+    } else {
+      const needsLandingReveal =
+        forceEntrance ||
+        !wasLocked ||
+        Boolean(landingSection?.querySelector(".mg-enter:not(.mg-ready)"));
+      if (needsLandingReveal) {
+        window.requestAnimationFrame(() => triggerEntrance(landingSection));
+      }
     }
   };
 
