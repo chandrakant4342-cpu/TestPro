@@ -11,64 +11,58 @@ import { isAppOnline, requireOnlineForTest } from "./online-only.js";
 
 const OPTION_LETTERS = ["A", "B", "C", "D"];
 const RING_CIRCUMFERENCE = 2 * Math.PI * 50; // r=50 -> 314.159
-const PEER_NAMES = [
-  "Aarav Sharma", "Priya Verma", "Rohan Patel", "Sneha Nair", "Vikram Singh",
-  "Ananya Gupta", "Karthik Rao", "Neha Joshi", "Aditya Kulkarni", "Divya Mehta"
-];
 
-function hashSeed(str) {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-
-export function computeLeaderboard(attempt, test) {
-  const maxScore = attempt.maxScore || 20;
-  const seed = hashSeed(test?.id || attempt.testId || "testpro");
-  const totalPeers = 140 + (seed % 35);
+export function computeLeaderboard(attempt, test, realEntries = null) {
   const authState = authService.getAuthState();
-  const userName = authState.user?.displayName || "You (Guest)";
+  const currentUid = authState.user?.uid || "current-user";
+  const userName = authState.user?.displayName || "You";
 
-  const entries = [];
-  for (let i = 0; i < totalPeers; i++) {
-    const step = ((seed + i * 7919) % 1000) / 1000;
-    // Skewed bell-like distribution from ~22% to ~95% of maxScore
-    const ratio = 0.22 + Math.pow(step, 0.85) * 0.73;
-    const score = Number((ratio * maxScore).toFixed(2));
-    const acc = Math.min(98, Math.max(35, Math.round(45 + ratio * 52)));
-    const timeSec = 190 + ((seed + i * 103) % 360);
-    entries.push({
-      name: PEER_NAMES[i % PEER_NAMES.length] + (i >= PEER_NAMES.length ? ` #${i + 1}` : ""),
-      score,
-      accuracy: acc,
-      timeTakenSeconds: timeSec,
-      isUser: false
+  const byUid = new Map();
+  if (Array.isArray(realEntries)) {
+    realEntries.forEach((entry) => {
+      if (!entry || typeof entry.score !== "number") return;
+      const key = entry.uid || entry.name;
+      if (!key) return;
+      const prev = byUid.get(key);
+      const isBetter =
+        !prev ||
+        entry.score > prev.score ||
+        (entry.score === prev.score && (entry.timeTakenSeconds ?? 0) < (prev.timeTakenSeconds ?? 0));
+      if (isBetter) {
+        byUid.set(key, {
+          uid: key,
+          name: entry.name || "Candidate",
+          score: entry.score,
+          accuracy: entry.accuracy ?? 0,
+          timeTakenSeconds: entry.timeTakenSeconds ?? 0,
+          isUser: key === currentUid || Boolean(entry.isUser)
+        });
+      }
     });
   }
 
-  const userEntry = {
+  // Always reflect the current user's real attempt without inventing fake peers
+  byUid.set(currentUid, {
+    uid: currentUid,
     name: userName,
     score: attempt.score,
-    accuracy: attempt.accuracy,
-    timeTakenSeconds: attempt.timeTakenSeconds,
+    accuracy: attempt.accuracy ?? 0,
+    timeTakenSeconds: attempt.timeTakenSeconds ?? 0,
     isUser: true
-  };
-  entries.push(userEntry);
+  });
 
+  const entries = Array.from(byUid.values());
   entries.sort((a, b) => (b.score - a.score) || (a.timeTakenSeconds - b.timeTakenSeconds));
 
   const ranked = entries.map((entry, idx) => ({ ...entry, rank: idx + 1 }));
-  const userRow = ranked.find((r) => r.isUser);
+  const userRow = ranked.find((r) => r.isUser) || ranked[0];
   const totalParticipants = ranked.length;
   const percentile = totalParticipants > 1
     ? Number((((totalParticipants - userRow.rank) / (totalParticipants - 1)) * 100).toFixed(1))
     : 100;
 
-  const topFive = ranked.slice(0, 5);
-  const displayRows = userRow.rank <= 5 ? topFive : [...topFive, userRow];
+  const topEntries = ranked.slice(0, 10);
+  const displayRows = userRow.rank <= 10 ? topEntries : [...topEntries, userRow];
 
   return {
     rank: userRow.rank,
@@ -81,6 +75,10 @@ export function computeLeaderboard(attempt, test) {
 
 export function renderLeaderboardRows(container, lb, maxScore) {
   container.innerHTML = "";
+  if (!lb?.displayRows?.length) {
+    container.innerHTML = `<p class="muted-text" style="padding:10px 4px;">No real attempt records found yet.</p>`;
+    return;
+  }
   lb.displayRows.forEach((entry, idx) => {
     const row = document.createElement("div");
     row.className = `lb-row${entry.isUser ? " is-user" : ""}`;
@@ -98,7 +96,7 @@ export function renderLeaderboardRows(container, lb, maxScore) {
     `;
     row.querySelector(".lb-user-name").textContent = entry.name;
 
-    if (idx === 5 && entry.rank > 6) {
+    if (idx === 10 && entry.rank > 11) {
       const gap = document.createElement("div");
       gap.className = "muted-text";
       gap.style.cssText = "text-align:center; font-size:0.78rem; padding:2px 0;";
@@ -346,10 +344,19 @@ export class ExamEngine {
       this.dom.submitModal.hidden = true;
     });
     this.dom.confirmSubmitBtn.addEventListener("click", async () => {
-      const ok = await requireOnlineForTest("submit your test", { onNotify: this.onNotify });
-      if (!ok) return;
-      this.dom.submitModal.hidden = true;
-      this.finishExam(false);
+      if (this.dom.confirmSubmitBtn.disabled) return;
+      this.dom.confirmSubmitBtn.disabled = true;
+      try {
+        const ok = await requireOnlineForTest("submit your test", { onNotify: this.onNotify });
+        if (!ok) return;
+        this.dom.submitModal.hidden = true;
+        await this.finishExam(false);
+      } catch (err) {
+        console.error("[TestPro Exam] Submit failed:", err);
+        if (this.onNotify) this.onNotify("Could not submit test. Please try again.");
+      } finally {
+        this.dom.confirmSubmitBtn.disabled = false;
+      }
     });
 
     // Analytics actions
@@ -839,8 +846,7 @@ export class ExamEngine {
       });
     });
 
-    // Stacked bar, Rank/Percentile & 8 color-coded metrics
-    const lb = computeLeaderboard(attempt, test);
+    // Stacked bar, Rank/Percentile & 8 color-coded metrics (real Firestore data only)
     const totalQ = Math.max(1, attempt.totalQuestions);
     const attemptedCount = attempt.correct + attempt.incorrect;
     const pctCorrect = (attempt.correct / totalQ) * 100;
@@ -853,21 +859,37 @@ export class ExamEngine {
       <div class="stacked-seg seg-unattempted" style="width:${pctUnattempted}%" title="Unattempted: ${attempt.unattempted}"></div>
     `;
 
-    this.dom.analyticsRankPill.textContent = `Rank #${lb.rank} • ${lb.percentile}%ile`;
-    this.dom.breakdownStats.innerHTML = `
-      <div class="metric-box tone-blue"><span>Score</span><strong>${formatMarks(attempt.score)} / ${formatMarks(attempt.maxScore)}</strong></div>
-      <div class="metric-box tone-amber"><span>Rank</span><strong>#${lb.rank} / ${lb.totalParticipants}</strong></div>
-      <div class="metric-box tone-violet"><span>Percentile</span><strong>${lb.percentile}%</strong></div>
-      <div class="metric-box tone-emerald"><span>Accuracy</span><strong>${attempt.accuracy}%</strong></div>
-      <div class="metric-box tone-sky"><span>Total Attempts</span><strong>${attemptedCount} / ${attempt.totalQuestions}</strong></div>
-      <div class="metric-box tone-emerald"><span>Total Correct</span><strong>${attempt.correct}</strong></div>
-      <div class="metric-box tone-rose"><span>Total Incorrect</span><strong>${attempt.incorrect}</strong></div>
-      <div class="metric-box tone-neutral"><span>Not Attempted</span><strong>${attempt.unattempted}</strong></div>
-    `;
+    const applyLeaderboardUI = (lb) => {
+      const pLabel = lb.totalParticipants === 1 ? "1 Participant" : `${lb.totalParticipants} Participants`;
+      this.dom.analyticsRankPill.textContent = `Rank #${lb.rank} • ${lb.percentile}%ile`;
+      this.dom.breakdownStats.innerHTML = `
+        <div class="metric-box tone-blue"><span>Score</span><strong>${formatMarks(attempt.score)} / ${formatMarks(attempt.maxScore)}</strong></div>
+        <div class="metric-box tone-amber"><span>Rank</span><strong>#${lb.rank} / ${lb.totalParticipants}</strong></div>
+        <div class="metric-box tone-violet"><span>Percentile</span><strong>${lb.percentile}%</strong></div>
+        <div class="metric-box tone-emerald"><span>Accuracy</span><strong>${attempt.accuracy}%</strong></div>
+        <div class="metric-box tone-sky"><span>Total Attempts</span><strong>${attemptedCount} / ${attempt.totalQuestions}</strong></div>
+        <div class="metric-box tone-emerald"><span>Total Correct</span><strong>${attempt.correct}</strong></div>
+        <div class="metric-box tone-rose"><span>Total Incorrect</span><strong>${attempt.incorrect}</strong></div>
+        <div class="metric-box tone-neutral"><span>Not Attempted</span><strong>${attempt.unattempted}</strong></div>
+      `;
+      this.dom.leaderboardSubtitle.textContent = `${test.title} • ${pLabel}`;
+      this.dom.leaderboardCohortBadge.textContent = `Your Rank: #${lb.rank} (${lb.percentile}%ile)`;
+      renderLeaderboardRows(this.dom.analyticsLeaderboardList, lb, attempt.maxScore);
+    };
 
-    this.dom.leaderboardSubtitle.textContent = `${test.title} • ${lb.totalParticipants} Aspirants`;
-    this.dom.leaderboardCohortBadge.textContent = `Your Rank: #${lb.rank} (${lb.percentile}%ile)`;
-    renderLeaderboardRows(this.dom.analyticsLeaderboardList, lb, attempt.maxScore);
+    applyLeaderboardUI(computeLeaderboard(attempt, test));
+
+    this._analyticsLoadToken = (this._analyticsLoadToken || 0) + 1;
+    const loadToken = this._analyticsLoadToken;
+    authService
+      .fetchRealLeaderboardEntries(test.id)
+      .then((realEntries) => {
+        if (loadToken !== this._analyticsLoadToken || this.activeAnalyticsAttempt !== attempt) return;
+        applyLeaderboardUI(computeLeaderboard(attempt, test, realEntries));
+      })
+      .catch((err) => {
+        console.warn("[TestPro Analytics] Real leaderboard refresh skipped:", err?.message || err);
+      });
 
     this._renderSolutions();
     this.onNavigateView("analytics", { historyMode, testId: test.id });
