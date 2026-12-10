@@ -12,11 +12,60 @@ import { isAppOnline, requireOnlineForTest } from "./online-only.js";
 const OPTION_LETTERS = ["A", "B", "C", "D"];
 const RING_CIRCUMFERENCE = 2 * Math.PI * 50; // r=50 -> 314.159
 
+export function calculateAttemptMetrics(attempt, test) {
+  const safeQuestions = Array.isArray(test?.questions) ? test.questions : [];
+  const rules = test ? getTestRules(test) : CONFIG.markingDefaults;
+  const positiveMarks = Number(rules.positiveMarks ?? CONFIG.markingDefaults.positiveMarks ?? 2);
+  const negativeMarks = Number(rules.negativeMarks ?? CONFIG.markingDefaults.negativeMarks ?? 0.5);
+  const totalQuestions = safeQuestions.length || Math.max(0, Number(attempt?.totalQuestions) || 0);
+
+  let correct = 0;
+  let incorrect = 0;
+
+  if (Array.isArray(attempt?.responses) && safeQuestions.length > 0) {
+    const respByQId = new Map(attempt.responses.map((r) => [String(r.questionId), r]));
+    safeQuestions.forEach((q, idx) => {
+      const resp = respByQId.get(String(q.id)) || attempt.responses[idx];
+      const sel = resp?.selectedIndex;
+      if (sel === null || sel === undefined) return;
+      if (Number(sel) === Number(q.correctIndex)) {
+        correct += 1;
+      } else {
+        incorrect += 1;
+      }
+    });
+  } else {
+    correct = Math.max(0, Number(attempt?.correct) || 0);
+    incorrect = Math.max(0, Number(attempt?.incorrect) || 0);
+  }
+
+  const totalAttempts = correct + incorrect;
+  const notAttempted = Math.max(0, totalQuestions - totalAttempts);
+  const maxScore = Number((totalQuestions * positiveMarks).toFixed(2));
+  const rawScore = correct * positiveMarks - incorrect * negativeMarks;
+  const score = Number(rawScore.toFixed(2));
+  const accuracy = totalAttempts > 0 ? Number(((correct / totalAttempts) * 100).toFixed(1)) : 0;
+  const scorePercent = maxScore > 0 ? Math.max(0, Math.min(100, Math.round((score / maxScore) * 100))) : 0;
+
+  return {
+    totalQuestions,
+    correct,
+    incorrect,
+    totalAttempts,
+    notAttempted,
+    score,
+    maxScore,
+    accuracy,
+    scorePercent
+  };
+}
+
 export function computeLeaderboard(attempt, test, realEntries = null) {
   const authState = authService.getAuthState();
   const currentUid = authState.user?.uid || "current-user";
   const userName = authService._profileFullName || authState.user?.displayName || "You";
   const testId = test?.id || attempt.testId;
+  const metrics = calculateAttemptMetrics(attempt, test);
   const userAttemptsForTest = authService
     .getAttempts()
     .filter((a) => a.testId === testId).length || 1;
@@ -46,13 +95,13 @@ export function computeLeaderboard(attempt, test, realEntries = null) {
     });
   }
 
-  // Ensure current user's real attempt is represented accurately without fake competitors
+  // Ensure current user's real calculated attempt is represented accurately without fake competitors
   const existingSelf = byUid.get(currentUid);
   byUid.set(currentUid, {
     uid: currentUid,
     name: existingSelf?.name || userName,
-    score: attempt.score,
-    accuracy: attempt.accuracy ?? 0,
+    score: metrics.score,
+    accuracy: metrics.accuracy,
     timeTakenSeconds: attempt.timeTakenSeconds ?? 0,
     attempts: Math.max(userAttemptsForTest, Number(existingSelf?.attempts ?? 1)),
     isUser: true
@@ -762,21 +811,11 @@ export class ExamEngine {
     const { test, rules, states, totalSeconds, remainingSeconds, lang } = this.session;
     const totalTimeTaken = Math.max(1, totalSeconds - Math.max(0, remainingSeconds));
 
-    let correct = 0;
-    let incorrect = 0;
-    let unattempted = 0;
-
-    const responses = test.questions.map((q, idx) => {
+    const rawResponses = test.questions.map((q, idx) => {
       const st = states[idx];
       let outcome = "unattempted";
-      if (st.selectedIndex === null) {
-        unattempted += 1;
-      } else if (st.selectedIndex === q.correctIndex) {
-        correct += 1;
-        outcome = "correct";
-      } else {
-        incorrect += 1;
-        outcome = "incorrect";
+      if (st.selectedIndex !== null) {
+        outcome = st.selectedIndex === q.correctIndex ? "correct" : "incorrect";
       }
       return {
         questionId: q.id,
@@ -788,11 +827,7 @@ export class ExamEngine {
       };
     });
 
-    const maxScore = Number((test.questions.length * rules.positiveMarks).toFixed(2));
-    const rawScore = correct * rules.positiveMarks - incorrect * rules.negativeMarks;
-    const score = Number(rawScore.toFixed(2));
-    const attemptedCount = correct + incorrect;
-    const accuracy = attemptedCount > 0 ? Math.round((correct / attemptedCount) * 100) : 0;
+    const calc = calculateAttemptMetrics({ responses: rawResponses }, test);
 
     const sectionMeta = getSectionMeta(test.section || test.category);
     const attemptRecord = await authService.saveAttempt({
@@ -800,17 +835,17 @@ export class ExamEngine {
       testTitle: test.title,
       section: sectionMeta.id,
       category: sectionMeta.id,
-      totalQuestions: test.questions.length,
-      correct,
-      incorrect,
-      unattempted,
-      score,
-      maxScore,
-      accuracy,
+      totalQuestions: calc.totalQuestions,
+      correct: calc.correct,
+      incorrect: calc.incorrect,
+      unattempted: calc.notAttempted,
+      score: calc.score,
+      maxScore: calc.maxScore,
+      accuracy: calc.accuracy,
       timeTakenSeconds: totalTimeTaken,
       language: lang,
       autoSubmitted,
-      responses
+      responses: rawResponses
     });
 
     const completedTest = test;
@@ -837,14 +872,14 @@ export class ExamEngine {
     this.solutionFilter = "all";
     this.analyticsLang = attempt.language || CONFIG.features.defaultLanguage || "en";
 
-    const safeScore = Number(attempt.score ?? 0);
-    const safeMaxScore = Number(attempt.maxScore ?? 0);
-    const safeAccuracy = Number(attempt.accuracy ?? 0);
-    const safeCorrect = Number(attempt.correct ?? 0);
-    const safeIncorrect = Number(attempt.incorrect ?? 0);
-    const safeUnattempted = Number(attempt.unattempted ?? 0);
-    const safeQuestions = Array.isArray(test.questions) ? test.questions : [];
-    const safeTotalQ = Math.max(1, Number(attempt.totalQuestions || safeQuestions.length || 1));
+    const calc = calculateAttemptMetrics(attempt, test);
+    const safeScore = calc.score;
+    const safeMaxScore = calc.maxScore;
+    const safeAccuracy = calc.accuracy;
+    const safeCorrect = calc.correct;
+    const safeIncorrect = calc.incorrect;
+    const safeUnattempted = calc.notAttempted;
+    const safeTotalQ = Math.max(1, calc.totalQuestions);
 
     try {
       this.dom.analyticsTestTitle.textContent = test.title || attempt.testTitle || "Mock Test";
@@ -864,10 +899,10 @@ export class ExamEngine {
 
       this.dom.ringScoreValue.textContent = formatMarks(safeScore);
       this.dom.ringScoreMax.textContent = `/ ${formatMarks(safeMaxScore)}`;
-      this.dom.ringScorePercent.textContent = `${Math.round(scoreRatio * 100)}% of max marks`;
+      this.dom.ringScorePercent.textContent = `${calc.scorePercent}% of max marks`;
 
-      this.dom.ringAccuracyValue.textContent = `${safeAccuracy}%`;
-      this.dom.ringAccuracySub.textContent = `${safeCorrect} right of ${safeCorrect + safeIncorrect} attempted`;
+      this.dom.ringAccuracyValue.textContent = `${formatMarks(safeAccuracy)}%`;
+      this.dom.ringAccuracySub.textContent = `${safeCorrect} right of ${calc.totalAttempts} attempted`;
 
       this.dom.scoreRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
       this.dom.accuracyRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
@@ -882,7 +917,7 @@ export class ExamEngine {
         });
       });
 
-      const attemptedCount = safeCorrect + safeIncorrect;
+      const attemptedCount = calc.totalAttempts;
       const pctCorrect = (safeCorrect / safeTotalQ) * 100;
       const pctIncorrect = (safeIncorrect / safeTotalQ) * 100;
       const pctUnattempted = (safeUnattempted / safeTotalQ) * 100;
@@ -900,8 +935,8 @@ export class ExamEngine {
           <div class="metric-box tone-blue"><span>Score</span><strong>${formatMarks(safeScore)} / ${formatMarks(safeMaxScore)}</strong></div>
           <div class="metric-box tone-amber"><span>Rank</span><strong>#${lb.rank} / ${lb.totalParticipants}</strong></div>
           <div class="metric-box tone-violet"><span>Percentile</span><strong>${lb.percentile}%</strong></div>
-          <div class="metric-box tone-emerald"><span>Accuracy</span><strong>${safeAccuracy}%</strong></div>
-          <div class="metric-box tone-sky"><span>Total Attempts</span><strong>${attemptedCount} / ${safeTotalQ}</strong></div>
+          <div class="metric-box tone-emerald"><span>Accuracy</span><strong>${formatMarks(safeAccuracy)}%</strong></div>
+          <div class="metric-box tone-sky"><span>Total Attempts</span><strong>${attemptedCount} / ${calc.totalQuestions}</strong></div>
           <div class="metric-box tone-emerald"><span>Total Correct</span><strong>${safeCorrect}</strong></div>
           <div class="metric-box tone-rose"><span>Total Incorrect</span><strong>${safeIncorrect}</strong></div>
           <div class="metric-box tone-neutral"><span>Not Attempted</span><strong>${safeUnattempted}</strong></div>
