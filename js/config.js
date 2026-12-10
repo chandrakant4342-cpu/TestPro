@@ -116,6 +116,34 @@ export const CONFIG = {
     }
   ],
 
+  sectionFolders: [
+    {
+      rowLabel: "GK",
+      group: "gk",
+      folders: [
+        { id: "polity", label: "Polity", group: "gk" },
+        { id: "history", label: "History", group: "gk" },
+        { id: "economics", label: "Economics", group: "gk" },
+        { id: "static", label: "Static", group: "gk" },
+        { id: "geography", label: "Geography", group: "gk" }
+      ]
+    },
+    {
+      rowLabel: null,
+      group: "science",
+      folders: [
+        { id: "science", label: "Science", group: "science" }
+      ]
+    },
+    {
+      rowLabel: null,
+      group: "sectional",
+      folders: [
+        { id: "sectional-test", label: "Sectional Test", group: "sectional" }
+      ]
+    }
+  ],
+
   features: {
     enableGoogleLogin: true,
     enableBilingual: true,
