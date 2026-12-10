@@ -158,17 +158,25 @@ class AuthSyncService {
 
   async getUserProfile(uid) {
     if (!uid || !this._db || !this._fb) return null;
-    const { doc, getDoc } = this._fb.fsMod;
+    const { doc, getDoc, getDocFromServer } = this._fb.fsMod;
     const userRef = doc(this._db, CONFIG.authSettings.firestoreUsersCollection, uid);
-    const snap = await getDoc(userRef);
-    return snap.exists() ? snap.data() : null;
+    try {
+      const snap = typeof getDocFromServer === "function"
+        ? await getDocFromServer(userRef)
+        : await getDoc(userRef);
+      return snap.exists() ? snap.data() : null;
+    } catch {
+      const snap = await getDoc(userRef);
+      return snap.exists() ? snap.data() : null;
+    }
   }
 
   async saveUserProfile(uid, profileData) {
     if (!uid || !this._db || !this._fb) return false;
     const { doc, setDoc } = this._fb.fsMod;
     const userRef = doc(this._db, CONFIG.authSettings.firestoreUsersCollection, uid);
-    await setDoc(userRef, { profile: profileData, ...profileData }, { merge: true });
+    const payload = { ...profileData, profileCompleted: true };
+    await setDoc(userRef, { profile: payload, ...payload }, { merge: true });
     return true;
   }
 
