@@ -77,14 +77,12 @@ class TestProApp {
       navbarProfileChip: document.getElementById("navbarProfileChip"),
       chipAvatar: document.getElementById("chipAvatar"),
       chipName: document.getElementById("chipName"),
-      chipMeta: document.getElementById("chipMeta"),
       navbarProfileMenu: document.getElementById("navbarProfileMenu"),
       menuUpdateProfileBtn: document.getElementById("menuUpdateProfileBtn"),
       examCandidateBadge: document.getElementById("examCandidateBadge"),
       examCandidateBadgeBtn: document.getElementById("examCandidateBadgeBtn"),
       examBadgeAvatar: document.getElementById("examBadgeAvatar"),
       examBadgeName: document.getElementById("examBadgeName"),
-      examBadgeMeta: document.getElementById("examBadgeMeta"),
       examProfileMenu: document.getElementById("examProfileMenu"),
       examMenuUpdateProfileBtn: document.getElementById("examMenuUpdateProfileBtn"),
       examMenuLogoutBtn: document.getElementById("examMenuLogoutBtn"),
@@ -392,7 +390,7 @@ class TestProApp {
       onAfterUnlock: () => this._positionSectionIndicator()
     });
     this.profileAuth = await initGoogleAuthWithProfile({
-      onProfileReady: (profile, { wasEditingOverlay = false } = {}) => {
+      onProfileReady: (profile, { wasEditingOverlay = false, keepModalOpen = false } = {}) => {
         const wasUnlocked = this._isUnlocked();
         const prevSection = this.activeSectionId;
         this._applyCandidateProfile(profile);
@@ -400,17 +398,22 @@ class TestProApp {
           this.selectSection(profile.targetExam, { historyMode: "none" });
         }
         if (wasEditingOverlay) {
-          if (profile?.targetExam && profile.targetExam !== prevSection) {
+          if (profile?.targetExam && profile.targetExam !== prevSection && window.history.state?.overlay === "profile") {
             this._syncHistory(
-              { view: this.currentView, section: this.activeSectionId, overlay: null },
+              {
+                view: this.currentView,
+                section: this.activeSectionId,
+                subSection: this.activeSubSectionId,
+                overlay: keepModalOpen ? "profile" : null
+              },
               "replace"
             );
-          } else if (window.history.state?.overlay === "profile" && (window.history.state?.seq ?? 0) > 0) {
+          } else if (!keepModalOpen && window.history.state?.overlay === "profile" && (window.history.state?.seq ?? 0) > 0) {
             window.history.back();
           }
         } else if (!wasUnlocked && this._historyReady) {
           this._syncHistory(
-            { view: "dashboard", section: this.activeSectionId, overlay: null },
+            { view: "dashboard", section: this.activeSectionId, subSection: this.activeSubSectionId, overlay: null },
             "replace"
           );
         }
@@ -904,20 +907,15 @@ class TestProApp {
       return;
     }
 
-    const sectionMeta = getSectionMeta(this.currentProfile.targetExam);
-    const metaLabel = [sectionMeta.label, this.currentProfile.state].filter(Boolean).join(" • ");
-
     if (this.dom.navbarProfileWrap) {
       this._renderAvatarInto(this.dom.chipAvatar, this.currentProfile);
       this.dom.chipName.textContent = this.currentProfile.fullName;
-      this.dom.chipMeta.textContent = metaLabel;
       this.dom.navbarProfileWrap.hidden = false;
     }
 
     if (this.dom.examCandidateBadge) {
       this._renderAvatarInto(this.dom.examBadgeAvatar, this.currentProfile);
       this.dom.examBadgeName.textContent = this.currentProfile.fullName;
-      this.dom.examBadgeMeta.textContent = metaLabel;
     }
 
     this._syncExamCandidateBadge();
