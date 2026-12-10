@@ -217,7 +217,15 @@ class TestProApp {
   }
 
   _bindGlobalEvents() {
-    this.dom.brandHomeBtn.addEventListener("click", () => this.navigateView("dashboard"));
+    this.dom.brandHomeBtn.addEventListener("click", () => {
+      this._closeTransientOverlays();
+      if (!this._isUnlocked()) {
+        this.navigateView("dashboard", { historyMode: "replace" });
+        this.landingGate?.setGateUnlocked(false, { forceEntrance: true });
+        return;
+      }
+      this.navigateView("dashboard");
+    });
     this.dom.streakBadgeBtn.addEventListener("click", () => this.openMyAnalytics("history"));
 
     this.dom.navbarProfileChip?.addEventListener("click", (e) => {
@@ -370,6 +378,10 @@ class TestProApp {
     this._renderSectionTabs();
     this._renderActiveSectionBanner();
 
+    this.landingGate = initLandingGate({
+      onAfterUnlock: () => this._positionSectionIndicator()
+    });
+
     this.onlineGuard = initOnlineOnlyEnforcement({
       onStatusChange: (online) => this._handleConnectivityChange(online),
       onNotify: (msg) => this.showToast(msg)
@@ -386,9 +398,6 @@ class TestProApp {
     });
 
     await Promise.all([authService.init(), this._loadTests()]);
-    this.landingGate = initLandingGate({
-      onAfterUnlock: () => this._positionSectionIndicator()
-    });
     this.profileAuth = await initGoogleAuthWithProfile({
       onProfileReady: (profile, { wasEditingOverlay = false, keepModalOpen = false } = {}) => {
         const wasUnlocked = this._isUnlocked();
@@ -876,6 +885,14 @@ class TestProApp {
     } else {
       container.textContent = this._getInitials(profile.fullName);
     }
+  }
+
+  _closeTransientOverlays() {
+    this._setProfileMenuOpen(null);
+    this.dropdownOpen = false;
+    this._syncDropdownVisibility();
+    if (this.dom.infoModal) this.dom.infoModal.hidden = true;
+    this.profileAuth?.closeProfileModalIfEditable?.();
   }
 
   _setProfileMenuOpen(target) {
@@ -1389,22 +1406,39 @@ class TestProApp {
   }
 
   openMyAnalytics(initialTab = "history", { historyMode = "push" } = {}) {
+    this._closeTransientOverlays();
     this.hubTab = initialTab;
     document.querySelectorAll("[data-hub-tab]").forEach((b) =>
       b.classList.toggle("active", b.dataset.hubTab === this.hubTab)
     );
     const authState = authService.getAuthState();
-    this.dom.myAnalyticsSubtitle.textContent = authState.isLoggedIn
-      ? `Synced to Google Account (${authState.user.email})`
-      : "Stored locally in Guest Mode — export anytime or sign in with Google to sync.";
+    if (this.dom.myAnalyticsSubtitle) {
+      this.dom.myAnalyticsSubtitle.textContent = authState.isLoggedIn
+        ? `Synced to Google Account (${authState.user?.email || "Signed in"})`
+        : "Sign in with Google to sync your real test attempts across devices.";
+    }
 
-    this._renderMyHubContent();
     this.navigateView("myAnalytics", { historyMode, hubTab: this.hubTab });
-    window.requestAnimationFrame(() => syncSegmentedSlider(this.dom.myHubTabsWrap));
+    try {
+      this._renderMyHubContent();
+    } catch (err) {
+      console.error("[TestPro Analytics] Failed to render Performance Analytics:", err);
+      if (this.dom.myHubContent) {
+        this.dom.myHubContent.innerHTML = `
+          <div class="surface-card" style="padding:28px; text-align:center;">
+            <strong>Unable to load analytics right now.</strong>
+            <p class="muted-text" style="margin-top:6px;">Please try again in a moment.</p>
+          </div>
+        `;
+      }
+    } finally {
+      window.requestAnimationFrame(() => syncSegmentedSlider(this.dom.myHubTabsWrap));
+    }
   }
 
   _renderMyHubContent() {
     const container = this.dom.myHubContent;
+    if (!container) return;
     container.innerHTML = "";
     this._hubRenderToken = (this._hubRenderToken || 0) + 1;
     const renderToken = this._hubRenderToken;
@@ -1423,33 +1457,40 @@ class TestProApp {
 
       const rankElsByTest = new Map();
       attempts.forEach((attempt) => {
-        const test = this.tests.find((t) => t.id === attempt.testId);
-        const section = getSectionMeta(attempt.section || attempt.category);
-        const lb = computeLeaderboard(attempt, test);
-        const row = document.createElement("div");
-        row.className = "surface-card history-row";
-        const when = new Date(attempt.submittedAt).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
-        row.innerHTML = `
-          <div>
-            <span class="badge ${section.id === "railway" ? "badge-railway" : "badge-soft"} cat-badge-with-icon">${section.logoSvg}<span>${section.label}</span></span>
-            <h3 style="margin:8px 0 4px; font-size:1.02rem;"></h3>
-            <p class="muted-text">${when} • Time: ${formatTimeMMSS(attempt.timeTakenSeconds)}</p>
-          </div>
-          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-            <div class="metric-box tone-blue"><span>Score</span><strong>${formatMarks(attempt.score)} / ${formatMarks(attempt.maxScore)}</strong></div>
-            <div class="metric-box tone-amber"><span>Rank</span><strong data-history-rank>#${lb.rank}</strong></div>
-            <div class="metric-box tone-emerald"><span>Accuracy</span><strong>${attempt.accuracy}%</strong></div>
-            <button type="button" class="btn btn-primary btn-sm" ${test ? "" : "disabled"}>View Analysis</button>
-          </div>
-        `;
-        row.querySelector("h3").textContent = attempt.testTitle || attempt.testId;
-        const viewBtn = row.querySelector("button");
-        if (test) {
-          viewBtn.addEventListener("click", () => this.examEngine.showAnalytics(attempt, test));
+        try {
+          const test = this.tests.find((t) => t.id === attempt.testId);
+          const section = getSectionMeta(attempt.section || attempt.category);
+          const lb = computeLeaderboard(attempt, test);
+          const row = document.createElement("div");
+          row.className = "surface-card history-row";
+          const dt = attempt.submittedAt ? new Date(attempt.submittedAt) : null;
+          const when = dt && !Number.isNaN(dt.getTime())
+            ? dt.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
+            : "Recent attempt";
+          row.innerHTML = `
+            <div>
+              <span class="badge ${section.id === "railway" ? "badge-railway" : "badge-soft"} cat-badge-with-icon">${section.logoSvg}<span>${section.label}</span></span>
+              <h3 style="margin:8px 0 4px; font-size:1.02rem;"></h3>
+              <p class="muted-text">${when} • Time: ${formatTimeMMSS(attempt.timeTakenSeconds)}</p>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div class="metric-box tone-blue"><span>Score</span><strong>${formatMarks(attempt.score)} / ${formatMarks(attempt.maxScore)}</strong></div>
+              <div class="metric-box tone-amber"><span>Rank</span><strong data-history-rank>#${lb.rank}</strong></div>
+              <div class="metric-box tone-emerald"><span>Accuracy</span><strong>${attempt.accuracy ?? 0}%</strong></div>
+              <button type="button" class="btn btn-primary btn-sm" ${test ? "" : "disabled"}>View Analysis</button>
+            </div>
+          `;
+          row.querySelector("h3").textContent = attempt.testTitle || attempt.testId;
+          const viewBtn = row.querySelector("button");
+          if (test) {
+            viewBtn.addEventListener("click", () => this.examEngine.showAnalytics(attempt, test));
+          }
+          if (!rankElsByTest.has(attempt.testId)) rankElsByTest.set(attempt.testId, []);
+          rankElsByTest.get(attempt.testId).push({ attempt, test, el: row.querySelector("[data-history-rank]") });
+          container.appendChild(row);
+        } catch (err) {
+          console.warn("[TestPro History] Skipped malformed attempt row:", err?.message || err);
         }
-        if (!rankElsByTest.has(attempt.testId)) rankElsByTest.set(attempt.testId, []);
-        rankElsByTest.get(attempt.testId).push({ attempt, test, el: row.querySelector("[data-history-rank]") });
-        container.appendChild(row);
       });
 
       rankElsByTest.forEach((items, testId) => {
@@ -1482,47 +1523,51 @@ class TestProApp {
 
       const seenTests = new Set();
       attempts.forEach((attempt) => {
-        if (seenTests.has(attempt.testId)) return;
+        if (!attempt?.testId || seenTests.has(attempt.testId)) return;
         seenTests.add(attempt.testId);
-        const test = this.tests.find((t) => t.id === attempt.testId);
-        const bestAttempt = authService.getBestAttempt(attempt.testId) || attempt;
-        const section = getSectionMeta(bestAttempt.section || bestAttempt.category);
+        try {
+          const test = this.tests.find((t) => t.id === attempt.testId);
+          const bestAttempt = authService.getBestAttempt(attempt.testId) || attempt;
+          const section = getSectionMeta(bestAttempt.section || bestAttempt.category);
 
-        const card = document.createElement("section");
-        card.className = "surface-card leaderboard-card";
-        card.innerHTML = `
-          <div class="leaderboard-head">
-            <div>
-              <span class="badge ${section.id === "railway" ? "badge-railway" : "badge-soft"} cat-badge-with-icon" style="margin-bottom:6px;">${section.logoSvg}<span>${section.label}</span></span>
-              <h3></h3>
-              <p class="muted-text" data-lb-sub></p>
+          const card = document.createElement("section");
+          card.className = "surface-card leaderboard-card";
+          card.innerHTML = `
+            <div class="leaderboard-head">
+              <div>
+                <span class="badge ${section.id === "railway" ? "badge-railway" : "badge-soft"} cat-badge-with-icon" style="margin-bottom:6px;">${section.logoSvg}<span>${section.label}</span></span>
+                <h3></h3>
+                <p class="muted-text" data-lb-sub></p>
+              </div>
+              <span class="badge badge-amber mono-num" data-lb-pill></span>
             </div>
-            <span class="badge badge-amber mono-num" data-lb-pill></span>
-          </div>
-          <div class="leaderboard-list"></div>
-        `;
-        card.querySelector("h3").textContent = bestAttempt.testTitle || bestAttempt.testId;
-        const subEl = card.querySelector("[data-lb-sub]");
-        const pillEl = card.querySelector("[data-lb-pill]");
-        const listEl = card.querySelector(".leaderboard-list");
+            <div class="leaderboard-list"></div>
+          `;
+          card.querySelector("h3").textContent = bestAttempt.testTitle || bestAttempt.testId;
+          const subEl = card.querySelector("[data-lb-sub]");
+          const pillEl = card.querySelector("[data-lb-pill]");
+          const listEl = card.querySelector(".leaderboard-list");
 
-        const updateCard = (lb) => {
-          const pText = lb.totalParticipants === 1 ? "1 Participant" : `${lb.totalParticipants} Participants`;
-          subEl.textContent = `${pText} • Best Score: ${formatMarks(bestAttempt.score)} / ${formatMarks(bestAttempt.maxScore)}`;
-          pillEl.textContent = `Rank #${lb.rank} • ${lb.percentile}%ile`;
-          renderLeaderboardRows(listEl, lb, bestAttempt.maxScore);
-        };
+          const updateCard = (lb) => {
+            const pText = lb.totalParticipants === 1 ? "1 Participant" : `${lb.totalParticipants} Participants`;
+            subEl.textContent = `${pText} • Best Score: ${formatMarks(bestAttempt.score)} / ${formatMarks(bestAttempt.maxScore)}`;
+            pillEl.textContent = `Rank #${lb.rank} • ${lb.percentile}%ile`;
+            renderLeaderboardRows(listEl, lb, bestAttempt.maxScore);
+          };
 
-        updateCard(computeLeaderboard(bestAttempt, test));
-        container.appendChild(card);
+          updateCard(computeLeaderboard(bestAttempt, test));
+          container.appendChild(card);
 
-        authService
-          .fetchRealLeaderboardEntries(attempt.testId)
-          .then((realEntries) => {
-            if (renderToken !== this._hubRenderToken) return;
-            updateCard(computeLeaderboard(bestAttempt, test, realEntries));
-          })
-          .catch(() => {});
+          authService
+            .fetchRealLeaderboardEntries(attempt.testId)
+            .then((realEntries) => {
+              if (renderToken !== this._hubRenderToken) return;
+              updateCard(computeLeaderboard(bestAttempt, test, realEntries));
+            })
+            .catch(() => {});
+        } catch (err) {
+          console.warn("[TestPro Leaderboard] Skipped malformed test card:", err?.message || err);
+        }
       });
       return;
     }
@@ -1539,43 +1584,47 @@ class TestProApp {
     }
 
     bookmarks.forEach((bm) => {
-      const test = this.tests.find((t) => t.id === bm.testId);
-      const question = test?.questions.find((q) => String(q.id) === String(bm.questionId));
-      if (!test || !question) return;
+      try {
+        const test = this.tests.find((t) => t.id === bm.testId);
+        const question = test?.questions?.find((q) => String(q.id) === String(bm.questionId));
+        if (!test || !question) return;
 
-      const section = getSectionMeta(test.section || test.category);
-      const lang = CONFIG.features.defaultLanguage || "en";
-      const options = getLocalizedText(question, "options", lang);
-      const card = document.createElement("article");
-      card.className = "surface-card solution-card";
-      card.innerHTML = `
-        <div class="solution-card-head">
-          <span class="badge ${section.id === "railway" ? "badge-railway" : "badge-soft"} cat-badge-with-icon">${section.logoSvg}<span>${section.label} • ${test.title}</span></span>
-          <button type="button" class="btn btn-outline btn-sm">Remove Bookmark</button>
-        </div>
-        <p class="question-stem" style="margin:0; font-size:1rem;"></p>
-        <div class="explanation-box">
-          <strong>Answer: <span class="ans-text"></span></strong>
-          <div class="exp-text"></div>
-        </div>
-      `;
-      const stemEl = card.querySelector(".question-stem");
-      stemEl.setAttribute("lang", lang);
-      stemEl.textContent = getLocalizedText(question, "question", lang);
+        const section = getSectionMeta(test.section || test.category);
+        const lang = CONFIG.features.defaultLanguage || "en";
+        const options = getLocalizedText(question, "options", lang) || [];
+        const card = document.createElement("article");
+        card.className = "surface-card solution-card";
+        card.innerHTML = `
+          <div class="solution-card-head">
+            <span class="badge ${section.id === "railway" ? "badge-railway" : "badge-soft"} cat-badge-with-icon">${section.logoSvg}<span>${section.label} • ${test.title}</span></span>
+            <button type="button" class="btn btn-outline btn-sm">Remove Bookmark</button>
+          </div>
+          <p class="question-stem" style="margin:0; font-size:1rem;"></p>
+          <div class="explanation-box">
+            <strong>Answer: <span class="ans-text"></span></strong>
+            <div class="exp-text"></div>
+          </div>
+        `;
+        const stemEl = card.querySelector(".question-stem");
+        stemEl.setAttribute("lang", lang);
+        stemEl.textContent = getLocalizedText(question, "question", lang) || "";
 
-      const ansEl = card.querySelector(".ans-text");
-      ansEl.setAttribute("lang", lang);
-      ansEl.textContent = options[question.correctIndex];
+        const ansEl = card.querySelector(".ans-text");
+        ansEl.setAttribute("lang", lang);
+        ansEl.textContent = options[question.correctIndex] ?? "";
 
-      const expEl = card.querySelector(".exp-text");
-      expEl.setAttribute("lang", lang);
-      expEl.textContent = getLocalizedText(question, "explanation", lang);
-      card.querySelector("button").addEventListener("click", async () => {
-        await authService.toggleBookmark(test.id, question.id);
-        this._renderMyHubContent();
-        this.showToast("Bookmark removed");
-      });
-      container.appendChild(card);
+        const expEl = card.querySelector(".exp-text");
+        expEl.setAttribute("lang", lang);
+        expEl.textContent = getLocalizedText(question, "explanation", lang) || "";
+        card.querySelector("button").addEventListener("click", async () => {
+          await authService.toggleBookmark(test.id, question.id);
+          this._renderMyHubContent();
+          this.showToast("Bookmark removed");
+        });
+        container.appendChild(card);
+      } catch (err) {
+        console.warn("[TestPro Bookmarks] Skipped malformed bookmark:", err?.message || err);
+      }
     });
   }
 
