@@ -210,24 +210,58 @@ class AuthSyncService {
       this._profileFullName = String(payload.fullName).trim();
     }
     const lbCol = CONFIG.authSettings.firestoreLeaderboardCollection || "leaderboard";
+    const resultsCol = CONFIG.authSettings.firestoreTestResultsCollection || "testResults";
     const lbRef = doc(this._db, lbCol, uid);
-    await withTimeout(
-      Promise.all([
-        setDoc(userRef, { profile: payload, ...payload }, { merge: true }),
-        setDoc(
-          lbRef,
-          {
-            uid,
-            displayName: this._profileFullName || this.user?.displayName || "Candidate",
-            updatedAt: new Date().toISOString()
-          },
-          { merge: true }
-        )
-      ]),
-      8000,
-      "Profile save"
-    );
+    const updatedName = this._profileFullName || this.user?.displayName || "Candidate";
+    const writes = [
+      setDoc(userRef, { profile: payload, ...payload }, { merge: true }),
+      setDoc(
+        lbRef,
+        {
+          uid,
+          name: updatedName,
+          displayName: updatedName,
+          updatedAt: new Date().toISOString()
+        },
+        { merge: true }
+      )
+    ];
+
+    const seenTests = new Set(this.store.attempts.map((a) => a?.testId).filter(Boolean));
+    seenTests.forEach((tid) => {
+      const entryRef = doc(this._db, resultsCol, tid, "entries", uid);
+      writes.push(
+        setDoc(entryRef, { uid, testId: tid, name: updatedName, displayName: updatedName, updatedAt: new Date().toISOString() }, { merge: true })
+      );
+    });
+
+    await withTimeout(Promise.allSettled(writes), 8000, "Profile save");
     return true;
+  }
+
+  _buildTestResultEntry(testId, attempts, displayNameOverride = "") {
+    const matching = attempts.filter((a) => a?.testId === testId);
+    if (!matching.length) return null;
+    const best = matching.reduce((b, curr) => {
+      if (curr.score > b.score) return curr;
+      if (curr.score === b.score && (curr.timeTakenSeconds ?? 0) < (b.timeTakenSeconds ?? 0)) return curr;
+      return b;
+    }, matching[0]);
+    const name = displayNameOverride || this._profileFullName || this.user?.displayName || "Candidate";
+    return {
+      testId,
+      testTitle: best.testTitle || testId,
+      uid: this.user?.uid || "",
+      name,
+      displayName: name,
+      score: best.score,
+      maxScore: best.maxScore,
+      accuracy: best.accuracy ?? 0,
+      attempts: matching.length,
+      timeTakenSeconds: best.timeTakenSeconds ?? 0,
+      submittedAt: best.submittedAt || new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
   }
 
   _buildLeaderboardSnapshot(attempts, displayNameOverride = "") {
@@ -393,11 +427,20 @@ class AuthSyncService {
 
     if (mergedAttempts.length > 0) {
       const lbCol = CONFIG.authSettings.firestoreLeaderboardCollection || "leaderboard";
+      const resultsCol = CONFIG.authSettings.firestoreTestResultsCollection || "testResults";
       const lbRef = doc(this._db, lbCol, expectedUid);
       uploads.push(setDoc(lbRef, this._buildLeaderboardSnapshot(mergedAttempts, cloudName), { merge: true }));
+
+      const seenTests = new Set(mergedAttempts.map((a) => a?.testId).filter(Boolean));
+      seenTests.forEach((tid) => {
+        const entry = this._buildTestResultEntry(tid, mergedAttempts, cloudName);
+        if (entry) {
+          uploads.push(setDoc(doc(this._db, resultsCol, tid, "entries", expectedUid), entry, { merge: true }));
+        }
+      });
     }
 
-    await withTimeout(Promise.all(uploads), 8000, "Cloud upload");
+    await withTimeout(Promise.allSettled(uploads), 8000, "Cloud upload");
     if (syncToken !== this._syncToken || this.user?.uid !== expectedUid) return false;
 
     this.store = {
@@ -468,9 +511,13 @@ class AuthSyncService {
         const best = this.getBestAttempt(normalized.testId) || normalized;
         const userRef = doc(this._db, CONFIG.authSettings.firestoreUsersCollection, this.user.uid);
         const lbCol = CONFIG.authSettings.firestoreLeaderboardCollection || "leaderboard";
+        const resultsCol = CONFIG.authSettings.firestoreTestResultsCollection || "testResults";
         const lbRef = doc(this._db, lbCol, this.user.uid);
+        const testEntryRef = doc(this._db, resultsCol, normalized.testId, "entries", this.user.uid);
+        const testEntry = this._buildTestResultEntry(normalized.testId, this.store.attempts);
+
         await withTimeout(
-          Promise.all([
+          Promise.allSettled([
             setDoc(ref, normalized),
             setDoc(
               userRef,
@@ -489,7 +536,8 @@ class AuthSyncService {
               },
               { merge: true }
             ),
-            setDoc(lbRef, this._buildLeaderboardSnapshot(this.store.attempts), { merge: true })
+            setDoc(lbRef, this._buildLeaderboardSnapshot(this.store.attempts), { merge: true }),
+            testEntry ? setDoc(testEntryRef, testEntry, { merge: true }) : Promise.resolve()
           ]),
           8000,
           "Save attempt"
@@ -503,45 +551,90 @@ class AuthSyncService {
     return normalized;
   }
 
+  async _getDocsFresh(colRef, label) {
+    const { getDocs, getDocsFromServer } = this._fb.fsMod;
+    try {
+      return typeof getDocsFromServer === "function"
+        ? await withTimeout(getDocsFromServer(colRef), 6500, label)
+        : await withTimeout(getDocs(colRef), 6500, label);
+    } catch {
+      return await withTimeout(getDocs(colRef), 5000, `${label} fallback`);
+    }
+  }
+
   async fetchRealLeaderboardEntries(testId) {
     if (!testId || !this._db || !this._fb) return [];
-    const { collection, getDocs } = this._fb.fsMod;
+    const { collection } = this._fb.fsMod;
     const lbCol = CONFIG.authSettings.firestoreLeaderboardCollection || "leaderboard";
+    const resultsCol = CONFIG.authSettings.firestoreTestResultsCollection || "testResults";
     const entriesByUid = new Map();
 
+    const mergeEntry = (candidate) => {
+      if (!candidate || typeof candidate.score !== "number" || !candidate.uid) return;
+      const prev = entriesByUid.get(candidate.uid);
+      const isBetter =
+        !prev ||
+        candidate.score > prev.score ||
+        (candidate.score === prev.score && (candidate.attempts ?? 1) < (prev.attempts ?? 1));
+      if (isBetter) entriesByUid.set(candidate.uid, candidate);
+    };
+
     try {
-      const lbSnaps = await withTimeout(getDocs(collection(this._db, lbCol)), 7000, "Shared leaderboard");
+      const resultSnaps = await this._getDocsFresh(
+        collection(this._db, resultsCol, testId, "entries"),
+        "Test results"
+      );
+      resultSnaps.forEach((docSnap) => {
+        const d = docSnap.data() || {};
+        const uid = d.uid || docSnap.id;
+        mergeEntry({
+          uid,
+          name: String(d.name || d.displayName || "Candidate").trim(),
+          score: Number(d.score),
+          maxScore: Number(d.maxScore ?? 0),
+          accuracy: Number(d.accuracy ?? 0),
+          attempts: Number(d.attempts ?? 1),
+          timeTakenSeconds: Number(d.timeTakenSeconds ?? 0),
+          isUser: uid === this.user?.uid
+        });
+      });
+    } catch (err) {
+      console.warn("[TestPro Leaderboard] testResults read skipped:", err?.message || err);
+    }
+
+    try {
+      const lbSnaps = await this._getDocsFresh(collection(this._db, lbCol), "Shared leaderboard");
       lbSnaps.forEach((docSnap) => {
         const d = docSnap.data() || {};
         const uid = d.uid || docSnap.id;
-        const name = String(d.displayName || d.fullName || "Candidate").trim();
+        const name = String(d.displayName || d.name || d.fullName || "Candidate").trim();
         const testRec = d.tests?.[testId];
         if (testRec && typeof testRec.score === "number") {
-          entriesByUid.set(uid, {
+          mergeEntry({
             uid,
             name,
-            score: testRec.score,
-            maxScore: testRec.maxScore,
-            accuracy: testRec.accuracy ?? 0,
-            timeTakenSeconds: testRec.timeTakenSeconds ?? 0,
+            score: Number(testRec.score),
+            maxScore: Number(testRec.maxScore ?? 0),
+            accuracy: Number(testRec.accuracy ?? 0),
             attempts: Number(testRec.attempts ?? d.attempts ?? 1),
+            timeTakenSeconds: Number(testRec.timeTakenSeconds ?? 0),
             isUser: uid === this.user?.uid
           });
         } else if (d.testId === testId && typeof d.score === "number") {
-          entriesByUid.set(uid, {
+          mergeEntry({
             uid,
             name,
-            score: d.score,
-            maxScore: d.maxScore,
-            accuracy: d.accuracy ?? 0,
-            timeTakenSeconds: d.timeTakenSeconds ?? 0,
+            score: Number(d.score),
+            maxScore: Number(d.maxScore ?? 0),
+            accuracy: Number(d.accuracy ?? 0),
             attempts: Number(d.attempts ?? 1),
+            timeTakenSeconds: Number(d.timeTakenSeconds ?? 0),
             isUser: uid === this.user?.uid
           });
         }
       });
     } catch (err) {
-      console.warn("[TestPro Leaderboard] Shared leaderboard read failed:", err?.message || err);
+      console.warn("[TestPro Leaderboard] Shared leaderboard read skipped:", err?.message || err);
     }
 
     return Array.from(entriesByUid.values());
