@@ -109,14 +109,16 @@ export function renderLeaderboardRows(container, lb, maxScore) {
 }
 
 export function formatTimeMMSS(totalSeconds) {
-  const safe = Math.max(0, Math.floor(totalSeconds));
+  const safe = Math.max(0, Math.floor(Number(totalSeconds) || 0));
   const mins = Math.floor(safe / 60);
   const secs = safe % 60;
   return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 }
 
 export function formatMarks(num) {
-  return Number.isInteger(num) ? String(num) : Number(num.toFixed(2)).toString();
+  const safe = Number(num);
+  if (!Number.isFinite(safe)) return "0";
+  return Number.isInteger(safe) ? String(safe) : Number(safe.toFixed(2)).toString();
 }
 
 export function getSectionMeta(sectionOrCategory) {
@@ -810,89 +812,117 @@ export class ExamEngine {
    * Module D: Post-Test Analytics & Solution Review
    * --------------------------------------------------------------------- */
   showAnalytics(attempt, test, { historyMode = "push" } = {}) {
+    if (!attempt || !test) {
+      if (this.onNotify) this.onNotify("No analytics data available for this test yet.");
+      this.onNavigateView("dashboard", { historyMode: "replace" });
+      return;
+    }
+
     this.activeAnalyticsAttempt = attempt;
     this.activeAnalyticsTest = test;
     this.solutionFilter = "all";
     this.analyticsLang = attempt.language || CONFIG.features.defaultLanguage || "en";
 
-    this.dom.analyticsTestTitle.textContent = test.title;
-    const dateStr = attempt.submittedAt
-      ? new Date(attempt.submittedAt).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
-      : "Just now";
-    this.dom.analyticsTimestamp.textContent = `Completed ${dateStr} • Time taken: ${formatTimeMMSS(attempt.timeTakenSeconds)}`;
-    this.dom.analyticsLangToggle.hidden = !CONFIG.features.enableBilingual;
+    const safeScore = Number(attempt.score ?? 0);
+    const safeMaxScore = Number(attempt.maxScore ?? 0);
+    const safeAccuracy = Number(attempt.accuracy ?? 0);
+    const safeCorrect = Number(attempt.correct ?? 0);
+    const safeIncorrect = Number(attempt.incorrect ?? 0);
+    const safeUnattempted = Number(attempt.unattempted ?? 0);
+    const safeQuestions = Array.isArray(test.questions) ? test.questions : [];
+    const safeTotalQ = Math.max(1, Number(attempt.totalQuestions || safeQuestions.length || 1));
 
-    const authState = authService.getAuthState();
-    this.dom.guestSyncBanner.hidden = !CONFIG.features.enableGoogleLogin || authState.isLoggedIn;
+    try {
+      this.dom.analyticsTestTitle.textContent = test.title || attempt.testTitle || "Mock Test";
+      const dt = attempt.submittedAt ? new Date(attempt.submittedAt) : null;
+      const dateStr = dt && !Number.isNaN(dt.getTime())
+        ? dt.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
+        : "Just now";
+      this.dom.analyticsTimestamp.textContent = `Completed ${dateStr} • Time taken: ${formatTimeMMSS(attempt.timeTakenSeconds)}`;
+      this.dom.analyticsLangToggle.hidden = !CONFIG.features.enableBilingual;
 
-    // Score & Accuracy SVG Rings
-    const scoreRatio = attempt.maxScore > 0 ? Math.max(0, Math.min(1, attempt.score / attempt.maxScore)) : 0;
-    const accRatio = Math.max(0, Math.min(1, (attempt.accuracy || 0) / 100));
+      const authState = authService.getAuthState();
+      this.dom.guestSyncBanner.hidden = !CONFIG.features.enableGoogleLogin || authState.isLoggedIn;
 
-    this.dom.ringScoreValue.textContent = formatMarks(attempt.score);
-    this.dom.ringScoreMax.textContent = `/ ${formatMarks(attempt.maxScore)}`;
-    this.dom.ringScorePercent.textContent = `${Math.round(scoreRatio * 100)}% of max marks`;
+      // Score & Accuracy SVG Rings
+      const scoreRatio = safeMaxScore > 0 ? Math.max(0, Math.min(1, safeScore / safeMaxScore)) : 0;
+      const accRatio = Math.max(0, Math.min(1, safeAccuracy / 100));
 
-    this.dom.ringAccuracyValue.textContent = `${attempt.accuracy}%`;
-    this.dom.ringAccuracySub.textContent = `${attempt.correct} right of ${attempt.correct + attempt.incorrect} attempted`;
+      this.dom.ringScoreValue.textContent = formatMarks(safeScore);
+      this.dom.ringScoreMax.textContent = `/ ${formatMarks(safeMaxScore)}`;
+      this.dom.ringScorePercent.textContent = `${Math.round(scoreRatio * 100)}% of max marks`;
 
-    // Reset offsets then animate
-    this.dom.scoreRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
-    this.dom.accuracyRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
-    window.requestAnimationFrame(() => {
+      this.dom.ringAccuracyValue.textContent = `${safeAccuracy}%`;
+      this.dom.ringAccuracySub.textContent = `${safeCorrect} right of ${safeCorrect + safeIncorrect} attempted`;
+
+      this.dom.scoreRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
+      this.dom.accuracyRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
       window.requestAnimationFrame(() => {
-        this.dom.scoreRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - scoreRatio));
-        this.dom.accuracyRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - accRatio));
+        window.requestAnimationFrame(() => {
+          if (this.dom.scoreRingFill) {
+            this.dom.scoreRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - scoreRatio));
+          }
+          if (this.dom.accuracyRingFill) {
+            this.dom.accuracyRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - accRatio));
+          }
+        });
       });
-    });
 
-    // Stacked bar, Rank/Percentile & 8 color-coded metrics (real Firestore data only)
-    const totalQ = Math.max(1, attempt.totalQuestions);
-    const attemptedCount = attempt.correct + attempt.incorrect;
-    const pctCorrect = (attempt.correct / totalQ) * 100;
-    const pctIncorrect = (attempt.incorrect / totalQ) * 100;
-    const pctUnattempted = (attempt.unattempted / totalQ) * 100;
+      const attemptedCount = safeCorrect + safeIncorrect;
+      const pctCorrect = (safeCorrect / safeTotalQ) * 100;
+      const pctIncorrect = (safeIncorrect / safeTotalQ) * 100;
+      const pctUnattempted = (safeUnattempted / safeTotalQ) * 100;
 
-    this.dom.stackedProgressBar.innerHTML = `
-      <div class="stacked-seg seg-correct" style="width:${pctCorrect}%" title="Correct: ${attempt.correct}"></div>
-      <div class="stacked-seg seg-incorrect" style="width:${pctIncorrect}%" title="Incorrect: ${attempt.incorrect}"></div>
-      <div class="stacked-seg seg-unattempted" style="width:${pctUnattempted}%" title="Unattempted: ${attempt.unattempted}"></div>
-    `;
-
-    const applyLeaderboardUI = (lb) => {
-      const pLabel = lb.totalParticipants === 1 ? "1 Participant" : `${lb.totalParticipants} Participants`;
-      this.dom.analyticsRankPill.textContent = `Rank #${lb.rank} • ${lb.percentile}%ile`;
-      this.dom.breakdownStats.innerHTML = `
-        <div class="metric-box tone-blue"><span>Score</span><strong>${formatMarks(attempt.score)} / ${formatMarks(attempt.maxScore)}</strong></div>
-        <div class="metric-box tone-amber"><span>Rank</span><strong>#${lb.rank} / ${lb.totalParticipants}</strong></div>
-        <div class="metric-box tone-violet"><span>Percentile</span><strong>${lb.percentile}%</strong></div>
-        <div class="metric-box tone-emerald"><span>Accuracy</span><strong>${attempt.accuracy}%</strong></div>
-        <div class="metric-box tone-sky"><span>Total Attempts</span><strong>${attemptedCount} / ${attempt.totalQuestions}</strong></div>
-        <div class="metric-box tone-emerald"><span>Total Correct</span><strong>${attempt.correct}</strong></div>
-        <div class="metric-box tone-rose"><span>Total Incorrect</span><strong>${attempt.incorrect}</strong></div>
-        <div class="metric-box tone-neutral"><span>Not Attempted</span><strong>${attempt.unattempted}</strong></div>
+      this.dom.stackedProgressBar.innerHTML = `
+        <div class="stacked-seg seg-correct" style="width:${pctCorrect}%" title="Correct: ${safeCorrect}"></div>
+        <div class="stacked-seg seg-incorrect" style="width:${pctIncorrect}%" title="Incorrect: ${safeIncorrect}"></div>
+        <div class="stacked-seg seg-unattempted" style="width:${pctUnattempted}%" title="Unattempted: ${safeUnattempted}"></div>
       `;
-      this.dom.leaderboardSubtitle.textContent = `${test.title} • ${pLabel}`;
-      this.dom.leaderboardCohortBadge.textContent = `Your Rank: #${lb.rank} (${lb.percentile}%ile)`;
-      renderLeaderboardRows(this.dom.analyticsLeaderboardList, lb, attempt.maxScore);
-    };
 
-    applyLeaderboardUI(computeLeaderboard(attempt, test));
+      const applyLeaderboardUI = (lb) => {
+        const pLabel = lb.totalParticipants === 1 ? "1 Participant" : `${lb.totalParticipants} Participants`;
+        this.dom.analyticsRankPill.textContent = `Rank #${lb.rank} • ${lb.percentile}%ile`;
+        this.dom.breakdownStats.innerHTML = `
+          <div class="metric-box tone-blue"><span>Score</span><strong>${formatMarks(safeScore)} / ${formatMarks(safeMaxScore)}</strong></div>
+          <div class="metric-box tone-amber"><span>Rank</span><strong>#${lb.rank} / ${lb.totalParticipants}</strong></div>
+          <div class="metric-box tone-violet"><span>Percentile</span><strong>${lb.percentile}%</strong></div>
+          <div class="metric-box tone-emerald"><span>Accuracy</span><strong>${safeAccuracy}%</strong></div>
+          <div class="metric-box tone-sky"><span>Total Attempts</span><strong>${attemptedCount} / ${safeTotalQ}</strong></div>
+          <div class="metric-box tone-emerald"><span>Total Correct</span><strong>${safeCorrect}</strong></div>
+          <div class="metric-box tone-rose"><span>Total Incorrect</span><strong>${safeIncorrect}</strong></div>
+          <div class="metric-box tone-neutral"><span>Not Attempted</span><strong>${safeUnattempted}</strong></div>
+        `;
+        this.dom.leaderboardSubtitle.textContent = `${test.title} • ${pLabel}`;
+        this.dom.leaderboardCohortBadge.textContent = `Your Rank: #${lb.rank} (${lb.percentile}%ile)`;
+        renderLeaderboardRows(this.dom.analyticsLeaderboardList, lb, safeMaxScore);
+      };
 
-    this._analyticsLoadToken = (this._analyticsLoadToken || 0) + 1;
-    const loadToken = this._analyticsLoadToken;
-    authService
-      .fetchRealLeaderboardEntries(test.id)
-      .then((realEntries) => {
-        if (loadToken !== this._analyticsLoadToken || this.activeAnalyticsAttempt !== attempt) return;
-        applyLeaderboardUI(computeLeaderboard(attempt, test, realEntries));
-      })
-      .catch((err) => {
-        console.warn("[TestPro Analytics] Real leaderboard refresh skipped:", err?.message || err);
-      });
+      applyLeaderboardUI(computeLeaderboard(attempt, test));
 
-    this._renderSolutions();
-    this.onNavigateView("analytics", { historyMode, testId: test.id });
+      this._analyticsLoadToken = (this._analyticsLoadToken || 0) + 1;
+      const loadToken = this._analyticsLoadToken;
+      authService
+        .fetchRealLeaderboardEntries(test.id)
+        .then((realEntries) => {
+          if (loadToken !== this._analyticsLoadToken || this.activeAnalyticsAttempt !== attempt) return;
+          applyLeaderboardUI(computeLeaderboard(attempt, test, realEntries));
+        })
+        .catch((err) => {
+          console.warn("[TestPro Analytics] Real leaderboard refresh skipped:", err?.message || err);
+        });
+
+      this._renderSolutions();
+    } catch (err) {
+      console.error("[TestPro Analytics] Failed to render analytics:", err);
+      if (this.dom.analyticsLeaderboardList) {
+        this.dom.analyticsLeaderboardList.innerHTML = `<p class="muted-text" style="padding:10px 4px;">Unable to load detailed leaderboard right now.</p>`;
+      }
+      if (this.dom.solutionsList) {
+        this.dom.solutionsList.innerHTML = `<div class="surface-card solution-card"><p class="muted-text">Unable to render solutions for this attempt.</p></div>`;
+      }
+    } finally {
+      this.onNavigateView("analytics", { historyMode, testId: test.id });
+    }
   }
 
   refreshAuthBanner() {
@@ -910,8 +940,10 @@ export class ExamEngine {
       el.classList.toggle("active", el.dataset.analyticsLang === this.analyticsLang);
     });
 
-    const items = test.questions.map((q, idx) => {
-      const resp = attempt.responses.find((r) => String(r.questionId) === String(q.id)) || {
+    const safeResponses = Array.isArray(attempt.responses) ? attempt.responses : [];
+    const safeQuestions = Array.isArray(test.questions) ? test.questions : [];
+    const items = safeQuestions.map((q, idx) => {
+      const resp = safeResponses.find((r) => String(r.questionId) === String(q.id)) || {
         selectedIndex: null,
         correctIndex: q.correctIndex,
         outcome: "unattempted",
