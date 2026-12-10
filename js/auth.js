@@ -13,6 +13,18 @@ const DEFAULT_STORE = () => ({
   updatedAt: null
 });
 
+function withTimeout(promise, ms = 8000, label = "Operation") {
+  let timer = null;
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      timer = window.setTimeout(() => reject(new Error(`${label} timed out`)), ms);
+    })
+  ]).finally(() => {
+    if (timer) window.clearTimeout(timer);
+  });
+}
+
 class AuthSyncService {
   constructor() {
     this.mode = "guest";
@@ -26,6 +38,9 @@ class AuthSyncService {
     this._auth = null;
     this._db = null;
     this._provider = null;
+    this._authUnsub = null;
+    this._syncToken = 0;
+    this._profileFullName = "";
   }
 
   async init() {
@@ -67,15 +82,26 @@ class AuthSyncService {
       this.isConfigured = true;
       this.mode = "firebase";
 
+      if (this._authUnsub) {
+        this._authUnsub();
+        this._authUnsub = null;
+      }
+
       await new Promise((resolve) => {
         let resolved = false;
-        authMod.onAuthStateChanged(this._auth, async (firebaseUser) => {
-          await this._handleUserChange(firebaseUser);
+        const finishInit = () => {
           if (!resolved) {
             resolved = true;
             this.isReady = true;
             resolve();
           }
+        };
+        const safetyTimer = window.setTimeout(finishInit, 4000);
+
+        this._authUnsub = authMod.onAuthStateChanged(this._auth, (firebaseUser) => {
+          window.clearTimeout(safetyTimer);
+          this._handleUserChange(firebaseUser);
+          finishInit();
         });
       });
     } catch (err) {
@@ -162,12 +188,16 @@ class AuthSyncService {
     const userRef = doc(this._db, CONFIG.authSettings.firestoreUsersCollection, uid);
     try {
       const snap = typeof getDocFromServer === "function"
-        ? await getDocFromServer(userRef)
-        : await getDoc(userRef);
+        ? await withTimeout(getDocFromServer(userRef), 7000, "Profile fetch")
+        : await withTimeout(getDoc(userRef), 7000, "Profile fetch");
       return snap.exists() ? snap.data() : null;
     } catch {
-      const snap = await getDoc(userRef);
-      return snap.exists() ? snap.data() : null;
+      try {
+        const snap = await withTimeout(getDoc(userRef), 5000, "Profile cache fetch");
+        return snap.exists() ? snap.data() : null;
+      } catch {
+        return null;
+      }
     }
   }
 
@@ -176,13 +206,74 @@ class AuthSyncService {
     const { doc, setDoc } = this._fb.fsMod;
     const userRef = doc(this._db, CONFIG.authSettings.firestoreUsersCollection, uid);
     const payload = { ...profileData, profileCompleted: true };
-    await setDoc(userRef, { profile: payload, ...payload }, { merge: true });
+    if (payload.fullName) {
+      this._profileFullName = String(payload.fullName).trim();
+    }
+    const lbCol = CONFIG.authSettings.firestoreLeaderboardCollection || "leaderboard";
+    const lbRef = doc(this._db, lbCol, uid);
+    await withTimeout(
+      Promise.all([
+        setDoc(userRef, { profile: payload, ...payload }, { merge: true }),
+        setDoc(
+          lbRef,
+          {
+            uid,
+            displayName: this._profileFullName || this.user?.displayName || "Candidate",
+            updatedAt: new Date().toISOString()
+          },
+          { merge: true }
+        )
+      ]),
+      8000,
+      "Profile save"
+    );
     return true;
   }
 
-  async _handleUserChange(firebaseUser) {
+  _buildLeaderboardSnapshot(attempts, displayNameOverride = "") {
+    const testsMap = {};
+    const countsByTest = {};
+    for (const a of attempts) {
+      if (!a?.testId) continue;
+      countsByTest[a.testId] = (countsByTest[a.testId] || 0) + 1;
+      const prev = testsMap[a.testId];
+      const isBetter =
+        !prev ||
+        a.score > prev.score ||
+        (a.score === prev.score && (a.timeTakenSeconds ?? 0) < (prev.timeTakenSeconds ?? 0));
+      if (isBetter) {
+        testsMap[a.testId] = {
+          testId: a.testId,
+          testTitle: a.testTitle || a.testId,
+          score: a.score,
+          maxScore: a.maxScore,
+          accuracy: a.accuracy ?? 0,
+          timeTakenSeconds: a.timeTakenSeconds ?? 0,
+          submittedAt: a.submittedAt || new Date().toISOString()
+        };
+      }
+    }
+    Object.keys(testsMap).forEach((tid) => {
+      testsMap[tid].attempts = countsByTest[tid] || 1;
+    });
+    const bestList = Object.values(testsMap);
+    const aggregateScore = Number(bestList.reduce((sum, t) => sum + (Number(t.score) || 0), 0).toFixed(2));
+    return {
+      uid: this.user?.uid || "",
+      displayName: displayNameOverride || this._profileFullName || this.user?.displayName || "Candidate",
+      attempts: attempts.length,
+      score: aggregateScore,
+      tests: testsMap,
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  _handleUserChange(firebaseUser) {
+    const token = ++this._syncToken;
+
     if (!firebaseUser) {
       this.user = null;
+      this._profileFullName = "";
       this.store = this._readLocal(CONFIG.authSettings.guestStorageKey);
       this._notify();
       return;
@@ -197,30 +288,42 @@ class AuthSyncService {
 
     const userCacheKey = `${CONFIG.authSettings.userCachePrefix}${this.user.uid}`;
     this.store = this._readLocal(userCacheKey);
-
-    try {
-      await this._syncWithFirestoreOnLogin();
-    } catch (err) {
-      console.warn("[TestPro Auth] Cloud sync delayed, using local cache:", err?.message || err);
-    }
-
-    this._writeLocal(userCacheKey, this.store);
+    // Notify UI immediately without blocking onAuthStateChanged
     this._notify();
+
+    // Sync cloud attempts/bookmarks asynchronously in background
+    this._syncWithFirestoreOnLogin(token)
+      .then((synced) => {
+        if (synced && token === this._syncToken && this.user) {
+          this._writeLocal(userCacheKey, this.store);
+          this._notify();
+        }
+      })
+      .catch((err) => {
+        console.warn("[TestPro Auth] Cloud sync delayed, using local cache:", err?.message || err);
+      });
   }
 
-  async _syncWithFirestoreOnLogin() {
-    if (!this._db || !this._fb || !this.user) return;
+  async _syncWithFirestoreOnLogin(syncToken = this._syncToken) {
+    if (!this._db || !this._fb || !this.user) return false;
+    const expectedUid = this.user.uid;
     const { doc, getDoc, setDoc, collection, getDocs } = this._fb.fsMod;
     const usersCol = CONFIG.authSettings.firestoreUsersCollection;
     const attemptsColName = CONFIG.authSettings.attemptsSubcollection;
 
-    const userRef = doc(this._db, usersCol, this.user.uid);
-    const userSnap = await getDoc(userRef);
+    const userRef = doc(this._db, usersCol, expectedUid);
+    const userSnap = await withTimeout(getDoc(userRef), 8000, "User sync");
+    if (syncToken !== this._syncToken || this.user?.uid !== expectedUid) return false;
+
     const cloudUserData = userSnap.exists() ? userSnap.data() : {};
+    const cloudName = String(cloudUserData.fullName || cloudUserData.profile?.fullName || "").trim();
+    if (cloudName) this._profileFullName = cloudName;
     const cloudBookmarks = Array.isArray(cloudUserData.bookmarks) ? cloudUserData.bookmarks : [];
 
-    const attemptsRef = collection(this._db, usersCol, this.user.uid, attemptsColName);
-    const attemptSnaps = await getDocs(attemptsRef);
+    const attemptsRef = collection(this._db, usersCol, expectedUid, attemptsColName);
+    const attemptSnaps = await withTimeout(getDocs(attemptsRef), 8000, "Attempts sync");
+    if (syncToken !== this._syncToken || this.user?.uid !== expectedUid) return false;
+
     const cloudAttempts = [];
     attemptSnaps.forEach((d) => cloudAttempts.push(d.data()));
 
@@ -245,11 +348,31 @@ class AuthSyncService {
     });
     const mergedBookmarks = Array.from(bookmarkSet.values());
 
+    const bestScores = { ...(cloudUserData.bestScores || {}) };
+    for (const a of mergedAttempts) {
+      if (!a?.testId) continue;
+      const prev = bestScores[a.testId];
+      const isBetter =
+        !prev ||
+        a.score > prev.score ||
+        (a.score === prev.score && a.timeTakenSeconds < prev.timeTakenSeconds);
+      if (isBetter) {
+        bestScores[a.testId] = {
+          testId: a.testId,
+          score: a.score,
+          maxScore: a.maxScore,
+          accuracy: a.accuracy,
+          timeTakenSeconds: a.timeTakenSeconds,
+          submittedAt: a.submittedAt
+        };
+      }
+    }
+
     const cloudAttemptIds = new Set(cloudAttempts.map((a) => a.attemptId));
     const uploads = [];
     for (const attempt of mergedAttempts) {
       if (!cloudAttemptIds.has(attempt.attemptId)) {
-        const ref = doc(this._db, usersCol, this.user.uid, attemptsColName, attempt.attemptId);
+        const ref = doc(this._db, usersCol, expectedUid, attemptsColName, attempt.attemptId);
         uploads.push(setDoc(ref, attempt));
       }
     }
@@ -261,13 +384,21 @@ class AuthSyncService {
           displayName: this.user.displayName,
           email: this.user.email,
           bookmarks: mergedBookmarks,
+          bestScores,
           updatedAt: new Date().toISOString()
         },
         { merge: true }
       )
     );
 
-    await Promise.all(uploads);
+    if (mergedAttempts.length > 0) {
+      const lbCol = CONFIG.authSettings.firestoreLeaderboardCollection || "leaderboard";
+      const lbRef = doc(this._db, lbCol, expectedUid);
+      uploads.push(setDoc(lbRef, this._buildLeaderboardSnapshot(mergedAttempts, cloudName), { merge: true }));
+    }
+
+    await withTimeout(Promise.all(uploads), 8000, "Cloud upload");
+    if (syncToken !== this._syncToken || this.user?.uid !== expectedUid) return false;
 
     this.store = {
       attempts: mergedAttempts,
@@ -278,6 +409,7 @@ class AuthSyncService {
     if (CONFIG.authSettings.mergeGuestOnLogin && (guestData.attempts.length || guestData.bookmarks.length)) {
       this._writeLocal(CONFIG.authSettings.guestStorageKey, DEFAULT_STORE());
     }
+    return true;
   }
 
   _currentCacheKey() {
@@ -333,7 +465,35 @@ class AuthSyncService {
           CONFIG.authSettings.attemptsSubcollection,
           normalized.attemptId
         );
-        await setDoc(ref, normalized);
+        const best = this.getBestAttempt(normalized.testId) || normalized;
+        const userRef = doc(this._db, CONFIG.authSettings.firestoreUsersCollection, this.user.uid);
+        const lbCol = CONFIG.authSettings.firestoreLeaderboardCollection || "leaderboard";
+        const lbRef = doc(this._db, lbCol, this.user.uid);
+        await withTimeout(
+          Promise.all([
+            setDoc(ref, normalized),
+            setDoc(
+              userRef,
+              {
+                bestScores: {
+                  [normalized.testId]: {
+                    testId: normalized.testId,
+                    score: best.score,
+                    maxScore: best.maxScore,
+                    accuracy: best.accuracy,
+                    timeTakenSeconds: best.timeTakenSeconds,
+                    submittedAt: best.submittedAt
+                  }
+                },
+                updatedAt: new Date().toISOString()
+              },
+              { merge: true }
+            ),
+            setDoc(lbRef, this._buildLeaderboardSnapshot(this.store.attempts), { merge: true })
+          ]),
+          8000,
+          "Save attempt"
+        );
       } catch (err) {
         console.warn("[TestPro Auth] Attempt cached locally; Firestore write failed:", err?.message || err);
       }
@@ -341,6 +501,50 @@ class AuthSyncService {
 
     this._notify();
     return normalized;
+  }
+
+  async fetchRealLeaderboardEntries(testId) {
+    if (!testId || !this._db || !this._fb) return [];
+    const { collection, getDocs } = this._fb.fsMod;
+    const lbCol = CONFIG.authSettings.firestoreLeaderboardCollection || "leaderboard";
+    const entriesByUid = new Map();
+
+    try {
+      const lbSnaps = await withTimeout(getDocs(collection(this._db, lbCol)), 7000, "Shared leaderboard");
+      lbSnaps.forEach((docSnap) => {
+        const d = docSnap.data() || {};
+        const uid = d.uid || docSnap.id;
+        const name = String(d.displayName || d.fullName || "Candidate").trim();
+        const testRec = d.tests?.[testId];
+        if (testRec && typeof testRec.score === "number") {
+          entriesByUid.set(uid, {
+            uid,
+            name,
+            score: testRec.score,
+            maxScore: testRec.maxScore,
+            accuracy: testRec.accuracy ?? 0,
+            timeTakenSeconds: testRec.timeTakenSeconds ?? 0,
+            attempts: Number(testRec.attempts ?? d.attempts ?? 1),
+            isUser: uid === this.user?.uid
+          });
+        } else if (d.testId === testId && typeof d.score === "number") {
+          entriesByUid.set(uid, {
+            uid,
+            name,
+            score: d.score,
+            maxScore: d.maxScore,
+            accuracy: d.accuracy ?? 0,
+            timeTakenSeconds: d.timeTakenSeconds ?? 0,
+            attempts: Number(d.attempts ?? 1),
+            isUser: uid === this.user?.uid
+          });
+        }
+      });
+    } catch (err) {
+      console.warn("[TestPro Leaderboard] Shared leaderboard read failed:", err?.message || err);
+    }
+
+    return Array.from(entriesByUid.values());
   }
 
   getAttempts() {
