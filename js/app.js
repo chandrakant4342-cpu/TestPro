@@ -37,6 +37,9 @@ class TestProApp {
     this.currentProfile = null;
     this.landingGate = null;
     this.onlineGuard = null;
+    this._isRestoringFromHistory = false;
+    this._historyReady = false;
+    this._activeTestId = null;
 
     this._cacheDom();
     this._applyTheme(this.currentTheme, false);
@@ -44,10 +47,11 @@ class TestProApp {
     this._bindGlobalEvents();
 
     this.examEngine = new ExamEngine({
-      onNavigateView: (view) => this.navigateView(view),
+      onNavigateView: (view, options) => this.navigateView(view, options),
       onAttemptSaved: () => this._refreshDashboardData(),
       onNotify: (msg) => this.showToast(msg),
-      onRequestGoogleLogin: () => this.handleGoogleSignIn()
+      onRequestGoogleLogin: () => this.handleGoogleSignIn(),
+      onOverlayChange: (name, isOpen, options) => this._handleOverlayHistory(name, isOpen, options)
     });
   }
 
@@ -242,9 +246,12 @@ class TestProApp {
         else if (action === "analytics") this.openMyAnalytics("history");
       });
     });
-    this.dom.myAnalyticsBackBtn.addEventListener("click", () => this.navigateView("dashboard"));
+    this.dom.myAnalyticsBackBtn.addEventListener("click", () =>
+      this.navigateView("dashboard", { preferHistoryBack: true })
+    );
     this.dom.myAnalyticsExportBtn.addEventListener("click", () => this.downloadBackup());
     this.dom.infoModalCloseBtn.addEventListener("click", () => {
+      if (this._handleOverlayHistory("info", false)) return;
       this.dom.infoModal.hidden = true;
     });
 
@@ -265,14 +272,19 @@ class TestProApp {
 
     document.querySelectorAll("[data-hub-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        this.hubTab = btn.dataset.hubTab;
+        const nextTab = btn.dataset.hubTab;
+        if (this.hubTab === nextTab) return;
+        this.hubTab = nextTab;
         document.querySelectorAll("[data-hub-tab]").forEach((b) =>
           b.classList.toggle("active", b.dataset.hubTab === this.hubTab)
         );
         syncSegmentedSlider(this.dom.myHubTabsWrap);
         this._renderMyHubContent();
+        this._syncHistory({ view: "myAnalytics", hubTab: this.hubTab }, "push");
       });
     });
+
+    window.addEventListener("popstate", (e) => this._handlePopState(e));
 
     document.addEventListener("click", (e) => {
       if (this.dropdownOpen && !this.dom.authSlot.contains(e.target)) {
@@ -338,10 +350,27 @@ class TestProApp {
       onAfterUnlock: () => this._positionSectionIndicator()
     });
     this.profileAuth = await initGoogleAuthWithProfile({
-      onProfileReady: (profile) => {
+      onProfileReady: (profile, { wasEditingOverlay = false } = {}) => {
+        const wasUnlocked = this._isUnlocked();
+        const prevSection = this.activeSectionId;
         this._applyCandidateProfile(profile);
         if (profile?.targetExam) {
-          this.selectSection(profile.targetExam);
+          this.selectSection(profile.targetExam, { historyMode: "none" });
+        }
+        if (wasEditingOverlay) {
+          if (profile?.targetExam && profile.targetExam !== prevSection) {
+            this._syncHistory(
+              { view: this.currentView, section: this.activeSectionId, overlay: null },
+              "replace"
+            );
+          } else if (window.history.state?.overlay === "profile" && (window.history.state?.seq ?? 0) > 0) {
+            window.history.back();
+          }
+        } else if (!wasUnlocked && this._historyReady) {
+          this._syncHistory(
+            { view: "dashboard", section: this.activeSectionId, overlay: null },
+            "replace"
+          );
         }
         if (profile?.fullName) {
           const meta = getSectionMeta(profile.targetExam || this.activeSectionId);
@@ -350,11 +379,19 @@ class TestProApp {
       },
       onAuthUserChanged: (user, profile) => {
         this._applyCandidateProfile(profile);
-        if (!user && !profile && this.currentView !== "dashboard") {
-          this.navigateView("dashboard");
+        if (!user && !profile) {
+          this.examEngine?.abortSession();
+          this.dom.infoModal.hidden = true;
+          if (this.currentView !== "dashboard") {
+            this.navigateView("dashboard", { historyMode: "none" });
+          }
+          if (this._historyReady) {
+            this._syncHistory({ view: "landing", overlay: null }, "replace");
+          }
         }
       },
       onNotify: (msg) => this.showToast(msg),
+      onOverlayChange: (name, isOpen, opts) => this._handleOverlayHistory(name, isOpen, opts),
       onUnconfigured: () => {
         this.openInfoModal(
           "Google Sign-In Setup Required",
@@ -363,6 +400,7 @@ class TestProApp {
       }
     });
     this._syncLandingGate();
+    this._initRouteHistory();
     this._refreshDashboardData();
   }
 
@@ -403,8 +441,312 @@ class TestProApp {
     }
   }
 
-  navigateView(viewName) {
+  _isUnlocked() {
+    return Boolean(authService.getAuthState().isLoggedIn && this.currentProfile);
+  }
+
+  _buildRouteState({ view, section, testId, hubTab, overlay, seq } = {}) {
+    return {
+      tpRoute: true,
+      view: view || (this._isUnlocked() ? this.currentView : "landing"),
+      section: section || this.activeSectionId || "ssc",
+      testId: testId !== undefined ? testId : this._activeTestId,
+      hubTab: hubTab || this.hubTab || "history",
+      overlay: overlay || null,
+      seq: typeof seq === "number" ? seq : Math.max(0, Number(window.history.state?.seq) || 0)
+    };
+  }
+
+  _buildHash(state) {
+    if (!state || state.view === "landing") return "#landing";
+    const sec = encodeURIComponent(state.section || this.activeSectionId || "ssc");
+    if (state.view === "instructions" && state.testId) {
+      return `#instructions/${encodeURIComponent(state.testId)}`;
+    }
+    if (state.view === "exam" && state.testId) {
+      return `#exam/${encodeURIComponent(state.testId)}`;
+    }
+    if (state.view === "analytics" && state.testId) {
+      return `#analytics/${encodeURIComponent(state.testId)}`;
+    }
+    if (state.view === "myAnalytics") {
+      return `#hub/${encodeURIComponent(state.hubTab || "history")}`;
+    }
+    return `#dashboard/${sec}`;
+  }
+
+  _parseHash(hashStr) {
+    const clean = String(hashStr || "").replace(/^#\/?/, "").trim();
+    const [seg, arg] = clean.split("/");
+    const decodedArg = arg ? decodeURIComponent(arg) : null;
+
+    if (!clean || seg === "landing") {
+      return { view: "landing", section: this.activeSectionId, testId: null, hubTab: "history", overlay: null };
+    }
+    if (seg === "dashboard") {
+      const validSec = (CONFIG.sections || []).find((s) => s.id.toLowerCase() === String(decodedArg || "").toLowerCase());
+      return {
+        view: "dashboard",
+        section: validSec ? validSec.id : this.activeSectionId,
+        testId: null,
+        hubTab: "history",
+        overlay: null
+      };
+    }
+    if (seg === "instructions" && decodedArg) {
+      return { view: "instructions", section: this.activeSectionId, testId: decodedArg, hubTab: "history", overlay: null };
+    }
+    if (seg === "exam" && decodedArg) {
+      return { view: "exam", section: this.activeSectionId, testId: decodedArg, hubTab: "history", overlay: null };
+    }
+    if (seg === "analytics" && decodedArg) {
+      return { view: "analytics", section: this.activeSectionId, testId: decodedArg, hubTab: "history", overlay: null };
+    }
+    if (seg === "hub") {
+      const allowedTabs = ["history", "leaderboard", "bookmarks"];
+      const tab = allowedTabs.includes(decodedArg) ? decodedArg : "history";
+      return { view: "myAnalytics", section: this.activeSectionId, testId: null, hubTab: tab, overlay: null };
+    }
+    return { view: "dashboard", section: this.activeSectionId, testId: null, hubTab: "history", overlay: null };
+  }
+
+  _syncHistory(partialState = {}, mode = "push") {
+    if (mode === "none" || this._isRestoringFromHistory || !this._historyReady) return;
+
+    const currentSeq = Math.max(0, Number(window.history.state?.seq) || 0);
+    const nextSeq = mode === "push" ? currentSeq + 1 : currentSeq;
+    const clampedView = this._isUnlocked() ? (partialState.view || this.currentView) : "landing";
+
+    const nextState = this._buildRouteState({
+      ...partialState,
+      view: clampedView,
+      seq: nextSeq
+    });
+
+    const cur = window.history.state;
+    if (
+      mode === "push" &&
+      cur?.tpRoute &&
+      cur.view === nextState.view &&
+      cur.section === nextState.section &&
+      cur.testId === nextState.testId &&
+      cur.hubTab === nextState.hubTab &&
+      cur.overlay === nextState.overlay
+    ) {
+      return;
+    }
+
+    const nextHash = this._buildHash(nextState);
+    if (mode === "replace") {
+      window.history.replaceState(nextState, "", nextHash);
+    } else {
+      window.history.pushState(nextState, "", nextHash);
+    }
+  }
+
+  _handleOverlayHistory(name, isOpen, { replaceOverlay = false } = {}) {
+    if (this._isRestoringFromHistory || !this._historyReady) return false;
+
+    if (isOpen) {
+      const mode = replaceOverlay || Boolean(window.history.state?.overlay) ? "replace" : "push";
+      this._syncHistory(
+        {
+          view: this._isUnlocked() ? this.currentView : "landing",
+          section: this.activeSectionId,
+          testId: this._activeTestId,
+          hubTab: this.hubTab,
+          overlay: name
+        },
+        mode
+      );
+      return true;
+    }
+
+    const cur = window.history.state;
+    if (cur?.tpRoute && cur.overlay === name && (cur.seq ?? 0) > 0) {
+      window.history.back();
+      return true;
+    }
+    return false;
+  }
+
+  _initRouteHistory() {
+    this._historyReady = true;
+    const unlocked = this._isUnlocked();
+    const initial = this._parseHash(window.location.hash);
+
+    if (!unlocked) {
+      this._syncHistory({ view: "landing", overlay: null }, "replace");
+      return;
+    }
+
+    if (initial.view === "myAnalytics") {
+      this._isRestoringFromHistory = true;
+      try {
+        this.openMyAnalytics(initial.hubTab || "history", { historyMode: "none" });
+      } finally {
+        this._isRestoringFromHistory = false;
+      }
+      this._syncHistory({ view: "myAnalytics", hubTab: this.hubTab, testId: null, overlay: null }, "replace");
+      return;
+    }
+
+    if (initial.view === "instructions" && initial.testId) {
+      const test = this.tests.find((t) => t.id === initial.testId);
+      if (test) {
+        this._isRestoringFromHistory = true;
+        try {
+          this.examEngine.openInstructions(test, { historyMode: "none" });
+        } finally {
+          this._isRestoringFromHistory = false;
+        }
+        this._syncHistory({ view: "instructions", testId: test.id, overlay: null }, "replace");
+        return;
+      }
+    }
+
+    if (initial.view === "dashboard" && initial.section) {
+      this.selectSection(initial.section, { historyMode: "none" });
+    }
+    this._syncHistory({ view: "dashboard", section: this.activeSectionId, testId: null, overlay: null }, "replace");
+  }
+
+  _syncOverlayFromState(overlayName) {
+    if (overlayName !== "info") {
+      this.dom.infoModal.hidden = true;
+    }
+    if (overlayName !== "submit" && this.examEngine?.dom?.submitModal) {
+      this.examEngine.dom.submitModal.hidden = true;
+    }
+    if (overlayName !== "palette" && this.examEngine) {
+      this.examEngine._togglePaletteDrawer(false, { syncHistory: false });
+    }
+    if (overlayName !== "profile") {
+      this.profileAuth?.closeProfileModalIfEditable?.();
+    }
+
+    if (overlayName === "palette" && this.currentView === "exam" && this.examEngine?.session) {
+      this.examEngine._togglePaletteDrawer(true, { syncHistory: false });
+    } else if (overlayName === "submit" && this.currentView === "exam" && this.examEngine?.session) {
+      this.examEngine._openSubmitModal({ syncHistory: false });
+    } else if (overlayName === "profile" && this._isUnlocked()) {
+      this.profileAuth?.openProfileModal?.();
+    }
+  }
+
+  _handlePopState(event) {
+    const rawState = event.state;
+    const parsed = rawState?.tpRoute ? rawState : this._parseHash(window.location.hash);
+
+    this._isRestoringFromHistory = true;
+    try {
+      const unlocked = this._isUnlocked();
+
+      if (!unlocked) {
+        this._syncOverlayFromState(parsed?.overlay || null);
+        if (parsed?.view && parsed.view !== "landing") {
+          const landingState = this._buildRouteState({
+            view: "landing",
+            overlay: parsed?.overlay || null,
+            seq: Math.max(0, Number(rawState?.seq) || 0)
+          });
+          window.history.replaceState(landingState, "", "#landing");
+        }
+        this._syncLandingGate();
+        return;
+      }
+
+      // Guard against back-navigation loop onto #landing when already signed in
+      if (parsed.view === "landing") {
+        const dashState = this._buildRouteState({
+          view: "dashboard",
+          section: this.activeSectionId,
+          testId: null,
+          overlay: parsed.overlay || null,
+          seq: Math.max(0, Number(rawState?.seq) || 0)
+        });
+        window.history.replaceState(dashState, "", this._buildHash(dashState));
+        this._applyRestoredState(dashState);
+        return;
+      }
+
+      // Prevent popping back into an already-submitted/empty exam session
+      if (parsed.view === "exam" && !this.examEngine?.session) {
+        if ((rawState?.seq ?? 0) > 0) {
+          this._isRestoringFromHistory = false;
+          window.history.back();
+          return;
+        }
+        const matchedTest = parsed.testId ? this.tests.find((t) => t.id === parsed.testId) : null;
+        const fallback = matchedTest
+          ? this._buildRouteState({ view: "instructions", testId: matchedTest.id, seq: 0 })
+          : this._buildRouteState({ view: "dashboard", section: this.activeSectionId, testId: null, seq: 0 });
+        window.history.replaceState(fallback, "", this._buildHash(fallback));
+        this._applyRestoredState(fallback);
+        return;
+      }
+
+      this._applyRestoredState(parsed);
+    } finally {
+      this._isRestoringFromHistory = false;
+    }
+  }
+
+  _applyRestoredState(targetState) {
+    const view = targetState?.view || "dashboard";
+
+    if (view !== "exam" && this.currentView === "exam" && this.examEngine?.session) {
+      this.examEngine.abortSession();
+    }
+
+    if (view === "dashboard") {
+      if (targetState.section && targetState.section !== this.activeSectionId) {
+        this.selectSection(targetState.section, { historyMode: "none" });
+      }
+      this.navigateView("dashboard", { historyMode: "none" });
+    } else if (view === "instructions") {
+      const test = targetState.testId ? this.tests.find((t) => t.id === targetState.testId) : null;
+      if (test) {
+        this.examEngine.openInstructions(test, { historyMode: "none" });
+      } else {
+        this.navigateView("dashboard", { historyMode: "none" });
+      }
+    } else if (view === "exam") {
+      this.navigateView("exam", { historyMode: "none", testId: targetState.testId });
+    } else if (view === "analytics") {
+      const test = targetState.testId ? this.tests.find((t) => t.id === targetState.testId) : null;
+      const attempt =
+        this.examEngine.activeAnalyticsAttempt &&
+        this.examEngine.activeAnalyticsAttempt.testId === targetState.testId
+          ? this.examEngine.activeAnalyticsAttempt
+          : test
+            ? authService.getLatestAttempt(test.id)
+            : null;
+      if (test && attempt) {
+        this.examEngine.showAnalytics(attempt, test, { historyMode: "none" });
+      } else {
+        this.navigateView("dashboard", { historyMode: "none" });
+      }
+    } else if (view === "myAnalytics") {
+      this.openMyAnalytics(targetState.hubTab || "history", { historyMode: "none" });
+    }
+
+    this._syncOverlayFromState(targetState?.overlay || null);
+  }
+
+  navigateView(viewName, { historyMode = "push", testId = undefined, hubTab = undefined, preferHistoryBack = false } = {}) {
+    if (preferHistoryBack && !this._isRestoringFromHistory && (window.history.state?.seq ?? 0) > 0) {
+      window.history.back();
+      return;
+    }
+
     this.currentView = viewName;
+    if (testId !== undefined) {
+      this._activeTestId = testId;
+    } else if (viewName === "dashboard" || viewName === "myAnalytics") {
+      this._activeTestId = null;
+    }
+
     Object.entries(this.dom.views).forEach(([key, el]) => {
       const active = key === viewName;
       el.hidden = !active;
@@ -417,6 +759,19 @@ class TestProApp {
       window.requestAnimationFrame(() => this._positionSectionIndicator());
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (historyMode !== "none") {
+      this._syncHistory(
+        {
+          view: viewName,
+          section: this.activeSectionId,
+          testId: this._activeTestId,
+          hubTab: hubTab || this.hubTab,
+          overlay: null
+        },
+        historyMode
+      );
+    }
   }
 
   _getInitials(name) {
@@ -515,7 +870,7 @@ class TestProApp {
     window.requestAnimationFrame(() => this._positionSectionIndicator());
   }
 
-  selectSection(sectionId) {
+  selectSection(sectionId, { historyMode = "push" } = {}) {
     const normalized = String(sectionId || "").trim().toLowerCase();
     const sections = CONFIG.sections || [];
     const target = sections.find((s) => s.id.toLowerCase() === normalized);
@@ -531,6 +886,10 @@ class TestProApp {
     this._positionSectionIndicator();
     this._renderActiveSectionBanner();
     this._renderTestsGrid(true);
+
+    if (historyMode !== "none" && this.currentView === "dashboard" && this._isUnlocked()) {
+      this._syncHistory({ view: "dashboard", section: this.activeSectionId, testId: null, overlay: null }, historyMode);
+    }
   }
 
   _renderActiveSectionBanner() {
@@ -837,7 +1196,7 @@ class TestProApp {
     }
   }
 
-  openMyAnalytics(initialTab = "history") {
+  openMyAnalytics(initialTab = "history", { historyMode = "push" } = {}) {
     this.hubTab = initialTab;
     document.querySelectorAll("[data-hub-tab]").forEach((b) =>
       b.classList.toggle("active", b.dataset.hubTab === this.hubTab)
@@ -848,7 +1207,7 @@ class TestProApp {
       : "Stored locally in Guest Mode — export anytime or sign in with Google to sync.";
 
     this._renderMyHubContent();
-    this.navigateView("myAnalytics");
+    this.navigateView("myAnalytics", { historyMode, hubTab: this.hubTab });
     window.requestAnimationFrame(() => syncSegmentedSlider(this.dom.myHubTabsWrap));
   }
 
@@ -1009,6 +1368,7 @@ class TestProApp {
     this.dom.infoModalTitle.textContent = title;
     this.dom.infoModalBody.innerHTML = htmlBody;
     this.dom.infoModal.hidden = false;
+    this._handleOverlayHistory("info", true);
   }
 
   showToast(message) {
