@@ -218,6 +218,42 @@ export function getLocalizedText(question, fieldBase, lang) {
   return primary ?? fallback;
 }
 
+const PURE_QUANT_RE = /^[\s\d.,+\-−×÷*/%=<>≤≥≈≠±√∑πθΔ^()[\]{}°₹$€£¥:?/|²³⁴⁵⁶⁷⁸⁹⁰]+$/;
+const INLINE_MATH_TOKEN_RE = /(\([^()\n]*[×÷*/=+\-−^%][^()\n]*\)|[+\-−±₹$€£¥]?\d+(?:[.,:/×÷+\-−^]\d+)*%?(?:°|[²³⁴⁵⁶⁷⁸⁹⁰]+)?)/g;
+
+export function renderMathAwareText(el, text) {
+  if (!el) return;
+  const raw = String(text ?? "");
+  el.textContent = "";
+  if (!raw) return;
+
+  if (/\d/.test(raw) && PURE_QUANT_RE.test(raw)) {
+    const span = document.createElement("span");
+    span.className = "math-expr";
+    span.textContent = raw;
+    el.appendChild(span);
+    return;
+  }
+
+  let lastIndex = 0;
+  INLINE_MATH_TOKEN_RE.lastIndex = 0;
+  let match;
+  while ((match = INLINE_MATH_TOKEN_RE.exec(raw)) !== null) {
+    if (match.index > lastIndex) {
+      el.appendChild(document.createTextNode(raw.slice(lastIndex, match.index)));
+    }
+    const span = document.createElement("span");
+    span.className = "math-expr";
+    span.textContent = match[0];
+    el.appendChild(span);
+    lastIndex = INLINE_MATH_TOKEN_RE.lastIndex;
+  }
+
+  if (lastIndex < raw.length) {
+    el.appendChild(document.createTextNode(raw.slice(lastIndex)));
+  }
+}
+
 function playFeedbackTone(freq = 540, durationMs = 45) {
   if (!CONFIG.features.enableSoundEffects) return;
   try {
@@ -635,7 +671,7 @@ export class ExamEngine {
 
     const activeLang = CONFIG.features.enableBilingual ? lang : "en";
     this.dom.examQuestionStem.setAttribute("lang", activeLang);
-    this.dom.examQuestionStem.textContent = getLocalizedText(question, "question", activeLang);
+    renderMathAwareText(this.dom.examQuestionStem, getLocalizedText(question, "question", activeLang));
     const options = getLocalizedText(question, "options", activeLang);
 
     this.dom.examOptionsList.innerHTML = "";
@@ -651,7 +687,7 @@ export class ExamEngine {
       `;
       const optLabel = btn.querySelector(".option-text");
       optLabel.setAttribute("lang", activeLang);
-      optLabel.textContent = optText;
+      renderMathAwareText(optLabel, optText);
       btn.addEventListener("click", () => {
         if (this.session?.isPaused) return;
         qState.selectedIndex = idx;
@@ -1090,11 +1126,11 @@ export class ExamEngine {
 
       const solStem = card.querySelector(".question-stem");
       solStem.setAttribute("lang", this.analyticsLang);
-      solStem.textContent = stemText;
+      renderMathAwareText(solStem, stemText);
 
       const solExp = card.querySelector(".explanation-text");
       solExp.setAttribute("lang", this.analyticsLang);
-      solExp.textContent = explanation;
+      renderMathAwareText(solExp, explanation);
 
       const optGrid = card.querySelector(".solution-options");
       options.forEach((optText, optIdx) => {
@@ -1108,7 +1144,7 @@ export class ExamEngine {
         `;
         const optSpan = div.querySelector(".sol-opt-label");
         optSpan.setAttribute("lang", this.analyticsLang);
-        optSpan.textContent = optText;
+        renderMathAwareText(optSpan, optText);
         optGrid.appendChild(div);
       });
 
