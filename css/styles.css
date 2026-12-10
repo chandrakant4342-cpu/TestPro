@@ -78,7 +78,8 @@
 
   --font-ui: 'Inter', 'Hind', 'Noto Sans Devanagari', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-hi: 'Hind', 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-mono: 'JetBrains Mono', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-math: 'JetBrains Mono', 'Inter', system-ui, -apple-system, sans-serif;
   --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
   --radius-sm: 10px;
   --radius-md: 14px;
@@ -237,9 +238,21 @@ button, input {
   display: none !important;
 }
 
-.mono-num {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
+.mono-num,
+.math-num {
+  font-family: var(--font-math);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.math-expr {
+  font-family: var(--font-math);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  font-size: 0.96em;
+  letter-spacing: -0.01em;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .container {
@@ -1633,7 +1646,12 @@ body.exam-candidate-visible .exam-header {
 }
 
 .spec-row { display: flex; justify-content: space-between; gap: 6px; }
-.spec-row strong { color: var(--text-primary); font-family: var(--font-mono); }
+.spec-row strong {
+  color: var(--text-primary);
+  font-family: var(--font-math);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
 
 .card-score-progress { display: flex; flex-direction: column; gap: 6px; }
 .card-score-meta {
@@ -1698,7 +1716,14 @@ body.exam-candidate-visible .exam-header {
   padding: 12px 14px;
 }
 .instr-spec-box span { display: block; font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
-.instr-spec-box strong { display: block; margin-top: 4px; font-size: 1.05rem; font-family: var(--font-mono); }
+.instr-spec-box strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.05rem;
+  font-family: var(--font-math);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
 
 .instr-block h3 { margin: 0 0 10px; font-size: 1rem; font-weight: 700; }
 .rules-list {
@@ -2243,7 +2268,14 @@ body.exam-candidate-visible .exam-header {
   padding: 10px 12px;
 }
 .metric-box span { display: block; font-size: 0.72rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
-.metric-box strong { display: block; margin-top: 4px; font-size: 1.05rem; font-family: var(--font-mono); }
+.metric-box strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.05rem;
+  font-family: var(--font-math);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
 
 .metric-box.tone-blue { background: var(--blue-soft); border-color: var(--blue-border); }
 .metric-box.tone-blue strong { color: var(--blue-text); }
@@ -2312,7 +2344,9 @@ body.exam-candidate-visible .exam-header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono);
+  font-family: var(--font-math);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
   font-weight: 800;
   font-size: 0.8rem;
   background: var(--surface);
@@ -2356,7 +2390,9 @@ body.exam-candidate-visible .exam-header {
   color: var(--text-muted);
 }
 .lb-score {
-  font-family: var(--font-mono);
+  font-family: var(--font-math);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
   font-weight: 800;
   font-size: 0.94rem;
   color: var(--text-primary);
