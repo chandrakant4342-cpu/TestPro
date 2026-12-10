@@ -12,6 +12,7 @@ import { initLandingGate } from "./landing-gate.js";
 import { initOnlineOnlyEnforcement, refreshOnlineButtons, requireOnlineForTest } from "./online-only.js";
 import {
   ExamEngine,
+  calculateAttemptMetrics,
   computeLeaderboard,
   formatMarks,
   formatTimeMMSS,
@@ -1198,20 +1199,20 @@ class TestProApp {
 
       const badgeClass = section.id === "railway" ? "badge-railway" : "badge-soft";
       const primaryBtnClass = section.id === "railway" ? "btn-railway" : "btn-primary";
-      const scoreBadge = latestAttempt
-        ? `<span class="badge badge-emerald mono-num">Last: ${formatMarks(latestAttempt.score)}/${formatMarks(latestAttempt.maxScore)}</span>`
+      const latestMetrics = latestAttempt ? calculateAttemptMetrics(latestAttempt, test) : null;
+      const bestMetrics = bestAttempt ? calculateAttemptMetrics(bestAttempt, test) : null;
+      const scoreBadge = latestMetrics
+        ? `<span class="badge badge-emerald mono-num">Last: ${formatMarks(latestMetrics.score)}/${formatMarks(latestMetrics.maxScore)}</span>`
         : `<span class="badge badge-neutral">New</span>`;
 
-      const scoreRatio = bestAttempt && bestAttempt.maxScore > 0
-        ? Math.max(0, Math.min(100, Math.round((bestAttempt.score / bestAttempt.maxScore) * 100)))
-        : 0;
+      const scoreRatio = bestMetrics ? bestMetrics.scorePercent : 0;
 
-      const progressMarkup = bestAttempt
+      const progressMarkup = bestMetrics
         ? `
           <div class="card-score-progress">
             <div class="card-score-meta">
               <span>Best Score</span>
-              <span class="mono-num">${formatMarks(bestAttempt.score)}/${formatMarks(bestAttempt.maxScore)} (${scoreRatio}%)</span>
+              <span class="mono-num">${formatMarks(bestMetrics.score)}/${formatMarks(bestMetrics.maxScore)} (${scoreRatio}%)</span>
             </div>
             <div class="card-progress-track">
               <div class="card-progress-fill" style="width:${scoreRatio}%"></div>
@@ -1460,6 +1461,7 @@ class TestProApp {
         try {
           const test = this.tests.find((t) => t.id === attempt.testId);
           const section = getSectionMeta(attempt.section || attempt.category);
+          const calc = calculateAttemptMetrics(attempt, test);
           const lb = computeLeaderboard(attempt, test);
           const row = document.createElement("div");
           row.className = "surface-card history-row";
@@ -1474,9 +1476,9 @@ class TestProApp {
               <p class="muted-text">${when} • Time: ${formatTimeMMSS(attempt.timeTakenSeconds)}</p>
             </div>
             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-              <div class="metric-box tone-blue"><span>Score</span><strong>${formatMarks(attempt.score)} / ${formatMarks(attempt.maxScore)}</strong></div>
+              <div class="metric-box tone-blue"><span>Score</span><strong>${formatMarks(calc.score)} / ${formatMarks(calc.maxScore)}</strong></div>
               <div class="metric-box tone-amber"><span>Rank</span><strong data-history-rank>#${lb.rank}</strong></div>
-              <div class="metric-box tone-emerald"><span>Accuracy</span><strong>${attempt.accuracy ?? 0}%</strong></div>
+              <div class="metric-box tone-emerald"><span>Accuracy</span><strong>${formatMarks(calc.accuracy)}%</strong></div>
               <button type="button" class="btn btn-primary btn-sm" ${test ? "" : "disabled"}>View Analysis</button>
             </div>
           `;
@@ -1548,11 +1550,12 @@ class TestProApp {
           const pillEl = card.querySelector("[data-lb-pill]");
           const listEl = card.querySelector(".leaderboard-list");
 
+          const bestMetrics = calculateAttemptMetrics(bestAttempt, test);
           const updateCard = (lb) => {
             const pText = lb.totalParticipants === 1 ? "1 Participant" : `${lb.totalParticipants} Participants`;
-            subEl.textContent = `${pText} • Best Score: ${formatMarks(bestAttempt.score)} / ${formatMarks(bestAttempt.maxScore)}`;
+            subEl.textContent = `${pText} • Best Score: ${formatMarks(bestMetrics.score)} / ${formatMarks(bestMetrics.maxScore)}`;
             pillEl.textContent = `Rank #${lb.rank} • ${lb.percentile}%ile`;
-            renderLeaderboardRows(listEl, lb, bestAttempt.maxScore);
+            renderLeaderboardRows(listEl, lb, bestMetrics.maxScore);
           };
 
           updateCard(computeLeaderboard(bestAttempt, test));
