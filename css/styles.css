@@ -2014,7 +2014,7 @@ body.exam-candidate-visible .exam-header {
   line-height: 1.6;
   color: var(--text-primary);
   min-width: 0;
-  white-space: normal;
+  white-space: pre-line;
   overflow-wrap: anywhere;
   word-break: break-word;
 }
