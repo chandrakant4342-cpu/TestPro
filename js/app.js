@@ -34,7 +34,6 @@ class TestProApp {
     this.currentView = "dashboard";
     this.hubTab = "history";
     this.deferredInstallPrompt = null;
-    this.dropdownOpen = false;
     this.profileMenuOpen = null;
     this.currentTheme = this._resolveInitialTheme();
     this.displayedStats = null;
@@ -108,8 +107,6 @@ class TestProApp {
       },
 
       myAnalyticsBackBtn: document.getElementById("myAnalyticsBackBtn"),
-      myAnalyticsSubtitle: document.getElementById("myAnalyticsSubtitle"),
-      myAnalyticsExportBtn: document.getElementById("myAnalyticsExportBtn"),
       myHubTabsWrap: document.querySelector(".my-hub-tabs"),
       myHubContent: document.getElementById("myHubContent"),
 
@@ -280,7 +277,6 @@ class TestProApp {
     this.dom.myAnalyticsBackBtn.addEventListener("click", () =>
       this.navigateView("dashboard", { preferHistoryBack: true })
     );
-    this.dom.myAnalyticsExportBtn.addEventListener("click", () => this.downloadBackup());
     this.dom.infoModalCloseBtn.addEventListener("click", () => {
       if (this._handleOverlayHistory("info", false)) return;
       this.dom.infoModal.hidden = true;
@@ -318,10 +314,6 @@ class TestProApp {
     window.addEventListener("popstate", (e) => this._handlePopState(e));
 
     document.addEventListener("click", (e) => {
-      if (this.dropdownOpen && !this.dom.authSlot.contains(e.target)) {
-        this.dropdownOpen = false;
-        this._syncDropdownVisibility();
-      }
       if (
         this.profileMenuOpen &&
         !this.dom.navbarProfileWrap?.contains(e.target) &&
@@ -890,8 +882,6 @@ class TestProApp {
 
   _closeTransientOverlays() {
     this._setProfileMenuOpen(null);
-    this.dropdownOpen = false;
-    this._syncDropdownVisibility();
     if (this.dom.infoModal) this.dom.infoModal.hidden = true;
     this.profileAuth?.closeProfileModalIfEditable?.();
   }
@@ -1279,7 +1269,6 @@ class TestProApp {
   _renderAuthSlot(authState) {
     if (!this.dom.authUserContainer) return;
     this.dom.authUserContainer.innerHTML = "";
-    this.dropdownOpen = false;
 
     if (this.dom.googleLoginBtn) {
       this.dom.googleLoginBtn.hidden = Boolean(authState.isLoggedIn || !CONFIG.features.enableGoogleLogin);
@@ -1297,62 +1286,6 @@ class TestProApp {
         this.dom.navbarProfileWrap.hidden = true;
       }
     }
-  }
-
-  _buildAccountDropdown({ title, subtitle, showSignOut }) {
-    const dropdown = document.createElement("div");
-    dropdown.className = "profile-dropdown";
-    dropdown.hidden = true;
-
-    dropdown.innerHTML = `
-      <div class="dropdown-user-meta">
-        <strong></strong>
-        <span></span>
-      </div>
-      <button type="button" class="dropdown-item" data-dd="analytics">My Analytics</button>
-      <button type="button" class="dropdown-item" data-dd="profile">Edit Profile</button>
-      <button type="button" class="dropdown-item" data-dd="backup">Export Backup</button>
-      ${showSignOut ? `<button type="button" class="dropdown-item danger" data-dd="signout">Sign Out</button>` : ""}
-    `;
-    dropdown.querySelector(".dropdown-user-meta strong").textContent = title;
-    dropdown.querySelector(".dropdown-user-meta span").textContent = subtitle;
-
-    dropdown.querySelector('[data-dd="analytics"]').addEventListener("click", () => {
-      this.dropdownOpen = false;
-      this._syncDropdownVisibility();
-      this.openMyAnalytics("history");
-    });
-
-    dropdown.querySelector('[data-dd="profile"]').addEventListener("click", () => {
-      this.dropdownOpen = false;
-      this._syncDropdownVisibility();
-      this.profileAuth?.openProfileModal();
-    });
-
-    dropdown.querySelector('[data-dd="backup"]').addEventListener("click", () => {
-      this.dropdownOpen = false;
-      this._syncDropdownVisibility();
-      this.downloadBackup();
-    });
-
-    const signOutBtn = dropdown.querySelector('[data-dd="signout"]');
-    if (signOutBtn) {
-      signOutBtn.addEventListener("click", async () => {
-        this.dropdownOpen = false;
-        if (this.profileAuth?.logout) {
-          await this.profileAuth.logout();
-        } else {
-          await authService.signOutUser();
-        }
-      });
-    }
-
-    return dropdown;
-  }
-
-  _syncDropdownVisibility() {
-    const dd = this.dom.authSlot.querySelector(".profile-dropdown");
-    if (dd) dd.hidden = !this.dropdownOpen;
   }
 
   async handleGoogleSignIn() {
@@ -1384,12 +1317,6 @@ class TestProApp {
     document.querySelectorAll("[data-hub-tab]").forEach((b) =>
       b.classList.toggle("active", b.dataset.hubTab === this.hubTab)
     );
-    const authState = authService.getAuthState();
-    if (this.dom.myAnalyticsSubtitle) {
-      this.dom.myAnalyticsSubtitle.textContent = authState.isLoggedIn
-        ? `Synced to Google Account (${authState.user?.email || "Signed in"})`
-        : "Sign in with Google to sync your real test attempts across devices.";
-    }
 
     this.navigateView("myAnalytics", { historyMode, hubTab: this.hubTab });
     try {
@@ -1677,20 +1604,6 @@ class TestProApp {
         console.warn("[TestPro Bookmarks] Skipped malformed bookmark:", err?.message || err);
       }
     });
-  }
-
-  downloadBackup() {
-    const data = authService.exportBackup();
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${CONFIG.branding.appName.toLowerCase()}-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-    this.showToast("Backup downloaded (.json)");
   }
 
   openInfoModal(title, htmlBody) {
