@@ -266,35 +266,87 @@
         </div>
       </section>
 
-      <section id="dashboardHeroBand" class="hero-band" hidden>
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <div class="hero-eyebrow">
-              <span class="pulse-dot"></span>
-              <span id="heroTagline">Smart GK &amp; Competitive Exam Mock Test Platform</span>
+      <section id="dashboardHeroBand" class="post-hero-band" hidden>
+        <div class="container">
+          <div class="post-hero-card mg-enter" style="--mg-delay: 0ms;">
+            <div class="post-hero-bg-grid" aria-hidden="true"></div>
+            <div class="post-hero-aura" aria-hidden="true"></div>
+            <svg class="post-hero-arcs" viewBox="0 0 800 220" fill="none" aria-hidden="true">
+              <circle cx="90" cy="210" r="140" stroke="rgba(14,165,233,0.16)" stroke-width="1.5" />
+              <circle cx="90" cy="210" r="95" stroke="rgba(56,189,248,0.12)" stroke-width="1.2" />
+              <circle cx="715" cy="18" r="135" stroke="rgba(14,165,233,0.18)" stroke-width="1.6" />
+              <circle cx="715" cy="18" r="92" stroke="rgba(56,189,248,0.13)" stroke-width="1.2" />
+            </svg>
+
+            <div class="post-hero-left">
+              <div class="post-hero-logo-wrap mg-enter" style="--mg-delay: 60ms;">
+                <img src="./icons/icon.svg" alt="TestPro Logo" class="post-hero-logo" />
+              </div>
+              <div class="post-hero-copy mg-enter" style="--mg-delay: 120ms;">
+                <h1 class="post-hero-title">
+                  <span class="brand-word-test">Test</span><span class="brand-word-pro">Pro</span><span class="brand-word-test"> - Your Exam Partner</span>
+                </h1>
+                <p class="post-hero-subtitle">Practice Smarter. Score Higher.</p>
+              </div>
             </div>
-            <h1 class="hero-title">Practice smarter with <span class="hero-title-accent">real-exam simulation &amp;
-                bilingual insights.</span></h1>
-            <p class="hero-desc">
-              Instant English / Hindi switching, real-time accuracy tracking, question palette navigation.
-            </p>
-          </div>
-          <div id="heroStatsCard" class="hero-stats-card">
-            <div class="stat-tile tone-blue">
-              <span class="stat-label"><span class="stat-dot"></span>Attempts</span>
-              <strong id="statAttempts" class="stat-value mono-num">0</strong>
-            </div>
-            <div class="stat-tile tone-emerald">
-              <span class="stat-label"><span class="stat-dot"></span>Avg Accuracy</span>
-              <strong id="statAccuracy" class="stat-value mono-num">0%</strong>
-            </div>
-            <div class="stat-tile tone-amber">
-              <span class="stat-label"><span class="stat-dot"></span>Day Streak</span>
-              <strong id="statStreak" class="stat-value mono-num">0d</strong>
-            </div>
-            <div class="stat-tile tone-violet">
-              <span class="stat-label"><span class="stat-dot"></span>Bookmarks</span>
-              <strong id="statBookmarks" class="stat-value mono-num">0</strong>
+
+            <div class="post-hero-graphic mg-enter" style="--mg-delay: 180ms;" aria-hidden="true">
+              <svg class="growth-chart-svg" viewBox="0 0 280 175" fill="none">
+                <defs>
+                  <linearGradient id="tpBar1" x1="0" y1="115" x2="0" y2="145" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38BDF8" />
+                    <stop offset="100%" stop-color="#2563EB" />
+                  </linearGradient>
+                  <linearGradient id="tpBar2" x1="0" y1="98" x2="0" y2="145" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#60A5FA" />
+                    <stop offset="100%" stop-color="#1D4ED8" />
+                  </linearGradient>
+                  <linearGradient id="tpBar3" x1="0" y1="74" x2="0" y2="145" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#6EE7B7" />
+                    <stop offset="100%" stop-color="#10B981" />
+                  </linearGradient>
+                  <linearGradient id="tpBar4" x1="0" y1="88" x2="0" y2="145" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#A78BFA" />
+                    <stop offset="100%" stop-color="#6366F1" />
+                  </linearGradient>
+                  <linearGradient id="tpBar5" x1="0" y1="58" x2="0" y2="145" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#67E8F9" />
+                    <stop offset="100%" stop-color="#0284C7" />
+                  </linearGradient>
+                  <linearGradient id="tpBar6" x1="0" y1="40" x2="0" y2="145" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FDBA74" />
+                    <stop offset="100%" stop-color="#F97316" />
+                  </linearGradient>
+                  <linearGradient id="tpArrowGrad" x1="25" y1="100" x2="256" y2="14" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#2563EB" />
+                    <stop offset="55%" stop-color="#0EA5E9" />
+                    <stop offset="100%" stop-color="#38BDF8" />
+                  </linearGradient>
+                </defs>
+
+                <path d="M22 24V146H260" stroke="rgba(14,165,233,0.34)" stroke-width="1.6" stroke-linecap="round" />
+
+                <g class="growth-bars">
+                  <rect class="g-bar b1" x="34" y="116" width="22" height="29" rx="4" fill="url(#tpBar1)" />
+                  <rect class="g-bar b2" x="70" y="98" width="22" height="47" rx="4" fill="url(#tpBar2)" />
+                  <rect class="g-bar b3" x="106" y="76" width="22" height="69" rx="4" fill="url(#tpBar3)" />
+                  <rect class="g-bar b4" x="142" y="90" width="22" height="55" rx="4" fill="url(#tpBar4)" />
+                  <rect class="g-bar b5" x="178" y="60" width="22" height="85" rx="4" fill="url(#tpBar5)" />
+                  <rect class="g-bar b6" x="214" y="42" width="24" height="103" rx="4" fill="url(#tpBar6)" />
+                </g>
+
+                <path d="M45 112L81 94L117 72L153 86L189 56L226 38" stroke="#BAE6FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="45" cy="112" r="2.8" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="1.5" />
+                <circle cx="117" cy="72" r="2.8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5" />
+                <circle cx="226" cy="38" r="3.2" fill="#FFFFFF" stroke="#F97316" stroke-width="1.5" />
+
+                <g class="growth-arrow">
+                  <path d="M30 100L116 42L144 65L244 20" stroke="url(#tpArrowGrad)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M226 14L254 14L241 40Z" fill="#38BDF8" stroke="#0EA5E9" stroke-width="1.5" stroke-linejoin="round" />
+                </g>
+
+                <path d="M255 150L257.5 156L263.5 158.5L257.5 161L255 167L252.5 161L246.5 158.5L252.5 156Z" fill="#BAE6FD" />
+              </svg>
             </div>
           </div>
         </div>
