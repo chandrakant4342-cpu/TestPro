@@ -816,17 +816,6 @@ class AuthSyncService {
       streak
     };
   }
-
-  exportBackup() {
-    return {
-      app: CONFIG.branding.appName,
-      exportedAt: new Date().toISOString(),
-      mode: this.user ? "google-synced" : "guest",
-      user: this.user ? { displayName: this.user.displayName, email: this.user.email } : null,
-      attempts: this.store.attempts,
-      bookmarks: this.store.bookmarks
-    };
-  }
 }
 
 export const authService = new AuthSyncService();
