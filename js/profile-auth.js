@@ -156,7 +156,7 @@ export async function initGoogleAuthWithProfile({
 
   const updateNavbarAuthButtons = (user) => {
     if (loginBtn) loginBtn.hidden = Boolean(user);
-    if (logoutBtn) logoutBtn.hidden = !user;
+    if (logoutBtn) logoutBtn.hidden = false;
   };
 
   // Mandatory Profile Setup Form submit -> Firestore users/{uid} + localStorage cache
@@ -347,16 +347,33 @@ export async function initGoogleAuthWithProfile({
   return {
     triggerGoogleLogin,
     logout: performLogout,
-    openProfileModal: () => {
+    openProfileModal: async () => {
       if (!activeUser) return;
       const key = `${PROFILE_CACHE_PREFIX}${activeUser.uid}`;
-      showProfileModal(readCachedProfile(key) || {
+      const cached = readCachedProfile(key);
+      showProfileModal(cached || {
         fullName: activeUser.displayName,
         photoURL: activeUser.photoURL
       });
       if (activeProfileComplete) {
         isModalOpenedAsOverlay = true;
         onOverlayChange?.("profile", true);
+      }
+      try {
+        const cloudData = await authService.getUserProfile(activeUser.uid);
+        const cloudProfile = cloudData?.profile || cloudData;
+        if (cloudProfile && (cloudProfile.fullName || cloudProfile.targetExam)) {
+          const merged = {
+            ...cloudProfile,
+            photoURL: cloudProfile.photoURL || activeUser.photoURL || ""
+          };
+          writeCachedProfile(key, merged);
+          if (modal && !modal.classList.contains("hidden")) {
+            showProfileModal(merged);
+          }
+        }
+      } catch (err) {
+        console.warn("[TestPro Profile] Firestore prefill refresh notice:", err?.message || err);
       }
     },
     closeProfileModalIfEditable: () => {
