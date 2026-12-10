@@ -89,6 +89,7 @@ export async function initGoogleAuthWithProfile({
   let activeProfile = null;
   let activeProfileComplete = false;
   let lastHandledUid = undefined;
+  let authCheckSeq = 0;
   let isSigningIn = false;
   let isModalOpenedAsOverlay = false;
   let modalMode = "setup";
@@ -321,6 +322,7 @@ export async function initGoogleAuthWithProfile({
       return;
     }
     lastHandledUid = nextUid;
+    const seq = ++authCheckSeq;
 
     activeUser = user
       ? {
@@ -335,15 +337,21 @@ export async function initGoogleAuthWithProfile({
       activeProfile = null;
       activeProfileComplete = false;
       hideProfileModal();
-      if (onAuthUserChanged) onAuthUserChanged(null, null);
+      try {
+        if (onAuthUserChanged) onAuthUserChanged(null, null);
+      } catch (err) {
+        console.warn("[TestPro Profile] Auth clear callback notice:", err?.message || err);
+      }
       return;
     }
 
+    const targetUid = activeUser.uid;
     let profile = null;
     let partialCloudProfile = null;
 
     try {
-      const data = await authService.getUserProfile(activeUser.uid);
+      const data = await authService.getUserProfile(targetUid);
+      if (seq !== authCheckSeq || activeUser?.uid !== targetUid) return;
       if (data) {
         const normalized = normalizeCloudProfile(data, activeUser);
         partialCloudProfile = normalized;
@@ -355,29 +363,37 @@ export async function initGoogleAuthWithProfile({
       console.warn("[TestPro Profile] Firestore profile fetch notice:", err?.message || err);
     }
 
-    if (isProfileComplete(profile)) {
-      activeProfile = profile;
-      activeProfileComplete = true;
-      hideProfileModal();
-      if (onAuthUserChanged) onAuthUserChanged(activeUser, profile);
-      if (onProfileReady) onProfileReady(profile);
-    } else {
-      activeProfile = null;
-      activeProfileComplete = false;
-      if (onAuthUserChanged) onAuthUserChanged(activeUser, null);
-      showProfileModal(
-        partialCloudProfile || {
-          fullName: activeUser.displayName,
-          email: activeUser.email,
-          photoURL: activeUser.photoURL
-        },
-        "setup"
-      );
+    if (seq !== authCheckSeq || activeUser?.uid !== targetUid) return;
+
+    try {
+      if (isProfileComplete(profile)) {
+        activeProfile = profile;
+        activeProfileComplete = true;
+        hideProfileModal();
+        if (onAuthUserChanged) onAuthUserChanged(activeUser, profile);
+        if (onProfileReady) onProfileReady(profile);
+      } else {
+        activeProfile = null;
+        activeProfileComplete = false;
+        if (onAuthUserChanged) onAuthUserChanged(activeUser, null);
+        showProfileModal(
+          partialCloudProfile || {
+            fullName: activeUser.displayName,
+            email: activeUser.email,
+            photoURL: activeUser.photoURL
+          },
+          "setup"
+        );
+      }
+    } catch (err) {
+      console.warn("[TestPro Profile] Auth UI transition notice:", err?.message || err);
     }
   };
 
-  authService.onAuthChange((authState) => {
-    handleAuthState(authState);
+  const unsubAuth = authService.onAuthChange((authState) => {
+    handleAuthState(authState).catch((err) => {
+      console.warn("[TestPro Profile] Auth state handler error:", err?.message || err);
+    });
   });
   await handleAuthState(authService.getAuthState());
 
@@ -400,6 +416,9 @@ export async function initGoogleAuthWithProfile({
           onNotify(res.message || "Google Sign-In failed.");
         }
       }
+    } catch (err) {
+      console.warn("[TestPro Profile] Sign-in error:", err?.message || err);
+      if (onNotify) onNotify(err?.message || "Google Sign-In failed.");
     } finally {
       setAuthLoading(false);
     }
@@ -410,6 +429,7 @@ export async function initGoogleAuthWithProfile({
   });
 
   const performLogout = async () => {
+    authCheckSeq += 1;
     activeProfile = null;
     activeProfileComplete = false;
     lastHandledUid = null;
@@ -419,13 +439,12 @@ export async function initGoogleAuthWithProfile({
       await authService.signOutUser();
     } catch (err) {
       console.warn("[TestPro Profile] Sign-out warning:", err?.message || err);
+    } finally {
+      activeUser = null;
+      updateNavbarAuthButtons(null);
+      if (onAuthUserChanged) onAuthUserChanged(null, null);
+      if (onNotify) onNotify("Signed out.");
     }
-
-    activeUser = null;
-    updateNavbarAuthButtons(null);
-
-    if (onAuthUserChanged) onAuthUserChanged(null, null);
-    if (onNotify) onNotify("Signed out.");
   };
 
   if (logoutBtn) {
@@ -469,6 +488,9 @@ export async function initGoogleAuthWithProfile({
       if (activeProfileComplete) {
         hideProfileModal();
       }
+    },
+    destroy: () => {
+      unsubAuth?.();
     },
     getProfile: () => (isProfileComplete(activeProfile) ? activeProfile : null)
   };
