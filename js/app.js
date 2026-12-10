@@ -35,7 +35,7 @@ class TestProApp {
     this.dropdownOpen = false;
     this.profileMenuOpen = null;
     this.currentTheme = this._resolveInitialTheme();
-    this.displayedStats = { attempts: 0, accuracy: 0, streak: 0, bookmarks: 0 };
+    this.displayedStats = null;
     this.profileAuth = null;
     this.currentProfile = null;
     this.landingGate = null;
@@ -65,7 +65,6 @@ class TestProApp {
       brandLogoIcon: document.getElementById("brandLogoIcon"),
       brandName: document.getElementById("brandName"),
       brandSubtext: document.getElementById("brandSubtext"),
-      heroTagline: document.getElementById("heroTagline"),
       streakBadgeBtn: document.getElementById("streakBadgeBtn"),
       streakBadgeText: document.getElementById("streakBadgeText"),
       themeToggleBtn: document.getElementById("themeToggleBtn"),
@@ -92,11 +91,6 @@ class TestProApp {
       googleLoginBtn: document.getElementById("googleLoginBtn"),
       heroGoogleLoginBtn: document.getElementById("heroGoogleLoginBtn"),
       logoutBtn: document.getElementById("logoutBtn"),
-
-      statAttempts: document.getElementById("statAttempts"),
-      statAccuracy: document.getElementById("statAccuracy"),
-      statStreak: document.getElementById("statStreak"),
-      statBookmarks: document.getElementById("statBookmarks"),
 
       categoryTabs: document.getElementById("categoryTabs"),
       activeSectionBanner: document.getElementById("activeSectionBanner"),
@@ -210,8 +204,6 @@ class TestProApp {
       this.dom.brandName.textContent = rawName;
     }
     this.dom.brandSubtext.textContent = branding.logoSubtext || "";
-    this.dom.heroTagline.textContent = branding.tagline;
-
     this._syncNavLangButtons();
 
     if (!features.enablePWAInstall) {
@@ -1149,18 +1141,6 @@ class TestProApp {
 
   _refreshDashboardData() {
     const stats = authService.getStats();
-
-    this._animateCountUp(this.dom.statAttempts, this.displayedStats.attempts, stats.totalAttempts);
-    this._animateCountUp(this.dom.statAccuracy, this.displayedStats.accuracy, stats.avgAccuracy, "%");
-    this._animateCountUp(this.dom.statStreak, this.displayedStats.streak, stats.streak, "d");
-    this._animateCountUp(this.dom.statBookmarks, this.displayedStats.bookmarks, stats.bookmarksCount);
-
-    this.displayedStats = {
-      attempts: stats.totalAttempts,
-      accuracy: stats.avgAccuracy,
-      streak: stats.streak,
-      bookmarks: stats.bookmarksCount
-    };
 
     this.dom.streakBadgeText.textContent = stats.streak > 0
       ? `${stats.streak}d Streak`
