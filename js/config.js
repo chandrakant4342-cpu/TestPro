@@ -1,0 +1,153 @@
+/**
+ * TestPro Central Control Panel (js/config.js)
+ * ---------------------------------------------------------------------------
+ * Edit this file to update branding, theme colors, exam categories, marking
+ * defaults, feature flags, or Firebase Google Auth settings without touching
+ * any core application code.
+ */
+
+export const CONFIG = {
+  branding: {
+    appName: "TestPro",
+    tagline: "SSC & Railway Exam Mock Test Platform",
+    logoText: "TestPro",
+    logoSubtext: "SSC & Railway CBT Hub",
+    logoIconSvg: `
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 6.5H19V9.2H13.4V18.5H10.6V9.2H5V6.5Z" fill="currentColor"/>
+        <circle cx="17.8" cy="16.8" r="3.6" fill="#10B981"/>
+        <path d="M16.3 16.8L17.3 17.8L19.4 15.7" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    `,
+    footerText: "Built for focused competitive exam practice"
+  },
+
+  theme: {
+    background: "#F8FAFC",
+    surface: "#FFFFFF",
+    well: "#F1F5F9",
+    border: "#E2E8F0",
+    primary: "#2563EB",
+    primaryEnd: "#4F46E5",
+    primaryHover: "#1D4ED8",
+    softTint: "#EFF6FF",
+    emerald: "#10B981",
+    rose: "#F43F5E",
+    violet: "#8B5CF6",
+    amber: "#F59E0B",
+    neutral: "#F1F5F9",
+    textPrimary: "#0F172A",
+    textSecondary: "#475569",
+    textMuted: "#64748B"
+  },
+
+  themeDark: {
+    background: "#0B1120",
+    surface: "#111827",
+    well: "#1E293B",
+    border: "rgba(148, 163, 184, 0.14)",
+    primary: "#60A5FA",
+    primaryEnd: "#818CF8",
+    primaryHover: "#93C5FD",
+    softTint: "rgba(59, 130, 246, 0.14)",
+    emerald: "#10B981",
+    rose: "#F43F5E",
+    violet: "#A78BFA",
+    amber: "#FBBF24",
+    neutral: "#1E293B",
+    textPrimary: "#F8FAFC",
+    textSecondary: "#CBD5E1",
+    textMuted: "#94A3B8"
+  },
+
+  markingDefaults: {
+    positiveMarks: 2,
+    negativeMarks: 0.5,
+    durationMinutes: 10,
+    timerWarningSeconds: 60
+  },
+
+  sections: [
+    {
+      id: "ssc",
+      label: "SSC",
+      fullTitle: "SSC Exams",
+      subtitle: "CGL • CHSL • MTS • CPO • GD",
+      accent: "#2563EB",
+      accentEnd: "#4F46E5",
+      accentDark: "#60A5FA",
+      accentDarkEnd: "#818CF8",
+      marking: {
+        positiveMarks: 2,
+        negativeMarks: 0.5,
+        durationMinutes: 10
+      },
+      logoSvg: `
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2.8L23 6.4V13.4C23 19.1 19.1 23.6 14 25.4C8.9 23.6 5 19.1 5 13.4V6.4L14 2.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M14 7.4L19.5 10.6H8.5L14 7.4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M10.2 12.6V17.6M14 12.6V17.6M17.8 12.6V17.6M8.8 18.8H19.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      `
+    },
+    {
+      id: "railway",
+      label: "Railway",
+      fullTitle: "Railway Exams",
+      subtitle: "RRB NTPC • Group D • ALP • JE",
+      accent: "#D97706",
+      accentEnd: "#EA580C",
+      accentDark: "#FBBF24",
+      accentDarkEnd: "#FB923C",
+      marking: {
+        positiveMarks: 1,
+        negativeMarks: 0.33,
+        durationMinutes: 10
+      },
+      logoSvg: `
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="6.5" y="4.5" width="15" height="14.5" rx="4.5" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M9.5 9.2H18.5V13.2H9.5V9.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle cx="10.4" cy="16.2" r="1.1" fill="currentColor"/>
+          <circle cx="17.6" cy="16.2" r="1.1" fill="currentColor"/>
+          <path d="M10.2 19L7.2 24M17.8 19L20.8 24M8.5 21.8H19.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      `
+    }
+  ],
+
+  features: {
+    enableGoogleLogin: true,
+    enableBilingual: true,
+    defaultLanguage: "en",
+    defaultTheme: "system",
+    themeStorageKey: "testpro_theme",
+    enableSoundEffects: false,
+    enablePWAInstall: true,
+    enableBookmarks: true
+  },
+
+  data: {
+    testsUrl: "./data/tests.json"
+  },
+
+  // Firebase Modular v10 Configuration (via CDN).
+  // Leave values blank ("") to run seamlessly in local Guest Mode.
+  firebaseSdkVersion: "10.14.1",
+  firebase: {
+    apiKey: "",
+    authDomain: "",
+    projectId: "",
+    storageBucket: "",
+    messagingSenderId: "",
+    appId: ""
+  },
+
+  authSettings: {
+    firestoreUsersCollection: "users",
+    attemptsSubcollection: "attempts",
+    mergeGuestOnLogin: true,
+    guestStorageKey: "testpro_guest_data_v1",
+    userCachePrefix: "testpro_user_cache_v1_"
+  }
+};

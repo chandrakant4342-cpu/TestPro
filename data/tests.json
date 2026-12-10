@@ -1,0 +1,2759 @@
+{
+  "tests": [
+    {
+      "id": "ssc-cgl-set-1",
+      "section": "ssc",
+      "title": "SSC CGL SET 1",
+      "category": "SSC",
+      "durationMinutes": 15,
+      "positiveMarks": 2,
+      "negativeMarks": 0.5,
+      "questions": [
+        {
+          "id": 1,
+          "question_en": "Which Article of the Constitution of India empowers the President to promulgate ordinances during the recess of Parliament?",
+          "question_hi": "भारतीय संविधान का कौन-सा अनुच्छेद संसद के विश्रांतिकाल के दौरान राष्ट्रपति को अध्यादेश जारी करने की शक्ति प्रदान करता है?",
+          "options_en": [
+            "Article 110",
+            "Article 123",
+            "Article 143",
+            "Article 213"
+          ],
+          "options_hi": [
+            "अनुच्छेद 110",
+            "अनुच्छेद 123",
+            "अनुच्छेद 143",
+            "अनुच्छेद 213"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Article 123 empowers the President of India to promulgate ordinances when either House of Parliament is not in session. Article 213 grants a similar power to the Governor of a state.",
+          "explanation_hi": "अनुच्छेद 123 भारत के राष्ट्रपति को संसद का सत्र न चलने की स्थिति में अध्यादेश जारी करने की शक्ति देता है। अनुच्छेद 213 राज्यों के राज्यपाल को यही शक्ति देता है।"
+        },
+        {
+          "id": 2,
+          "question_en": "The famous 'Rani ki Vav' (Queen's Stepwell), a UNESCO World Heritage Site located in Patan, Gujarat, was built during the rule of which dynasty?",
+          "question_hi": "गुजरात के पाटन में स्थित यूनेस्को विश्व धरोहर स्थल 'रानी की वाव' का निर्माण किस राजवंश के शासनकाल में हुआ था?",
+          "options_en": [
+            "Chalukya (Solanki) Dynasty",
+            "Rashtrakuta Dynasty",
+            "Pratihara Dynasty",
+            "Chauhan Dynasty"
+          ],
+          "options_hi": [
+            "चालुक्य (सोलंकी) राजवंश",
+            "राष्ट्रकूट राजवंश",
+            "प्रतिहार राजवंश",
+            "चौहान राजवंश"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Rani ki Vav was commissioned in the 11th century by Queen Udayamati in memory of King Bhima I of the Solanki (Chalukya) dynasty of Gujarat.",
+          "explanation_hi": "रानी की वाव का निर्माण 11वीं शताब्दी में गुजरात के सोलंकी (चालुक्य) वंश के राजा भीम प्रथम की स्मृति में रानी उदयमती द्वारा करवाया गया था।"
+        },
+        {
+          "id": 3,
+          "question_en": "Which classical dance form of India is traditionally performed by male monks (Bhokots) in monasteries called 'Sattras'?",
+          "question_hi": "भारत का कौन-सा शास्त्रीय नृत्य पारंपरिक रूप से 'सत्र' (Sattras) नामक मठों में पुरुष भिक्षुओं (भोकोतों) द्वारा किया जाता है?",
+          "options_en": [
+            "Manipuri",
+            "Sattriya",
+            "Kathakali",
+            "Odissi"
+          ],
+          "options_hi": [
+            "मणिपुरी",
+            "सत्त्रिया",
+            "कथकली",
+            "ओडिसी"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Sattriya originated in the Vaishnavite monasteries (Sattras) of Assam and was introduced in the 15th century by the saint-scholar Srimanta Sankardev.",
+          "explanation_hi": "सत्त्रिया नृत्य की उत्पत्ति असम के वैष्णव मठों (सत्रों) में हुई थी और इसे 15वीं शताब्दी में संत-विद्वान श्रीमंत शंकरदेव ने आरंभ किया था।"
+        },
+        {
+          "id": 4,
+          "question_en": "In macroeconomics, what does 'GDP Deflator' measure?",
+          "question_hi": "समष्टि अर्थशास्त्र (Macroeconomics) में 'जीडीपी डिफ्लेटर' (GDP Deflator) क्या मापता है?",
+          "options_en": [
+            "Ratio of fiscal deficit to nominal GDP",
+            "Ratio of nominal GDP to real GDP multiplied by 100",
+            "Percentage change in unemployment rate",
+            "Difference between GNP and NNP"
+          ],
+          "options_hi": [
+            "राजकोषीय घाटे और मौद्रिक जीडीपी का अनुपात",
+            "मौद्रिक जीडीपी (Nominal GDP) और वास्तविक जीडीपी (Real GDP) का अनुपात × 100",
+            "बेरोजगारी दर में प्रतिशत परिवर्तन",
+            "जीएनपी (GNP) और एनएनपी (NNP) के बीच का अंतर"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "GDP Deflator = (Nominal GDP / Real GDP) × 100. It reflects overall price inflation across all domestically produced goods and services in an economy.",
+          "explanation_hi": "जीडीपी डिफ्लेटर = (मौद्रिक जीडीपी / वास्तविक जीडीपी) × 100 होता है। यह अर्थव्यवस्था में उत्पादित सभी घरेलू वस्तुओं और सेवाओं के समग्र मूल्य स्तर में परिवर्तन को दर्शाता है।"
+        },
+        {
+          "id": 5,
+          "question_en": "Which of the following rivers flows through a rift valley between the Vindhya and Satpura mountain ranges?",
+          "question_hi": "निम्नलिखित में से कौन-सी नदी विंध्य और सतपुड़ा पर्वत श्रृंखलाओं के बीच एक भ्रंश घाटी (Rift Valley) से होकर बहती है?",
+          "options_en": [
+            "Godavari",
+            "Narmada",
+            "Mahanadi",
+            "Krishna"
+          ],
+          "options_hi": [
+            "गोदावरी",
+            "नर्मदा",
+            "महानदी",
+            "कृष्णा"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "The Narmada river originates at Amarkantak and flows westward through a structural rift valley bounded by the Vindhya range in the north and the Satpura range in the south.",
+          "explanation_hi": "नर्मदा नदी अमरकंटक से निकलती है और उत्तर में विंध्य तथा दक्षिण में सतपुड़ा पर्वत श्रृंखलाओं के बीच स्थित भ्रंश घाटी से होकर पश्चिम दिशा में बहती है।"
+        },
+        {
+          "id": 6,
+          "question_en": "Who among the following presided over the 1929 Lahore Session of the Indian National Congress where the resolution for 'Purna Swaraj' was passed?",
+          "question_hi": "भारतीय राष्ट्रीय कांग्रेस के 1929 के लाहौर अधिवेशन की अध्यक्षता किसने की थी, जिसमें 'पूर्ण स्वराज' का प्रस्ताव पारित किया गया था?",
+          "options_en": [
+            "Motilal Nehru",
+            "Jawaharlal Nehru",
+            "Subhas Chandra Bose",
+            "Sardar Vallabhbhai Patel"
+          ],
+          "options_hi": [
+            "मोतीलाल नेहरू",
+            "जवाहरलाल नेहरू",
+            "सुभाष चंद्र बोस",
+            "सरदार वल्लभभाई पटेल"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Jawaharlal Nehru presided over the Lahore Session in December 1929, declaring Purna Swaraj (complete independence) as the Congress goal and fixing 26 January 1930 as Independence Day.",
+          "explanation_hi": "दिसंबर 1929 के लाहौर अधिवेशन की अध्यक्षता जवाहरलाल नेहरू ने की थी, जिसमें 'पूर्ण स्वराज' को लक्ष्य घोषित किया गया और 26 जनवरी 1930 को स्वतंत्रता दिवस मनाने का निर्णय लिया गया।"
+        },
+        {
+          "id": 7,
+          "question_en": "Which cell organelle is known as the 'suicidal bag' of the cell due to the presence of hydrolytic digestive enzymes?",
+          "question_hi": "जल-अपघटनी (Hydrolytic) पाचक एंजाइमों की उपस्थिति के कारण किस कोशिकांग को कोशिका की 'आत्मघाती थैली' कहा जाता है?",
+          "options_en": [
+            "Ribosome",
+            "Golgi Apparatus",
+            "Lysosome",
+            "Peroxisome"
+          ],
+          "options_hi": [
+            "राइबोसोम",
+            "गॉल्जीकाय",
+            "लाइसोसोम",
+            "पेरॉक्सिसोम"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Lysosomes contain powerful digestive enzymes capable of breaking down worn-out organelles or digesting the cell itself when damaged, earning the name 'suicidal bags'.",
+          "explanation_hi": "लाइसोसोम में शक्तिशाली पाचक एंजाइम होते हैं जो क्षतिग्रस्त कोशिकांगों या स्वयं पूरी कोशिका को पचा सकते हैं, इसलिए इन्हें 'आत्मघाती थैली' कहा जाता है।"
+        },
+        {
+          "id": 8,
+          "question_en": "By which Constitutional Amendment Act were Fundamental Duties added to Part IV-A of the Indian Constitution?",
+          "question_hi": "किस संविधान संशोधन अधिनियम द्वारा भारतीय संविधान के भाग IV-A में मौलिक कर्तव्यों को जोड़ा गया था?",
+          "options_en": [
+            "42nd Amendment Act, 1976",
+            "44th Amendment Act, 1978",
+            "86th Amendment Act, 2002",
+            "52nd Amendment Act, 1985"
+          ],
+          "options_hi": [
+            "42वां संशोधन अधिनियम, 1976",
+            "44वां संशोधन अधिनियम, 1978",
+            "86वां संशोधन अधिनियम, 2002",
+            "52वां संशोधन अधिनियम, 1985"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "On the recommendation of the Swaran Singh Committee, the 42nd Constitutional Amendment Act, 1976 inserted Part IV-A (Article 51A) containing 10 Fundamental Duties (later raised to 11 by the 86th Amendment).",
+          "explanation_hi": "स्वर्ण सिंह समिति की सिफारिश पर 42वें संविधान संशोधन अधिनियम, 1976 द्वारा भाग IV-A (अनुच्छेद 51A) जोड़कर 10 मौलिक कर्तव्य शामिल किए गए (बाद में 86वें संशोधन से इनकी संख्या 11 हो गई)।"
+        },
+        {
+          "id": 9,
+          "question_en": "Pandit Shivkumar Sharma was a globally renowned exponent of which Indian musical instrument?",
+          "question_hi": "पंडित शिवकुमार शर्मा किस भारतीय वाद्य यंत्र के विश्व प्रसिद्ध वादक थे?",
+          "options_en": [
+            "Sarod",
+            "Santoor",
+            "Shehnai",
+            "Tabla"
+          ],
+          "options_hi": [
+            "सरोद",
+            "संतूर",
+            "शहनाई",
+            "तबला"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Pandit Shivkumar Sharma elevated the Kashmiri folk instrument 'Santoor' to international prominence in Hindustani classical music.",
+          "explanation_hi": "पंडित शिवकुमार शर्मा ने कश्मीर के लोक वाद्य यंत्र 'संतूर' को हिंदुस्तानी शास्त्रीय संगीत में अंतरराष्ट्रीय पहचान दिलाई।"
+        },
+        {
+          "id": 10,
+          "question_en": "Which chemical compound is commonly known as 'Baking Soda'?",
+          "question_hi": "किस रासायनिक यौगिक को सामान्यतः 'बेकिंग सोडा' (खाने का सोडा) कहा जाता है?",
+          "options_en": [
+            "Sodium Carbonate",
+            "Sodium Bicarbonate",
+            "Calcium Oxychloride",
+            "Sodium Hydroxide"
+          ],
+          "options_hi": [
+            "सोडियम कार्बोनेट",
+            "सोडियम बाइकार्बोनेट",
+            "कैल्शियम ऑक्सीक्लोराइड",
+            "सोडियम हाइड्रॉक्साइड"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Sodium Bicarbonate (NaHCO3) is baking soda, whereas Sodium Carbonate decahydrate (Na2CO3·10H2O) is washing soda.",
+          "explanation_hi": "सोडियम बाइकार्बोनेट (NaHCO3) को बेकिंग सोडा कहा जाता है, जबकि सोडियम कार्बोनेट (Na2CO3·10H2O) को धावन सोडा (Washing Soda) कहते हैं।"
+        },
+        {
+          "id": 11,
+          "question_en": "In the context of Indian Geography, 'Karewas' are thick deposits of glacial clay and other materials found mainly in which region?",
+          "question_hi": "भारतीय भूगोल के संदर्भ में, 'करेवा' (Karewas) हिमनद चिकनी मिट्टी और अन्य पदार्थों के मोटे निक्षेप हैं जो मुख्य रूप से किस क्षेत्र में पाए जाते हैं?",
+          "options_en": [
+            "Rann of Kutch",
+            "Kashmir Valley",
+            "Malabar Coast",
+            "Sundarbans Delta"
+          ],
+          "options_hi": [
+            "कच्छ का रण",
+            "कश्मीर घाटी",
+            "मालाबार तट",
+            "सुंदरबन डेल्टा"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Karewas are lacustrine deposits in the Kashmir Valley that are famous for the cultivation of Zafran (a local variety of saffron), almonds, and apples.",
+          "explanation_hi": "करेवा कश्मीर घाटी में पाए जाने वाले सरोवरीय निक्षेप हैं, जो जाफरान (केसर की स्थानीय किस्म), बादाम और सेब की खेती के लिए प्रसिद्ध हैं।"
+        },
+        {
+          "id": 12,
+          "question_en": "Who was the founder of the 'Satya Shodhak Samaj' established in Maharashtra in 1873?",
+          "question_hi": "1873 में महाराष्ट्र में स्थापित 'सत्यशोधक समाज' के संस्थापक कौन थे?",
+          "options_en": [
+            "Gopal Hari Deshmukh",
+            "Jyotirao Phule",
+            "Mahadev Govind Ranade",
+            "B.R. Ambedkar"
+          ],
+          "options_hi": [
+            "गोपाल हरि देशमुख",
+            "ज्योतिराव फुले",
+            "महादेव गोविंद रानाडे",
+            "बी.आर. आंबेडकर"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Jyotirao Phule founded the Satya Shodhak Samaj (Truth-Seekers' Society) in Pune in 1873 to fight caste discrimination and promote education among marginalized communities.",
+          "explanation_hi": "ज्योतिराव फुले ने 1873 में पुणे में जातिगत भेदभाव के विरुद्ध संघर्ष करने और वंचित वर्गों में शिक्षा को बढ़ावा देने के लिए सत्यशोधक समाज की स्थापना की थी।"
+        },
+        {
+          "id": 13,
+          "question_en": "Which Five-Year Plan of India was based on the 'Mahalanobis Model' focusing on rapid industrialization and heavy industries?",
+          "question_hi": "भारत की कौन-सी पंचवर्षीय योजना तीव्र औद्योगीकरण और भारी उद्योगों पर केंद्रित 'महालनोबिस मॉडल' पर आधारित थी?",
+          "options_en": [
+            "First Five-Year Plan",
+            "Second Five-Year Plan",
+            "Third Five-Year Plan",
+            "Fourth Five-Year Plan"
+          ],
+          "options_hi": [
+            "प्रथम पंचवर्षीय योजना",
+            "द्वितीय पंचवर्षीय योजना",
+            "तृतीय पंचवर्षीय योजना",
+            "चतुर्थ पंचवर्षीय योजना"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "The Second Five-Year Plan (1956–1961) was drafted on the P.C. Mahalanobis model and prioritized heavy and basic industries.",
+          "explanation_hi": "द्वितीय पंचवर्षीय योजना (1956–1961) पी.सी. महालनोबिस मॉडल पर तैयार की गई थी और इसमें भारी एवं बुनियादी उद्योगों को प्राथमिकता दी गई थी।"
+        },
+        {
+          "id": 14,
+          "question_en": "Which vitamin deficiency causes 'Beriberi', affecting the nervous and cardiovascular systems?",
+          "question_hi": "किस विटामिन की कमी से 'बेरी-बेरी' रोग होता है, जो तंत्रिका और हृदय प्रणाली को प्रभावित करता है?",
+          "options_en": [
+            "Vitamin B1 (Thiamine)",
+            "Vitamin B2 (Riboflavin)",
+            "Vitamin B12 (Cobalamin)",
+            "Vitamin C (Ascorbic Acid)"
+          ],
+          "options_hi": [
+            "विटामिन B1 (थायमिन)",
+            "विटामिन B2 (राइबोफ्लेविन)",
+            "विटामिन B12 (कोबालामिन)",
+            "विटामिन C (एस्कॉर्बिक अम्ल)"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Deficiency of Vitamin B1 (Thiamine) leads to Beriberi. Vitamin C deficiency causes Scurvy, while Vitamin B12 deficiency leads to pernicious anemia.",
+          "explanation_hi": "विटामिन B1 (थायमिन) की कमी से बेरी-बेरी रोग होता है। विटामिन C की कमी से स्कर्वी तथा विटामिन B12 की कमी से पर्निशियस एनीमिया होता है।"
+        },
+        {
+          "id": 15,
+          "question_en": "Which writ issued by the Supreme Court or High Court literally means 'We Command'?",
+          "question_hi": "सर्वोच्च न्यायालय या उच्च न्यायालय द्वारा जारी किस रिट का शाब्दिक अर्थ 'हम आदेश देते हैं' (We Command) होता है?",
+          "options_en": [
+            "Habeas Corpus",
+            "Mandamus",
+            "Certiorari",
+            "Quo Warranto"
+          ],
+          "options_hi": [
+            "बंदी प्रत्यक्षीकरण (Habeas Corpus)",
+            "परमादेश (Mandamus)",
+            "उत्प्रेषण (Certiorari)",
+            "अधिकार पृच्छा (Quo Warranto)"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Mandamus literally translates to 'We Command' and is issued by a higher court to a public official or lower court asking them to perform their official duty.",
+          "explanation_hi": "परमादेश (Mandamus) का शाब्दिक अर्थ 'हम आदेश देते हैं' है। इसे उच्च न्यायालय द्वारा किसी लोक अधिकारी या निचली अदालत को अपने कर्तव्य का पालन करने के लिए जारी किया जाता है।"
+        },
+        {
+          "id": 16,
+          "question_en": "In which state is the 'Hornbill Festival', often called the 'Festival of Festivals', celebrated annually in December?",
+          "question_hi": "दिसंबर में प्रतिवर्ष मनाया जाने वाला 'हॉर्नबिल महोत्सव' (जिसे 'त्योहारों का त्योहार' भी कहा जाता है) किस राज्य में आयोजित होता है?",
+          "options_en": [
+            "Mizoram",
+            "Nagaland",
+            "Arunachal Pradesh",
+            "Meghalaya"
+          ],
+          "options_hi": [
+            "मिजोरम",
+            "नागालैंड",
+            "अरुणाचल प्रदेश",
+            "मेघालय"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "The Hornbill Festival is celebrated every year from December 1 to 10 at Kisama Heritage Village near Kohima, Nagaland, showcasing Naga tribal culture.",
+          "explanation_hi": "हॉर्नबिल महोत्सव प्रतिवर्ष 1 से 10 दिसंबर तक नागालैंड के कोहिमा के पास किसामा हेरिटेज विलेज में नागा जनजातीय संस्कृति को प्रदर्शित करने के लिए मनाया जाता है।"
+        },
+        {
+          "id": 17,
+          "question_en": "What is the SI unit of electrical resistance?",
+          "question_hi": "विद्युत प्रतिरोध (Electrical Resistance) का SI मात्रक क्या है?",
+          "options_en": [
+            "Ampere",
+            "Volt",
+            "Ohm",
+            "Siemens"
+          ],
+          "options_hi": [
+            "एम्पीयर",
+            "वोल्ट",
+            "ओम (Ohm)",
+            "सीमेंस"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "The SI unit of electrical resistance is the Ohm (Ω), named after German physicist Georg Simon Ohm. Siemens is the SI unit of electrical conductance.",
+          "explanation_hi": "विद्युत प्रतिरोध का SI मात्रक ओम (Ω) है, जिसका नाम जर्मन भौतिक विज्ञानी जॉर्ज साइमन ओम के नाम पर रखा गया है। सीमेंस विद्युत चालकता का मात्रक है।"
+        },
+        {
+          "id": 18,
+          "question_en": "Who composed the famous Sanskrit play 'Mrichchhakatika' (The Little Clay Cart)?",
+          "question_hi": "प्रसिद्ध संस्कृत नाटक 'मृच्छकटिकम्' (मिट्टी की गाड़ी) की रचना किसने की थी?",
+          "options_en": [
+            "Kalidasa",
+            "Shudraka",
+            "Vishakhadatta",
+            "Bhasa"
+          ],
+          "options_hi": [
+            "कालिदास",
+            "शूद्रक",
+            "विशाखदत्त",
+            "भास"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Mrichchhakatika is a ten-act Sanskrit drama attributed to King Shudraka, depicting the love story of Charudatta and Vasantasena in ancient Ujjayini.",
+          "explanation_hi": "मृच्छकटिकम् राजा शूद्रक द्वारा रचित दस अंकों का संस्कृत नाटक है, जिसमें प्राचीन उज्जयिनी के चारुदत्त और वसंतसेना की कथा वर्णित है।"
+        },
+        {
+          "id": 19,
+          "question_en": "Which strait separates the Andaman Islands from the Nicobar Islands in the Bay of Bengal?",
+          "question_hi": "बंगाल की खाड़ी में कौन-सा जलडमरूमध्य/चैनल अंडमान द्वीप समूह को निकोबार द्वीप समूह से अलग करता है?",
+          "options_en": [
+            "Eight Degree Channel",
+            "Nine Degree Channel",
+            "Ten Degree Channel",
+            "Duncan Passage"
+          ],
+          "options_hi": [
+            "आठ डिग्री चैनल",
+            "नौ डिग्री चैनल",
+            "दस डिग्री चैनल",
+            "डंकन दर्रा"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "The Ten Degree Channel (along 10°N latitude) separates Little Andaman from Car Nicobar.",
+          "explanation_hi": "दस डिग्री चैनल (10° उत्तरी अक्षांश के साथ) लघु अंडमान को कार निकोबार से अलग करता है।"
+        },
+        {
+          "id": 20,
+          "question_en": "Under the PM-KISAN (Pradhan Mantri Kisan Samman Nidhi) scheme, eligible farmer families receive annual financial support of how much amount?",
+          "question_hi": "पीएम-किसान (प्रधानमंत्री किसान सम्मान निधि) योजना के अंतर्गत पात्र किसान परिवारों को प्रतिवर्ष कितनी वित्तीय सहायता प्रदान की जाती है?",
+          "options_en": [
+            "₹4,000 in two installments",
+            "₹6,000 in three equal installments",
+            "₹8,000 in four installments",
+            "₹10,000 in two installments"
+          ],
+          "options_hi": [
+            "दो किस्तों में ₹4,000",
+            "तीन समान किस्तों में ₹6,000",
+            "चार किस्तों में ₹8,000",
+            "दो किस्तों में ₹10,000"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Launched in 2019, PM-KISAN provides ₹6,000 per year directly into the bank accounts of eligible farmer families in three equal installments of ₹2,000 every four months.",
+          "explanation_hi": "2019 में शुरू की गई पीएम-किसान योजना के तहत पात्र किसान परिवारों को हर चार महीने में ₹2,000 की तीन समान किस्तों में कुल ₹6,000 प्रतिवर्ष दिए जाते हैं।"
+        },
+        {
+          "id": 21,
+          "question_en": "In which year was the 'Battle of Plassey' fought between the forces of the British East India Company led by Robert Clive and Siraj-ud-Daulah?",
+          "question_hi": "रॉबर्ट क्लाइव के नेतृत्व वाली ब्रिटिश ईस्ट इंडिया कंपनी की सेना और सिराजुद्दौला के बीच 'प्लासी का युद्ध' किस वर्ष लड़ा गया था?",
+          "options_en": [
+            "1757",
+            "1764",
+            "1761",
+            "1748"
+          ],
+          "options_hi": [
+            "1757",
+            "1764",
+            "1761",
+            "1748"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "The Battle of Plassey was fought on 23 June 1757 in Bengal, marking the decisive beginning of British political dominance in India.",
+          "explanation_hi": "प्लासी का युद्ध 23 जून 1757 को बंगाल में लड़ा गया था, जिसने भारत में ब्रिटिश राजनीतिक प्रभुत्व की निर्णायक शुरुआत की।"
+        },
+        {
+          "id": 22,
+          "question_en": "Which hormone is secreted by the 'Islets of Langerhans' in the pancreas to lower blood glucose levels?",
+          "question_hi": "रक्त शर्करा (ग्लूकोज) के स्तर को कम करने के लिए अग्न्याशय (Pancreas) के 'लैंगरहैंस की द्वीपिकाओं' द्वारा कौन-सा हार्मोन स्रावित होता है?",
+          "options_en": [
+            "Glucagon",
+            "Insulin",
+            "Thyroxine",
+            "Adrenaline"
+          ],
+          "options_hi": [
+            "ग्लूकागन",
+            "इंसुलिन",
+            "थायरोक्सिन",
+            "एड्रेनालाईन"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Beta cells of the Islets of Langerhans in the pancreas secrete Insulin, which lowers blood glucose, while Alpha cells secrete Glucagon, which raises it.",
+          "explanation_hi": "अग्न्याशय में लैंगरहैंस की द्वीपिकाओं की बीटा कोशिकाएं इंसुलिन स्रावित करती हैं जो रक्त शर्करा को कम करता है, जबकि अल्फा कोशिकाएं ग्लूकागन स्रावित करती हैं।"
+        },
+        {
+          "id": 23,
+          "question_en": "Which Indian athlete became the first Indian to win a gold medal in athletics at the Olympic Games (Tokyo 2020)?",
+          "question_hi": "ओलंपिक खेलों (टोक्यो 2020) में एथलेटिक्स में स्वर्ण पदक जीतने वाले पहले भारतीय एथलीट कौन बने?",
+          "options_en": [
+            "Abhinav Bindra",
+            "Neeraj Chopra",
+            "Ravi Kumar Dahiya",
+            "Bajrang Punia"
+          ],
+          "options_hi": [
+            "अभिनव बिंद्रा",
+            "नीरज चोपड़ा",
+            "रवि कुमार दहिया",
+            "बजरंग पुनिया"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Neeraj Chopra won India's first-ever Olympic gold medal in track and field (Men's Javelin Throw) with a throw of 87.58 m at Tokyo 2020.",
+          "explanation_hi": "नीरज चोपड़ा ने टोक्यो 2020 में पुरुषों की भाला फेंक स्पर्धा में 87.58 मीटर के थ्रो के साथ एथलेटिक्स में भारत का पहला ओलंपिक स्वर्ण पदक जीता।"
+        },
+        {
+          "id": 24,
+          "question_en": "Which gas is primarily responsible for the 'Greenhouse Effect' and global warming due to human fossil fuel combustion?",
+          "question_hi": "मानव द्वारा जीवाश्म ईंधन के दहन के कारण होने वाले 'ग्रीनहाउस प्रभाव' और ग्लोबल वार्मिंग के लिए मुख्य रूप से कौन-सी गैस उत्तरदायी है?",
+          "options_en": [
+            "Nitrogen",
+            "Carbon Dioxide",
+            "Argon",
+            "Neon"
+          ],
+          "options_hi": [
+            "नाइट्रोजन",
+            "कार्बन डाइऑक्साइड",
+            "आर्गन",
+            "नियॉन"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Carbon dioxide (CO2) is the primary anthropogenic greenhouse gas trapping outgoing infrared radiation in Earth's atmosphere.",
+          "explanation_hi": "कार्बन डाइऑक्साइड (CO2) पृथ्वी के वायुमंडल में अवरक्त विकिरण को रोककर रखने वाली प्रमुख मानवजनित ग्रीनहाउस गैस है।"
+        },
+        {
+          "id": 25,
+          "question_en": "Who is the ex-officio Chairman of the Rajya Sabha (Council of States) in India?",
+          "question_hi": "भारत में राज्यसभा का पदेन सभापति (Ex-officio Chairman) कौन होता है?",
+          "options_en": [
+            "President of India",
+            "Vice-President of India",
+            "Prime Minister of India",
+            "Speaker of Lok Sabha"
+          ],
+          "options_hi": [
+            "भारत के राष्ट्रपति",
+            "भारत के उपराष्ट्रपति",
+            "भारत के प्रधानमंत्री",
+            "लोकसभा अध्यक्ष"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Under Article 64 of the Indian Constitution, the Vice-President of India is the ex-officio Chairman of the Rajya Sabha.",
+          "explanation_hi": "भारतीय संविधान के अनुच्छेद 64 के अनुसार, भारत के उपराष्ट्रपति राज्यसभा के पदेन सभापति होते हैं।"
+        }
+      ]
+    },
+    {
+      "id": "ssc-cgl-set-2",
+      "section": "ssc",
+      "title": "SSC CGL SET 2",
+      "category": "SSC",
+      "durationMinutes": 15,
+      "positiveMarks": 2,
+      "negativeMarks": 0.5,
+      "questions": [
+        {
+          "id": 1,
+          "question_en": "Which Schedule of the Constitution of India deals with the allocation of seats in the Rajya Sabha to States and Union Territories?",
+          "question_hi": "भारतीय संविधान की कौन-सी अनुसूची राज्यों और केंद्र शासित प्रदेशों को राज्यसभा में सीटों के आवंटन से संबंधित है?",
+          "options_en": [
+            "Third Schedule",
+            "Fourth Schedule",
+            "Sixth Schedule",
+            "Seventh Schedule"
+          ],
+          "options_hi": [
+            "तीसरी अनुसूची",
+            "चौथी अनुसूची",
+            "छठी अनुसूची",
+            "सातवीं अनुसूची"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "The Fourth Schedule of the Indian Constitution specifies the allocation of seats in the Rajya Sabha across states and union territories.",
+          "explanation_hi": "भारतीय संविधान की चौथी अनुसूची राज्यों और केंद्र शासित प्रदेशों के बीच राज्यसभा में सीटों के आवंटन का विवरण देती है।"
+        },
+        {
+          "id": 2,
+          "question_en": "Who was the ruler of the Chola dynasty who led a naval expedition to Southeast Asia and conquered Srivijaya territories?",
+          "question_hi": "चोल राजवंश के वे कौन-से शासक थे जिन्होंने दक्षिण-पूर्व एशिया में नौसैनिक अभियान चलाया और श्रीविजय के क्षेत्रों को जीता?",
+          "options_en": [
+            "Rajaraja I",
+            "Rajendra I",
+            "Kulottunga I",
+            "Aditya I"
+          ],
+          "options_hi": [
+            "राजराज प्रथम",
+            "राजेंद्र प्रथम",
+            "कुलोत्तुंग प्रथम",
+            "आदित्य प्रथम"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Rajendra Chola I launched a powerful maritime campaign across the Bay of Bengal into Southeast Asia, expanding Chola naval influence.",
+          "explanation_hi": "राजेंद्र चोल प्रथम ने बंगाल की खाड़ी के पार दक्षिण-पूर्व एशिया में शक्तिशाली नौसैनिक अभियान चलाया और चोल समुद्री प्रभाव का विस्तार किया।"
+        },
+        {
+          "id": 3,
+          "question_en": "The 'Kuchipudi' classical dance originated in which Indian state?",
+          "question_hi": "'कुचिपुड़ी' शास्त्रीय नृत्य की उत्पत्ति भारत के किस राज्य में हुई?",
+          "options_en": [
+            "Tamil Nadu",
+            "Andhra Pradesh",
+            "Karnataka",
+            "Kerala"
+          ],
+          "options_hi": [
+            "तमिलनाडु",
+            "आंध्र प्रदेश",
+            "कर्नाटक",
+            "केरल"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Kuchipudi originated in the village of Kuchipudi in Andhra Pradesh and combines dance, music, and acting.",
+          "explanation_hi": "कुचिपुड़ी की उत्पत्ति आंध्र प्रदेश के कुचिपुड़ी गांव में हुई थी और इसमें नृत्य, संगीत तथा अभिनय का संगम होता है।"
+        },
+        {
+          "id": 4,
+          "question_en": "In India, which institution is responsible for issuing currency notes of ₹2 and above (except ₹1 note)?",
+          "question_hi": "भारत में ₹1 के नोट को छोड़कर ₹2 और उससे अधिक के करेंसी नोट जारी करने के लिए कौन-सी संस्था उत्तरदायी है?",
+          "options_en": [
+            "State Bank of India",
+            "Ministry of Finance",
+            "Reserve Bank of India",
+            "SEBI"
+          ],
+          "options_hi": [
+            "भारतीय स्टेट बैंक",
+            "वित्त मंत्रालय",
+            "भारतीय रिजर्व बैंक",
+            "सेबी (SEBI)"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "The Reserve Bank of India (RBI) issues currency notes of ₹2 and above under the RBI Act, 1934, whereas the ₹1 note and coins are issued by the Government of India (Ministry of Finance).",
+          "explanation_hi": "भारतीय रिजर्व बैंक (RBI) RBI अधिनियम, 1934 के तहत ₹2 और उससे अधिक के नोट जारी करता है, जबकि ₹1 का नोट और सिक्के भारत सरकार (वित्त मंत्रालय) द्वारा जारी किए जाते हैं।"
+        },
+        {
+          "id": 5,
+          "question_en": "Which mountain pass connects Himachal Pradesh with Ladakh across the Zanskar range?",
+          "question_hi": "कौन-सा पर्वतीय दर्रा जांस्कर श्रेणी के पार हिमाचल प्रदेश को लद्दाख से जोड़ता है?",
+          "options_en": [
+            "Nathu La",
+            "Bara-lacha La",
+            "Lipulekh",
+            "Bomdi La"
+          ],
+          "options_hi": [
+            "नाथू ला",
+            "बारा-लाचा ला",
+            "लिपुलेख",
+            "बोमडी ला"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Bara-lacha La (Bara-lacha Pass) lies in the Zanskar range and connects Lahaul in Himachal Pradesh with Leh in Ladakh.",
+          "explanation_hi": "बारा-लाचा ला दर्रा जांस्कर श्रेणी में स्थित है और हिमाचल प्रदेश के लाहौल को लद्दाख के लेह से जोड़ता है।"
+        },
+        {
+          "id": 6,
+          "question_en": "Who founded the 'Atmiya Sabha' in 1815 in Calcutta to promote monotheism and social reform?",
+          "question_hi": "एकेश्वरवाद और सामाजिक सुधार को बढ़ावा देने के लिए 1815 में कलकत्ता में 'आत्मीय सभा' की स्थापना किसने की थी?",
+          "options_en": [
+            "Ishwar Chandra Vidyasagar",
+            "Raja Ram Mohan Roy",
+            "Debendranath Tagore",
+            "Keshab Chandra Sen"
+          ],
+          "options_hi": [
+            "ईश्वरचंद्र विद्यासागर",
+            "राजा राममोहन राय",
+            "देबेंद्रनाथ टैगोर",
+            "केशवचंद्र सेन"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Raja Ram Mohan Roy founded Atmiya Sabha in 1815 in Calcutta as a precursor to his broader reformist work and later the Brahmo Samaj.",
+          "explanation_hi": "राजा राममोहन राय ने 1815 में कलकत्ता में आत्मीय सभा की स्थापना की थी, जो आगे चलकर उनके सुधार आंदोलनों और ब्रह्म समाज की नींव बनी।"
+        },
+        {
+          "id": 7,
+          "question_en": "Which phenomenon explains the bending of light when it passes obliquely from one transparent medium to another?",
+          "question_hi": "जब प्रकाश एक पारदर्शी माध्यम से दूसरे पारदर्शी माध्यम में तिरछा प्रवेश करता है, तो उसके मुड़ने की घटना को क्या कहते हैं?",
+          "options_en": [
+            "Diffraction",
+            "Refraction",
+            "Polarization",
+            "Dispersion"
+          ],
+          "options_hi": [
+            "विवर्तन (Diffraction)",
+            "अपवर्तन (Refraction)",
+            "ध्रुवण (Polarization)",
+            "वर्ण विक्षेपण (Dispersion)"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Refraction occurs because the speed of light changes when moving between media of different optical densities.",
+          "explanation_hi": "अपवर्तन इसलिए होता है क्योंकि भिन्न प्रकाशिक घनत्व वाले माध्यमों में जाने पर प्रकाश की चाल बदल जाती है।"
+        },
+        {
+          "id": 8,
+          "question_en": "Under which Article of the Indian Constitution is the 'Finance Commission' constituted every five years by the President?",
+          "question_hi": "भारतीय संविधान के किस अनुच्छेद के अंतर्गत राष्ट्रपति द्वारा प्रत्येक पाँच वर्ष में 'वित्त आयोग' का गठन किया जाता है?",
+          "options_en": [
+            "Article 263",
+            "Article 280",
+            "Article 315",
+            "Article 324"
+          ],
+          "options_hi": [
+            "अनुच्छेद 263",
+            "अनुच्छेद 280",
+            "अनुच्छेद 315",
+            "अनुच्छेद 324"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Article 280 provides for the constitution of a Finance Commission by the President every fifth year or earlier to recommend tax devolution between the Union and States.",
+          "explanation_hi": "अनुच्छेद 280 के तहत राष्ट्रपति प्रत्येक पाँचवें वर्ष (या उससे पहले) केंद्र और राज्यों के बीच करों के बंटवारे की सिफारिश के लिए वित्त आयोग का गठन करते हैं।"
+        },
+        {
+          "id": 9,
+          "question_en": "Ustad Bismillah Khan is famously associated with which musical instrument?",
+          "question_hi": "उस्ताद बिस्मिल्लाह खान किस वाद्य यंत्र के लिए प्रसिद्ध हैं?",
+          "options_en": [
+            "Flute",
+            "Shehnai",
+            "Sitar",
+            "Veena"
+          ],
+          "options_hi": [
+            "बाँसुरी",
+            "शहनाई",
+            "सितार",
+            "वीणा"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Ustad Bismillah Khan was an iconic Shehnai maestro and a recipient of the Bharat Ratna.",
+          "explanation_hi": "उस्ताद बिस्मिल्लाह खान शहनाई के महान वादक थे और उन्हें भारत रत्न से सम्मानित किया गया था।"
+        },
+        {
+          "id": 10,
+          "question_en": "Which acid is present in ant sting and nettle leaves?",
+          "question_hi": "चींटी के डंक और बिच्छू बूटी (Nettle) की पत्तियों में कौन-सा अम्ल पाया जाता है?",
+          "options_en": [
+            "Acetic acid",
+            "Formic acid (Methanoic acid)",
+            "Citric acid",
+            "Tartaric acid"
+          ],
+          "options_hi": [
+            "एसिटिक अम्ल",
+            "फॉर्मिक अम्ल (मेथेनॉइक अम्ल)",
+            "सिट्रिक अम्ल",
+            "टार्टरिक अम्ल"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Formic acid (also called methanoic acid, HCOOH) causes the burning/stinging sensation in ant bites and nettle stings.",
+          "explanation_hi": "फॉर्मिक अम्ल (मेथेनॉइक अम्ल, HCOOH) चींटी के काटने या बिच्छू बूटी के डंक से होने वाली जलन के लिए जिम्मेदार होता है।"
+        },
+        {
+          "id": 11,
+          "question_en": "Which soil type in India is known as 'Regur soil' and is well-suited for cotton cultivation?",
+          "question_hi": "भारत में किस प्रकार की मृदा को 'रेगुर मृदा' कहा जाता है और यह कपास की खेती के लिए उपयुक्त मानी जाती है?",
+          "options_en": [
+            "Alluvial soil",
+            "Black cotton soil",
+            "Laterite soil",
+            "Arid soil"
+          ],
+          "options_hi": [
+            "जलोढ़ मृदा",
+            "काली कपास मृदा",
+            "लैटेराइट मृदा",
+            "शुष्क मृदा"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Black soil (found largely in the Deccan Trap region) is known as Regur soil and retains moisture well, making it ideal for cotton.",
+          "explanation_hi": "काली मृदा (जो मुख्यतः दक्कन ट्रैप क्षेत्र में पाई जाती है) को रेगुर मृदा कहते हैं; इसमें नमी धारण करने की क्षमता अधिक होती है और यह कपास के लिए उपयुक्त है।"
+        },
+        {
+          "id": 12,
+          "question_en": "Who introduced the 'Permanent Settlement' (Zamindari System) in Bengal in 1793?",
+          "question_hi": "1793 में बंगाल में 'स्थायी बंदोबस्त' (ज़मींदारी प्रणाली) किसने लागू की थी?",
+          "options_en": [
+            "Lord Wellesley",
+            "Lord Cornwallis",
+            "Warren Hastings",
+            "Lord Dalhousie"
+          ],
+          "options_hi": [
+            "लॉर्ड वेलेजली",
+            "लॉर्ड कॉर्नवालिस",
+            "वॉरेन हेस्टिंग्स",
+            "लॉर्ड डलहौजी"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Lord Cornwallis introduced the Permanent Settlement in 1793 in Bengal, Bihar, and Odisha, fixing land revenue with zamindars.",
+          "explanation_hi": "लॉर्ड कॉर्नवालिस ने 1793 में बंगाल, बिहार और ओडिशा में स्थायी बंदोबस्त लागू किया, जिसमें ज़मींदारों के साथ भू-राजस्व निश्चित किया गया।"
+        },
+        {
+          "id": 13,
+          "question_en": "What does 'Repo Rate' mean in monetary policy?",
+          "question_hi": "मौद्रिक नीति में 'रेपो रेट' (Repo Rate) का क्या अर्थ है?",
+          "options_en": [
+            "Rate at which commercial banks lend to MSMEs",
+            "Rate at which RBI lends short-term funds to commercial banks against government securities",
+            "Rate of interest on savings bank accounts",
+            "Rate of customs duty on imports"
+          ],
+          "options_hi": [
+            "वह दर जिस पर वाणिज्यिक बैंक MSME को ऋण देते हैं",
+            "वह दर जिस पर RBI सरकारी प्रतिभूतियों के बदले वाणिज्यिक बैंकों को अल्पकालिक ऋण देता है",
+            "बचत बैंक खातों पर मिलने वाली ब्याज दर",
+            "आयात पर लगने वाला सीमा शुल्क"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Repo (repurchase option) rate is the interest rate at which the central bank (RBI) lends money to commercial banks against eligible securities.",
+          "explanation_hi": "रेपो रेट वह ब्याज दर है जिस पर केंद्रीय बैंक (RBI) पात्र प्रतिभूतियों के बदले वाणिज्यिक बैंकों को अल्पकालिक धन उधार देता है।"
+        },
+        {
+          "id": 14,
+          "question_en": "Which part of the human brain regulates involuntary actions such as heartbeat, breathing, and blood pressure?",
+          "question_hi": "मानव मस्तिष्क का कौन-सा भाग हृदय गति, श्वसन और रक्तचाप जैसी अनैच्छिक क्रियाओं को नियंत्रित करता है?",
+          "options_en": [
+            "Cerebrum",
+            "Medulla oblongata",
+            "Corpus callosum",
+            "Hypothalamus"
+          ],
+          "options_hi": [
+            "प्रमस्तिष्क (Cerebrum)",
+            "मज्जा (Medulla oblongata)",
+            "कॉर्पस कैलोसम",
+            "हाइपोथैलेमस"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "The medulla oblongata, located in the hindbrain/brainstem, controls vital autonomic functions like respiration, heart rate, and reflexes.",
+          "explanation_hi": "मेडुला ऑब्लांगेटा (Medulla oblongata) पश्च मस्तिष्क में स्थित होता है और श्वसन, हृदय गति तथा प्रतिवर्ती क्रियाओं जैसी महत्वपूर्ण अनैच्छिक क्रियाओं को नियंत्रित करता है।"
+        },
+        {
+          "id": 15,
+          "question_en": "Who is the constitutional head of a State in India?",
+          "question_hi": "भारत में किसी राज्य का संवैधानिक प्रमुख (Constitutional Head) कौन होता है?",
+          "options_en": [
+            "Chief Minister",
+            "Governor",
+            "Speaker of Legislative Assembly",
+            "Chief Justice of High Court"
+          ],
+          "options_hi": [
+            "मुख्यमंत्री",
+            "राज्यपाल",
+            "विधानसभा अध्यक्ष",
+            "उच्च न्यायालय के मुख्य न्यायाधीश"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Under Article 154, the executive power of the State is vested in the Governor, making the Governor the constitutional head of the state.",
+          "explanation_hi": "अनुच्छेद 154 के अनुसार राज्य की कार्यपालिका शक्ति राज्यपाल में निहित होती है, इसलिए राज्यपाल राज्य का संवैधानिक प्रमुख होता है।"
+        },
+        {
+          "id": 16,
+          "question_en": "'Bihu' is the major traditional festival of which Indian state?",
+          "question_hi": "'बिहू' भारत के किस राज्य का प्रमुख पारंपरिक त्योहार है?",
+          "options_en": [
+            "Odisha",
+            "Assam",
+            "West Bengal",
+            "Jharkhand"
+          ],
+          "options_hi": [
+            "ओडिशा",
+            "असम",
+            "पश्चिम बंगाल",
+            "झारखंड"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Bihu (Rongali/Bohag Bihu, Kongali/Kati Bihu, Bhogali/Magh Bihu) is celebrated with folk dance and music primarily in Assam.",
+          "explanation_hi": "बिहू (बोहाग/रोंगाली, काती और माघ बिहू) मुख्य रूप से असम में लोक नृत्य और संगीत के साथ मनाया जाने वाला प्रमुख त्योहार है।"
+        },
+        {
+          "id": 17,
+          "question_en": "Which instrument is used to measure atmospheric pressure?",
+          "question_hi": "वायुमंडलीय दाब मापने के लिए किस यंत्र का उपयोग किया जाता है?",
+          "options_en": [
+            "Hygrometer",
+            "Barometer",
+            "Anemometer",
+            "Galvanometer"
+          ],
+          "options_hi": [
+            "हाइग्रोमीटर",
+            "बैरोमीटर",
+            "एनीमोमीटर",
+            "गैल्वेनोमीटर"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "A barometer measures atmospheric pressure, whereas a hygrometer measures humidity and an anemometer measures wind speed.",
+          "explanation_hi": "बैरोमीटर से वायुमंडलीय दाब मापा जाता है, जबकि हाइग्रोमीटर से आर्द्रता और एनीमोमीटर से हवा की गति मापी जाती है।"
+        },
+        {
+          "id": 18,
+          "question_en": "Who wrote the historical Sanskrit text 'Rajatarangini', chronicling the kings of Kashmir?",
+          "question_hi": "कश्मीर के राजाओं का इतिहास वर्णित करने वाले प्रसिद्ध संस्कृत ग्रंथ 'राजतरंगिणी' के लेखक कौन थे?",
+          "options_en": [
+            "Banabhatta",
+            "Kalhana",
+            "Bilhana",
+            "Somadeva"
+          ],
+          "options_hi": [
+            "बाणभट्ट",
+            "कल्हण",
+            "बिल्हण",
+            "सोमदेव"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Kalhana composed 'Rajatarangini' in the 12th century in Sanskrit, narrating the history of Kashmir.",
+          "explanation_hi": "कल्हण ने 12वीं शताब्दी में संस्कृत भाषा में 'राजतरंगिणी' की रचना की, जिसमें कश्मीर के इतिहास का वर्णन है।"
+        },
+        {
+          "id": 19,
+          "question_en": "Which river is known as 'Dakshin Ganga' or 'Vriddha Ganga' in Peninsular India?",
+          "question_hi": "प्रायद्वीपीय भारत में किस नदी को 'दक्षिण गंगा' या 'वृद्ध गंगा' कहा जाता है?",
+          "options_en": [
+            "Cauvery",
+            "Godavari",
+            "Krishna",
+            "Tungabhadra"
+          ],
+          "options_hi": [
+            "कावेरी",
+            "गोदावरी",
+            "कृष्णा",
+            "तुंगभद्रा"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "The Godavari is the longest peninsular river in India and is commonly referred to as 'Dakshin Ganga' or 'Vriddha Ganga'.",
+          "explanation_hi": "गोदावरी प्रायद्वीपीय भारत की सबसे लंबी नदी है और इसे 'दक्षिण गंगा' या 'वृद्ध गंगा' के रूप में जाना जाता है।"
+        },
+        {
+          "id": 20,
+          "question_en": "What is the primary objective of the 'Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB-PMJAY)'?",
+          "question_hi": "'आयुष्मान भारत प्रधानमंत्री जन आरोग्य योजना (AB-PMJAY)' का मुख्य उद्देश्य क्या है?",
+          "options_en": [
+            "Crop insurance for small farmers",
+            "Health insurance cover for secondary and tertiary hospitalization",
+            "Subsidized housing in urban areas",
+            "Skill training for college graduates"
+          ],
+          "options_hi": [
+            "छोटे किसानों के लिए फसल बीमा",
+            "द्वितीयक और तृतीयक अस्पताल में भर्ती होने के लिए स्वास्थ्य बीमा कवरेज",
+            "शहरी क्षेत्रों में सब्सिडीयुक्त आवास",
+            "कॉलेज स्नातकों के लिए कौशल प्रशिक्षण"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "AB-PMJAY provides health coverage for eligible low-income families for secondary and tertiary care hospitalization.",
+          "explanation_hi": "AB-PMJAY पात्र परिवारों को द्वितीयक और तृतीयक स्तर पर अस्पताल में भर्ती होने के उपचार के लिए स्वास्थ्य सुरक्षा प्रदान करती है।"
+        },
+        {
+          "id": 21,
+          "question_en": "In which year was the 'Quit India Movement' launched following the failure of the Cripps Mission?",
+          "question_hi": "क्रिप्स मिशन की विफलता के बाद 'भारत छोड़ो आंदोलन' किस वर्ष शुरू किया गया था?",
+          "options_en": [
+            "1940",
+            "1942",
+            "1945",
+            "1946"
+          ],
+          "options_hi": [
+            "1940",
+            "1942",
+            "1945",
+            "1946"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "The Quit India resolution was passed in August 1942 during World War II, calling for an immediate end to British rule in India.",
+          "explanation_hi": "भारत छोड़ो प्रस्ताव अगस्त 1942 में द्वितीय विश्व युद्ध के दौरान पारित किया गया था, जिसमें भारत में ब्रिटिश शासन की तत्काल समाप्ति का आह्वान किया गया।"
+        },
+        {
+          "id": 22,
+          "question_en": "Which blood group is universally known as the 'Universal Donor' for red blood cell transfusions (in standard basic school/GK context)?",
+          "question_hi": "सामान्यतः किस रक्त समूह को लाल रक्त कोशिका आधान (RBC transfusion) के लिए 'सार्वभौमिक दाता' (Universal Donor) कहा जाता है?",
+          "options_en": [
+            "AB positive",
+            "O negative",
+            "A positive",
+            "B negative"
+          ],
+          "options_hi": [
+            "AB पॉजिटिव",
+            "O नेगेटिव",
+            "A पॉजिटिव",
+            "B नेगेटिव"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "O negative red blood cells lack A, B, and Rh antigens on their surface, making them compatible with recipients across ABO/Rh groups in emergencies.",
+          "explanation_hi": "O नेगेटिव लाल रक्त कोशिकाओं की सतह पर A, B और Rh एंटीजन नहीं होते, जिससे आपात स्थिति में इन्हें विभिन्न समूहों को दिया जा सकता है।"
+        },
+        {
+          "id": 23,
+          "question_en": "How many players are on the field at one time for each team in a standard game of Kabaddi (outdoor)?",
+          "question_hi": "पारंपरिक आउटडोर कबड्डी के एक मैच में प्रत्येक टीम के कितने खिलाड़ी एक समय में मैदान पर खेलते हैं?",
+          "options_en": [
+            "5",
+            "7",
+            "9",
+            "11"
+          ],
+          "options_hi": [
+            "5",
+            "7",
+            "9",
+            "11"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "In standard Kabaddi, each team has 7 players on the court at a time (with substitutes on the bench).",
+          "explanation_hi": "मानक कबड्डी में प्रत्येक टीम के 7 खिलाड़ी एक समय में कोर्ट पर खेलते हैं (और अतिरिक्त खिलाड़ी रिजर्व बेंच पर रहते हैं)।"
+        },
+        {
+          "id": 24,
+          "question_en": "Which layer of Earth's atmosphere contains the ozone layer that absorbs most of the Sun's harmful ultraviolet radiation?",
+          "question_hi": "पृथ्वी के वायुमंडल की किस परत में ओजोन परत पाई जाती है जो सूर्य की हानिकारक पराबैंगनी (UV) किरणों का अधिकांश भाग अवशोषित करती है?",
+          "options_en": [
+            "Troposphere",
+            "Stratosphere",
+            "Mesosphere",
+            "Thermosphere"
+          ],
+          "options_hi": [
+            "क्षोभमंडल (Troposphere)",
+            "समतापमंडल (Stratosphere)",
+            "मध्यमंडल (Mesosphere)",
+            "तापमंडल (Thermosphere)"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "The ozone layer is concentrated primarily in the lower part of the stratosphere, protecting life on Earth from UV-B and UV-C radiation.",
+          "explanation_hi": "ओजोन परत मुख्य रूप से समतापमंडल (Stratosphere) के निचले हिस्से में पाई जाती है और पृथ्वी पर जीवन को हानिकारक पराबैंगनी किरणों से बचाती है।"
+        },
+        {
+          "id": 25,
+          "question_en": "Who appoints the Chief Election Commissioner and other Election Commissioners of India?",
+          "question_hi": "भारत के मुख्य चुनाव आयुक्त और अन्य चुनाव आयुक्तों की नियुक्ति कौन करता है?",
+          "options_en": [
+            "Prime Minister",
+            "President of India",
+            "Chief Justice of India",
+            "Parliament"
+          ],
+          "options_hi": [
+            "प्रधानमंत्री",
+            "भारत के राष्ट्रपति",
+            "भारत के मुख्य न्यायाधीश",
+            "संसद"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Under Article 324 of the Constitution, the President of India appoints the Chief Election Commissioner and other Election Commissioners.",
+          "explanation_hi": "संविधान के अनुच्छेद 324 के तहत भारत के राष्ट्रपति द्वारा मुख्य चुनाव आयुक्त और अन्य चुनाव आयुक्तों की नियुक्ति की जाती है।"
+        }
+      ]
+    },
+    {
+      "id": "ssc-cgl-set-3",
+      "section": "ssc",
+      "title": "SSC CGL SET 3",
+      "category": "SSC",
+      "durationMinutes": 15,
+      "positiveMarks": 2,
+      "negativeMarks": 0.5,
+      "questions": [
+        {
+          "id": 1,
+          "question_en": "Consider the following statements regarding the India AI Impact Summit 2026:\n1. It was hosted at Bharat Mandapam in New Delhi under the IndiaAI Mission.\n2. Its theme focused on 'People, Planet, Progress'.\nWhich of the statements given above is/are correct?",
+          "question_hi": "इंडिया एआई इम्पैक्ट समिट (India AI Impact Summit) 2026 के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. इसका आयोजन इंडियाएआई मिशन (IndiaAI Mission) के तहत नई दिल्ली के भारत मंडपम में किया गया था।\n2. इसकी थीम 'पीपल, प्लैनेट, प्रोग्रेस' (People, Planet, Progress) पर केंद्रित थी।\nऊपर दिए गए कथनों में से कौन-सा/से सही है/हैं?",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. The India AI Impact Summit 2026 was held at Bharat Mandapam, New Delhi, under the IndiaAI Mission with the theme 'People, Planet, Progress'.",
+          "explanation_hi": "दोनों कथन सही हैं। इंडिया एआई इम्पैक्ट समिट 2026 का आयोजन इंडियाएआई मिशन के अंतर्गत नई दिल्ली के भारत मंडपम में 'पीपल, प्लैनेट, प्रोग्रेस' थीम के साथ किया गया था।"
+        },
+        {
+          "id": 2,
+          "question_en": "Consider the following pairs of summits/conferences in 2026 and their host cities:\n1. 9th Indian Ocean Conference – Port Louis\n2. 16th India-EU Summit – New Delhi\n3. 23rd BioAsia International Summit – Mumbai\nHow many of the pairs given above are correctly matched?",
+          "question_hi": "2026 के शिखर सम्मेलनों/आयोजनों और उनके मेजबान शहरों के निम्नलिखित युग्मों पर विचार कीजिए:\n1. 9वां हिंद महासागर सम्मेलन – पोर्ट लुइस\n2. 16वां भारत-ईयू शिखर सम्मेलन – नई दिल्ली\n3. 23वां बायोएशिया अंतर्राष्ट्रीय शिखर सम्मेलन – मुंबई\nऊपर दिए गए युग्मों में से कितने सही सुमेलित हैं?",
+          "options_en": [
+            "Only one pair",
+            "Only two pairs",
+            "All three pairs",
+            "None of the pairs"
+          ],
+          "options_hi": [
+            "केवल एक युग्म",
+            "केवल दो युग्म",
+            "सभी तीन युग्म",
+            "कोई भी युग्म नहीं"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Pairs 1 and 2 are correctly matched: the 9th Indian Ocean Conference was held in Port Louis (Mauritius) and the 16th India-EU Summit in New Delhi. The 23rd BioAsia International Summit was hosted in Hyderabad, not Mumbai.",
+          "explanation_hi": "युग्म 1 और 2 सही सुमेलित हैं: 9वां हिंद महासागर सम्मेलन पोर्ट लुइस (मॉरीशस) में और 16वां भारत-ईयू शिखर सम्मेलन नई दिल्ली में आयोजित हुआ। 23वां बायोएशिया अंतर्राष्ट्रीय शिखर सम्मेलन हैदराबाद में हुआ था, मुंबई में नहीं।"
+        },
+        {
+          "id": 3,
+          "question_en": "Consider the following statements regarding the Rajya Sabha in India:\n1. It is a permanent body and is not subject to dissolution.\n2. One-third of its members retire every second year.\nWhich of the statements given above is/are correct?",
+          "question_hi": "भारत में राज्यसभा के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. यह एक स्थायी सदन है और इसका विघटन नहीं होता है।\n2. इसके एक-तिहाई सदस्य प्रत्येक दूसरे वर्ष सेवानिवृत्त होते हैं।\nऊपर दिए गए कथनों में से कौन-सा/से सही है/हैं?",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. Under Article 83(1) of the Constitution, the Rajya Sabha is a continuous chamber with one-third of its members retiring every two years.",
+          "explanation_hi": "दोनों कथन सही हैं। संविधान के अनुच्छेद 83(1) के अनुसार राज्यसभा एक स्थायी सदन है और इसके एक-तिहाई सदस्य प्रत्येक दो वर्ष पर सेवानिवृत्त होते हैं।"
+        },
+        {
+          "id": 4,
+          "question_en": "With reference to the 2026 international events involving India, which of the following statements is/are correct?\n1. India hosted the 7th Agrivoltaics World Conference 2026 in New Delhi.\n2. India hosted the 10th India Mobile Congress 2026 at Yashobhoomi in New Delhi.",
+          "question_hi": "भारत से जुड़े 2026 के अंतर्राष्ट्रीय/प्रमुख आयोजनों के संदर्भ में निम्नलिखित में से कौन-सा/से कथन सही है/हैं?\n1. भारत ने नई दिल्ली में 7वें एग्रीवोल्टाइक्स वर्ल्ड कॉन्फ्रेंस 2026 की मेजबानी की।\n2. भारत ने नई दिल्ली के यशोभूमि में 10वें इंडिया मोबाइल कांग्रेस 2026 की मेजबानी की।",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. In October 2026, India hosted the 7th Agrivoltaics World Conference in New Delhi and the 10th India Mobile Congress at Yashobhoomi, New Delhi.",
+          "explanation_hi": "दोनों कथन सही हैं। अक्टूबर 2026 में भारत ने नई दिल्ली में 7वें एग्रीवोल्टाइक्स वर्ल्ड कॉन्फ्रेंस और नई दिल्ली के यशोभूमि में 10वें इंडिया मोबाइल कांग्रेस की मेजबानी की।"
+        },
+        {
+          "id": 5,
+          "question_en": "Which of the following statements about the 'Money Bill' under Article 110 of the Indian Constitution is correct?",
+          "question_hi": "भारतीय संविधान के अनुच्छेद 110 के तहत 'धन विधेयक' (Money Bill) के बारे में निम्नलिखित में से कौन-सा कथन सही है?",
+          "options_en": [
+            "A Money Bill can be introduced in either House of Parliament",
+            "A Money Bill can be introduced only in the Lok Sabha with the prior recommendation of the President",
+            "The Rajya Sabha can reject or amend a Money Bill",
+            "A joint sitting of both Houses can be called to resolve a deadlock over a Money Bill"
+          ],
+          "options_hi": [
+            "धन विधेयक को संसद के किसी भी सदन में पेश किया जा सकता है",
+            "धन विधेयक केवल राष्ट्रपति की पूर्व सिफारिश से लोकसभा में पेश किया जा सकता है",
+            "राज्यसभा धन विधेयक को अस्वीकार या संशोधित कर सकती है",
+            "धन विधेयक पर गतिरोध दूर करने के लिए दोनों सदनों की संयुक्त बैठक बुलाई जा सकती है"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "A Money Bill can be introduced only in the Lok Sabha on the President's recommendation. The Rajya Sabha cannot amend or reject it (it may return it within 14 days with recommendations), and no joint sitting applies to a Money Bill.",
+          "explanation_hi": "धन विधेयक केवल राष्ट्रपति की पूर्व सिफारिश से लोकसभा में पेश किया जा सकता है। राज्यसभा इसे अस्वीकार या संशोधित नहीं कर सकती (14 दिनों के भीतर सिफारिशों सहित लौटा सकती है) और इस पर संयुक्त बैठक का प्रावधान नहीं है।"
+        },
+        {
+          "id": 6,
+          "question_en": "Consider the following statements regarding the 'Prakriti 2026' conference in New Delhi:\n1. It was an international conference focused on carbon markets.\n2. It was organised in New Delhi as part of India's carbon market framework.",
+          "question_hi": "नई दिल्ली में आयोजित 'प्रकृति 2026' (Prakriti 2026) सम्मेलन के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. यह कार्बन बाजारों (Carbon Markets) पर केंद्रित एक अंतर्राष्ट्रीय सम्मेलन था।\n2. इसका आयोजन भारत के कार्बन बाजार दृष्टिकोण को आगे बढ़ाने के लिए नई दिल्ली में किया गया था।",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. Prakriti 2026 was held in New Delhi as the International Conference on Carbon Markets to advance India's carbon market initiatives.",
+          "explanation_hi": "दोनों कथन सही हैं। भारत के कार्बन बाजार दृष्टिकोण को आगे बढ़ाने के लिए नई दिल्ली में 'प्रकृति 2026' नामक अंतर्राष्ट्रीय कार्बन बाजार सम्मेलन आयोजित किया गया।"
+        },
+        {
+          "id": 7,
+          "question_en": "Match the following Indus Valley Civilization sites with their present-day Indian states:\n1. Lothal – Gujarat\n2. Kalibangan – Rajasthan\n3. Rakhigarhi – Haryana\nWhich of the pairs given above are correctly matched?",
+          "question_hi": "सिंधु घाटी सभ्यता के निम्नलिखित स्थलों और उनके वर्तमान भारतीय राज्यों का मिलान कीजिए:\n1. लोथल – गुजरात\n2. कालीबंगा – राजस्थान\n3. राखीगढ़ी – हरियाणा\nऊपर दिए गए युग्मों में से कौन-से सही सुमेलित हैं?",
+          "options_en": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "options_hi": [
+            "केवल 1 और 2",
+            "केवल 2 और 3",
+            "केवल 1 और 3",
+            "1, 2 और 3"
+          ],
+          "correctIndex": 3,
+          "explanation_en": "All three pairs are correctly matched: Lothal is in Gujarat (known for dockyard remains), Kalibangan is in Rajasthan, and Rakhigarhi is in Haryana.",
+          "explanation_hi": "तीनों युग्म सही सुमेलित हैं: लोथल गुजरात में है, कालीबंगा राजस्थान में है और राखीगढ़ी हरियाणा में स्थित है।"
+        },
+        {
+          "id": 8,
+          "question_en": "Consider the following statements regarding the '9th IONS Conclave of Chiefs 2026':\n1. It was hosted by the Indian Navy in Visakhapatnam.\n2. IONS stands for Indian Ocean Naval Symposium.",
+          "question_hi": "'9वें IONS कॉन्क्लेव ऑफ चीफ्स 2026' के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. इसकी मेजबानी भारतीय नौसेना ने विशाखापत्तनम में की।\n2. IONS का पूर्ण रूप इंडियन ओशन नेवल सिम्पोजियम (Indian Ocean Naval Symposium) है।",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. The 9th IONS (Indian Ocean Naval Symposium) Conclave of Chiefs 2026 was hosted by the Indian Navy in Visakhapatnam.",
+          "explanation_hi": "दोनों कथन सही हैं। इंडियन ओशन नेवल सिम्पोजियम (IONS) के 9वें कॉन्क्लेव ऑफ चीफ्स 2026 की मेजबानी भारतीय नौसेना द्वारा विशाखापत्तनम में की गई।"
+        },
+        {
+          "id": 9,
+          "question_en": "Which of the following statements about 'Laterite Soil' in India is/are correct?\n1. It develops under conditions of high temperature and heavy rainfall with alternate wet and dry periods.\n2. It is generally rich in humus and nitrogen.",
+          "question_hi": "भारत में 'लैटेराइट मृदा' के बारे में निम्नलिखित में से कौन-सा/से कथन सही है/हैं?\n1. यह उच्च तापमान और भारी वर्षा तथा शुष्क व आर्द्र ऋतुओं के एकांतर क्रम में विकसित होती है।\n2. यह सामान्यतः ह्यूमस और नाइट्रोजन से समृद्ध होती है।",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Statement 1 is correct; statement 2 is incorrect. Intense leaching under heavy rain washes away nutrients, leaving laterite soil generally poor in humus, nitrogen, and lime.",
+          "explanation_hi": "कथन 1 सही है, लेकिन कथन 2 गलत है। भारी वर्षा के कारण तीव्र निक्षालन (Leaching) से पोषक तत्व बह जाते हैं, जिससे लैटेराइट मृदा में सामान्यतः ह्यूमस, नाइट्रोजन और चूने की कमी होती है।"
+        },
+        {
+          "id": 10,
+          "question_en": "Consider the following statements regarding the 'Bharat Bodhan AI Conclave 2026':\n1. It was held at Bharat Mandapam in New Delhi.\n2. Its focus was on a sovereign AI ecosystem for education.",
+          "question_hi": "'भारत बोधन एआई कॉन्क्लेव 2026' के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. यह नई दिल्ली के भारत मंडपम में आयोजित हुआ था।\n2. इसका मुख्य फोकस शिक्षा के लिए संप्रभु एआई इकोसिस्टम (Sovereign AI Ecosystem for Education) पर था।",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. The Bharat Bodhan AI Conclave 2026 took place at Bharat Mandapam, New Delhi, focusing on an inclusive, India-centric AI ecosystem for education.",
+          "explanation_hi": "दोनों कथन सही हैं। भारत बोधन एआई कॉन्क्लेव 2026 नई दिल्ली के भारत मंडपम में आयोजित हुआ और इसका उद्देश्य शिक्षा के लिए समावेशी व भारत-केंद्रित एआई इकोसिस्टम को बढ़ावा देना था।"
+        },
+        {
+          "id": 11,
+          "question_en": "With reference to the Bhakti and Sufi movements in medieval India, consider the following statements:\n1. Kabir's compositions are preserved in the Adi Granth (Guru Granth Sahib).\n2. Ramanuja propounded the philosophy of Advaita Vedanta.",
+          "question_hi": "मध्यकालीन भारत में भक्ति और सूफी आंदोलनों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. कबीर की रचनाएँ आदि ग्रंथ (गुरु ग्रंथ साहिब) में संकलित हैं।\n2. रामानुज ने अद्वैत वेदांत (Advaita Vedanta) के दर्शन का प्रतिपादन किया।",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Statement 1 is correct; statement 2 is incorrect. Ramanuja propounded Vishishtadvaita (qualified non-dualism), whereas Adi Shankaracharya is associated with Advaita Vedanta.",
+          "explanation_hi": "कथन 1 सही है, जबकि कथन 2 गलत है। रामानुज ने विशिष्टाद्वैत दर्शन का प्रतिपादन किया था, जबकि अद्वैत वेदांत का संबंध आदि शंकराचार्य से है।"
+        },
+        {
+          "id": 12,
+          "question_en": "Which of the following statements is/are correct about 'Wings India 2026'?\n1. It was held in Hyderabad.\n2. It focused on the civil aviation sector.",
+          "question_hi": "'विंग्स इंडिया 2026' (Wings India 2026) के बारे में निम्नलिखित में से कौन-सा/से कथन सही है/हैं?\n1. इसका आयोजन हैदराबाद में किया गया था।\n2. यह नागरिक उड्डयन क्षेत्र (Civil Aviation) पर केंद्रित था।",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. Wings India 2026 was held at Begumpet Airport in Hyderabad focusing on Indian civil aviation.",
+          "explanation_hi": "दोनों कथन सही हैं। विंग्स इंडिया 2026 का आयोजन हैदराबाद के बेगमपेट हवाई अड्डे पर भारतीय नागरिक उड्डयन क्षेत्र पर केंद्रित होकर किया गया।"
+        },
+        {
+          "id": 13,
+          "question_en": "Consider the following statements regarding Photosynthesis in green plants:\n1. Oxygen evolved during photosynthesis comes from water (H2O), not carbon dioxide (CO2).\n2. Chlorophyll primarily absorbs light in the blue and red regions of the visible spectrum.",
+          "question_hi": "हरे पौधों में प्रकाश संश्लेषण (Photosynthesis) के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. प्रकाश संश्लेषण के दौरान निकलने वाली ऑक्सीजन जल (H2O) से आती है, कार्बन डाइऑक्साइड (CO2) से नहीं।\n2. क्लोरोफिल मुख्यतः दृश्य स्पेक्ट्रम के नीले और लाल क्षेत्रों में प्रकाश को अवशोषित करता है।",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. Photolysis of water releases oxygen, and chlorophyll absorbs strongly in the blue and red wavelengths while reflecting green.",
+          "explanation_hi": "दोनों कथन सही हैं। जल के प्रकाश-अपघटन से ऑक्सीजन मुक्त होती है और क्लोरोफिल दृश्य प्रकाश के नीले व लाल भाग को अधिक अवशोषित करता है।"
+        },
+        {
+          "id": 14,
+          "question_en": "Consider the following statements regarding the 'World Circular Economy Forum 2026':\n1. India was announced to host it in Gandhinagar, Gujarat.\n2. It deals with resource efficiency and circular economy transitions.",
+          "question_hi": "'वर्ल्ड सर्कुलर इकोनॉमी फोरम 2026' के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. भारत द्वारा इसकी मेजबानी गुजरात के गांधीनगर में किए जाने की घोषणा की गई।\n2. यह संसाधन दक्षता और सर्कुलर इकोनॉमी से संबंधित है।",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. Gandhinagar in Gujarat was slated to host the World Circular Economy Forum 2026 focusing on circular economy and sustainable resource use.",
+          "explanation_hi": "दोनों कथन सही हैं। गुजरात के गांधीनगर में वर्ल्ड सर्कुलर इकोनॉमी फोरम 2026 की मेजबानी तय की गई, जो सर्कुलर इकोनॉमी और सतत संसाधन उपयोग से जुड़ा मंच है।"
+        },
+        {
+          "id": 15,
+          "question_en": "Which of the following is a 'Statutory Body' in India rather than a 'Constitutional Body'?",
+          "question_hi": "निम्नलिखित में से कौन-सी संस्था भारत में 'संवैधानिक निकाय' के बजाय 'वैधानिक निकाय' (Statutory Body) है?",
+          "options_en": [
+            "Election Commission of India",
+            "Union Public Service Commission (UPSC)",
+            "National Human Rights Commission (NHRC)",
+            "Comptroller and Auditor General of India (CAG)"
+          ],
+          "options_hi": [
+            "भारत निर्वाचन आयोग",
+            "संघ लोक सेवा आयोग (UPSC)",
+            "राष्ट्रीय मानवाधिकार आयोग (NHRC)",
+            "भारत के नियंत्रक एवं महालेखा परीक्षक (CAG)"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "The National Human Rights Commission (NHRC) is a statutory body established under the Protection of Human Rights Act, 1993, whereas the ECI, UPSC, and CAG are provided directly in the Constitution.",
+          "explanation_hi": "राष्ट्रीय मानवाधिकार आयोग (NHRC) मानव अधिकार संरक्षण अधिनियम, 1993 के तहत स्थापित एक वैधानिक निकाय है, जबकि निर्वाचन आयोग, UPSC और CAG संवैधानिक निकाय हैं।"
+        },
+        {
+          "id": 16,
+          "question_en": "Consider the following statements about 'Sagarmanthan 2026':\n1. It was held in New Delhi.\n2. It brought together maritime leaders and stakeholders.",
+          "question_hi": "'सागरमंथन 2026' (Sagarmanthan 2026) के बारे में निम्नलिखित कथनों पर विचार कीजिए:\n1. इसका आयोजन नई दिल्ली में हुआ।\n2. इसमें समुद्री क्षेत्र के नीति निर्माताओं और हितधारकों ने भाग लिया।",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. Sagarmanthan 2026 took place in New Delhi in October 2026 as a major maritime dialogue bringing global maritime leaders together.",
+          "explanation_hi": "दोनों कथन सही हैं। अक्टूबर 2026 में सागरमंथन 2026 का आयोजन नई दिल्ली में हुआ, जिसमें समुद्री क्षेत्र के प्रमुख नेतृत्वकर्ता और विशेषज्ञ शामिल हुए।"
+        },
+        {
+          "id": 17,
+          "question_en": "Consider the following statements regarding 'Fiscal Deficit' in the Union Budget:\n1. Fiscal deficit is the excess of total expenditure over total receipts excluding borrowings.\n2. Revenue deficit is always greater than or equal to fiscal deficit.",
+          "question_hi": "केंद्रीय बजट में 'राजकोषीय घाटे' (Fiscal Deficit) के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. उधार को छोड़कर कुल प्राप्तियों पर कुल व्यय की अधिकता ही राजकोषीय घाटा है।\n2. राजस्व घाटा सदैव राजकोषीय घाटे से अधिक या उसके बराबर होता है।",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Statement 1 is correct; statement 2 is incorrect. Fiscal deficit equals total expenditure minus non-debt receipts (and generally indicates total borrowing requirements), whereas capital expenditure can make fiscal deficit larger than revenue deficit.",
+          "explanation_hi": "कथन 1 सही है, लेकिन कथन 2 गलत है। उधार के अलावा कुल प्राप्तियों पर कुल व्यय की अधिकता राजकोषीय घाटा कहलाती है; पूंजीगत व्यय के कारण राजकोषीय घाटा राजस्व घाटे से अधिक हो सकता है।"
+        },
+        {
+          "id": 18,
+          "question_en": "Which of the following statements about 'Sarnath' is/are correct?\n1. Gautama Buddha delivered his first sermon (Dhammachakkapavattana) at Sarnath.\n2. It is located near Varanasi in Uttar Pradesh.",
+          "question_hi": "'सारनाथ' के बारे में निम्नलिखित में से कौन-सा/से कथन सही है/हैं?\n1. गौतम बुद्ध ने सारनाथ में अपना पहला उपदेश (धम्मचक्रप्रवर्तन) दिया था।\n2. यह उत्तर प्रदेश में वाराणसी के समीप स्थित है।",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. Located near Varanasi in Uttar Pradesh, Sarnath (ancient Rishipatana/Mrigadava) is where Buddha gave his first teaching after enlightenment.",
+          "explanation_hi": "दोनों कथन सही हैं। उत्तर प्रदेश में वाराणसी के पास स्थित सारनाथ में ज्ञान प्राप्ति के बाद भगवान बुद्ध ने अपना प्रथम उपदेश दिया था।"
+        },
+        {
+          "id": 19,
+          "question_en": "Consider the following statements regarding the '9th National Security Strategies Conference 2026':\n1. It was inaugurated in New Delhi.\n2. It focused on internal and national security dimensions.",
+          "question_hi": "'9वें राष्ट्रीय सुरक्षा रणनीति सम्मेलन 2026' के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. इसका उद्घाटन नई दिल्ली में किया गया।\n2. इसका फोकस आंतरिक और राष्ट्रीय सुरक्षा आयामों पर था।",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. The two-day 9th National Security Strategies (NSS) Conference 2026 was inaugurated in New Delhi in August 2026 to deliberate on national and internal security issues.",
+          "explanation_hi": "दोनों कथन सही हैं। अगस्त 2026 में नई दिल्ली में दो दिवसीय 9वें राष्ट्रीय सुरक्षा रणनीति सम्मेलन 2026 का उद्घाटन हुआ, जिसमें राष्ट्रीय व आंतरिक सुरक्षा विषयों पर चर्चा की गई।"
+        },
+        {
+          "id": 20,
+          "question_en": "Which of the following pairs of physical quantities and their SI units is/are correctly matched?\n1. Force – Newton\n2. Power – Watt\n3. Pressure – Pascal",
+          "question_hi": "भौतिक राशियों और उनके SI मात्रकों के निम्नलिखित युग्मों में से कौन-से सही सुमेलित हैं?\n1. बल – न्यूटन\n2. शक्ति – वाट\n3. दाब – पास्कल",
+          "options_en": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "options_hi": [
+            "केवल 1 और 2",
+            "केवल 2 और 3",
+            "केवल 1 और 3",
+            "1, 2 और 3"
+          ],
+          "correctIndex": 3,
+          "explanation_en": "All three pairs are correctly matched: the SI unit of force is Newton (N), power is Watt (W), and pressure is Pascal (Pa).",
+          "explanation_hi": "तीनों युग्म सही सुमेलित हैं: बल का SI मात्रक न्यूटन (N), शक्ति का वाट (W) और दाब का पास्कल (Pa) है।"
+        },
+        {
+          "id": 21,
+          "question_en": "Consider the following statements regarding the 'PM Dhan-Dhaanya Krishi Yojana (DDKY)':\n1. It is related to the agriculture and farmers' welfare domain.\n2. A conclave on leveraging DDKY for farmer prosperity was held in New Delhi in 2026.",
+          "question_hi": "'पीएम धन-धान्य कृषि योजना (DDKY)' के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. यह कृषि और किसान कल्याण क्षेत्र से संबंधित है।\n2. 2026 में किसान समृद्धि के लिए DDKY के उपयोग पर एक कॉन्क्लेव नई दिल्ली में आयोजित हुआ।",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. DDKY relates to agricultural development and farmer welfare, and a conclave on leveraging it for farmer prosperity was held in New Delhi in 2026.",
+          "explanation_hi": "दोनों कथन सही हैं। पीएम धन-धान्य कृषि योजना कृषि व किसान कल्याण से जुड़ी है और 2026 में नई दिल्ली में किसान समृद्धि के लिए इसके प्रभावी उपयोग पर कॉन्क्लेव आयोजित किया गया।"
+        },
+        {
+          "id": 22,
+          "question_en": "Which of the following statements about 'Fundamental Rights' in Part III of the Indian Constitution is/are correct?\n1. They are justiciable in nature, meaning citizens can move the Supreme Court for their enforcement.\n2. They are absolute and cannot be subjected to reasonable restrictions.",
+          "question_hi": "भारतीय संविधान के भाग III में वर्णित 'मौलिक अधिकारों' के बारे में निम्नलिखित में से कौन-सा/से कथन सही है/हैं?\n1. ये प्रकृति से वादयोग्य (Justiciable) हैं और नागरिक इनके प्रवर्तन के लिए सर्वोच्च न्यायालय जा सकते हैं।\n2. ये पूर्णतः निरपेक्ष (Absolute) हैं और इन पर युक्तियुक्त निबंधन (Reasonable Restrictions) नहीं लगाए जा सकते।",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Statement 1 is correct; statement 2 is incorrect. Fundamental Rights are enforceable by courts (including under Article 32), but they are not absolute and are subject to reasonable restrictions in the interest of sovereignty, public order, morality, etc.",
+          "explanation_hi": "कथन 1 सही है, जबकि कथन 2 गलत है। मौलिक अधिकार न्यायिक रूप से प्रवर्तनीय (अनुच्छेद 32 आदि) हैं, लेकिन ये निरपेक्ष नहीं हैं और इन पर संप्रभुता, लोक व्यवस्था व नैतिकता आदि के आधार पर युक्तियुक्त निबंधन लगाए जा सकते हैं।"
+        },
+        {
+          "id": 23,
+          "question_en": "Consider the following statements regarding the 'National Conference on Cold Water Fisheries' held in 2026:\n1. It was organised in Srinagar, Jammu and Kashmir.\n2. It focused on cold water fisheries development.",
+          "question_hi": "2026 में आयोजित 'कोल्ड वाटर फिशरीज पर राष्ट्रीय सम्मेलन' के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. इसका आयोजन जम्मू-कश्मीर के श्रीनगर में किया गया था।\n2. यह शीत जल मत्स्य पालन (Cold Water Fisheries) के विकास पर केंद्रित था।",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. The National Conference on Cold Water Fisheries was held at SKICC in Srinagar, Jammu and Kashmir, focusing on cold water fisheries.",
+          "explanation_hi": "दोनों कथन सही हैं। कोल्ड वाटर फिशरीज पर राष्ट्रीय सम्मेलन जम्मू-कश्मीर के श्रीनगर स्थित SKICC में आयोजित हुआ और यह शीत जल मत्स्य पालन पर केंद्रित था।"
+        },
+        {
+          "id": 24,
+          "question_en": "Which of the following organelles in a eukaryotic cell contains its own circular DNA and ribosomes and is often called the 'powerhouse of the cell'?",
+          "question_hi": "यूकेरियोटिक कोशिका के निम्नलिखित में से किस कोशिकांग में अपना स्वयं का वृत्ताकार DNA और राइबोसोम पाया जाता है तथा इसे 'कोशिका का ऊर्जा गृह' (Powerhouse of the Cell) कहा जाता है?",
+          "options_en": [
+            "Endoplasmic Reticulum",
+            "Mitochondrion",
+            "Lysosome",
+            "Vacuole"
+          ],
+          "options_hi": [
+            "अंतर्द्रव्यी जालिका (Endoplasmic Reticulum)",
+            "माइटोकॉन्ड्रिया (Mitochondrion)",
+            "लाइसोसोम (Lysosome)",
+            "रिक्तिका (Vacuole)"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Mitochondria generate ATP via cellular respiration and possess their own circular DNA and 70S-like ribosomes, supporting the endosymbiotic theory.",
+          "explanation_hi": "माइटोकॉन्ड्रिया कोशिकीय श्वसन के माध्यम से ATP का निर्माण करते हैं और इनमें स्वयं का वृत्ताकार DNA व राइबोसोम होता है, इसलिए इन्हें कोशिका का ऊर्जा गृह कहा जाता है।"
+        },
+        {
+          "id": 25,
+          "question_en": "Consider the following statements regarding 'SHe-Box' conference/initiatives in 2026:\n1. It is associated with women's workplace safety.\n2. The national conference on women's workplace safety (SHe-Box) in 2026 was held in New Delhi.",
+          "question_hi": "2026 में 'SHe-Box' से संबंधित सम्मेलन/पहल के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. यह कार्यस्थल पर महिलाओं की सुरक्षा से जुड़ी है।\n2. 2026 में कार्यस्थल पर महिलाओं की सुरक्षा (SHe-Box) पर राष्ट्रीय सम्मेलन नई दिल्ली में आयोजित हुआ।",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. SHe-Box relates to women's workplace safety, and the national conference on the subject in 2026 was held at Vigyan Bhawan, New Delhi.",
+          "explanation_hi": "दोनों कथन सही हैं। SHe-Box कार्यस्थल पर महिलाओं की सुरक्षा से संबंधित है और 2026 में इस विषय पर राष्ट्रीय सम्मेलन नई दिल्ली के विज्ञान भवन में आयोजित हुआ।"
+        }
+      ]
+    },
+    {
+      "id": "railway-set-1",
+      "section": "railway",
+      "title": "RAILWAY SET 1",
+      "category": "Railway",
+      "durationMinutes": 30,
+      "positiveMarks": 1,
+      "negativeMarks": 0.33,
+      "questions": [
+        {
+          "id": 1,
+          "question_en": "In Union Budget 2026–27, approximately how much record capital expenditure was planned for Indian Railways?",
+          "question_hi": "केंद्रीय बजट 2026–27 में भारतीय रेलवे के लिए लगभग कितने रिकॉर्ड पूंजीगत व्यय (Capital Expenditure) का प्रावधान किया गया?",
+          "options_en": [
+            "₹1.85 lakh crore",
+            "₹2.40 lakh crore",
+            "₹2.93 lakh crore",
+            "₹3.50 lakh crore"
+          ],
+          "options_hi": [
+            "₹1.85 लाख करोड़",
+            "₹2.40 लाख करोड़",
+            "₹2.93 लाख करोड़",
+            "₹3.50 लाख करोड़"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Union Budget 2026–27 planned a record capital expenditure of around ₹2.93 lakh crore (₹2,93,030 crore) for Indian Railways.",
+          "explanation_hi": "केंद्रीय बजट 2026–27 में भारतीय रेलवे के लिए लगभग ₹2.93 लाख करोड़ (₹2,93,030 करोड़) का रिकॉर्ड पूंजीगत व्यय निर्धारित किया गया।"
+        },
+        {
+          "id": 2,
+          "question_en": "In March 2026, India's first hydrogen train successfully completed trials between which two stations?",
+          "question_hi": "मार्च 2026 में भारत की पहली हाइड्रोजन ट्रेन का सफल परीक्षण किन दो स्टेशनों के बीच किया गया?",
+          "options_en": [
+            "Delhi and Panipat",
+            "Jind and Sonipat",
+            "Rohtak and Rewari",
+            "Ambala and Kurukshetra"
+          ],
+          "options_hi": [
+            "दिल्ली और पानीपत",
+            "जींद और सोनीपत",
+            "रोहतक और रेवाड़ी",
+            "अंबाला और कुरुक्षेत्र"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "India's first hydrogen train successfully completed trials between Jind and Sonipat in Haryana in March 2026.",
+          "explanation_hi": "मार्च 2026 में भारत की पहली हाइड्रोजन ट्रेन का हरियाणा के जींद और सोनीपत के बीच सफल परीक्षण पूरा हुआ।"
+        },
+        {
+          "id": 3,
+          "question_en": "Which two major Golden Quadrilateral rail routes (New Delhi – Mumbai and New Delhi – Howrah) have been taken up under 'Mission Raftaar' to enhance speed potential up to 160 kmph?",
+          "question_hi": "'मिशन रफ्तार' (Mission Raftaar) के तहत गति क्षमता को 160 किमी/घंटा तक बढ़ाने के लिए स्वर्णिम चतुर्भुज के किन दो प्रमुख रेल मार्गों को लिया गया है?",
+          "options_en": [
+            "New Delhi – Chennai and Mumbai – Howrah",
+            "New Delhi – Mumbai and New Delhi – Howrah",
+            "Howrah – Chennai and Mumbai – Chennai",
+            "New Delhi – Bengaluru and Howrah – Mumbai"
+          ],
+          "options_hi": [
+            "नई दिल्ली – चेन्नई और मुंबई – हावड़ा",
+            "नई दिल्ली – मुंबई और नई दिल्ली – हावड़ा",
+            "हावड़ा – चेन्नई और मुंबई – चेन्नई",
+            "नई दिल्ली – बेंगलुरु और हावड़ा – मुंबई"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Under Mission Raftaar, the New Delhi – Mumbai and New Delhi – Howrah routes of the Golden Quadrilateral are being upgraded to raise sectional speed potential up to 160 kmph.",
+          "explanation_hi": "मिशन रफ्तार के अंतर्गत स्वर्णिम चतुर्भुज के नई दिल्ली – मुंबई और नई दिल्ली – हावड़ा रेल मार्गों की गति क्षमता को 160 किमी/घंटा तक बढ़ाने का कार्य किया जा रहा है।"
+        },
+        {
+          "id": 4,
+          "question_en": "On 31 October 2026, Prime Minister Narendra Modi approved which proposed bullet train corridor that will provide Uttar Pradesh's first bullet train service?",
+          "question_hi": "31 अक्टूबर 2026 को प्रधानमंत्री नरेंद्र मोदी ने किस प्रस्तावित बुलेट ट्रेन कॉरिडोर को मंजूरी दी, जिससे उत्तर प्रदेश को पहली बुलेट ट्रेन सेवा मिलेगी?",
+          "options_en": [
+            "Southern Bullet Train Corridor",
+            "Northern Bullet Train Corridor",
+            "Eastern Coastal Bullet Train Corridor",
+            "Western Deccan Bullet Train Corridor"
+          ],
+          "options_hi": [
+            "सदर्न बुलेट ट्रेन कॉरिडोर",
+            "नॉर्दर्न बुलेट ट्रेन कॉरिडोर",
+            "ईस्टर्न कोस्टल बुलेट ट्रेन कॉरिडोर",
+            "वेस्टर्न डेक्कन बुलेट ट्रेन कॉरिडोर"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "On 31 October 2026, approval was given for the Northern Bullet Train Corridor, connecting key centres including Delhi, Agra, Kanpur, Lucknow, and Varanasi.",
+          "explanation_hi": "31 अक्टूबर 2026 को नॉर्दर्न बुलेट ट्रेन कॉरिडोर को स्वीकृति दी गई, जो दिल्ली, आगरा, कानपुर, लखनऊ और वाराणसी जैसे प्रमुख केंद्रों को जोड़ेगा।"
+        },
+        {
+          "id": 5,
+          "question_en": "Which indigenous Automatic Train Protection (ATP) system is deployed on Indian Railways to prevent Signal Passed At Danger (SPAD) and collisions?",
+          "question_hi": "सिग्नल पासिंग एट डेंजर (SPAD) और रेल दुर्घटनाओं को रोकने के लिए भारतीय रेलवे में कौन-सी स्वदेशी स्वचालित ट्रेन सुरक्षा (ATP) प्रणाली लागू की जा रही है?",
+          "options_en": [
+            "Suraksha",
+            "Kavach",
+            "Raksha",
+            "Netra"
+          ],
+          "options_hi": [
+            "सुरक्षा",
+            "कवच (Kavach)",
+            "रक्षा",
+            "नेत्रा"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "'Kavach' is India's indigenous Automatic Train Protection system designed to supervise train speed, apply brakes automatically if required, and prevent collisions.",
+          "explanation_hi": "'कवच' (Kavach) भारतीय रेलवे की स्वदेशी स्वचालित ट्रेन सुरक्षा प्रणाली है, जो ट्रेन की गति पर नजर रखती है और आवश्यकता पड़ने पर स्वचालित रूप से ब्रेक लगाकर टक्कर रोकती है।"
+        },
+        {
+          "id": 6,
+          "question_en": "Where is India's first dedicated national university focused on transportation and logistics, Gati Shakti Vishwavidyalaya, located?",
+          "question_hi": "परिवहन और लॉजिस्टिक्स क्षेत्र को समर्पित भारत का पहला केंद्रीय विश्वविद्यालय 'गति शक्ति विश्वविद्यालय' (Gati Shakti Vishwavidyalaya) कहाँ स्थित है?",
+          "options_en": [
+            "Varanasi",
+            "Vadodara",
+            "Nagpur",
+            "Secunderabad"
+          ],
+          "options_hi": [
+            "वाराणसी",
+            "वडोदरा",
+            "नागपुर",
+            "सिकंदराबाद"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Gati Shakti Vishwavidyalaya (formerly National Rail and Transportation Institute) is located in Vadodara, Gujarat.",
+          "explanation_hi": "गति शक्ति विश्वविद्यालय (पूर्व में नेशनल रेल एंड ट्रांसपोर्टेशन इंस्टीट्यूट) गुजरात के वडोदरा में स्थित है।"
+        },
+        {
+          "id": 7,
+          "question_en": "The Mumbai–Ahmedabad High-Speed Rail (MAHSR) corridor is being developed with technical collaboration from which country?",
+          "question_hi": "मुंबई–अहमदाबाद हाई-स्पीड रेल (MAHSR) कॉरिडोर का विकास किस देश के तकनीकी सहयोग से किया जा रहा है?",
+          "options_en": [
+            "France",
+            "Germany",
+            "Japan",
+            "South Korea"
+          ],
+          "options_hi": [
+            "फ्रांस",
+            "जर्मनी",
+            "जापान",
+            "दक्षिण कोरिया"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "The Mumbai–Ahmedabad High-Speed Rail corridor uses Japanese Shinkansen technology and operational practices.",
+          "explanation_hi": "मुंबई–अहमदाबाद हाई-स्पीड रेल कॉरिडोर जापानी शिंकानसेन (Shinkansen) तकनीक और संचालन प्रणालियों पर आधारित है।"
+        },
+        {
+          "id": 8,
+          "question_en": "Which coach factory in India manufactured the first Vande Bharat Express train set?",
+          "question_hi": "भारत की किस कोच फैक्ट्री ने पहली वंदे भारत एक्सप्रेस ट्रेन सेट का निर्माण किया था?",
+          "options_en": [
+            "Rail Coach Factory, Kapurthala",
+            "Integral Coach Factory (ICF), Chennai",
+            "Modern Coach Factory, Raebareli",
+            "Diesel Locomotive Works, Varanasi"
+          ],
+          "options_hi": [
+            "रेल कोच फैक्ट्री, कपूरथला",
+            "इंटीग्रल कोच फैक्ट्री (ICF), चेन्नई",
+            "मॉडर्न कोच फैक्ट्री, रायबरेली",
+            "डीजल लोकोमोटिव वर्क्स, वाराणसी"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "The Integral Coach Factory (ICF) in Chennai developed and manufactured India's indigenously designed semi-high-speed Vande Bharat Express.",
+          "explanation_hi": "चेन्नई स्थित इंटीग्रल कोच फैक्ट्री (ICF) ने भारत की स्वदेशी सेमी-हाई-स्पीड वंदे भारत एक्सप्रेस का विकास और निर्माण किया।"
+        },
+        {
+          "id": 9,
+          "question_en": "In May 2026, ISRO's Chandrayaan-3 mission was honoured with which prestigious international award at AIAA ASCEND 2026?",
+          "question_hi": "मई 2026 में AIAA ASCEND 2026 के दौरान इसरो के चंद्रयान-3 मिशन को किस प्रतिष्ठित अंतर्राष्ट्रीय पुरस्कार से सम्मानित किया गया?",
+          "options_en": [
+            "2026 Goddard Astronautics Award",
+            "2026 Von Karman Award",
+            "2026 Planetary Society Medal",
+            "2026 International Space Medal"
+          ],
+          "options_hi": [
+            "2026 गोडार्ड एस्ट्रोनॉटिक्स अवार्ड (Goddard Astronautics Award)",
+            "2026 वॉन कर्मन अवार्ड",
+            "2026 प्लैनेटरी सोसाइटी मेडल",
+            "2026 इंटरनेशनल स्पेस मेडल"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Chandrayaan-3 was honoured with the 2026 Goddard Astronautics Award for its contributions to lunar exploration and space science.",
+          "explanation_hi": "चंद्र अन्वेषण और अंतरिक्ष विज्ञान में योगदान के लिए चंद्रयान-3 को 2026 गोडार्ड एस्ट्रोनॉटिक्स अवार्ड से सम्मानित किया गया।"
+        },
+        {
+          "id": 10,
+          "question_en": "In August 2026, astrophysicist Annapurni Subramaniam became the first Indian woman scientist to receive which award?",
+          "question_hi": "अगस्त 2026 में खगोल भौतिकीविद् अन्नपूर्णी सुब्रमण्यम यह पुरस्कार पाने वाली पहली भारतीय महिला वैज्ञानिक बनीं—उस पुरस्कार का नाम क्या है?",
+          "options_en": [
+            "COSPAR Vikram Sarabhai Medal",
+            "Aryabhatta Award",
+            "Homi Bhabha Medal",
+            "Srinivasa Ramanujan Medal"
+          ],
+          "options_hi": [
+            "कॉस्पर विक्रम साराभाई मेडल (COSPAR Vikram Sarabhai Medal)",
+            "आर्यभट्ट पुरस्कार",
+            "होमी भाभा मेडल",
+            "श्रीनिवास रामानुजन मेडल"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Annapurni Subramaniam, Director of the Indian Institute of Astrophysics, received the COSPAR Vikram Sarabhai Medal 2026 in August 2026.",
+          "explanation_hi": "इंडियन इंस्टीट्यूट ऑफ एस्ट्रोफिजिक्स की निदेशक अन्नपूर्णी सुब्रमण्यम को अगस्त 2026 में कॉस्पर विक्रम साराभाई मेडल 2026 प्रदान किया गया।"
+        },
+        {
+          "id": 11,
+          "question_en": "What is the relationship between power (P), voltage (V), and current (I) in a DC electrical circuit?",
+          "question_hi": "एक DC विद्युत परिपथ में शक्ति (P), विभवांतर (V) और धारा (I) के बीच क्या संबंध होता है?",
+          "options_en": [
+            "P = V / I",
+            "P = V × I",
+            "P = I / V",
+            "P = V² / R²"
+          ],
+          "options_hi": [
+            "P = V / I",
+            "P = V × I",
+            "P = I / V",
+            "P = V² / R²"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Electrical power is the product of voltage and current: P = V × I (measured in Watts when V is in volts and I is in amperes).",
+          "explanation_hi": "विद्युत शक्ति विभवांतर और धारा के गुणनफल के बराबर होती है: P = V × I (जहाँ V वोल्ट में और I एम्पीयर में होने पर P वाट में आता है)।"
+        },
+        {
+          "id": 12,
+          "question_en": "Which type of mirror is used in vehicle headlights to produce a strong parallel beam of light?",
+          "question_hi": "वाहनों की हेडलाइट्स में प्रकाश की शक्तिशाली समानांतर किरण पुंज प्राप्त करने के लिए किस प्रकार के दर्पण का उपयोग किया जाता है?",
+          "options_en": [
+            "Plane mirror",
+            "Convex mirror",
+            "Concave mirror",
+            "Cylindrical mirror"
+          ],
+          "options_hi": [
+            "समतल दर्पण",
+            "उत्तल दर्पण",
+            "अवतल दर्पण",
+            "बेलनाकार दर्पण"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "A concave mirror reflects light rays coming from its focus into a parallel beam, making it suitable for vehicle headlights and searchlights.",
+          "explanation_hi": "अवतल दर्पण अपने फोकस से आने वाली प्रकाश किरणों को परावर्तित करके समानांतर किरण पुंज बनाता है, इसलिए इसका उपयोग हेडलाइट्स और सर्चलाइट्स में होता है।"
+        },
+        {
+          "id": 13,
+          "question_en": "Which metal is liquid at standard room temperature (~25°C)?",
+          "question_hi": "सामान्य कमरे के तापमान (~25°C) पर कौन-सी धातु द्रव अवस्था में पाई जाती है?",
+          "options_en": [
+            "Sodium",
+            "Mercury",
+            "Zinc",
+            "Aluminium"
+          ],
+          "options_hi": [
+            "सोडियम",
+            "पारा (Mercury)",
+            "जिंक",
+            "एल्युमिनियम"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Mercury (Hg) is a metal that remains liquid at room temperature, whereas bromine is a non-metal that is liquid at room temperature.",
+          "explanation_hi": "पारा (Mercury, Hg) कमरे के तापमान पर द्रव अवस्था में रहने वाली धातु है, जबकि ब्रोमीन एक अधातु है जो कमरे के तापमान पर द्रव होती है।"
+        },
+        {
+          "id": 14,
+          "question_en": "The pH value of a neutral aqueous solution at 25°C is approximately:",
+          "question_hi": "25°C पर एक उदासीन जलीय विलयन का pH मान लगभग कितना होता है?",
+          "options_en": [
+            "0",
+            "5",
+            "7",
+            "14"
+          ],
+          "options_hi": [
+            "0",
+            "5",
+            "7",
+            "14"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "A pH of 7 indicates neutrality; values below 7 are acidic and values above 7 are basic/alkaline.",
+          "explanation_hi": "pH मान 7 उदासीनता को दर्शाता है; 7 से कम मान अम्लीय और 7 से अधिक मान क्षारीय प्रकृति को बताते हैं।"
+        },
+        {
+          "id": 15,
+          "question_en": "Which blood vessels carry oxygenated blood from the heart to different parts of the body (except the pulmonary artery)?",
+          "question_hi": "(फुफ्फुसीय धमनी को छोड़कर) कौन-सी रक्त वाहिकाएँ हृदय से शरीर के विभिन्न भागों तक ऑक्सीजनित रक्त पहुँचाती हैं?",
+          "options_en": [
+            "Veins",
+            "Arteries",
+            "Capillaries",
+            "Venules"
+          ],
+          "options_hi": [
+            "शिराएँ (Veins)",
+            "धमनियाँ (Arteries)",
+            "केशिकाएँ (Capillaries)",
+            "क्षुद्र शिराएँ"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Arteries carry blood away from the heart under higher pressure and generally carry oxygenated blood (except the pulmonary artery).",
+          "explanation_hi": "धमनियाँ रक्त को हृदय से दूर शरीर के अंगों की ओर ले जाती हैं और सामान्यतः ऑक्सीजनित रक्त प्रवाहित करती हैं (फुफ्फुसीय धमनी इसका अपवाद है)।"
+        },
+        {
+          "id": 16,
+          "question_en": "In which year was the first passenger train in India operated, and between which two places?",
+          "question_hi": "भारत में पहली यात्री ट्रेन किस वर्ष और किन दो स्थानों के बीच चलाई गई थी?",
+          "options_en": [
+            "1851; Howrah to Hooghly",
+            "1853; Bombay (Bori Bunder) to Thane",
+            "1857; Madras to Arakkonam",
+            "1861; Allahabad to Kanpur"
+          ],
+          "options_hi": [
+            "1851; हावड़ा से हुगली",
+            "1853; बॉम्बे (बोरी बंदर) से ठाणे",
+            "1857; मद्रास से अराक्कोनम",
+            "1861; इलाहाबाद से कानपुर"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "India's first passenger train ran on 16 April 1853 between Bombay (Bori Bunder) and Thane over a distance of about 34 km.",
+          "explanation_hi": "भारत की पहली यात्री ट्रेन 16 अप्रैल 1853 को बॉम्बे (बोरी बंदर) से ठाणे के बीच लगभग 34 किमी की दूरी पर चलाई गई थी।"
+        },
+        {
+          "id": 17,
+          "question_en": "How many railway zones are currently operational on Indian Railways?",
+          "question_hi": "भारतीय रेलवे में वर्तमान में कुल कितने रेलवे ज़ोन (Zones) कार्यरत हैं?",
+          "options_en": [
+            "16",
+            "17",
+            "18",
+            "19"
+          ],
+          "options_hi": [
+            "16",
+            "17",
+            "18",
+            "19"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Indian Railways comprises 18 zones (including the South Coast Railway zone headquartered at Visakhapatnam).",
+          "explanation_hi": "भारतीय रेलवे में कुल 18 ज़ोन हैं (जिनमें विशाखापत्तनम मुख्यालय वाला दक्षिण तटीय रेलवे ज़ोन भी शामिल है)।"
+        },
+        {
+          "id": 18,
+          "question_en": "Where is the headquarters of the North Central Railway (NCR) zone located?",
+          "question_hi": "उत्तर मध्य रेलवे (NCR) ज़ोन का मुख्यालय कहाँ स्थित है?",
+          "options_en": [
+            "Lucknow",
+            "Prayagraj",
+            "Agra",
+            "Jhansi"
+          ],
+          "options_hi": [
+            "लखनऊ",
+            "प्रयागराज",
+            "आगरा",
+            "झांसी"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "The headquarters of North Central Railway (NCR) is located in Prayagraj, Uttar Pradesh.",
+          "explanation_hi": "उत्तर मध्य रेलवे (NCR) का मुख्यालय उत्तर प्रदेश के प्रयागराज में स्थित है।"
+        },
+        {
+          "id": 19,
+          "question_en": "Which Indian freedom fighter gave the slogan 'Dilli Chalo' and formed the Azad Hind Fauj (Indian National Army)?",
+          "question_hi": "किस भारतीय स्वतंत्रता सेनानी ने 'दिल्ली चलो' का नारा दिया और आज़ाद हिंद फ़ौज का नेतृत्व किया?",
+          "options_en": [
+            "Bhagat Singh",
+            "Subhas Chandra Bose",
+            "Chandra Shekhar Azad",
+            "Lala Lajpat Rai"
+          ],
+          "options_hi": [
+            "भगत सिंह",
+            "सुभाष चंद्र बोस",
+            "चंद्रशेखर आज़ाद",
+            "लाला लाजपत राय"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Netaji Subhas Chandra Bose gave the call 'Dilli Chalo' and led the Indian National Army (Azad Hind Fauj).",
+          "explanation_hi": "नेताजी सुभाष चंद्र बोस ने 'दिल्ली चलो' का नारा दिया और आज़ाद हिंद फ़ौज का नेतृत्व किया।"
+        },
+        {
+          "id": 20,
+          "question_en": "Who was the first Governor-General of independent India?",
+          "question_hi": "स्वतंत्र भारत के पहले गवर्नर-जनरल कौन थे?",
+          "options_en": [
+            "C. Rajagopalachari",
+            "Lord Mountbatten",
+            "Dr. Rajendra Prasad",
+            "Lord Wavell"
+          ],
+          "options_hi": [
+            "सी. राजगोपालाचारी",
+            "लॉर्ड माउंटबेटन",
+            "डॉ. राजेंद्र प्रसाद",
+            "लॉर्ड वेवेल"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Lord Mountbatten was the first Governor-General of independent India, while C. Rajagopalachari was the first and only Indian Governor-General of independent India.",
+          "explanation_hi": "स्वतंत्र भारत के पहले गवर्नर-जनरल लॉर्ड माउंटबेटन थे, जबकि सी. राजगोपालाचारी स्वतंत्र भारत के पहले और अंतिम भारतीय गवर्नर-जनरल थे।"
+        },
+        {
+          "id": 21,
+          "question_en": "Which constitutional amendment lowered the voting age in India from 21 years to 18 years for Lok Sabha and State Legislative Assembly elections?",
+          "question_hi": "किस संविधान संशोधन द्वारा लोकसभा और राज्य विधानसभा चुनावों में मतदान की आयु 21 वर्ष से घटाकर 18 वर्ष की गई?",
+          "options_en": [
+            "44th Amendment Act, 1978",
+            "52nd Amendment Act, 1985",
+            "61st Amendment Act, 1988",
+            "73rd Amendment Act, 1992"
+          ],
+          "options_hi": [
+            "44वां संशोधन अधिनियम, 1978",
+            "52वां संशोधन अधिनियम, 1985",
+            "61वां संशोधन अधिनियम, 1988",
+            "73वां संशोधन अधिनियम, 1992"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "The 61st Constitutional Amendment Act (enforced in 1989) reduced the voting age from 21 to 18 years under Article 326.",
+          "explanation_hi": "61वें संविधान संशोधन अधिनियम द्वारा अनुच्छेद 326 के अंतर्गत मतदान की आयु 21 वर्ष से घटाकर 18 वर्ष की गई।"
+        },
+        {
+          "id": 22,
+          "question_en": "Which Article of the Indian Constitution guarantees 'Equality before law and equal protection of the laws'?",
+          "question_hi": "भारतीय संविधान का कौन-सा अनुच्छेद 'विधि के समक्ष समता और विधियों के समान संरक्षण' की गारंटी देता है?",
+          "options_en": [
+            "Article 14",
+            "Article 17",
+            "Article 19",
+            "Article 21"
+          ],
+          "options_hi": [
+            "अनुच्छेद 14",
+            "अनुच्छेद 17",
+            "अनुच्छेद 19",
+            "अनुच्छेद 21"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Article 14 of the Indian Constitution provides that the State shall not deny to any person equality before the law or the equal protection of the laws within the territory of India.",
+          "explanation_hi": "भारतीय संविधान का अनुच्छेद 14 भारत के राज्यक्षेत्र में किसी व्यक्ति को विधि के समक्ष समता या विधियों के समान संरक्षण से वंचित न करने का अधिकार देता है।"
+        },
+        {
+          "id": 23,
+          "question_en": "Which major river flows through the state of Uttar Pradesh and meets the Yamuna at Prayagraj?",
+          "question_hi": "उत्तर प्रदेश में बहने वाली कौन-सी प्रमुख नदी प्रयागराज में यमुना नदी से मिलती है?",
+          "options_en": [
+            "Ganga",
+            "Godavari",
+            "Narmada",
+            "Mahanadi"
+          ],
+          "options_hi": [
+            "गंगा",
+            "गोदावरी",
+            "नर्मदा",
+            "महानदी"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "The Ganga and Yamuna meet at the Triveni Sangam in Prayagraj, Uttar Pradesh.",
+          "explanation_hi": "उत्तर प्रदेश के प्रयागराज स्थित त्रिवेणी संगम पर गंगा और यमुना नदियों का संगम होता है।"
+        },
+        {
+          "id": 24,
+          "question_en": "Which of the following is the highest peak in the Aravalli Range?",
+          "question_hi": "निम्नलिखित में से कौन-सी अरावली पर्वतमाला की सबसे ऊँची चोटी है?",
+          "options_en": [
+            "Doddabetta",
+            "Guru Shikhar",
+            "Anamudi",
+            "Kanchenjunga"
+          ],
+          "options_hi": [
+            "डोडाबेट्टा",
+            "गुरु शिखर",
+            "अनाईमुडी",
+            "कंचनजंगा"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Guru Shikhar, located in Mount Abu, Rajasthan, is the highest peak of the Aravalli Range.",
+          "explanation_hi": "राजस्थान के माउंट आबू में स्थित गुरु शिखर अरावली पर्वतमाला की सबसे ऊँची चोटी है।"
+        },
+        {
+          "id": 25,
+          "question_en": "What is the SI unit of frequency?",
+          "question_hi": "आवृत्ति (Frequency) का SI मात्रक क्या है?",
+          "options_en": [
+            "Hertz",
+            "Joule",
+            "Newton",
+            "Tesla"
+          ],
+          "options_hi": [
+            "हर्ट्ज़ (Hertz)",
+            "जूल (Joule)",
+            "न्यूटन (Newton)",
+            "टेस्ला (Tesla)"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "The SI unit of frequency is the Hertz (Hz), equal to one cycle per second.",
+          "explanation_hi": "आवृत्ति का SI मात्रक हर्ट्ज़ (Hz) है, जो प्रति सेकंड चक्रों की संख्या को दर्शाता है।"
+        },
+        {
+          "id": 26,
+          "question_en": "Which gas is filled inside standard electric filament bulbs to prolong filament life and reduce evaporation of tungsten?",
+          "question_hi": "सामान्य फिलामेंट वाले बिजली के बल्बों के अंदर टंगस्टन फिलामेंट के वाष्पीकरण को कम करने और उसका जीवन बढ़ाने के लिए कौन-सी गैस भरी जाती है?",
+          "options_en": [
+            "Oxygen",
+            "Argon (often with nitrogen)",
+            "Chlorine",
+            "Hydrogen"
+          ],
+          "options_hi": [
+            "ऑक्सीजन",
+            "आर्गन (अक्सर नाइट्रोजन के साथ)",
+            "क्लोरीन",
+            "हाइड्रोजन"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Inert gases like Argon (often mixed with nitrogen) are filled in incandescent bulbs because they do not react with the hot tungsten filament.",
+          "explanation_hi": "फिलामेंट बल्बों में आर्गन (अक्सर नाइट्रोजन के साथ) जैसी अक्रिय गैस भरी जाती है क्योंकि यह गर्म टंगस्टन फिलामेंट से अभिक्रिया नहीं करती और उसका क्षरण कम करती है।"
+        },
+        {
+          "id": 27,
+          "question_en": "Which organ in the human body produces bile juice, which helps in the emulsification of fats?",
+          "question_hi": "मानव शरीर का कौन-सा अंग पित्त रस (Bile Juice) स्रावित करता है, जो वसा के पायसीकरण (Emulsification) में सहायक होता है?",
+          "options_en": [
+            "Pancreas",
+            "Liver",
+            "Stomach",
+            "Spleen"
+          ],
+          "options_hi": [
+            "अग्न्याशय",
+            "यकृत (Liver)",
+            "आमाशय",
+            "प्लीहा"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "The liver produces bile juice, which is stored in the gall bladder and helps emulsify fats in the small intestine.",
+          "explanation_hi": "यकृत (Liver) पित्त रस का निर्माण करता है, जो पित्ताशय (Gall bladder) में संग्रहीत होता है और छोटी आंत में वसा के पायसीकरण में मदद करता है।"
+        },
+        {
+          "id": 28,
+          "question_en": "Who is known as the 'Father of the Indian Constitution'?",
+          "question_hi": "'भारतीय संविधान का जनक' किसे कहा जाता है?",
+          "options_en": [
+            "Jawaharlal Nehru",
+            "Dr. B.R. Ambedkar",
+            "Dr. Rajendra Prasad",
+            "K.M. Munshi"
+          ],
+          "options_hi": [
+            "जवाहरलाल नेहरू",
+            "डॉ. बी.आर. आंबेडकर",
+            "डॉ. राजेंद्र प्रसाद",
+            "के.एम. मुंशी"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Dr. B.R. Ambedkar, Chairman of the Drafting Committee of the Constituent Assembly, is widely regarded as the chief architect / Father of the Indian Constitution.",
+          "explanation_hi": "संविधान सभा की प्रारूप समिति के अध्यक्ष डॉ. बी.आर. आंबेडकर को भारतीय संविधान का प्रमुख शिल्पी या जनक माना जाता है।"
+        },
+        {
+          "id": 29,
+          "question_en": "Which Five-Year Plan had the primary slogan 'Garibi Hatao' (Removal of Poverty)?",
+          "question_hi": "किस पंचवर्षीय योजना का प्रमुख नारा 'गरीबी हटाओ' था?",
+          "options_en": [
+            "Third Five-Year Plan",
+            "Fifth Five-Year Plan",
+            "Seventh Five-Year Plan",
+            "Ninth Five-Year Plan"
+          ],
+          "options_hi": [
+            "तीसरी पंचवर्षीय योजना",
+            "पाँचवीं पंचवर्षीय योजना",
+            "सातवीं पंचवर्षीय योजना",
+            "नौवीं पंचवर्षीय योजना"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "The 'Garibi Hatao' slogan became prominent during the early 1970s and is associated with the Fifth Five-Year Plan period (1974–1978).",
+          "explanation_hi": "'गरीबी हटाओ' का नारा 1970 के दशक की शुरुआत में चर्चा में आया और यह पाँचवीं पंचवर्षीय योजना (1974–1978) से जुड़ा है।"
+        },
+        {
+          "id": 30,
+          "question_en": "In which state is the Kaziranga National Park, famous for the greater one-horned rhinoceros, located?",
+          "question_hi": "एक सींग वाले गैंडे के लिए प्रसिद्ध काजीरंगा राष्ट्रीय उद्यान किस राज्य में स्थित है?",
+          "options_en": [
+            "Assam",
+            "West Bengal",
+            "Odisha",
+            "Bihar"
+          ],
+          "options_hi": [
+            "असम",
+            "पश्चिम बंगाल",
+            "ओडिशा",
+            "बिहार"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Kaziranga National Park is located in Assam and is renowned for protecting the Indian greater one-horned rhinoceros.",
+          "explanation_hi": "काजीरंगा राष्ट्रीय उद्यान असम में स्थित है और भारतीय एक सींग वाले गैंडे के संरक्षण के लिए प्रसिद्ध है।"
+        }
+      ]
+    },
+    {
+      "id": "railway-set-2",
+      "section": "railway",
+      "title": "RAILWAY SET 2",
+      "category": "Railway",
+      "durationMinutes": 30,
+      "positiveMarks": 1,
+      "negativeMarks": 0.33,
+      "questions": [
+        {
+          "id": "rw2-q1",
+          "question_en": "Consider the following statements regarding the 'Kavach' Automatic Train Protection (ATP) system of Indian Railways:\n1. It is an indigenously developed system designed by RDSO in collaboration with Indian industry.\n2. It automatically applies brakes if the loco pilot fails to control train speed near a red signal.\nWhich of the statements given above is/are correct?",
+          "question_hi": "भारतीय रेलवे की 'कवच' (Kavach) स्वचालित ट्रेन सुरक्षा प्रणाली के संबंध में निम्नलिखित कथनों पर विचार करें:\n1. यह भारतीय उद्योग के सहयोग से RDSO द्वारा स्वदेशी रूप से विकसित एक प्रणाली है।\n2. यदि लोको पायलट लाल सिग्नल के पास ट्रेन की गति नियंत्रित करने में विफल रहता है, तो यह स्वचालित रूप से ब्रेक लगा देती है।\nउपरोक्त कथनों में से कौन-सा/से सही है/हैं?",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. Kavach is India's indigenous SIL-4 certified Automatic Train Protection system developed by RDSO that prevents SPAD (Signal Passing at Danger) and head-on collisions.",
+          "explanation_hi": "दोनों कथन सही हैं। कवच RDSO द्वारा विकसित भारत की स्वदेशी SIL-4 प्रमाणित स्वचालित ट्रेन सुरक्षा प्रणाली है, जो लाल सिग्नल पार करने (SPAD) और आमने-सामने की टक्कर को रोकती है।"
+        },
+        {
+          "id": "rw2-q2",
+          "question_en": "Assertion (A): A concave mirror is commonly used as a reflector in vehicle headlights.\nReason (R): When a light source is placed at the principal focus of a concave mirror, it produces a powerful parallel beam of light.\nSelect the correct option:",
+          "question_hi": "अभिकथन (A): वाहनों की हेडलाइट्स में परावर्तक के रूप में आमतौर पर अवतल दर्पण का उपयोग किया जाता है।\nकारण (R): जब प्रकाश स्रोत को अवतल दर्पण के मुख्य फोकस पर रखा जाता है, तो यह प्रकाश का एक शक्तिशाली समानांतर पुंज उत्पन्न करता है।\nसही विकल्प चुनें:",
+          "options_en": [
+            "Both A and R are true, and R is the correct explanation of A",
+            "Both A and R are true, but R is not the correct explanation of A",
+            "A is true, but R is false",
+            "A is false, but R is true"
+          ],
+          "options_hi": [
+            "A और R दोनों सत्य हैं, और R, A की सही व्याख्या है",
+            "A और R दोनों सत्य हैं, लेकिन R, A की सही व्याख्या नहीं है",
+            "A सत्य है, लेकिन R असत्य है",
+            "A असत्य है, लेकिन R सत्य है"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Rays originating from the principal focus of a concave mirror reflect parallel to the principal axis, giving a long, focused beam ideal for headlights.",
+          "explanation_hi": "अवतल दर्पण के मुख्य फोकस से निकलने वाली किरणें परावर्तन के बाद मुख्य अक्ष के समानांतर हो जाती हैं, जिससे हेडलाइट के लिए दूर तक जाने वाला समानांतर प्रकाश पुंज बनता है।"
+        },
+        {
+          "id": "rw2-q3",
+          "question_en": "Which of the following statements about the Dedicated Freight Corridors (DFC) in India is NOT correct?",
+          "question_hi": "भारत में डेडिकेटेड फ्रेट कॉरिडोर (DFC) के बारे में निम्नलिखित में से कौन-सा कथन सही नहीं है?",
+          "options_en": [
+            "The Eastern Dedicated Freight Corridor runs between Ludhiana (Punjab) and Sonnagar (Bihar).",
+            "The Western Dedicated Freight Corridor connects Dadri (Uttar Pradesh) to Jawaharlal Nehru Port Trust (Maharashtra).",
+            "DFC tracks are exclusively designed for high-speed passenger Vande Bharat trains.",
+            "DFCCIL is a Special Purpose Vehicle under the Ministry of Railways."
+          ],
+          "options_hi": [
+            "ईस्टर्न डेडिकेटेड फ्रेट कॉरिडोर लुधियाना (पंजाब) और सोननगर (बिहार) के बीच चलता है।",
+            "वेस्टर्न डेडिकेटेड फ्रेट कॉरिडोर दादरी (उत्तर प्रदेश) को जवाहरलाल नेहरू पोर्ट ट्रस्ट (महाराष्ट्र) से जोड़ता है।",
+            "DFC ट्रैक विशेष रूप से हाई-स्पीड यात्री वंदे भारत ट्रेनों के लिए डिज़ाइन किए गए हैं।",
+            "DFCCIL रेल मंत्रालय के अधीन एक विशेष प्रयोजन वाहन (SPV) है।"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "DFC corridors are dedicated specifically to heavy-haul freight/goods trains so passenger tracks are decongested.",
+          "explanation_hi": "DFC कॉरिडोर विशेष रूप से मालगाड़ियों (फ्रेट ट्रेनों) के संचालन के लिए बनाए गए हैं ताकि यात्री रेल लाइनों पर भीड़ कम हो सके।"
+        },
+        {
+          "id": "rw2-q4",
+          "question_en": "An electric bulb is rated 220 V and 110 W. When it is operated on 110 V, the power consumed will be:",
+          "question_hi": "एक विद्युत बल्ब पर 220 V और 110 W अंकित है। जब इसे 110 V पर चलाया जाता है, तो इसके द्वारा उपभुक्त शक्ति कितनी होगी?",
+          "options_en": [
+            "110 W",
+            "55 W",
+            "27.5 W",
+            "220 W"
+          ],
+          "options_hi": [
+            "110 W",
+            "55 W",
+            "27.5 W",
+            "220 W"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Resistance R = V²/P = (220 × 220)/110 = 440 Ω. At V' = 110 V, P' = V'²/R = (110 × 110)/440 = 27.5 W.",
+          "explanation_hi": "प्रतिरोध R = V²/P = (220 × 220)/110 = 440 Ω। जब V' = 110 V हो, तो P' = V'²/R = (110 × 110)/440 = 27.5 W होगा।"
+        },
+        {
+          "id": "rw2-q5",
+          "question_en": "Consider the following statements regarding Plaster of Paris (POP):\n1. Its chemical formula is CaSO₄·½H₂O.\n2. It is prepared by heating gypsum at 373 K.\n3. On mixing with water, it changes back into gypsum forming a hard solid mass.\nHow many of the above statements are correct?",
+          "question_hi": "प्लास्टर ऑफ पेरिस (POP) के संबंध में निम्नलिखित कथनों पर विचार करें:\n1. इसका रासायनिक सूत्र CaSO₄·½H₂O है।\n2. इसे जिप्सम को 373 K पर गर्म करके तैयार किया जाता है।\n3. पानी के साथ मिलाने पर यह पुनः जिप्सम में बदलकर एक कठोर ठोस पदार्थ बनाता है।\nउपरोक्त में से कितने कथन सही हैं?",
+          "options_en": [
+            "Only one",
+            "Only two",
+            "All three",
+            "None"
+          ],
+          "options_hi": [
+            "केवल एक",
+            "केवल दो",
+            "तीनों सही हैं",
+            "कोई नहीं"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "All three statements are accurate from NCERT Class 10 Acids, Bases and Salts: heating gypsum (CaSO₄·2H₂O) at 373 K loses 1.5 water molecules to form POP.",
+          "explanation_hi": "NCERT कक्षा 10 के अनुसार तीनों कथन सही हैं: जिप्सम (CaSO₄·2H₂O) को 373 K पर गर्म करने से यह जल के डेढ़ अणु त्यागकर प्लास्टर ऑफ पेरिस बनाता है।"
+        },
+        {
+          "id": "rw2-q6",
+          "question_en": "Match the following cell organelles with their primary functions:\n1. Lysosome — (a) Protein synthesis\n2. Ribosome — (b) Suicidal bag / cellular digestion\n3. Mitochondria — (c) Packaging and dispatching materials\n4. Golgi apparatus — (d) ATP synthesis",
+          "question_hi": "निम्नलिखित कोशिकांगों का उनके मुख्य कार्यों से मिलान करें:\n1. लाइसोसोम — (a) प्रोटीन संश्लेषण\n2. राइबोसोम — (b) आत्मघाती थैली / कोशिकीय पाचन\n3. माइटोकॉन्ड्रिया — (c) पदार्थों की पैकेजिंग और प्रेषण\n4. गॉल्जी उपकरण — (d) ATP संश्लेषण",
+          "options_en": [
+            "1-(b), 2-(a), 3-(d), 4-(c)",
+            "1-(a), 2-(b), 3-(c), 4-(d)",
+            "1-(b), 2-(d), 3-(a), 4-(c)",
+            "1-(c), 2-(a), 3-(d), 4-(b)"
+          ],
+          "options_hi": [
+            "1-(b), 2-(a), 3-(d), 4-(c)",
+            "1-(a), 2-(b), 3-(c), 4-(d)",
+            "1-(b), 2-(d), 3-(a), 4-(c)",
+            "1-(c), 2-(a), 3-(d), 4-(b)"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Lysosomes contain digestive enzymes (1-b), Ribosomes synthesize proteins (2-a), Mitochondria generate ATP (3-d), and Golgi apparatus packages molecules (4-c).",
+          "explanation_hi": "लाइसोसोम में पाचक एंजाइम होते हैं (1-b), राइबोसोम प्रोटीन बनाता है (2-a), माइटोकॉन्ड्रिया ATP उत्पन्न करता है (3-d), और गॉल्जी उपकरण अणुओं की पैकेजिंग करता है (4-c)।"
+        },
+        {
+          "id": "rw2-q7",
+          "question_en": "Consider the following statements about the Finance Commission of India:\n1. It is constituted by the President of India every five years under Article 280 of the Constitution.\n2. Its recommendations on the distribution of net proceeds of taxes between the Union and the States are binding on the Government.\nWhich of the statements given above is/are correct?",
+          "question_hi": "भारत के वित्त आयोग के बारे में निम्नलिखित कथनों पर विचार करें:\n1. इसका गठन भारत के राष्ट्रपति द्वारा संविधान के अनुच्छेद 280 के तहत प्रत्येक पाँच वर्ष में किया जाता है।\n2. संघ और राज्यों के बीच करों की शुद्ध आय के वितरण पर इसकी सिफारिशें सरकार के लिए बाध्यकारी होती हैं।\nउपरोक्त कथनों में से कौन-सा/से सही है/हैं?",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Statement 1 is correct (Article 280). Statement 2 is incorrect because Finance Commission recommendations are advisory in nature, not legally binding.",
+          "explanation_hi": "कथन 1 सही है (अनुच्छेद 280)। कथन 2 गलत है क्योंकि वित्त आयोग की सिफारिशें सलाहकार प्रकृति की होती हैं, कानूनी रूप से बाध्यकारी नहीं।"
+        },
+        {
+          "id": "rw2-q8",
+          "question_en": "Which of the following rivers flows through a rift valley between the Vindhya and Satpura mountain ranges?",
+          "question_hi": "निम्नलिखित में से कौन-सी नदी विंध्य और सतपुड़ा पर्वत श्रृंखलाओं के बीच एक भ्रंश घाटी (Rift Valley) से होकर बहती है?",
+          "options_en": [
+            "Godavari",
+            "Narmada",
+            "Mahanadi",
+            "Kaveri"
+          ],
+          "options_hi": [
+            "गोदावरी",
+            "नर्मदा",
+            "महानदी",
+            "कावेरी"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Narmada originates near Amarkantak and flows westward through a rift valley flanked by the Vindhyas to the north and Satpuras to the south.",
+          "explanation_hi": "नर्मदा अमरकंटक के पास से निकलती है और उत्तर में विंध्य तथा दक्षिण में सतपुड़ा पर्वत श्रृंखलाओं के बीच स्थित भ्रंश घाटी से होकर पश्चिम की ओर बहती है।"
+        },
+        {
+          "id": "rw2-q9",
+          "question_en": "Consider the following pairs of Classical Dances and their respective States:\n1. Sattriya — Assam\n2. Kuchipudi — Tamil Nadu\n3. Mohiniyattam — Kerala\nWhich of the above pairs are correctly matched?",
+          "question_hi": "शास्त्रीय नृत्यों और उनके संबंधित राज्यों के निम्नलिखित युग्मों पर विचार करें:\n1. सत्त्रिया — असम\n2. कुचिपुड़ी — तमिलनाडु\n3. मोहिनीअट्टम — केरल\nउपरोक्त में से कौन-से युग्म सही सुमेलित हैं?",
+          "options_en": [
+            "1 and 2 only",
+            "1 and 3 only",
+            "2 and 3 only",
+            "1, 2 and 3"
+          ],
+          "options_hi": [
+            "केवल 1 और 2",
+            "केवल 1 और 3",
+            "केवल 2 और 3",
+            "1, 2 और 3"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Sattriya belongs to Assam and Mohiniyattam to Kerala, whereas Kuchipudi is the classical dance of Andhra Pradesh (not Tamil Nadu).",
+          "explanation_hi": "सत्त्रिया असम का और मोहिनीअट्टम केरल का शास्त्रीय नृत्य है, जबकि कुचिपुड़ी आंध्र प्रदेश का शास्त्रीय नृत्य है (तमिलनाडु का नहीं)।"
+        },
+        {
+          "id": "rw2-q10",
+          "question_en": "During anaerobic respiration in human muscle cells under lack of oxygen, pyruvate is converted into:",
+          "question_hi": "ऑक्सीजन की कमी के कारण मानव पेशी कोशिकाओं में अवायवीय श्वसन के दौरान, पाइरूवेट किसमें परिवर्तित हो जाता है?",
+          "options_en": [
+            "Ethanol and Carbon dioxide",
+            "Lactic acid and Energy",
+            "Acetic acid and Water",
+            "Methanol and Oxygen"
+          ],
+          "options_hi": [
+            "इथेनॉल और कार्बन डाइऑक्साइड",
+            "लैक्टिक अम्ल और ऊर्जा",
+            "एसिटिक अम्ल और जल",
+            "मेथनॉल और ऑक्सीजन"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "In muscle cells, lack of oxygen converts 3-carbon pyruvate into 3-carbon lactic acid, which causes muscle cramps during sudden strenuous activity.",
+          "explanation_hi": "पेशी कोशिकाओं में ऑक्सीजन के अभाव में 3-कार्बन वाला पाइरूवेट 3-कार्बन वाले लैक्टिक अम्ल में बदल जाता है, जिससे अचानक अधिक व्यायाम करने पर मांसपेशियों में ऐंठन होती है।"
+        },
+        {
+          "id": "rw2-q11",
+          "question_en": "Consider the following statements regarding the 73rd Constitutional Amendment Act, 1992:\n1. It added Part IX and the Eleventh Schedule to the Constitution of India.\n2. It mandates reservation of not less than one-third of the total number of seats for women in Panchayats.\nWhich of the statements given above is/are correct?",
+          "question_hi": "73वें संविधान संशोधन अधिनियम, 1992 के संबंध में निम्नलिखित कथनों पर विचार करें:\n1. इसने भारत के संविधान में भाग IX और ग्यारहवीं अनुसूची को जोड़ा।\n2. यह पंचायतों में महिलाओं के लिए कुल सीटों की संख्या के कम से कम एक-तिहाई आरक्षण को अनिवार्य बनाता है।\nउपरोक्त कथनों में से कौन-सा/से सही है/हैं?",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. The 73rd Amendment gave constitutional status to Panchayati Raj Institutions with 29 subjects in the 11th Schedule and minimum 1/3rd reservation for women.",
+          "explanation_hi": "दोनों कथन सही हैं। 73वें संशोधन ने पंचायती राज संस्थाओं को संवैधानिक दर्जा दिया, 11वीं अनुसूची में 29 विषय जोड़े और महिलाओं के लिए न्यूनतम एक-तिहाई आरक्षण अनिवार्य किया।"
+        },
+        {
+          "id": "rw2-q12",
+          "question_en": "Which Indian Railway zone became the first fully electrified broad-gauge railway zone in the country?",
+          "question_hi": "कौन-सा भारतीय रेलवे ज़ोन देश का पहला पूर्णतः विद्युतीकृत ब्रॉड-गेज रेलवे ज़ोन बना?",
+          "options_en": [
+            "West Central Railway",
+            "Northern Railway",
+            "Southern Railway",
+            "Eastern Railway"
+          ],
+          "options_hi": [
+            "पश्चिम मध्य रेलवे",
+            "उत्तर रेलवे",
+            "दक्षिण रेलवे",
+            "पूर्व रेलवे"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "West Central Railway (headquartered at Jabalpur) was the first railway zone in India to achieve 100% electrification of its broad-gauge network.",
+          "explanation_hi": "पश्चिम मध्य रेलवे (मुख्यालय जबलपुर) अपने ब्रॉड-गेज नेटवर्क का 100% विद्युतीकरण हासिल करने वाला भारत का पहला रेलवे ज़ोन बना।"
+        },
+        {
+          "id": "rw2-q13",
+          "question_en": "Assertion (A): Carbon forms a very large number of covalent compounds.\nReason (R): Carbon exhibits the unique property of catenation and has a valency of four (tetravalency).\nSelect the correct option:",
+          "question_hi": "अभिकथन (A): कार्बन बड़ी संख्या में सहसंयोजक यौगिक बनाता है।\nकारण (R): कार्बन शृंखलन (Catenation) का अद्वितीय गुण प्रदर्शित करता है और इसकी संयोजकता चार (चतुःसंयोजकता) होती है।\nसही विकल्प चुनें:",
+          "options_en": [
+            "Both A and R are true, and R is the correct explanation of A",
+            "Both A and R are true, but R is not the correct explanation of A",
+            "A is true, but R is false",
+            "A is false, but R is true"
+          ],
+          "options_hi": [
+            "A और R दोनों सत्य हैं, और R, A की सही व्याख्या है",
+            "A और R दोनों सत्य हैं, लेकिन R, A की सही व्याख्या नहीं है",
+            "A सत्य है, लेकिन R असत्य है",
+            "A असत्य है, लेकिन R सत्य है"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Catenation (self-linking of carbon atoms) and tetravalency allow carbon to form long chains, branched structures, and rings with strong covalent bonds.",
+          "explanation_hi": "शृंखलन (कार्बन परमाणुओं के आपस में जुड़ने की क्षमता) और चतुःसंयोजकता के कारण कार्बन मजबूत सहसंयोजक आबंधों वाली लंबी शृंखलाएं, शाखित संरचनाएं और वलय बना पाता है।"
+        },
+        {
+          "id": "rw2-q14",
+          "question_en": "Who among the following presided over the Belgaum Session (1924) of the Indian National Congress?",
+          "question_hi": "निम्नलिखित में से किसने भारतीय राष्ट्रीय कांग्रेस के बेलगाम अधिवेशन (1924) की अध्यक्षता की थी?",
+          "options_en": [
+            "Sarojini Naidu",
+            "Mahatma Gandhi",
+            "Subhas Chandra Bose",
+            "C.R. Das"
+          ],
+          "options_hi": [
+            "सरोजिनी नायडू",
+            "महात्मा गांधी",
+            "सुभाष चंद्र बोस",
+            "सी.आर. दास"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "The 1924 Belgaum session in Karnataka was the only session of the Indian National Congress presided over by Mahatma Gandhi.",
+          "explanation_hi": "कर्नाटक में हुआ 1924 का बेलगाम अधिवेशन भारतीय राष्ट्रीय कांग्रेस का एकमात्र अधिवेशन था जिसकी अध्यक्षता महात्मा गांधी ने की थी।"
+        },
+        {
+          "id": "rw2-q15",
+          "question_en": "Consider the following statements about the Monetary Policy Committee (MPC) of India:\n1. It is a statutory body constituted under the Reserve Bank of India Act, 1934.\n2. The Governor of the Reserve Bank of India acts as its ex-officio Chairperson.\n3. It consists of 6 members in total.\nHow many of the above statements are correct?",
+          "question_hi": "भारत की मौद्रिक नीति समिति (MPC) के बारे में निम्नलिखित कथनों पर विचार करें:\n1. यह भारतीय रिज़र्व बैंक अधिनियम, 1934 के तहत गठित एक वैधानिक निकाय है।\n2. भारतीय रिज़र्व बैंक के गवर्नर इसके पदेन अध्यक्ष के रूप में कार्य करते हैं।\n3. इसमें कुल 6 सदस्य होते हैं।\nउपरोक्त में से कितने कथन सही हैं?",
+          "options_en": [
+            "Only one",
+            "Only two",
+            "All three",
+            "None"
+          ],
+          "options_hi": [
+            "केवल एक",
+            "केवल दो",
+            "तीनों सही हैं",
+            "कोई नहीं"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "All three statements are correct. MPC has 6 members (3 from RBI including the Governor as Chairperson, and 3 appointed by the Central Government) to fix the benchmark policy repo rate.",
+          "explanation_hi": "तीनों कथन सही हैं। MPC में कुल 6 सदस्य होते हैं (अध्यक्ष के रूप में गवर्नर सहित RBI से 3, और केंद्र सरकार द्वारा नियुक्त 3) जो नीतिगत रेपो दर तय करते हैं।"
+        },
+        {
+          "id": "rw2-q16",
+          "question_en": "If the focal length of a convex lens is +25 cm, what is its optical power?",
+          "question_hi": "यदि किसी उत्तल लेंस की फोकस दूरी +25 cm है, तो इसकी प्रकाशीय क्षमता (Power) क्या होगी?",
+          "options_en": [
+            "+4.0 D",
+            "-4.0 D",
+            "+0.25 D",
+            "+2.5 D"
+          ],
+          "options_hi": [
+            "+4.0 D",
+            "-4.0 D",
+            "+0.25 D",
+            "+2.5 D"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Power P = 1 / f(in metres) = 1 / 0.25 m = +4.0 Dioptre (D).",
+          "explanation_hi": "क्षमता P = 1 / f (मीटर में) = 1 / 0.25 m = +4.0 डायोप्टर (D)।"
+        },
+        {
+          "id": "rw2-q17",
+          "question_en": "Which of the following Biosphere Reserves in India are included in UNESCO's World Network of Biosphere Reserves?\n1. Nilgiri\n2. Nokrek\n3. Panna\n4. Manas\nSelect the correct answer using the code given below:",
+          "question_hi": "भारत के निम्नलिखित में से कौन-से जैवमंडल आरक्षित क्षेत्र (Biosphere Reserves) यूनेस्को के विश्व जैवमंडल आरक्षित क्षेत्र नेटवर्क में शामिल हैं?\n1. नीलगिरि\n2. नोकरेक\n3. पन्ना\n4. मानस\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनें:",
+          "options_en": [
+            "1 and 2 only",
+            "1, 2 and 3 only",
+            "2, 3 and 4 only",
+            "1, 2, 3 and 4"
+          ],
+          "options_hi": [
+            "केवल 1 और 2",
+            "केवल 1, 2 और 3",
+            "केवल 2, 3 और 4",
+            "1, 2, 3 और 4"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Nilgiri (2000), Nokrek (2009), and Panna (2020) are part of UNESCO's World Network of Biosphere Reserves, while Manas is not yet included in that UNESCO network.",
+          "explanation_hi": "नीलगिरि (2000), नोकरेक (2009), और पन्ना (2020) यूनेस्को के विश्व जैवमंडल आरक्षित क्षेत्र नेटवर्क में शामिल हैं, जबकि मानस अभी इस नेटवर्क में शामिल नहीं है।"
+        },
+        {
+          "id": "rw2-q18",
+          "question_en": "In the human eye, where is the image of an object formed in a person with normal vision?",
+          "question_hi": "सामान्य दृष्टि वाले व्यक्ति की मानव आँख में किसी वस्तु का प्रतिबिंब कहाँ बनता है?",
+          "options_en": [
+            "Cornea",
+            "Iris",
+            "Retina",
+            "Pupil"
+          ],
+          "options_hi": [
+            "कॉर्निया",
+            "परितारिका (Iris)",
+            "दृष्टिपटल (Retina)",
+            "पुतली (Pupil)"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "The eye lens forms a real and inverted image of the object on the light-sensitive screen called the retina.",
+          "explanation_hi": "नेत्र लेंस प्रकाश-संवेदी पर्दे यानी दृष्टिपटल (रेटिना) पर वस्तु का वास्तविक और उल्टा प्रतिबिंब बनाता है।"
+        },
+        {
+          "id": "rw2-q19",
+          "question_en": "Consider the following statements regarding the Right to Constitutional Remedies (Article 32):\n1. Dr. B.R. Ambedkar called Article 32 the 'heart and soul' of the Indian Constitution.\n2. Under Article 32, the Supreme Court can issue writs only for the enforcement of Fundamental Rights.\nWhich of the statements given above is/are correct?",
+          "question_hi": "संवैधानिक उपचारों के अधिकार (अनुच्छेद 32) के संबंध में निम्नलिखित कथनों पर विचार करें:\n1. डॉ. बी.आर. अम्बेडकर ने अनुच्छेद 32 को भारतीय संविधान का 'हृदय और आत्मा' कहा था।\n2. अनुच्छेद 32 के तहत सर्वोच्च न्यायालय केवल मौलिक अधिकारों के प्रवर्तन के लिए ही रिट जारी कर सकता है।\nउपरोक्त कथनों में से कौन-सा/से सही है/हैं?",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. Unlike High Courts (Article 226), which can issue writs for other legal rights too, the Supreme Court's writ jurisdiction under Article 32 is strictly for Fundamental Rights.",
+          "explanation_hi": "दोनों कथन सही हैं। उच्च न्यायालयों (अनुच्छेद 226) के विपरीत, सर्वोच्च न्यायालय अनुच्छेद 32 के तहत केवल मौलिक अधिकारों के प्रवर्तन के लिए ही रिट जारी कर सकता है।"
+        },
+        {
+          "id": "rw2-q20",
+          "question_en": "Which of the following is the correct order of reactivity of metals in decreasing order?",
+          "question_hi": "धातुओं की अभिक्रियाशीलता का घटते क्रम में सही अनुक्रम निम्नलिखित में से कौन-सा है?",
+          "options_en": [
+            "Potassium > Sodium > Calcium > Magnesium",
+            "Sodium > Potassium > Magnesium > Calcium",
+            "Calcium > Magnesium > Potassium > Sodium",
+            "Magnesium > Calcium > Sodium > Potassium"
+          ],
+          "options_hi": [
+            "पोटैशियम > सोडियम > कैल्शियम > मैग्नीशियम",
+            "सोडियम > पोटैशियम > मैग्नीशियम > कैल्शियम",
+            "कैल्शियम > मैग्नीशियम > पोटैशियम > सोडियम",
+            "मैग्नीशियम > कैल्शियम > सोडियम > पोटैशियम"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "According to the NCERT reactivity series, Potassium (K) is the most reactive among these, followed by Sodium (Na), Calcium (Ca), and Magnesium (Mg).",
+          "explanation_hi": "NCERT अभिक्रियाशीलता श्रेणी के अनुसार, इनमें पोटैशियम (K) सबसे अधिक अभिक्रियाशील है, उसके बाद सोडियम (Na), कैल्शियम (Ca), और मैग्नीशियम (Mg) आते हैं।"
+        },
+        {
+          "id": "rw2-q21",
+          "question_en": "Consider the following statements about 'Amrit Bharat Station Scheme':\n1. It aims at the continuous development and modernization of railway stations across India with a long-term vision.\n2. It includes provisions for roof plazas, improved passenger amenities, and multi-modal integration.\nWhich of the statements given above is/are correct?",
+          "question_hi": "'अमृत भारत स्टेशन योजना' के बारे में निम्नलिखित कथनों पर विचार करें:\n1. इसका उद्देश्य दीर्घकालिक दृष्टिकोण के साथ पूरे भारत में रेलवे स्टेशनों का निरंतर विकास और आधुनिकीकरण करना है।\n2. इसमें रूफ प्लाजा, बेहतर यात्री सुविधाओं और मल्टी-मॉडल एकीकरण के प्रावधान शामिल हैं।\nउपरोक्त कथनों में से कौन-सा/से सही है/हैं?",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. The Amrit Bharat Station Scheme focuses on phased redevelopment of over 1,300 stations with modern amenities and local architectural integration.",
+          "explanation_hi": "दोनों कथन सही हैं। अमृत भारत स्टेशन योजना आधुनिक सुविधाओं और स्थानीय वास्तुकला के एकीकरण के साथ 1,300 से अधिक स्टेशनों के चरणबद्ध पुनर्विकास पर केंद्रित है।"
+        },
+        {
+          "id": "rw2-q22",
+          "question_en": "Which of the following battles laid the foundation of British rule in Bengal in 1757?",
+          "question_hi": "निम्नलिखित में से किस युद्ध ने 1757 में बंगाल में ब्रिटिश शासन की नींव रखी थी?",
+          "options_en": [
+            "Battle of Buxar",
+            "Battle of Plassey",
+            "Battle of Wandiwash",
+            "Third Battle of Panipat"
+          ],
+          "options_hi": [
+            "बक्सर का युद्ध",
+            "प्लासी का युद्ध",
+            "वांडीवाश का युद्ध",
+            "पानीपत का तीसरा युद्ध"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "The Battle of Plassey (23 June 1757), fought between Robert Clive's forces and Nawab Siraj-ud-Daulah, marked the beginning of East India Company's political control in Bengal.",
+          "explanation_hi": "प्लासी का युद्ध (23 जून 1757), जो रॉबर्ट क्लाइव की सेना और नवाब सिराजुद्दौला के बीच लड़ा गया था, बंगाल में ईस्ट इंडिया कंपनी के राजनीतिक नियंत्रण की शुरुआत का प्रतीक था।"
+        },
+        {
+          "id": "rw2-q23",
+          "question_en": "Consider the following statements regarding Blood Groups in humans:\n1. Individuals with blood group 'O negative' are considered universal red cell donors.\n2. Individuals with blood group 'AB positive' are considered universal plasma/red cell recipients.\nWhich of the statements given above is/are correct?",
+          "question_hi": "मनुष्यों में रक्त समूहों के संबंध में निम्नलिखित कथनों पर विचार करें:\n1. 'O नेगेटिव' रक्त समूह वाले व्यक्तियों को सार्वत्रिक लाल रक्त कोशिका दाता (Universal Donor) माना जाता है।\n2. 'AB पॉजिटिव' रक्त समूह वाले व्यक्तियों को सार्वत्रिक प्राप्तकर्ता (Universal Recipient) माना जाता है।\nउपरोक्त कथनों में से कौन-सा/से सही है/हैं?",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "O negative RBCs lack A, B, and Rh antigens (universal red cell donor), while AB positive plasma lacks anti-A and anti-B antibodies (universal RBC recipient).",
+          "explanation_hi": "O नेगेटिव लाल रक्त कोशिकाओं में A, B और Rh एंटीजन नहीं होते (सार्वत्रिक दाता), जबकि AB पॉजिटिव रक्त में एंटी-A और एंटी-B एंटीबॉडी नहीं होते (सार्वत्रिक प्राप्तकर्ता)।"
+        },
+        {
+          "id": "rw2-q24",
+          "question_en": "Which strait separates India from Sri Lanka and connects the Bay of Bengal with the Gulf of Mannar?",
+          "question_hi": "कौन-सा जलडमरूमध्य भारत को श्रीलंका से अलग करता है और बंगाल की खाड़ी को मन्नार की खाड़ी से जोड़ता है?",
+          "options_en": [
+            "Ten Degree Channel",
+            "Palk Strait",
+            "Duncan Passage",
+            "Malacca Strait"
+          ],
+          "options_hi": [
+            "दस डिग्री चैनल",
+            "पाक जलडमरूमध्य (Palk Strait)",
+            "डंकन पैसेज",
+            "मलक्का जलडमरूमध्य"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "The Palk Strait lies between Tamil Nadu (India) and the Jaffna District of Sri Lanka, linking the Bay of Bengal in the northeast with Palk Bay / Gulf of Mannar in the southwest.",
+          "explanation_hi": "पाक जलडमरूमध्य तमिलनाडु (भारत) और श्रीलंका के जाफना जिले के बीच स्थित है, जो उत्तर-पूर्व में बंगाल की खाड़ी को दक्षिण-पश्चिम में पाक खाड़ी / मन्नार की खाड़ी से जोड़ता है।"
+        },
+        {
+          "id": "rw2-q25",
+          "question_en": "A body of mass 5 kg is moving with a uniform velocity of 4 m/s. What is its kinetic energy?",
+          "question_hi": "5 kg द्रव्यमान का एक पिंड 4 m/s के एकसमान वेग से गति कर रहा है। इसकी गतिज ऊर्जा (Kinetic Energy) क्या है?",
+          "options_en": [
+            "20 J",
+            "40 J",
+            "80 J",
+            "10 J"
+          ],
+          "options_hi": [
+            "20 J",
+            "40 J",
+            "80 J",
+            "10 J"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Kinetic Energy KE = ½ mv² = ½ × 5 × (4)² = ½ × 5 × 16 = 40 Joules.",
+          "explanation_hi": "गतिज ऊर्जा KE = ½ mv² = ½ × 5 × (4)² = ½ × 5 × 16 = 40 जूल।"
+        },
+        {
+          "id": "rw2-q26",
+          "question_en": "Consider the following pairs of International Organizations and their Headquarters:\n1. International Labour Organization (ILO) — Geneva\n2. UNESCO — Paris\n3. International Court of Justice (ICJ) — Vienna\nWhich of the pairs given above are correctly matched?",
+          "question_hi": "अंतर्राष्ट्रीय संगठनों और उनके मुख्यालयों के निम्नलिखित युग्मों पर विचार करें:\n1. अंतर्राष्ट्रीय श्रम संगठन (ILO) — जिनेवा\n2. यूनेस्को (UNESCO) — पेरिस\n3. अंतर्राष्ट्रीय न्यायालय (ICJ) — वियना\nउपरोक्त में से कौन-से युग्म सही सुमेलित हैं?",
+          "options_en": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "options_hi": [
+            "केवल 1 और 2",
+            "केवल 2 और 3",
+            "केवल 1 और 3",
+            "1, 2 और 3"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "ILO is headquartered in Geneva and UNESCO in Paris, whereas the International Court of Justice (ICJ) is located at The Hague (Netherlands), not Vienna.",
+          "explanation_hi": "ILO का मुख्यालय जिनेवा में और UNESCO का पेरिस में है, जबकि अंतर्राष्ट्रीय न्यायालय (ICJ) हेग (नीदरलैंड) में स्थित है, वियना में नहीं।"
+        },
+        {
+          "id": "rw2-q27",
+          "question_en": "Which plant hormone is responsible for promoting cell division, especially in areas of rapid growth such as fruits and seeds?",
+          "question_hi": "कौन-सा पादप हार्मोन विशेष रूप से फलों और बीजों जैसे तीव्र वृद्धि वाले क्षेत्रों में कोशिका विभाजन को बढ़ावा देने के लिए उत्तरदायी है?",
+          "options_en": [
+            "Abscisic acid",
+            "Cytokinin",
+            "Ethylene",
+            "Gibberellin"
+          ],
+          "options_hi": [
+            "एब्सिसिक अम्ल",
+            "साइटोकाइनिन",
+            "एथिलीन",
+            "जिबरेलिन"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Cytokinins promote cell division (cytokinesis) and are present in high concentrations in regions of rapid cell division like fruits and seeds.",
+          "explanation_hi": "साइटोकाइनिन कोशिका विभाजन को प्रेरित करता है और फलों तथा बीजों जैसे तीव्र कोशिका विभाजन वाले क्षेत्रों में अधिक सांद्रता में पाया जाता है।"
+        },
+        {
+          "id": "rw2-q28",
+          "question_en": "Assertion (A): The sky appears dark instead of blue to an astronaut in outer space.\nReason (R): There is no atmosphere in outer space to scatter sunlight.\nSelect the correct option:",
+          "question_hi": "अभिकथन (A): बाह्य अंतरिक्ष में किसी अंतरिक्ष यात्री को आकाश नीले के बजाय काला दिखाई देता है।\nकारण (R): बाह्य अंतरिक्ष में सूर्य के प्रकाश का प्रकीर्णन करने के लिए कोई वायुमंडल नहीं है।\nसही विकल्प चुनें:",
+          "options_en": [
+            "Both A and R are true, and R is the correct explanation of A",
+            "Both A and R are true, but R is not the correct explanation of A",
+            "A is true, but R is false",
+            "A is false, but R is true"
+          ],
+          "options_hi": [
+            "A और R दोनों सत्य हैं, और R, A की सही व्याख्या है",
+            "A और R दोनों सत्य हैं, लेकिन R, A की सही व्याख्या नहीं है",
+            "A सत्य है, लेकिन R असत्य है",
+            "A असत्य है, लेकिन R सत्य है"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Without atmospheric molecules and fine particles, Rayleigh scattering does not occur in space, so the sky appears dark.",
+          "explanation_hi": "वायुमंडलीय अणुओं और सूक्ष्म कणों के अभाव में अंतरिक्ष में प्रकाश का प्रकीर्णन नहीं होता है, इसलिए आकाश काला दिखाई देता है।"
+        },
+        {
+          "id": "rw2-q29",
+          "question_en": "Under which Five-Year Plan was the slogan 'Garibi Hatao' (Remove Poverty) and self-reliance prominently emphasized?",
+          "question_hi": "किस पंचवर्षीय योजना के तहत 'गरीबी हटाओ' और आत्मनिर्भरता पर प्रमुख रूप से जोर दिया गया था?",
+          "options_en": [
+            "Third Five-Year Plan",
+            "Fifth Five-Year Plan",
+            "Seventh Five-Year Plan",
+            "Second Five-Year Plan"
+          ],
+          "options_hi": [
+            "तीसरी पंचवर्षीय योजना",
+            "पाँचवीं पंचवर्षीय योजना",
+            "सातवीं पंचवर्षीय योजना",
+            "दूसरी पंचवर्षीय योजना"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "The Fifth Five-Year Plan (1974–1978) focused on poverty eradication ('Garibi Hatao'), employment, and attainment of self-reliance.",
+          "explanation_hi": "पाँचवीं पंचवर्षीय योजना (1974–1978) गरीबी उन्मूलन ('गरीबी हटाओ'), रोजगार और आत्मनिर्भरता की प्राप्ति पर केंद्रित थी।"
+        },
+        {
+          "id": "rw2-q30",
+          "question_en": "Consider the following statements regarding the UPI (Unified Payments Interface) system in India:\n1. It was developed by the National Payments Corporation of India (NPCI).\n2. It facilitates real-time inter-bank peer-to-peer and person-to-merchant transactions.\nWhich of the statements given above is/are correct?",
+          "question_hi": "भारत में UPI (यूनिफाइड पेमेंट्स इंटरफेस) प्रणाली के संबंध में निम्नलिखित कथनों पर विचार करें:\n1. इसे भारतीय राष्ट्रीय भुगतान निगम (NPCI) द्वारा विकसित किया गया था।\n2. यह वास्तविक समय (Real-time) में अंतर-बैंक पीयर-टू-पीयर और व्यक्ति-से-व्यापारी लेनदेन की सुविधा प्रदान करता है।\nउपरोक्त कथनों में से कौन-सा/से सही है/हैं?",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. UPI is an instant real-time payment system developed by NPCI regulated by the Reserve Bank of India.",
+          "explanation_hi": "दोनों कथन सही हैं। UPI भारतीय रिज़र्व बैंक द्वारा विनियमित NPCI द्वारा विकसित एक त्वरित रीयल-टाइम भुगतान प्रणाली है।"
+        }
+      ]
+    }
+  ]
+}

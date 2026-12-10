@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0284C7" />
+  <meta name="description"
+    content="Smart GK & Competitive Exam Mock Test Platform — Bilingual PWA with instant analytics and Google Cloud sync." />
+  <title>TestPro</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css?v=7" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("testpro_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) { }
+    })();
+  </script>
+</head>
+
+<body>
+  <div id="appRoot" class="app-shell">
+    <!-- Glassmorphic Top Navbar (hidden during active exam view) -->
+    <header id="appNavbar" class="navbar glass-surface">
+      <div class="container navbar-inner">
+        <button type="button" id="brandHomeBtn" class="brand-btn" aria-label="Go to Dashboard">
+          <span id="brandLogoIcon" class="brand-icon"></span>
+          <span class="brand-title-row">
+            <span id="brandName" class="brand-name"><span class="brand-word-test">Test</span><span class="brand-word-pro">Pro</span></span>
+            <span id="brandSubtext" class="brand-subtext-pill">SSC &amp; Railway CBT Hub</span>
+          </span>
+        </button>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <button type="button" class="nav-link-btn" data-nav-action="tests">Mock Tests</button>
+          <button type="button" class="nav-link-btn" data-nav-action="leaderboard">Live Leaderboard</button>
+          <button type="button" class="nav-link-btn" data-nav-action="analytics">Performance Analytics</button>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" id="navLangToggleBtn" class="nav-lang-pill" title="Switch Language (English / Hindi)">
+            <span data-nav-lang="en" class="active">English</span>
+            <span class="sep">/</span>
+            <span data-nav-lang="hi">हिंदी</span>
+          </button>
+
+          <button type="button" id="streakBadgeBtn" class="nav-pill streak-pill" title="View My Analytics" hidden>
+            <span class="streak-dot" aria-hidden="true"></span>
+            <span id="streakBadgeText" class="mono-num">0 Tests</span>
+          </button>
+
+          <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Switch color theme"
+            title="Toggle Dark / Light Mode">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" />
+              <path
+                d="M12 2.5V5M12 19V21.5M4.9 4.9L6.7 6.7M17.3 17.3L19.1 19.1M2.5 12H5M19 12H21.5M4.9 19.1L6.7 17.3M17.3 6.7L19.1 4.9"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7a8.5 8.5 0 1 0 10.9 10.9Z" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <button type="button" id="installAppBtn" class="btn btn-soft btn-sm install-btn" hidden>
+            <svg viewBox="0 0 20 20" fill="none" class="icon-16" aria-hidden="true">
+              <path
+                d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9M4 14.5V15.5C4 16.05 4.45 16.5 5 16.5H15C15.55 16.5 16 16.05 16 15.5V14.5"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Install App</span>
+          </button>
+
+          <div id="authSlot" class="auth-slot">
+            <div id="authUserContainer" class="auth-user-container"></div>
+            <div id="navbarProfileChip" class="corner-profile-chip" hidden>
+              <span id="chipAvatar" class="chip-avatar"></span>
+              <div class="chip-info">
+                <strong id="chipName" class="chip-name"></strong>
+                <span id="chipMeta" class="chip-meta"></span>
+              </div>
+              <button type="button" id="editProfileChipBtn" class="chip-edit-btn" title="Edit Profile">Edit</button>
+            </div>
+            <button type="button" id="googleLoginBtn" class="nav-signin-btn">
+              <span>Sign In</span>
+            </button>
+            <button type="button" id="logoutBtn" class="btn btn-outline btn-sm" hidden>Logout</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Strict Online-Only Enforcement Banner -->
+    <div id="offlineBlockBanner" class="offline-block-banner" role="alert" aria-live="assertive" hidden>
+      <div class="container offline-banner-inner">
+        <div class="offline-banner-copy">
+          <span class="offline-dot" aria-hidden="true"></span>
+          <div>
+            <strong>You are offline.</strong>
+            <span>Active internet connection is required to start, take, or submit mock tests.</span>
+          </div>
+        </div>
+        <button type="button" id="retryOnlineBtn" class="btn btn-outline btn-sm">Retry Connection</button>
+      </div>
+    </div>
+
+    <!-- View 1: Dashboard & Test Series Hub -->
+    <main id="viewDashboard" class="view view-active">
+      <!-- Auth-Gated Modern Landing Showcase (hidden once signed in & profile complete) -->
+      <section id="landingShowcaseSection" class="landing-hero-wrap">
+        <div class="container">
+          <div class="landing-hero-card mg-enter" style="--mg-delay: 0ms;">
+            <div class="landing-left">
+              <div class="landing-top-badge mg-enter" style="--mg-delay: 70ms;">
+                <span class="badge-target-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <circle cx="10" cy="10" r="7.5" stroke="#EC4899" stroke-width="1.7"/>
+                    <circle cx="10" cy="10" r="4.2" stroke="#8B5CF6" stroke-width="1.6"/>
+                    <circle cx="10" cy="10" r="1.6" fill="#F59E0B"/>
+                  </svg>
+                </span>
+                <span>#1 Platform for SSC &amp; Railway Aspirants</span>
+              </div>
+
+              <h1 class="landing-wordmark mg-enter" style="--mg-delay: 130ms;">
+                <span class="brand-word-test">Test</span><span class="brand-word-pro">Pro</span>
+              </h1>
+              <h2 class="landing-partner-title mg-enter" style="--mg-delay: 190ms;">
+                Your exam partner
+              </h2>
+              <p class="landing-tagline mg-enter" style="--mg-delay: 250ms;">
+                <span>Practice Smarter.</span> <strong class="tagline-accent">Score Higher.</strong>
+              </p>
+
+              <div class="landing-cta-row mg-enter" style="--mg-delay: 310ms;">
+                <button type="button" id="heroGoogleLoginBtn" class="hero-google-btn">
+                  <span class="google-g-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" class="icon-18">
+                      <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"/>
+                    </svg>
+                  </span>
+                  <span>Login with Google</span>
+                </button>
+              </div>
+
+              <div class="landing-divider mg-enter" style="--mg-delay: 360ms;"></div>
+
+              <div class="landing-covered-block mg-enter" style="--mg-delay: 400ms;">
+                <span class="covered-label">Exam covered -</span>
+                <div class="covered-pills">
+                  <span class="covered-pill pill-ssc">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path d="M10 2.5L16.5 5.2V10C16.5 14 13.7 17.2 10 18.4C6.3 17.2 3.5 14 3.5 10V5.2L10 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                      <path d="M7.5 12.2H12.5M8.3 8.4V12.2M11.7 8.4V12.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                    <span>SSC</span>
+                  </span>
+                  <span class="covered-pill pill-railway">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <rect x="5" y="3.5" width="10" height="10" rx="3" stroke="currentColor" stroke-width="1.5"/>
+                      <path d="M7.5 13.5L5.8 17M12.5 13.5L14.2 17M6.8 15.5H13.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <span>Railway</span>
+                  </span>
+                  <span class="covered-pill pill-state">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path d="M10 3L12.1 7.2L16.8 7.9L13.4 11.2L14.2 15.8L10 13.6L5.8 15.8L6.6 11.2L3.2 7.9L7.9 7.2L10 3Z" fill="currentColor"/>
+                    </svg>
+                    <span>State Exams</span>
+                  </span>
+                </div>
+
+                <div class="landing-check-row">
+                  <span class="check-chip"><span class="check-mark" aria-hidden="true">&#10003;</span> Bilingual (EN/HI)</span>
+                  <span class="check-chip"><span class="check-mark" aria-hidden="true">&#10003;</span> Live Timer</span>
+                  <span class="check-chip"><span class="check-mark" aria-hidden="true">&#10003;</span> Detailed Solutions</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="landing-right mg-enter" style="--mg-delay: 210ms;">
+              <div class="showcase-stage">
+                <div class="showcase-aura" aria-hidden="true"></div>
+                <div class="showcase-grid-bg" aria-hidden="true"></div>
+
+                <!-- Floating Ambient Mini-Icons -->
+                <div class="float-mini-card mini-timer" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="13" r="7.5" stroke="#4F46E5" stroke-width="1.8"/>
+                    <path d="M12 9V13L14.8 14.8M9.5 3.5H14.5" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </div>
+
+                <div class="float-mini-card mini-sheet" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="5" y="3.5" width="14" height="17" rx="3" stroke="#0284C7" stroke-width="1.8"/>
+                    <path d="M8.5 9L10 10.5L13 7.5M8.5 14L10 15.5L13 12.5M14.5 9.5H16M14.5 14.5H16" stroke="#10B981" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+
+                <div class="float-mini-card mini-chart" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M5 18V13M10 18V9M15 18V11M20 18V6" stroke="#0EA5E9" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M4.5 10.5L10 6.5L15 8.5L20.5 4" stroke="#F59E0B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+
+                <!-- Centerpiece Card -->
+                <div class="showcase-center-card">
+                  <div class="logo-orbit-wrap">
+                    <svg class="orbit-rings" viewBox="0 0 220 180" fill="none" aria-hidden="true">
+                      <ellipse cx="110" cy="90" rx="92" ry="40" transform="rotate(-18 110 90)" stroke="url(#orbitBlue)" stroke-width="1.8" stroke-dasharray="6 4"/>
+                      <ellipse cx="110" cy="90" rx="84" ry="34" transform="rotate(14 110 90)" stroke="url(#orbitAmber)" stroke-width="1.5"/>
+                      <defs>
+                        <linearGradient id="orbitBlue" x1="18" y1="50" x2="202" y2="130" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#38BDF8" stop-opacity="0.85"/>
+                          <stop offset="1" stop-color="#0284C7" stop-opacity="0.15"/>
+                        </linearGradient>
+                        <linearGradient id="orbitAmber" x1="26" y1="60" x2="194" y2="120" gradientUnits="userSpaceOnUse">
+                          <stop stop-color="#F59E0B" stop-opacity="0.7"/>
+                          <stop offset="1" stop-color="#EC4899" stop-opacity="0.15"/>
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                    <img src="./icons/icon.svg" alt="TestPro Logo" class="showcase-app-logo" />
+                  </div>
+
+                  <div class="showcase-wordmark">
+                    <span class="brand-word-test">Test</span><span class="brand-word-pro">Pro</span>
+                  </div>
+
+                  <div class="showcase-rating">
+                    <span class="rating-star" aria-hidden="true">&#9733;</span>
+                    <strong class="mono-num">4.9</strong>
+                    <span>(50K+ Aspirants)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="dashboardHeroBand" class="hero-band" hidden>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="hero-eyebrow">
+              <span class="pulse-dot"></span>
+              <span id="heroTagline">Smart GK &amp; Competitive Exam Mock Test Platform</span>
+            </div>
+            <h1 class="hero-title">Practice smarter with <span class="hero-title-accent">real-exam simulation &amp;
+                bilingual insights.</span></h1>
+            <p class="hero-desc">
+              Instant English / Hindi switching, real-time accuracy tracking, question palette navigation.
+            </p>
+          </div>
+          <div id="heroStatsCard" class="hero-stats-card">
+            <div class="stat-tile tone-blue">
+              <span class="stat-label"><span class="stat-dot"></span>Attempts</span>
+              <strong id="statAttempts" class="stat-value mono-num">0</strong>
+            </div>
+            <div class="stat-tile tone-emerald">
+              <span class="stat-label"><span class="stat-dot"></span>Avg Accuracy</span>
+              <strong id="statAccuracy" class="stat-value mono-num">0%</strong>
+            </div>
+            <div class="stat-tile tone-amber">
+              <span class="stat-label"><span class="stat-dot"></span>Day Streak</span>
+              <strong id="statStreak" class="stat-value mono-num">0d</strong>
+            </div>
+            <div class="stat-tile tone-violet">
+              <span class="stat-label"><span class="stat-dot"></span>Bookmarks</span>
+              <strong id="statBookmarks" class="stat-value mono-num">0</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="testsCatalogSection" class="container catalog-section" hidden>
+        <div class="catalog-toolbar">
+          <div id="categoryTabs" class="category-tabs section-switcher" role="tablist" aria-label="Exam Sections"></div>
+          <div class="catalog-meta">
+            <span id="testsCountLabel" class="tests-count-label">Loading tests...</span>
+          </div>
+        </div>
+
+        <div id="activeSectionBanner" class="section-banner surface-card">
+          <div id="activeSectionLogo" class="section-banner-logo"></div>
+          <div class="section-banner-copy">
+            <h2 id="activeSectionTitle" class="section-banner-title">SSC Exams</h2>
+            <p id="activeSectionSubtitle" class="muted-text">CGL • CHSL • MTS • CPO • GD</p>
+          </div>
+        </div>
+
+        <div id="testsGrid" class="tests-grid">
+          <!-- Skeleton loaders replaced dynamically -->
+          <div class="test-card skeleton-card">
+            <div class="skeleton-line w-40"></div>
+            <div class="skeleton-line w-85 h-24"></div>
+            <div class="skeleton-line w-65"></div>
+            <div class="skeleton-line w-100 h-44"></div>
+          </div>
+          <div class="test-card skeleton-card">
+            <div class="skeleton-line w-40"></div>
+            <div class="skeleton-line w-85 h-24"></div>
+            <div class="skeleton-line w-65"></div>
+            <div class="skeleton-line w-100 h-44"></div>
+          </div>
+          <div class="test-card skeleton-card">
+            <div class="skeleton-line w-40"></div>
+            <div class="skeleton-line w-85 h-24"></div>
+            <div class="skeleton-line w-65"></div>
+            <div class="skeleton-line w-100 h-44"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- View 2: Pre-Test Instructions & Language Setup -->
+    <section id="viewInstructions" class="view" hidden>
+      <div class="container instructions-wrap">
+        <div class="instructions-card surface-card">
+          <div class="instructions-header">
+            <button type="button" id="instrBackBtn" class="btn btn-ghost btn-sm">
+              &larr; Back to Tests
+            </button>
+            <span id="instrCategoryBadge" class="badge badge-soft">Static GK</span>
+          </div>
+
+          <h2 id="instrTitle" class="instructions-title">Mock Test Instructions</h2>
+          <div id="instrSpecs" class="instr-specs"></div>
+
+          <div class="instr-block">
+            <h3>General Exam Rules</h3>
+            <ul id="instrRulesList" class="rules-list"></ul>
+          </div>
+
+          <div class="instr-block">
+            <h3>Question Palette Color Legend</h3>
+            <div class="palette-legend-grid">
+              <div class="legend-item"><span class="pal-swatch pal-answered">1</span><span>Answered</span></div>
+              <div class="legend-item"><span class="pal-swatch pal-not-answered">2</span><span>Not Answered</span></div>
+              <div class="legend-item"><span class="pal-swatch pal-marked">3</span><span>Marked for Review</span></div>
+              <div class="legend-item"><span class="pal-swatch pal-answered-marked">4</span><span>Answered &amp;
+                  Marked</span></div>
+              <div class="legend-item"><span class="pal-swatch pal-not-visited">5</span><span>Not Visited</span></div>
+            </div>
+          </div>
+
+          <div id="instrLangBlock" class="instr-block lang-setup-block">
+            <div>
+              <h3>Default Question Language</h3>
+              <p class="muted-text">You can also switch between English and Hindi anytime during the test.</p>
+            </div>
+            <div class="segmented-control has-slider" role="group" aria-label="Default Language">
+              <span class="seg-indicator" aria-hidden="true"></span>
+              <button type="button" class="seg-btn active" data-instr-lang="en">English</button>
+              <button type="button" class="seg-btn" data-instr-lang="hi">हिन्दी (Hindi)</button>
+            </div>
+          </div>
+
+          <div class="instructions-footer">
+            <label class="consent-check">
+              <input type="checkbox" id="instrReadyCheck" checked />
+              <span>I have read the instructions carefully.</span>
+            </label>
+            <button type="button" id="startExamBtn" class="btn btn-primary btn-lg" data-requires-online="true">
+              I am ready to begin
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 3: TestPro Exam Simulation Interface -->
+    <section id="viewExam" class="view exam-shell" hidden>
+      <header class="exam-header">
+        <div class="exam-header-left">
+          <span id="examBrandBadge" class="exam-brand-chip">TestPro</span>
+          <h2 id="examTestTitle" class="exam-title">Mock Test</h2>
+        </div>
+
+        <div class="exam-header-right">
+          <button type="button" id="examThemeToggleBtn" class="theme-toggle-btn theme-toggle-sm"
+            aria-label="Switch color theme" title="Toggle Dark / Light Mode">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" />
+              <path
+                d="M12 2.5V5M12 19V21.5M4.9 4.9L6.7 6.7M17.3 17.3L19.1 19.1M2.5 12H5M19 12H21.5M4.9 19.1L6.7 17.3M17.3 6.7L19.1 4.9"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7a8.5 8.5 0 1 0 10.9 10.9Z" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <button type="button" id="examLangToggle" class="lang-pill" title="Switch Language">
+            <span data-lang-chip="en" class="active">EN</span>
+            <span class="sep">/</span>
+            <span data-lang-chip="hi">HI</span>
+          </button>
+
+          <div id="examTimerBox" class="timer-pill mono-num" aria-live="polite">
+            <svg viewBox="0 0 20 20" fill="none" class="icon-16" aria-hidden="true">
+              <circle cx="10" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7" />
+              <path d="M10 7.5V11L12.5 12.5M8 2.5H12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+            <span id="examTimerText">10:00</span>
+          </div>
+
+          <button type="button" id="examPauseBtn" class="pause-pill" aria-pressed="false" title="Pause Exam">
+            <svg class="icon-pause icon-16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="5.5" y="4.5" width="3" height="11" rx="1" fill="currentColor" />
+              <rect x="11.5" y="4.5" width="3" height="11" rx="1" fill="currentColor" />
+            </svg>
+            <svg class="icon-play icon-16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M6.5 4.8L15.2 10L6.5 15.2V4.8Z" fill="currentColor" />
+            </svg>
+            <span id="examPauseText">Pause</span>
+          </button>
+
+          <button type="button" id="mobilePaletteToggle" class="btn btn-ghost btn-sm mobile-only"
+            aria-label="Open Question Palette">
+            Palette
+          </button>
+
+          <button type="button" id="examSubmitBtn" class="btn btn-primary btn-sm" data-requires-online="true">
+            Submit Test
+          </button>
+        </div>
+      </header>
+
+      <div id="examWorkspace" class="exam-workspace">
+        <div id="examPauseOverlay" class="exam-pause-overlay" hidden>
+          <div class="surface-card pause-overlay-card" role="status" aria-live="polite">
+            <span class="badge badge-amber">Exam Paused</span>
+            <h3>Timer &amp; Questions Paused</h3>
+            <p class="muted-text">The countdown is frozen and the question area is hidden. Click Resume whenever you are
+              ready to continue.</p>
+            <button type="button" id="resumeFromOverlayBtn" class="btn btn-primary">
+              Resume Exam
+            </button>
+          </div>
+        </div>
+        <!-- Question Canvas -->
+        <div class="question-pane">
+          <div class="question-topbar">
+            <div class="q-meta-left">
+              <span id="examQCounter" class="q-counter mono-num">Question 1 of 10</span>
+              <span id="examQMarks" class="marks-pill mono-num" hidden></span>
+            </div>
+            <button type="button" id="examBookmarkBtn" class="bookmark-btn" aria-pressed="false"
+              title="Bookmark Question">
+              <svg viewBox="0 0 20 20" fill="none" class="icon-18" aria-hidden="true">
+                <path
+                  d="M5.5 3.5H14.5C15.05 3.5 15.5 3.95 15.5 4.5V16.8L10 13.4L4.5 16.8V4.5C4.5 3.95 4.95 3.5 5.5 3.5Z"
+                  stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+              </svg>
+              <span>Bookmark</span>
+            </button>
+          </div>
+
+          <div id="examQuestionStage" class="question-stage">
+            <p id="examQuestionStem" class="question-stem"></p>
+            <div id="examOptionsList" class="options-list" role="radiogroup" aria-label="Answer Options"></div>
+          </div>
+
+          <footer class="exam-footer">
+            <div class="exam-footer-left">
+              <button type="button" id="clearResponseBtn" class="btn btn-outline">
+                Clear Response
+              </button>
+              <button type="button" id="markReviewNextBtn" class="btn btn-violet-soft">
+                Mark for Review &amp; Next
+              </button>
+            </div>
+            <div class="exam-footer-right">
+              <button type="button" id="prevQuestionBtn" class="btn btn-outline">
+                Previous
+              </button>
+              <button type="button" id="saveNextBtn" class="btn btn-primary">
+                Save &amp; Next
+              </button>
+            </div>
+          </footer>
+        </div>
+
+        <!-- Question Palette Sidebar / Mobile Slide-Over Drawer -->
+        <div id="paletteBackdrop" class="palette-backdrop"></div>
+        <aside id="questionPaletteDrawer" class="palette-pane" aria-label="Question Palette">
+          <div class="palette-header">
+            <h3>Question Palette</h3>
+            <button type="button" id="closePaletteBtn" class="btn btn-ghost btn-sm mobile-only"
+              aria-label="Close Palette">&times;</button>
+          </div>
+
+          <div id="paletteSummary" class="palette-summary"></div>
+
+          <div class="palette-grid-wrap">
+            <div id="paletteGrid" class="palette-grid"></div>
+          </div>
+
+          <div class="palette-legend-compact">
+            <div class="legend-item"><span class="pal-swatch pal-answered"></span><span>Answered</span></div>
+            <div class="legend-item"><span class="pal-swatch pal-not-answered"></span><span>Not Answered</span></div>
+            <div class="legend-item"><span class="pal-swatch pal-marked"></span><span>Marked</span></div>
+            <div class="legend-item"><span class="pal-swatch pal-answered-marked"></span><span>Ans &amp; Marked</span>
+            </div>
+            <div class="legend-item"><span class="pal-swatch pal-not-visited"></span><span>Not Visited</span></div>
+          </div>
+
+          <div class="palette-footer mobile-only">
+            <button type="button" id="drawerSubmitBtn" class="btn btn-primary btn-block"
+              data-requires-online="true">Submit Test</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- View 4: Post-Test Analytics & Solution Review -->
+    <section id="viewAnalytics" class="view" hidden>
+      <div class="container analytics-wrap">
+        <div class="analytics-topbar">
+          <div>
+            <button type="button" id="analyticsBackBtn" class="btn btn-ghost btn-sm">&larr; Dashboard</button>
+            <h2 id="analyticsTestTitle" class="analytics-title">Test Analytics</h2>
+            <p id="analyticsTimestamp" class="muted-text"></p>
+          </div>
+          <div class="analytics-top-actions">
+            <button type="button" id="analyticsLangToggle" class="lang-pill">
+              <span data-analytics-lang="en" class="active">EN</span>
+              <span class="sep">/</span>
+              <span data-analytics-lang="hi">HI</span>
+            </button>
+            <button type="button" id="reattemptBtn" class="btn btn-primary" data-requires-online="true">Re-attempt
+              Test</button>
+          </div>
+        </div>
+
+        <div id="guestSyncBanner" class="sync-banner" hidden>
+          <div>
+            <strong>Saved locally in Guest Mode.</strong>
+            <span>Sign in with Google to sync your score &amp; bookmarks across devices.</span>
+          </div>
+          <button type="button" id="analyticsGoogleBtn" class="btn btn-primary btn-sm">Continue with Google</button>
+        </div>
+
+        <!-- Visual Scorecard -->
+        <div class="scorecard-grid">
+          <div class="surface-card ring-card">
+            <div class="ring-wrap">
+              <svg class="progress-ring" viewBox="0 0 120 120">
+                <circle class="ring-track" cx="60" cy="60" r="50" />
+                <circle id="scoreRingFill" class="ring-fill ring-primary" cx="60" cy="60" r="50" />
+              </svg>
+              <div class="ring-center">
+                <strong id="ringScoreValue" class="mono-num">0</strong>
+                <span id="ringScoreMax" class="mono-num">/ 20</span>
+              </div>
+            </div>
+            <div class="ring-caption">
+              <h3>Total Score</h3>
+              <p id="ringScorePercent" class="muted-text mono-num">0% of max marks</p>
+            </div>
+          </div>
+
+          <div class="surface-card ring-card">
+            <div class="ring-wrap">
+              <svg class="progress-ring" viewBox="0 0 120 120">
+                <circle class="ring-track" cx="60" cy="60" r="50" />
+                <circle id="accuracyRingFill" class="ring-fill ring-emerald" cx="60" cy="60" r="50" />
+              </svg>
+              <div class="ring-center">
+                <strong id="ringAccuracyValue" class="mono-num">0%</strong>
+                <span>Accuracy</span>
+              </div>
+            </div>
+            <div class="ring-caption">
+              <h3>Attempt Accuracy</h3>
+              <p id="ringAccuracySub" class="muted-text">Based on attempted questions</p>
+            </div>
+          </div>
+
+          <div class="surface-card breakdown-card">
+            <div class="breakdown-head">
+              <h3>Performance &amp; Rank Summary</h3>
+              <span id="analyticsRankPill" class="badge badge-amber mono-num">Rank #1</span>
+            </div>
+            <div id="stackedProgressBar" class="stacked-bar" aria-label="Correct Incorrect Unattempted ratio"></div>
+            <div id="breakdownStats" class="breakdown-metrics"></div>
+          </div>
+        </div>
+
+        <!-- Test Leaderboard -->
+        <section id="analyticsLeaderboardCard" class="surface-card leaderboard-card">
+          <div class="leaderboard-head">
+            <div>
+              <h3>Mock Test Leaderboard</h3>
+              <p id="leaderboardSubtitle" class="muted-text">Top performers &amp; your live standing</p>
+            </div>
+            <span id="leaderboardCohortBadge" class="badge badge-violet mono-num">Top Ranks</span>
+          </div>
+          <div id="analyticsLeaderboardList" class="leaderboard-list"></div>
+        </section>
+
+        <!-- Detailed Solutions -->
+        <div class="solutions-section">
+          <div class="solutions-header">
+            <h3>Detailed Solutions</h3>
+            <div id="solutionFilters" class="solution-filters" role="tablist"></div>
+          </div>
+          <div id="solutionsList" class="solutions-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 5: My Analytics & Bookmarks Hub -->
+    <section id="viewMyAnalytics" class="view" hidden>
+      <div class="container analytics-wrap">
+        <div class="analytics-topbar">
+          <div>
+            <button type="button" id="myAnalyticsBackBtn" class="btn btn-ghost btn-sm">&larr; Dashboard</button>
+            <h2 class="analytics-title">My Analytics &amp; Bookmarks</h2>
+            <p id="myAnalyticsSubtitle" class="muted-text"></p>
+          </div>
+          <div class="analytics-top-actions">
+            <button type="button" id="myAnalyticsExportBtn" class="btn btn-outline">Export Backup (.json)</button>
+          </div>
+        </div>
+
+        <div class="segmented-control has-slider my-hub-tabs" role="tablist">
+          <span class="seg-indicator" aria-hidden="true"></span>
+          <button type="button" class="seg-btn active" data-hub-tab="history">Attempt History</button>
+          <button type="button" class="seg-btn" data-hub-tab="bookmarks">Bookmarked GK</button>
+          <button type="button" class="seg-btn" data-hub-tab="leaderboard">Leaderboard</button>
+        </div>
+
+        <div id="myHubContent" class="my-hub-content"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Fixed Top-Right Candidate Badge during Active Exam -->
+  <div id="examCandidateBadge" class="exam-candidate-badge glass-surface" hidden aria-live="polite">
+    <span id="examBadgeAvatar" class="chip-avatar"></span>
+    <div class="chip-info">
+      <strong id="examBadgeName" class="chip-name"></strong>
+      <span id="examBadgeMeta" class="chip-meta"></span>
+    </div>
+  </div>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="submitModal" class="modal-overlay" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+      <h3 id="submitModalTitle">Submit Mock Test?</h3>
+      <p class="muted-text">Review your question summary before finalizing your scorecard.</p>
+      <div id="submitSummaryGrid" class="submit-summary-grid"></div>
+      <div class="modal-actions">
+        <button type="button" id="cancelSubmitBtn" class="btn btn-outline">Resume Test</button>
+        <button type="button" id="confirmSubmitBtn" class="btn btn-primary" data-requires-online="true">Confirm &amp;
+          Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info / Install / Auth Notice Modal -->
+  <div id="infoModal" class="modal-overlay" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+      <h3 id="infoModalTitle">Notice</h3>
+      <div id="infoModalBody" class="info-modal-body"></div>
+      <div class="modal-actions">
+        <button type="button" id="infoModalCloseBtn" class="btn btn-primary">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <div id="profileSetupModal" class="profile-modal hidden" role="dialog" aria-modal="true"
+    aria-labelledby="profileModalTitle">
+    <div class="profile-modal-card">
+      <div id="profileModalUserHeader" class="profile-modal-user-header" hidden>
+        <span id="profileModalAvatar" class="chip-avatar"></span>
+        <div class="profile-modal-user-meta">
+          <strong id="profileModalGoogleName"></strong>
+          <span id="profileModalGoogleEmail" class="muted-text"></span>
+        </div>
+      </div>
+      <h2 id="profileModalTitle">Complete Your Profile</h2>
+      <p class="profile-subtext">Apni basic details fill karein taaki aapka dashboard aur test experience set ho sake.
+      </p>
+
+      <form id="profileSetupForm">
+        <div class="form-group">
+          <label for="profileName">Full Name</label>
+          <input type="text" id="profileName" name="fullName" required placeholder="Apna poora naam likhein" />
+        </div>
+
+        <div class="form-group">
+          <label for="profileDob">Date of Birth (DOB)</label>
+          <input type="date" id="profileDob" name="dob" required />
+        </div>
+
+        <div class="form-group">
+          <label for="profileCountry">Country</label>
+          <select id="profileCountry" name="country" required>
+            <option value="India" selected>India</option>
+            <option value="Nepal">Nepal</option>
+            <option value="Bhutan">Bhutan</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="profileState">State / UT</label>
+          <select id="profileState" name="state" required>
+            <option value="">-- State chunein --</option>
+            <option value="Andhra Pradesh">Andhra Pradesh</option>
+            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+            <option value="Assam">Assam</option>
+            <option value="Bihar">Bihar</option>
+            <option value="Chhattisgarh">Chhattisgarh</option>
+            <option value="Goa">Goa</option>
+            <option value="Gujarat">Gujarat</option>
+            <option value="Haryana">Haryana</option>
+            <option value="Himachal Pradesh">Himachal Pradesh</option>
+            <option value="Jharkhand">Jharkhand</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="Kerala">Kerala</option>
+            <option value="Madhya Pradesh">Madhya Pradesh</option>
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Manipur">Manipur</option>
+            <option value="Meghalaya">Meghalaya</option>
+            <option value="Mizoram">Mizoram</option>
+            <option value="Nagaland">Nagaland</option>
+            <option value="Odisha">Odisha</option>
+            <option value="Punjab">Punjab</option>
+            <option value="Rajasthan">Rajasthan</option>
+            <option value="Sikkim">Sikkim</option>
+            <option value="Tamil Nadu">Tamil Nadu</option>
+            <option value="Telangana">Telangana</option>
+            <option value="Tripura">Tripura</option>
+            <option value="Uttar Pradesh">Uttar Pradesh</option>
+            <option value="Uttarakhand">Uttarakhand</option>
+            <option value="West Bengal">West Bengal</option>
+            <option value="Delhi">Delhi (NCT)</option>
+            <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+            <option value="Ladakh">Ladakh</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="profileTargetExam">Kis Exam Ki Taiyari Kar Rahe Hain?</label>
+          <select id="profileTargetExam" name="targetExam" required>
+            <option value="">-- Exam chunein --</option>
+            <option value="ssc">SSC</option>
+            <option value="railway">Railway</option>
+          </select>
+        </div>
+
+        <div class="profile-actions">
+          <button type="submit" id="saveProfileBtn" class="btn-primary">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+
+</html>

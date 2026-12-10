@@ -1,0 +1,997 @@
+/**
+ * TestPro Exam Simulation & Analytics Engine (js/exam.js)
+ * ---------------------------------------------------------------------------
+ * Handles Module B (Instructions), Module C (Exam Simulation), and
+ * Module D (Post-Test Analytics & Solution Review).
+ */
+
+import { CONFIG } from "./config.js";
+import { authService } from "./auth.js";
+import { isAppOnline, requireOnlineForTest } from "./online-only.js";
+
+const OPTION_LETTERS = ["A", "B", "C", "D"];
+const RING_CIRCUMFERENCE = 2 * Math.PI * 50; // r=50 -> 314.159
+const PEER_NAMES = [
+  "Aarav Sharma", "Priya Verma", "Rohan Patel", "Sneha Nair", "Vikram Singh",
+  "Ananya Gupta", "Karthik Rao", "Neha Joshi", "Aditya Kulkarni", "Divya Mehta"
+];
+
+function hashSeed(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+export function computeLeaderboard(attempt, test) {
+  const maxScore = attempt.maxScore || 20;
+  const seed = hashSeed(test?.id || attempt.testId || "testpro");
+  const totalPeers = 140 + (seed % 35);
+  const authState = authService.getAuthState();
+  const userName = authState.user?.displayName || "You (Guest)";
+
+  const entries = [];
+  for (let i = 0; i < totalPeers; i++) {
+    const step = ((seed + i * 7919) % 1000) / 1000;
+    // Skewed bell-like distribution from ~22% to ~95% of maxScore
+    const ratio = 0.22 + Math.pow(step, 0.85) * 0.73;
+    const score = Number((ratio * maxScore).toFixed(2));
+    const acc = Math.min(98, Math.max(35, Math.round(45 + ratio * 52)));
+    const timeSec = 190 + ((seed + i * 103) % 360);
+    entries.push({
+      name: PEER_NAMES[i % PEER_NAMES.length] + (i >= PEER_NAMES.length ? ` #${i + 1}` : ""),
+      score,
+      accuracy: acc,
+      timeTakenSeconds: timeSec,
+      isUser: false
+    });
+  }
+
+  const userEntry = {
+    name: userName,
+    score: attempt.score,
+    accuracy: attempt.accuracy,
+    timeTakenSeconds: attempt.timeTakenSeconds,
+    isUser: true
+  };
+  entries.push(userEntry);
+
+  entries.sort((a, b) => (b.score - a.score) || (a.timeTakenSeconds - b.timeTakenSeconds));
+
+  const ranked = entries.map((entry, idx) => ({ ...entry, rank: idx + 1 }));
+  const userRow = ranked.find((r) => r.isUser);
+  const totalParticipants = ranked.length;
+  const percentile = totalParticipants > 1
+    ? Number((((totalParticipants - userRow.rank) / (totalParticipants - 1)) * 100).toFixed(1))
+    : 100;
+
+  const topFive = ranked.slice(0, 5);
+  const displayRows = userRow.rank <= 5 ? topFive : [...topFive, userRow];
+
+  return {
+    rank: userRow.rank,
+    totalParticipants,
+    percentile,
+    userRow,
+    displayRows
+  };
+}
+
+export function renderLeaderboardRows(container, lb, maxScore) {
+  container.innerHTML = "";
+  lb.displayRows.forEach((entry, idx) => {
+    const row = document.createElement("div");
+    row.className = `lb-row${entry.isUser ? " is-user" : ""}`;
+    const rankClass = entry.rank <= 3 ? ` rank-${entry.rank}` : "";
+    const youTag = entry.isUser ? `<span class="badge badge-blue">You</span>` : "";
+
+    row.innerHTML = `
+      <span class="lb-rank-badge${rankClass}">#${entry.rank}</span>
+      <div class="lb-user-cell">
+        <span class="lb-user-name"></span>
+        ${youTag}
+      </div>
+      <span class="lb-meta mono-num">${entry.accuracy}% acc • ${formatTimeMMSS(entry.timeTakenSeconds)}</span>
+      <strong class="lb-score">${formatMarks(entry.score)} / ${formatMarks(maxScore)}</strong>
+    `;
+    row.querySelector(".lb-user-name").textContent = entry.name;
+
+    if (idx === 5 && entry.rank > 6) {
+      const gap = document.createElement("div");
+      gap.className = "muted-text";
+      gap.style.cssText = "text-align:center; font-size:0.78rem; padding:2px 0;";
+      gap.textContent = "•••";
+      container.appendChild(gap);
+    }
+
+    container.appendChild(row);
+  });
+}
+
+export function formatTimeMMSS(totalSeconds) {
+  const safe = Math.max(0, Math.floor(totalSeconds));
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+export function formatMarks(num) {
+  return Number.isInteger(num) ? String(num) : Number(num.toFixed(2)).toString();
+}
+
+export function getSectionMeta(sectionOrCategory) {
+  const key = String(sectionOrCategory || "").trim().toLowerCase();
+  const sections = CONFIG.sections || [];
+  return (
+    sections.find((s) => s.id.toLowerCase() === key || s.label.toLowerCase() === key) ||
+    sections[0] || {
+      id: key || "ssc",
+      label: sectionOrCategory || "SSC",
+      fullTitle: sectionOrCategory || "SSC",
+      subtitle: "",
+      marking: CONFIG.markingDefaults,
+      logoSvg: ""
+    }
+  );
+}
+
+export function getTestRules(test) {
+  const section = getSectionMeta(test.section || test.category);
+  const secMarking = section?.marking || {};
+  return {
+    durationMinutes: test.durationMinutes ?? secMarking.durationMinutes ?? CONFIG.markingDefaults.durationMinutes,
+    positiveMarks: test.positiveMarks ?? secMarking.positiveMarks ?? CONFIG.markingDefaults.positiveMarks,
+    negativeMarks: test.negativeMarks ?? secMarking.negativeMarks ?? CONFIG.markingDefaults.negativeMarks
+  };
+}
+
+export function getLocalizedText(question, fieldBase, lang) {
+  const useHi = CONFIG.features.enableBilingual && lang === "hi";
+  const primary = question[`${fieldBase}_${useHi ? "hi" : "en"}`];
+  const fallback = question[`${fieldBase}_en`];
+  return primary ?? fallback;
+}
+
+function playFeedbackTone(freq = 540, durationMs = 45) {
+  if (!CONFIG.features.enableSoundEffects) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = freq;
+    gain.gain.value = 0.04;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + durationMs / 1000);
+  } catch {
+    // Ignore audio context restrictions
+  }
+}
+
+export function syncSegmentedSlider(container) {
+  if (!container) return;
+  const indicator = container.querySelector(".seg-indicator");
+  const activeBtn = container.querySelector(".seg-btn.active");
+  if (!indicator || !activeBtn) return;
+  indicator.style.width = `${activeBtn.offsetWidth}px`;
+  indicator.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+}
+
+export class ExamEngine {
+  constructor({ onNavigateView, onAttemptSaved, onNotify, onRequestGoogleLogin }) {
+    this.onNavigateView = onNavigateView;
+    this.onAttemptSaved = onAttemptSaved;
+    this.onNotify = onNotify;
+    this.onRequestGoogleLogin = onRequestGoogleLogin;
+
+    this.pendingTest = null;
+    this.selectedLang = CONFIG.features.defaultLanguage || "en";
+
+    this.session = null;
+    this.timerInterval = null;
+    this.pendingAutoSubmit = false;
+    this.activeAnalyticsAttempt = null;
+    this.activeAnalyticsTest = null;
+    this.solutionFilter = "all";
+    this.analyticsLang = CONFIG.features.defaultLanguage || "en";
+
+    this._cacheDom();
+    this._bindEvents();
+  }
+
+  _cacheDom() {
+    this.dom = {
+      // Instructions
+      instrBackBtn: document.getElementById("instrBackBtn"),
+      instrCategoryBadge: document.getElementById("instrCategoryBadge"),
+      instrTitle: document.getElementById("instrTitle"),
+      instrSpecs: document.getElementById("instrSpecs"),
+      instrRulesList: document.getElementById("instrRulesList"),
+      instrLangBlock: document.getElementById("instrLangBlock"),
+      instrReadyCheck: document.getElementById("instrReadyCheck"),
+      startExamBtn: document.getElementById("startExamBtn"),
+
+      // Exam
+      examBrandBadge: document.getElementById("examBrandBadge"),
+      examTestTitle: document.getElementById("examTestTitle"),
+      examLangToggle: document.getElementById("examLangToggle"),
+      examTimerBox: document.getElementById("examTimerBox"),
+      examTimerText: document.getElementById("examTimerText"),
+      examPauseBtn: document.getElementById("examPauseBtn"),
+      examPauseText: document.getElementById("examPauseText"),
+      examWorkspace: document.getElementById("examWorkspace"),
+      examPauseOverlay: document.getElementById("examPauseOverlay"),
+      resumeFromOverlayBtn: document.getElementById("resumeFromOverlayBtn"),
+      mobilePaletteToggle: document.getElementById("mobilePaletteToggle"),
+      examSubmitBtn: document.getElementById("examSubmitBtn"),
+      examQCounter: document.getElementById("examQCounter"),
+      examQMarks: document.getElementById("examQMarks"),
+      examBookmarkBtn: document.getElementById("examBookmarkBtn"),
+      examQuestionStage: document.getElementById("examQuestionStage"),
+      examQuestionStem: document.getElementById("examQuestionStem"),
+      examOptionsList: document.getElementById("examOptionsList"),
+      clearResponseBtn: document.getElementById("clearResponseBtn"),
+      markReviewNextBtn: document.getElementById("markReviewNextBtn"),
+      prevQuestionBtn: document.getElementById("prevQuestionBtn"),
+      saveNextBtn: document.getElementById("saveNextBtn"),
+
+      // Palette
+      paletteBackdrop: document.getElementById("paletteBackdrop"),
+      questionPaletteDrawer: document.getElementById("questionPaletteDrawer"),
+      closePaletteBtn: document.getElementById("closePaletteBtn"),
+      paletteSummary: document.getElementById("paletteSummary"),
+      paletteGrid: document.getElementById("paletteGrid"),
+      drawerSubmitBtn: document.getElementById("drawerSubmitBtn"),
+
+      // Submit modal
+      submitModal: document.getElementById("submitModal"),
+      submitSummaryGrid: document.getElementById("submitSummaryGrid"),
+      cancelSubmitBtn: document.getElementById("cancelSubmitBtn"),
+      confirmSubmitBtn: document.getElementById("confirmSubmitBtn"),
+
+      // Analytics
+      analyticsBackBtn: document.getElementById("analyticsBackBtn"),
+      analyticsTestTitle: document.getElementById("analyticsTestTitle"),
+      analyticsTimestamp: document.getElementById("analyticsTimestamp"),
+      analyticsLangToggle: document.getElementById("analyticsLangToggle"),
+      reattemptBtn: document.getElementById("reattemptBtn"),
+      guestSyncBanner: document.getElementById("guestSyncBanner"),
+      analyticsGoogleBtn: document.getElementById("analyticsGoogleBtn"),
+      scoreRingFill: document.getElementById("scoreRingFill"),
+      ringScoreValue: document.getElementById("ringScoreValue"),
+      ringScoreMax: document.getElementById("ringScoreMax"),
+      ringScorePercent: document.getElementById("ringScorePercent"),
+      accuracyRingFill: document.getElementById("accuracyRingFill"),
+      ringAccuracyValue: document.getElementById("ringAccuracyValue"),
+      ringAccuracySub: document.getElementById("ringAccuracySub"),
+      stackedProgressBar: document.getElementById("stackedProgressBar"),
+      breakdownStats: document.getElementById("breakdownStats"),
+      analyticsRankPill: document.getElementById("analyticsRankPill"),
+      leaderboardSubtitle: document.getElementById("leaderboardSubtitle"),
+      leaderboardCohortBadge: document.getElementById("leaderboardCohortBadge"),
+      analyticsLeaderboardList: document.getElementById("analyticsLeaderboardList"),
+      solutionFilters: document.getElementById("solutionFilters"),
+      solutionsList: document.getElementById("solutionsList")
+    };
+  }
+
+  _bindEvents() {
+    this.dom.instrBackBtn.addEventListener("click", () => this.onNavigateView("dashboard"));
+
+    document.querySelectorAll("[data-instr-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        this.selectedLang = btn.dataset.instrLang;
+        this._syncInstructionLangButtons();
+      });
+    });
+
+    this.dom.instrReadyCheck.addEventListener("change", () => {
+      this.dom.startExamBtn.disabled = !this.dom.instrReadyCheck.checked || !isAppOnline();
+    });
+
+    this.dom.startExamBtn.addEventListener("click", async () => {
+      if (!this.pendingTest) return;
+      const ok = await requireOnlineForTest("start the exam", { onNotify: this.onNotify });
+      if (!ok) return;
+      this.startExam(this.pendingTest, this.selectedLang);
+    });
+
+    // Exam controls
+    this.dom.examPauseBtn.addEventListener("click", () => this._togglePause());
+    this.dom.resumeFromOverlayBtn.addEventListener("click", () => this._togglePause(false));
+
+    this.dom.examLangToggle.addEventListener("click", () => {
+      if (!this.session || this.session.isPaused || !CONFIG.features.enableBilingual) return;
+      this.session.lang = this.session.lang === "en" ? "hi" : "en";
+      this._renderExamQuestion(false);
+    });
+
+    this.dom.examBookmarkBtn.addEventListener("click", async () => {
+      if (!this.session || this.session.isPaused) return;
+      const q = this.session.test.questions[this.session.currentIndex];
+      const added = await authService.toggleBookmark(this.session.test.id, q.id);
+      this._syncBookmarkButton(this.session.test.id, q.id);
+      this.onNotify(added ? "Question bookmarked" : "Bookmark removed");
+    });
+
+    this.dom.clearResponseBtn.addEventListener("click", () => this._clearCurrentResponse());
+    this.dom.markReviewNextBtn.addEventListener("click", () => this._markForReviewAndNext());
+    this.dom.prevQuestionBtn.addEventListener("click", () => this._goToRelative(-1));
+    this.dom.saveNextBtn.addEventListener("click", () => this._saveAndNext());
+
+    // Mobile palette drawer
+    this.dom.mobilePaletteToggle.addEventListener("click", () => this._togglePaletteDrawer(true));
+    this.dom.closePaletteBtn.addEventListener("click", () => this._togglePaletteDrawer(false));
+    this.dom.paletteBackdrop.addEventListener("click", () => this._togglePaletteDrawer(false));
+
+    // Submit confirmation
+    const openSubmit = () => {
+      this._togglePaletteDrawer(false);
+      this._openSubmitModal();
+    };
+    this.dom.examSubmitBtn.addEventListener("click", openSubmit);
+    this.dom.drawerSubmitBtn.addEventListener("click", openSubmit);
+    this.dom.cancelSubmitBtn.addEventListener("click", () => {
+      this.dom.submitModal.hidden = true;
+    });
+    this.dom.confirmSubmitBtn.addEventListener("click", async () => {
+      const ok = await requireOnlineForTest("submit your test", { onNotify: this.onNotify });
+      if (!ok) return;
+      this.dom.submitModal.hidden = true;
+      this.finishExam(false);
+    });
+
+    // Analytics actions
+    this.dom.analyticsBackBtn.addEventListener("click", () => this.onNavigateView("dashboard"));
+    this.dom.reattemptBtn.addEventListener("click", async () => {
+      if (!this.activeAnalyticsTest) return;
+      const ok = await requireOnlineForTest("re-attempt this test", { onNotify: this.onNotify });
+      if (!ok) return;
+      this.openInstructions(this.activeAnalyticsTest);
+    });
+    this.dom.analyticsLangToggle.addEventListener("click", () => {
+      if (!CONFIG.features.enableBilingual) return;
+      this.analyticsLang = this.analyticsLang === "en" ? "hi" : "en";
+      this._renderSolutions();
+    });
+    this.dom.analyticsGoogleBtn.addEventListener("click", () => {
+      if (this.onRequestGoogleLogin) this.onRequestGoogleLogin();
+    });
+  }
+
+  /* -----------------------------------------------------------------------
+   * Module B: Pre-Test Instructions & Language Setup
+   * --------------------------------------------------------------------- */
+  openInstructions(test) {
+    this.pendingTest = test;
+    this.selectedLang = CONFIG.features.defaultLanguage || "en";
+    const rules = getTestRules(test);
+    const totalMarks = Number((test.questions.length * rules.positiveMarks).toFixed(2));
+
+    const section = getSectionMeta(test.section || test.category);
+    this.dom.instrCategoryBadge.innerHTML = `<span class="cat-badge-with-icon">${section.logoSvg}<span>${section.label}</span></span>`;
+    this.dom.instrCategoryBadge.className = `badge ${section.id === "railway" ? "badge-railway" : "badge-soft"}`;
+    this.dom.instrTitle.textContent = test.title;
+    this.dom.instrSpecs.innerHTML = `
+      <div class="instr-spec-box"><span>Questions</span><strong>${test.questions.length}</strong></div>
+      <div class="instr-spec-box"><span>Duration</span><strong>${rules.durationMinutes} min</strong></div>
+      <div class="instr-spec-box"><span>Languages</span><strong>EN / HI</strong></div>
+      <div class="instr-spec-box"><span>Mode</span><strong>CBT Mock</strong></div>
+    `;
+
+    this.dom.instrRulesList.innerHTML = `
+      <li>Select one option per question and click <strong>Save &amp; Next</strong> to record your response.</li>
+      <li>You can switch between <strong>English</strong> and <strong>Hindi</strong> anytime or pause/resume the exam from the header.</li>
+      <li>The countdown timer runs continuously and automatically submits your test when it reaches <strong>00:00</strong>.</li>
+      <li>Use <strong>Mark for Review &amp; Next</strong> to flag questions you want to revisit before final submission.</li>
+    `;
+
+    this.dom.instrLangBlock.hidden = !CONFIG.features.enableBilingual;
+    this._syncInstructionLangButtons();
+    this.dom.instrReadyCheck.checked = true;
+    this.dom.startExamBtn.disabled = !isAppOnline();
+
+    this.onNavigateView("instructions");
+    window.requestAnimationFrame(() => this._syncInstructionLangButtons());
+  }
+
+  _syncInstructionLangButtons() {
+    document.querySelectorAll("[data-instr-lang]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.instrLang === this.selectedLang);
+    });
+    const segGroup = this.dom.instrLangBlock?.querySelector(".segmented-control");
+    syncSegmentedSlider(segGroup);
+  }
+
+  /* -----------------------------------------------------------------------
+   * Module C: Exam Simulation Interface
+   * --------------------------------------------------------------------- */
+  startExam(test, lang = "en") {
+    this._stopTimer();
+    const rules = getTestRules(test);
+    const totalSeconds = rules.durationMinutes * 60;
+
+    this.session = {
+      test,
+      rules,
+      lang: CONFIG.features.enableBilingual ? lang : "en",
+      currentIndex: 0,
+      totalSeconds,
+      remainingSeconds: totalSeconds,
+      isPaused: false,
+      lastTickAt: Date.now(),
+      states: test.questions.map((_, idx) => ({
+        selectedIndex: null,
+        visited: idx === 0,
+        marked: false,
+        timeSpentSeconds: 0
+      }))
+    };
+
+    this.dom.examBrandBadge.textContent = CONFIG.branding.appName;
+    this.dom.examTestTitle.textContent = test.title;
+    this.dom.examLangToggle.hidden = !CONFIG.features.enableBilingual;
+    this.dom.examBookmarkBtn.hidden = !CONFIG.features.enableBookmarks;
+
+    this._setPausedState(false);
+    this._updateTimerDisplay();
+    this._renderExamQuestion(true);
+    this._renderPalette();
+    this.onNavigateView("exam");
+
+    this.timerInterval = window.setInterval(() => this._tickTimer(), 1000);
+  }
+
+  _stopTimer() {
+    if (this.timerInterval) {
+      window.clearInterval(this.timerInterval);
+      this.timerInterval = null;
+    }
+  }
+
+  _togglePause(forceState) {
+    if (!this.session) return;
+    const nextPaused = typeof forceState === "boolean" ? forceState : !this.session.isPaused;
+    if (nextPaused === this.session.isPaused) return;
+
+    if (nextPaused) {
+      this._recordElapsedForCurrent();
+      this.session.isPaused = true;
+      this._togglePaletteDrawer(false);
+    } else {
+      this.session.isPaused = false;
+      this.session.lastTickAt = Date.now();
+    }
+
+    this._setPausedState(nextPaused);
+  }
+
+  _setPausedState(paused) {
+    this.dom.examPauseBtn.classList.toggle("is-paused", paused);
+    this.dom.examPauseBtn.setAttribute("aria-pressed", String(paused));
+    this.dom.examPauseBtn.title = paused ? "Resume Exam" : "Pause Exam";
+    this.dom.examPauseText.textContent = paused ? "Resume" : "Pause";
+    this.dom.examTimerBox.classList.toggle("is-paused", paused);
+    this.dom.examWorkspace.classList.toggle("is-paused", paused);
+    this.dom.examPauseOverlay.hidden = !paused;
+    this.dom.mobilePaletteToggle.disabled = paused;
+  }
+
+  _tickTimer() {
+    if (!this.session || this.session.isPaused) return;
+    this.session.remainingSeconds -= 1;
+    this._updateTimerDisplay();
+
+    if (this.session.remainingSeconds <= 0) {
+      this.finishExam(true);
+    }
+  }
+
+  _updateTimerDisplay() {
+    if (!this.session) return;
+    const rem = this.session.remainingSeconds;
+    this.dom.examTimerText.textContent = formatTimeMMSS(rem);
+    const warnThreshold = CONFIG.markingDefaults.timerWarningSeconds ?? 60;
+    this.dom.examTimerBox.classList.toggle("timer-danger", rem > 0 && rem < warnThreshold);
+  }
+
+  _recordElapsedForCurrent() {
+    if (!this.session || this.session.isPaused) return;
+    const now = Date.now();
+    const elapsed = Math.max(0, Math.round((now - this.session.lastTickAt) / 1000));
+    this.session.states[this.session.currentIndex].timeSpentSeconds += elapsed;
+    this.session.lastTickAt = now;
+  }
+
+  _classifyState(qState) {
+    if (!qState.visited) return "not-visited";
+    if (qState.marked && qState.selectedIndex !== null) return "answered-marked";
+    if (qState.marked) return "marked";
+    if (qState.selectedIndex !== null) return "answered";
+    return "not-answered";
+  }
+
+  _getPaletteCounts() {
+    const counts = {
+      answered: 0,
+      "not-answered": 0,
+      marked: 0,
+      "answered-marked": 0,
+      "not-visited": 0
+    };
+    this.session.states.forEach((st) => {
+      counts[this._classifyState(st)] += 1;
+    });
+    return counts;
+  }
+
+  _renderExamQuestion(animate = true) {
+    const { test, currentIndex, lang, rules, states } = this.session;
+    const question = test.questions[currentIndex];
+    const qState = states[currentIndex];
+
+    this.dom.examQCounter.textContent = `Question ${currentIndex + 1} of ${test.questions.length}`;
+    this.dom.examQMarks.hidden = true;
+    this.dom.examQMarks.textContent = "";
+
+    this.dom.examLangToggle.querySelectorAll("[data-lang-chip]").forEach((el) => {
+      el.classList.toggle("active", el.dataset.langChip === lang);
+    });
+
+    this._syncBookmarkButton(test.id, question.id);
+
+    const activeLang = CONFIG.features.enableBilingual ? lang : "en";
+    this.dom.examQuestionStem.setAttribute("lang", activeLang);
+    this.dom.examQuestionStem.textContent = getLocalizedText(question, "question", activeLang);
+    const options = getLocalizedText(question, "options", activeLang);
+
+    this.dom.examOptionsList.innerHTML = "";
+    options.forEach((optText, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `option-card${qState.selectedIndex === idx ? " selected" : ""}`;
+      btn.setAttribute("role", "radio");
+      btn.setAttribute("aria-checked", String(qState.selectedIndex === idx));
+      btn.innerHTML = `
+        <span class="option-letter">${OPTION_LETTERS[idx]}</span>
+        <span class="option-text"></span>
+      `;
+      const optLabel = btn.querySelector(".option-text");
+      optLabel.setAttribute("lang", activeLang);
+      optLabel.textContent = optText;
+      btn.addEventListener("click", () => {
+        if (this.session?.isPaused) return;
+        qState.selectedIndex = idx;
+        playFeedbackTone(620, 35);
+        this._updateOptionsSelectionUI();
+        this._renderPalette();
+      });
+      this.dom.examOptionsList.appendChild(btn);
+    });
+
+    this.dom.prevQuestionBtn.disabled = currentIndex === 0;
+    const isLast = currentIndex === test.questions.length - 1;
+    this.dom.saveNextBtn.textContent = isLast ? "Save Response" : "Save & Next";
+
+    if (animate) {
+      this.dom.examQuestionStage.classList.remove("slide-fade");
+      void this.dom.examQuestionStage.offsetWidth;
+      this.dom.examQuestionStage.classList.add("slide-fade");
+    }
+  }
+
+  _updateOptionsSelectionUI() {
+    const selected = this.session.states[this.session.currentIndex].selectedIndex;
+    const cards = this.dom.examOptionsList.querySelectorAll(".option-card");
+    cards.forEach((card, idx) => {
+      const isSelected = idx === selected;
+      card.classList.toggle("selected", isSelected);
+      card.setAttribute("aria-checked", String(isSelected));
+    });
+  }
+
+  _syncBookmarkButton(testId, questionId) {
+    const bookmarked = authService.isBookmarked(testId, questionId);
+    this.dom.examBookmarkBtn.setAttribute("aria-pressed", String(bookmarked));
+    this.dom.examBookmarkBtn.querySelector("span").textContent = bookmarked ? "Bookmarked" : "Bookmark";
+  }
+
+  _renderPalette() {
+    if (!this.session) return;
+    const counts = this._getPaletteCounts();
+
+    this.dom.paletteSummary.innerHTML = `
+      <div class="pal-stat-chip"><span>Answered</span><strong class="mono-num">${counts.answered}</strong></div>
+      <div class="pal-stat-chip"><span>Not Answered</span><strong class="mono-num">${counts["not-answered"]}</strong></div>
+      <div class="pal-stat-chip"><span>Marked</span><strong class="mono-num">${counts.marked + counts["answered-marked"]}</strong></div>
+      <div class="pal-stat-chip"><span>Not Visited</span><strong class="mono-num">${counts["not-visited"]}</strong></div>
+    `;
+
+    this.dom.paletteGrid.innerHTML = "";
+    this.session.states.forEach((st, idx) => {
+      const statusClass = `pal-${this._classifyState(st)}`;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `pal-btn ${statusClass}${idx === this.session.currentIndex ? " current" : ""}`;
+      btn.textContent = String(idx + 1);
+      btn.setAttribute("aria-label", `Question ${idx + 1}: ${this._classifyState(st)}`);
+      btn.addEventListener("click", () => {
+        this._jumpToQuestion(idx);
+        this._togglePaletteDrawer(false);
+      });
+      this.dom.paletteGrid.appendChild(btn);
+    });
+  }
+
+  _jumpToQuestion(index) {
+    if (!this.session || this.session.isPaused) return;
+    if (index < 0 || index >= this.session.test.questions.length) return;
+    this._recordElapsedForCurrent();
+    this.session.currentIndex = index;
+    this.session.states[index].visited = true;
+    this._renderExamQuestion(true);
+    this._renderPalette();
+  }
+
+  _goToRelative(delta) {
+    if (!this.session || this.session.isPaused) return;
+    this._jumpToQuestion(this.session.currentIndex + delta);
+  }
+
+  _clearCurrentResponse() {
+    if (!this.session || this.session.isPaused) return;
+    const st = this.session.states[this.session.currentIndex];
+    st.selectedIndex = null;
+    st.marked = false;
+    this._updateOptionsSelectionUI();
+    this._renderPalette();
+  }
+
+  _saveAndNext() {
+    if (!this.session || this.session.isPaused) return;
+    const st = this.session.states[this.session.currentIndex];
+    st.marked = false;
+    playFeedbackTone(720, 40);
+    if (this.session.currentIndex < this.session.test.questions.length - 1) {
+      this._jumpToQuestion(this.session.currentIndex + 1);
+    } else {
+      this._renderPalette();
+      this.onNotify("Response saved. Ready to submit when finished.");
+    }
+  }
+
+  _markForReviewAndNext() {
+    if (!this.session || this.session.isPaused) return;
+    const st = this.session.states[this.session.currentIndex];
+    st.marked = true;
+    playFeedbackTone(480, 40);
+    if (this.session.currentIndex < this.session.test.questions.length - 1) {
+      this._jumpToQuestion(this.session.currentIndex + 1);
+    } else {
+      this._renderPalette();
+    }
+  }
+
+  _togglePaletteDrawer(open) {
+    this.dom.questionPaletteDrawer.classList.toggle("open", open);
+    this.dom.paletteBackdrop.classList.toggle("open", open);
+  }
+
+  _openSubmitModal() {
+    if (!this.session) return;
+    const counts = this._getPaletteCounts();
+    this.dom.submitSummaryGrid.innerHTML = `
+      <div class="metric-box"><span>Answered</span><strong>${counts.answered + counts["answered-marked"]}</strong></div>
+      <div class="metric-box"><span>Not Answered</span><strong>${counts["not-answered"]}</strong></div>
+      <div class="metric-box"><span>Marked for Review</span><strong>${counts.marked + counts["answered-marked"]}</strong></div>
+      <div class="metric-box"><span>Not Visited</span><strong>${counts["not-visited"]}</strong></div>
+    `;
+    this.dom.submitModal.hidden = false;
+  }
+
+  async finishExam(autoSubmitted = false) {
+    if (!this.session) return;
+    this._stopTimer();
+    this._recordElapsedForCurrent();
+
+    const ok = await requireOnlineForTest("submit your test", { onNotify: this.onNotify });
+    if (!ok) {
+      if (autoSubmitted) {
+        this.pendingAutoSubmit = true;
+      }
+      return;
+    }
+
+    this.pendingAutoSubmit = false;
+    this._setPausedState(false);
+    this.dom.submitModal.hidden = true;
+    this._togglePaletteDrawer(false);
+
+    const { test, rules, states, totalSeconds, remainingSeconds, lang } = this.session;
+    const totalTimeTaken = Math.max(1, totalSeconds - Math.max(0, remainingSeconds));
+
+    let correct = 0;
+    let incorrect = 0;
+    let unattempted = 0;
+
+    const responses = test.questions.map((q, idx) => {
+      const st = states[idx];
+      let outcome = "unattempted";
+      if (st.selectedIndex === null) {
+        unattempted += 1;
+      } else if (st.selectedIndex === q.correctIndex) {
+        correct += 1;
+        outcome = "correct";
+      } else {
+        incorrect += 1;
+        outcome = "incorrect";
+      }
+      return {
+        questionId: q.id,
+        selectedIndex: st.selectedIndex,
+        correctIndex: q.correctIndex,
+        outcome,
+        marked: st.marked,
+        timeSpentSeconds: st.timeSpentSeconds
+      };
+    });
+
+    const maxScore = Number((test.questions.length * rules.positiveMarks).toFixed(2));
+    const rawScore = correct * rules.positiveMarks - incorrect * rules.negativeMarks;
+    const score = Number(rawScore.toFixed(2));
+    const attemptedCount = correct + incorrect;
+    const accuracy = attemptedCount > 0 ? Math.round((correct / attemptedCount) * 100) : 0;
+
+    const sectionMeta = getSectionMeta(test.section || test.category);
+    const attemptRecord = await authService.saveAttempt({
+      testId: test.id,
+      testTitle: test.title,
+      section: sectionMeta.id,
+      category: sectionMeta.id,
+      totalQuestions: test.questions.length,
+      correct,
+      incorrect,
+      unattempted,
+      score,
+      maxScore,
+      accuracy,
+      timeTakenSeconds: totalTimeTaken,
+      language: lang,
+      autoSubmitted,
+      responses
+    });
+
+    const completedTest = test;
+    this.session = null;
+    this.analyticsLang = lang;
+    if (this.onAttemptSaved) this.onAttemptSaved(attemptRecord);
+    if (autoSubmitted) this.onNotify("Time is up! Test auto-submitted.");
+
+    this.showAnalytics(attemptRecord, completedTest);
+  }
+
+  /* -----------------------------------------------------------------------
+   * Module D: Post-Test Analytics & Solution Review
+   * --------------------------------------------------------------------- */
+  showAnalytics(attempt, test) {
+    this.activeAnalyticsAttempt = attempt;
+    this.activeAnalyticsTest = test;
+    this.solutionFilter = "all";
+    this.analyticsLang = attempt.language || CONFIG.features.defaultLanguage || "en";
+
+    this.dom.analyticsTestTitle.textContent = test.title;
+    const dateStr = attempt.submittedAt
+      ? new Date(attempt.submittedAt).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
+      : "Just now";
+    this.dom.analyticsTimestamp.textContent = `Completed ${dateStr} • Time taken: ${formatTimeMMSS(attempt.timeTakenSeconds)}`;
+    this.dom.analyticsLangToggle.hidden = !CONFIG.features.enableBilingual;
+
+    const authState = authService.getAuthState();
+    this.dom.guestSyncBanner.hidden = !CONFIG.features.enableGoogleLogin || authState.isLoggedIn;
+
+    // Score & Accuracy SVG Rings
+    const scoreRatio = attempt.maxScore > 0 ? Math.max(0, Math.min(1, attempt.score / attempt.maxScore)) : 0;
+    const accRatio = Math.max(0, Math.min(1, (attempt.accuracy || 0) / 100));
+
+    this.dom.ringScoreValue.textContent = formatMarks(attempt.score);
+    this.dom.ringScoreMax.textContent = `/ ${formatMarks(attempt.maxScore)}`;
+    this.dom.ringScorePercent.textContent = `${Math.round(scoreRatio * 100)}% of max marks`;
+
+    this.dom.ringAccuracyValue.textContent = `${attempt.accuracy}%`;
+    this.dom.ringAccuracySub.textContent = `${attempt.correct} right of ${attempt.correct + attempt.incorrect} attempted`;
+
+    // Reset offsets then animate
+    this.dom.scoreRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
+    this.dom.accuracyRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        this.dom.scoreRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - scoreRatio));
+        this.dom.accuracyRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - accRatio));
+      });
+    });
+
+    // Stacked bar, Rank/Percentile & 8 color-coded metrics
+    const lb = computeLeaderboard(attempt, test);
+    const totalQ = Math.max(1, attempt.totalQuestions);
+    const attemptedCount = attempt.correct + attempt.incorrect;
+    const pctCorrect = (attempt.correct / totalQ) * 100;
+    const pctIncorrect = (attempt.incorrect / totalQ) * 100;
+    const pctUnattempted = (attempt.unattempted / totalQ) * 100;
+
+    this.dom.stackedProgressBar.innerHTML = `
+      <div class="stacked-seg seg-correct" style="width:${pctCorrect}%" title="Correct: ${attempt.correct}"></div>
+      <div class="stacked-seg seg-incorrect" style="width:${pctIncorrect}%" title="Incorrect: ${attempt.incorrect}"></div>
+      <div class="stacked-seg seg-unattempted" style="width:${pctUnattempted}%" title="Unattempted: ${attempt.unattempted}"></div>
+    `;
+
+    this.dom.analyticsRankPill.textContent = `Rank #${lb.rank} • ${lb.percentile}%ile`;
+    this.dom.breakdownStats.innerHTML = `
+      <div class="metric-box tone-blue"><span>Score</span><strong>${formatMarks(attempt.score)} / ${formatMarks(attempt.maxScore)}</strong></div>
+      <div class="metric-box tone-amber"><span>Rank</span><strong>#${lb.rank} / ${lb.totalParticipants}</strong></div>
+      <div class="metric-box tone-violet"><span>Percentile</span><strong>${lb.percentile}%</strong></div>
+      <div class="metric-box tone-emerald"><span>Accuracy</span><strong>${attempt.accuracy}%</strong></div>
+      <div class="metric-box tone-sky"><span>Total Attempts</span><strong>${attemptedCount} / ${attempt.totalQuestions}</strong></div>
+      <div class="metric-box tone-emerald"><span>Total Correct</span><strong>${attempt.correct}</strong></div>
+      <div class="metric-box tone-rose"><span>Total Incorrect</span><strong>${attempt.incorrect}</strong></div>
+      <div class="metric-box tone-neutral"><span>Not Attempted</span><strong>${attempt.unattempted}</strong></div>
+    `;
+
+    this.dom.leaderboardSubtitle.textContent = `${test.title} • ${lb.totalParticipants} Aspirants`;
+    this.dom.leaderboardCohortBadge.textContent = `Your Rank: #${lb.rank} (${lb.percentile}%ile)`;
+    renderLeaderboardRows(this.dom.analyticsLeaderboardList, lb, attempt.maxScore);
+
+    this._renderSolutions();
+    this.onNavigateView("analytics");
+  }
+
+  refreshAuthBanner() {
+    if (!this.activeAnalyticsAttempt) return;
+    const authState = authService.getAuthState();
+    this.dom.guestSyncBanner.hidden = !CONFIG.features.enableGoogleLogin || authState.isLoggedIn;
+  }
+
+  _renderSolutions() {
+    const attempt = this.activeAnalyticsAttempt;
+    const test = this.activeAnalyticsTest;
+    if (!attempt || !test) return;
+
+    this.dom.analyticsLangToggle.querySelectorAll("[data-analytics-lang]").forEach((el) => {
+      el.classList.toggle("active", el.dataset.analyticsLang === this.analyticsLang);
+    });
+
+    const items = test.questions.map((q, idx) => {
+      const resp = attempt.responses.find((r) => String(r.questionId) === String(q.id)) || {
+        selectedIndex: null,
+        correctIndex: q.correctIndex,
+        outcome: "unattempted",
+        timeSpentSeconds: 0
+      };
+      return {
+        index: idx + 1,
+        question: q,
+        response: resp,
+        bookmarked: authService.isBookmarked(test.id, q.id)
+      };
+    });
+
+    const counts = {
+      all: items.length,
+      correct: items.filter((i) => i.response.outcome === "correct").length,
+      incorrect: items.filter((i) => i.response.outcome === "incorrect").length,
+      unattempted: items.filter((i) => i.response.outcome === "unattempted").length,
+      bookmarked: items.filter((i) => i.bookmarked).length
+    };
+
+    const filterDefs = [
+      { key: "all", label: "All" },
+      { key: "correct", label: "Correct" },
+      { key: "incorrect", label: "Incorrect" },
+      { key: "unattempted", label: "Unattempted" },
+      { key: "bookmarked", label: "Bookmarked" }
+    ];
+
+    this.dom.solutionFilters.innerHTML = "";
+    filterDefs.forEach((f) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `cat-tab${this.solutionFilter === f.key ? " active" : ""}`;
+      btn.textContent = `${f.label} (${counts[f.key]})`;
+      btn.addEventListener("click", () => {
+        this.solutionFilter = f.key;
+        this._renderSolutions();
+      });
+      this.dom.solutionFilters.appendChild(btn);
+    });
+
+    const filtered = items.filter((item) => {
+      if (this.solutionFilter === "all") return true;
+      if (this.solutionFilter === "bookmarked") return item.bookmarked;
+      return item.response.outcome === this.solutionFilter;
+    });
+
+    this.dom.solutionsList.innerHTML = "";
+    if (!filtered.length) {
+      this.dom.solutionsList.innerHTML = `
+        <div class="surface-card solution-card">
+          <p class="muted-text">No questions match this filter.</p>
+        </div>
+      `;
+      return;
+    }
+
+    filtered.forEach(({ index, question, response, bookmarked }) => {
+      const card = document.createElement("article");
+      card.className = "surface-card solution-card";
+
+      const badgeMap = {
+        correct: `<span class="badge badge-emerald">Correct</span>`,
+        incorrect: `<span class="badge badge-rose">Incorrect</span>`,
+        unattempted: `<span class="badge badge-neutral">Unattempted</span>`
+      };
+
+      const stemText = getLocalizedText(question, "question", this.analyticsLang);
+      const options = getLocalizedText(question, "options", this.analyticsLang);
+      const explanation = getLocalizedText(question, "explanation", this.analyticsLang);
+
+      card.innerHTML = `
+        <div class="solution-card-head">
+          <div class="q-meta-left">
+            <strong class="mono-num">Q${index}</strong>
+            ${badgeMap[response.outcome]}
+            <span class="marks-pill mono-num">Time: ${response.timeSpentSeconds || 0}s</span>
+          </div>
+          <button type="button" class="bookmark-btn" aria-pressed="${bookmarked}" ${CONFIG.features.enableBookmarks ? "" : "hidden"}>
+            <svg viewBox="0 0 20 20" fill="none" class="icon-18" aria-hidden="true">
+              <path d="M5.5 3.5H14.5C15.05 3.5 15.5 3.95 15.5 4.5V16.8L10 13.4L4.5 16.8V4.5C4.5 3.95 4.95 3.5 5.5 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+            <span>${bookmarked ? "Bookmarked" : "Bookmark"}</span>
+          </button>
+        </div>
+        <p class="question-stem" style="margin:0; font-size:1.02rem;"></p>
+        <div class="solution-options"></div>
+        <div class="explanation-box">
+          <strong>Explanation</strong>
+          <div class="explanation-text"></div>
+        </div>
+      `;
+
+      const solStem = card.querySelector(".question-stem");
+      solStem.setAttribute("lang", this.analyticsLang);
+      solStem.textContent = stemText;
+
+      const solExp = card.querySelector(".explanation-text");
+      solExp.setAttribute("lang", this.analyticsLang);
+      solExp.textContent = explanation;
+
+      const optGrid = card.querySelector(".solution-options");
+      options.forEach((optText, optIdx) => {
+        const div = document.createElement("div");
+        const isCorrectOpt = optIdx === question.correctIndex;
+        const isUserWrong = response.selectedIndex === optIdx && !isCorrectOpt;
+        div.className = `sol-opt${isCorrectOpt ? " is-correct" : ""}${isUserWrong ? " is-wrong" : ""}`;
+        div.innerHTML = `
+          <strong class="mono-num">${OPTION_LETTERS[optIdx]}.</strong>
+          <span class="sol-opt-label"></span>
+        `;
+        const optSpan = div.querySelector(".sol-opt-label");
+        optSpan.setAttribute("lang", this.analyticsLang);
+        optSpan.textContent = optText;
+        optGrid.appendChild(div);
+      });
+
+      const bmBtn = card.querySelector(".bookmark-btn");
+      bmBtn.addEventListener("click", async () => {
+        await authService.toggleBookmark(test.id, question.id);
+        this._renderSolutions();
+      });
+
+      this.dom.solutionsList.appendChild(card);
+    });
+  }
+}
