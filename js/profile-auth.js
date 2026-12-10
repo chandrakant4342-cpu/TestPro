@@ -2,49 +2,42 @@
  * TestPro Candidate Profile & Auth UI Wiring (js/profile-auth.js)
  * ---------------------------------------------------------------------------
  * Subscribes to js/auth.js (single Firebase Auth + GoogleAuthProvider +
- * signInWithPopup source), manages mandatory Firestore users/{uid} profile
- * setup (#profileSetupModal), localStorage cache per uid, and Logout.
+ * signInWithPopup source) and syncs candidate profile directly with
+ * Firestore users/{uid} across devices.
  */
 
 import { CONFIG } from "./config.js";
 import { authService } from "./auth.js";
 
-const PROFILE_CACHE_PREFIX = "testpro_profile_v1_";
+function normalizeCloudProfile(raw, activeUser = null) {
+  if (!raw || typeof raw !== "object") return null;
+  const src = raw.profile && typeof raw.profile === "object" ? { ...raw, ...raw.profile } : raw;
+  const targetExam = String(src.targetExam || src.exam || "").trim().toLowerCase();
+  const fullName = String(src.fullName || src.name || "").trim();
+  const dob = String(src.dob || "").trim();
+  const country = String(src.country || "India").trim();
+  const state = String(src.state || "").trim();
+  const profileCompleted = Boolean(src.profileCompleted);
 
-function readCachedProfile(key) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-}
-
-function writeCachedProfile(key, profile) {
-  try {
-    localStorage.setItem(key, JSON.stringify(profile));
-  } catch (err) {
-    console.warn("[TestPro Profile] Unable to cache profile locally:", err?.message || err);
-  }
-}
-
-function removeCachedProfile(key) {
-  try {
-    localStorage.removeItem(key);
-  } catch {
-    // Ignore storage removal errors
-  }
+  return {
+    uid: src.uid || activeUser?.uid || "",
+    email: src.email || activeUser?.email || "",
+    photoURL: src.photoURL || activeUser?.photoURL || "",
+    fullName,
+    dob,
+    country,
+    state,
+    targetExam,
+    profileCompleted,
+    updatedAt: src.updatedAt || null
+  };
 }
 
 function isProfileComplete(profile) {
-  return Boolean(
-    profile &&
-    profile.fullName &&
-    profile.dob &&
-    profile.country &&
-    profile.state &&
-    (profile.targetExam === "ssc" || profile.targetExam === "railway")
-  );
+  if (!profile) return false;
+  const validExam = profile.targetExam === "ssc" || profile.targetExam === "railway";
+  if (!profile.fullName || !profile.state || !validExam) return false;
+  return Boolean(profile.profileCompleted || (profile.dob && profile.country));
 }
 
 function getInitials(name) {
@@ -81,6 +74,7 @@ export async function initGoogleAuthWithProfile({
   const saveBtn = document.getElementById("saveProfileBtn");
 
   let activeUser = null;
+  let activeProfile = null;
   let activeProfileComplete = false;
   let lastHandledUid = undefined;
   let isSigningIn = false;
@@ -159,7 +153,7 @@ export async function initGoogleAuthWithProfile({
     if (logoutBtn) logoutBtn.hidden = false;
   };
 
-  // Mandatory Profile Setup Form submit -> Firestore users/{uid} + localStorage cache
+  // Mandatory Profile Setup Form submit -> Firestore users/{uid}
   if (form) {
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -177,7 +171,8 @@ export async function initGoogleAuthWithProfile({
         dob: dobInput.value,
         country: countrySelect.value,
         state: stateSelect.value,
-        targetExam: String(targetExamSelect.value || "").toLowerCase(),
+        targetExam: String(targetExamSelect.value || "").trim().toLowerCase(),
+        profileCompleted: true,
         updatedAt: new Date().toISOString()
       };
 
@@ -188,22 +183,17 @@ export async function initGoogleAuthWithProfile({
       }
 
       try {
-        const cacheKey = `${PROFILE_CACHE_PREFIX}${activeUser.uid}`;
-        writeCachedProfile(cacheKey, profileData);
-
         await authService.saveUserProfile(activeUser.uid, profileData);
 
         const wasEditingOverlay = isModalOpenedAsOverlay;
+        activeProfile = profileData;
         activeProfileComplete = true;
         hideProfileModal();
-        if (onNotify) onNotify("Profile saved!");
+        if (onNotify) onNotify("Profile saved to cloud!");
         if (onProfileReady) onProfileReady(profileData, { wasEditingOverlay });
       } catch (err) {
-        console.warn("[TestPro Profile] Firestore write fallback:", err?.message || err);
-        const wasEditingOverlay = isModalOpenedAsOverlay;
-        activeProfileComplete = true;
-        hideProfileModal();
-        if (onProfileReady) onProfileReady(profileData, { wasEditingOverlay });
+        console.error("[TestPro Profile] Failed to save profile to Firestore:", err?.message || err);
+        if (onNotify) onNotify("Unable to save profile to Firestore. Please check connection and try again.");
       } finally {
         if (saveBtn) {
           saveBtn.disabled = false;
@@ -247,43 +237,45 @@ export async function initGoogleAuthWithProfile({
       : null;
 
     if (!activeUser) {
+      activeProfile = null;
       activeProfileComplete = false;
       hideProfileModal();
       if (onAuthUserChanged) onAuthUserChanged(null, null);
       return;
     }
 
-    const cacheKey = `${PROFILE_CACHE_PREFIX}${activeUser.uid}`;
-    let profile = readCachedProfile(cacheKey);
+    let profile = null;
+    let partialCloudProfile = null;
 
     try {
       const data = await authService.getUserProfile(activeUser.uid);
       if (data) {
-        const cloudProfile = data.profile || data;
-        if (isProfileComplete(cloudProfile)) {
-          profile = {
-            ...cloudProfile,
-            photoURL: cloudProfile.photoURL || activeUser.photoURL || ""
-          };
-          writeCachedProfile(cacheKey, profile);
+        const normalized = normalizeCloudProfile(data, activeUser);
+        partialCloudProfile = normalized;
+        if (isProfileComplete(normalized)) {
+          profile = normalized;
         }
       }
     } catch (err) {
-      console.warn("[TestPro Profile] Firestore profile fetch fallback:", err?.message || err);
+      console.warn("[TestPro Profile] Firestore profile fetch notice:", err?.message || err);
     }
 
     if (isProfileComplete(profile)) {
+      activeProfile = profile;
       activeProfileComplete = true;
       hideProfileModal();
       if (onAuthUserChanged) onAuthUserChanged(activeUser, profile);
       if (onProfileReady) onProfileReady(profile);
     } else {
+      activeProfile = null;
       activeProfileComplete = false;
       if (onAuthUserChanged) onAuthUserChanged(activeUser, null);
-      showProfileModal({
-        fullName: activeUser.displayName,
-        photoURL: activeUser.photoURL
-      });
+      showProfileModal(
+        partialCloudProfile || {
+          fullName: activeUser.displayName,
+          photoURL: activeUser.photoURL
+        }
+      );
     }
   };
 
@@ -321,7 +313,7 @@ export async function initGoogleAuthWithProfile({
   });
 
   const performLogout = async () => {
-    const prevUid = activeUser?.uid;
+    activeProfile = null;
     activeProfileComplete = false;
     lastHandledUid = null;
     hideProfileModal();
@@ -332,7 +324,6 @@ export async function initGoogleAuthWithProfile({
       console.warn("[TestPro Profile] Sign-out warning:", err?.message || err);
     }
 
-    if (prevUid) removeCachedProfile(`${PROFILE_CACHE_PREFIX}${prevUid}`);
     activeUser = null;
     updateNavbarAuthButtons(null);
 
@@ -349,27 +340,25 @@ export async function initGoogleAuthWithProfile({
     logout: performLogout,
     openProfileModal: async () => {
       if (!activeUser) return;
-      const key = `${PROFILE_CACHE_PREFIX}${activeUser.uid}`;
-      const cached = readCachedProfile(key);
-      showProfileModal(cached || {
-        fullName: activeUser.displayName,
-        photoURL: activeUser.photoURL
-      });
+      showProfileModal(
+        activeProfile || {
+          fullName: activeUser.displayName,
+          photoURL: activeUser.photoURL
+        }
+      );
       if (activeProfileComplete) {
         isModalOpenedAsOverlay = true;
         onOverlayChange?.("profile", true);
       }
       try {
         const cloudData = await authService.getUserProfile(activeUser.uid);
-        const cloudProfile = cloudData?.profile || cloudData;
-        if (cloudProfile && (cloudProfile.fullName || cloudProfile.targetExam)) {
-          const merged = {
-            ...cloudProfile,
-            photoURL: cloudProfile.photoURL || activeUser.photoURL || ""
-          };
-          writeCachedProfile(key, merged);
-          if (modal && !modal.classList.contains("hidden")) {
-            showProfileModal(merged);
+        if (cloudData) {
+          const normalized = normalizeCloudProfile(cloudData, activeUser);
+          if (normalized && (normalized.fullName || normalized.state || normalized.targetExam)) {
+            if (isProfileComplete(normalized)) activeProfile = normalized;
+            if (modal && !modal.classList.contains("hidden")) {
+              showProfileModal(normalized);
+            }
           }
         }
       } catch (err) {
@@ -381,11 +370,6 @@ export async function initGoogleAuthWithProfile({
         hideProfileModal();
       }
     },
-    getProfile: () => {
-      if (!activeUser) return null;
-      const key = `${PROFILE_CACHE_PREFIX}${activeUser.uid}`;
-      const p = readCachedProfile(key);
-      return isProfileComplete(p) ? p : null;
-    }
+    getProfile: () => (isProfileComplete(activeProfile) ? activeProfile : null)
   };
 }
