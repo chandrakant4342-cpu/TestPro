@@ -6,7 +6,7 @@
  */
 
 import { CONFIG } from "./config.js";
-import { authService } from "./auth.js";
+import { authService, sanitizePublicName } from "./auth.js";
 import { initGoogleAuthWithProfile } from "./profile-auth.js";
 import { initLandingGate } from "./landing-gate.js";
 import { initOnlineOnlyEnforcement, refreshOnlineButtons, requireOnlineForTest } from "./online-only.js";
@@ -393,6 +393,8 @@ class TestProApp {
       this.examEngine.refreshAuthBanner();
       if (this.currentView === "myAnalytics") {
         this._renderMyHubContent();
+      } else if (this.currentView === "analytics") {
+        this.examEngine.refreshLeaderboardIfActive?.();
       }
     });
 
@@ -925,13 +927,13 @@ class TestProApp {
 
     if (this.dom.navbarProfileWrap) {
       this._renderAvatarInto(this.dom.chipAvatar, this.currentProfile);
-      this.dom.chipName.textContent = this.currentProfile.fullName;
+      this.dom.chipName.textContent = sanitizePublicName(this.currentProfile.fullName);
       this.dom.navbarProfileWrap.hidden = false;
     }
 
     if (this.dom.examCandidateBadge) {
       this._renderAvatarInto(this.dom.examBadgeAvatar, this.currentProfile);
-      this.dom.examBadgeName.textContent = this.currentProfile.fullName;
+      this.dom.examBadgeName.textContent = sanitizePublicName(this.currentProfile.fullName);
     }
 
     this._syncExamCandidateBadge();
@@ -1283,36 +1285,17 @@ class TestProApp {
       this.dom.googleLoginBtn.hidden = Boolean(authState.isLoggedIn || !CONFIG.features.enableGoogleLogin);
     }
     if (this.dom.navbarProfileWrap) {
-      this.dom.navbarProfileWrap.hidden = !(authState.isLoggedIn && Boolean(this.currentProfile));
-    }
-
-    if (authState.isLoggedIn && authState.user && !this.currentProfile) {
-      const { displayName, email, photoURL } = authState.user;
-      const initials = this._getInitials(displayName);
-
-      const pill = document.createElement("button");
-      pill.type = "button";
-      pill.className = "profile-pill";
-      pill.setAttribute("aria-expanded", "false");
-      pill.innerHTML = photoURL
-        ? `<img class="profile-avatar" src="${photoURL}" alt="${displayName}" referrerpolicy="no-referrer" /><span class="profile-name"></span>`
-        : `<span class="profile-avatar">${initials}</span><span class="profile-name"></span>`;
-      pill.querySelector(".profile-name").textContent = displayName;
-
-      const dropdown = this._buildAccountDropdown({
-        title: displayName,
-        subtitle: email,
-        showSignOut: true
-      });
-
-      pill.addEventListener("click", (e) => {
-        e.stopPropagation();
-        this.dropdownOpen = !this.dropdownOpen;
-        pill.setAttribute("aria-expanded", String(this.dropdownOpen));
-        this._syncDropdownVisibility();
-      });
-
-      this.dom.authUserContainer.append(pill, dropdown);
+      if (authState.isLoggedIn && authState.user) {
+        const displayProfile = this.currentProfile || {
+          fullName: sanitizePublicName(authState.user.displayName),
+          photoURL: authState.user.photoURL || ""
+        };
+        this._renderAvatarInto(this.dom.chipAvatar, displayProfile);
+        this.dom.chipName.textContent = sanitizePublicName(displayProfile.fullName);
+        this.dom.navbarProfileWrap.hidden = false;
+      } else {
+        this.dom.navbarProfileWrap.hidden = true;
+      }
     }
   }
 
@@ -1502,65 +1485,141 @@ class TestProApp {
 
     if (this.hubTab === "leaderboard") {
       const attempts = authService.getAttempts();
-      if (!attempts.length) {
-        container.innerHTML = `
-          <div class="surface-card" style="padding:28px; text-align:center;">
-            <strong>Complete a mock test to unlock your Leaderboard rank!</strong>
-            <p class="muted-text" style="margin-top:6px;">Your Rank, Percentile, and live standing from real Firestore attempts appear here right after your first attempt.</p>
-          </div>
-        `;
-        return;
-      }
-
       const seenTests = new Set();
+
+      const appendLeaderboardCard = ({ test, bestAttempt, initialRealEntries = null }) => {
+        const section = getSectionMeta(bestAttempt?.section || bestAttempt?.category || test?.section || test?.category);
+        const rules = test ? getTestRules(test) : CONFIG.markingDefaults;
+        const maxScore = bestAttempt
+          ? calculateAttemptMetrics(bestAttempt, test).maxScore
+          : Number((((test?.questions?.length || 0) * Number(rules.positiveMarks ?? 2))).toFixed(2));
+        const bestMetrics = bestAttempt ? calculateAttemptMetrics(bestAttempt, test) : null;
+
+        const card = document.createElement("section");
+        card.className = "surface-card leaderboard-card";
+        card.innerHTML = `
+          <div class="leaderboard-head">
+            <div>
+              <span class="badge ${section.id === "railway" ? "badge-railway" : "badge-soft"} cat-badge-with-icon" style="margin-bottom:6px;">${section.logoSvg}<span>${section.label}</span></span>
+              <h3></h3>
+              <p class="muted-text mono-num" data-lb-sub></p>
+            </div>
+            <span class="badge badge-amber mono-num" data-lb-pill></span>
+          </div>
+          <div class="leaderboard-list"></div>
+        `;
+        card.querySelector("h3").textContent = bestAttempt?.testTitle || test?.title || bestAttempt?.testId || "";
+        const subEl = card.querySelector("[data-lb-sub]");
+        const pillEl = card.querySelector("[data-lb-pill]");
+        const listEl = card.querySelector(".leaderboard-list");
+
+        const updateCard = (lb) => {
+          const pText = lb.totalParticipants === 1 ? "1 Participant" : `${lb.totalParticipants} Participants`;
+          if (bestMetrics && lb.rank != null) {
+            subEl.textContent = `${pText} • Best Score: ${formatMarks(bestMetrics.score)} / ${formatMarks(maxScore)}`;
+            pillEl.textContent = `Rank #${lb.rank} • ${lb.percentile}%ile`;
+          } else {
+            subEl.textContent = `${pText} • Not attempted yet`;
+            pillEl.textContent = `${pText}`;
+          }
+          renderLeaderboardRows(listEl, lb, maxScore);
+        };
+
+        updateCard(
+          computeLeaderboard(bestAttempt, test, initialRealEntries, {
+            includeCurrentUser: Boolean(bestAttempt)
+          })
+        );
+        container.appendChild(card);
+
+        if (!initialRealEntries) {
+          const tid = bestAttempt?.testId || test?.id;
+          if (tid) {
+            authService
+              .fetchRealLeaderboardEntries(tid)
+              .then((realEntries) => {
+                if (renderToken !== this._hubRenderToken) return;
+                updateCard(
+                  computeLeaderboard(bestAttempt, test, realEntries, {
+                    includeCurrentUser: Boolean(bestAttempt)
+                  })
+                );
+              })
+              .catch(() => {});
+          }
+        }
+      };
+
       attempts.forEach((attempt) => {
         if (!attempt?.testId || seenTests.has(attempt.testId)) return;
         seenTests.add(attempt.testId);
         try {
           const test = this.tests.find((t) => t.id === attempt.testId);
           const bestAttempt = authService.getBestAttempt(attempt.testId) || attempt;
-          const section = getSectionMeta(bestAttempt.section || bestAttempt.category);
-
-          const card = document.createElement("section");
-          card.className = "surface-card leaderboard-card";
-          card.innerHTML = `
-            <div class="leaderboard-head">
-              <div>
-                <span class="badge ${section.id === "railway" ? "badge-railway" : "badge-soft"} cat-badge-with-icon" style="margin-bottom:6px;">${section.logoSvg}<span>${section.label}</span></span>
-                <h3></h3>
-                <p class="muted-text mono-num" data-lb-sub></p>
-              </div>
-              <span class="badge badge-amber mono-num" data-lb-pill></span>
-            </div>
-            <div class="leaderboard-list"></div>
-          `;
-          card.querySelector("h3").textContent = bestAttempt.testTitle || bestAttempt.testId;
-          const subEl = card.querySelector("[data-lb-sub]");
-          const pillEl = card.querySelector("[data-lb-pill]");
-          const listEl = card.querySelector(".leaderboard-list");
-
-          const bestMetrics = calculateAttemptMetrics(bestAttempt, test);
-          const updateCard = (lb) => {
-            const pText = lb.totalParticipants === 1 ? "1 Participant" : `${lb.totalParticipants} Participants`;
-            subEl.textContent = `${pText} • Best Score: ${formatMarks(bestMetrics.score)} / ${formatMarks(bestMetrics.maxScore)}`;
-            pillEl.textContent = `Rank #${lb.rank} • ${lb.percentile}%ile`;
-            renderLeaderboardRows(listEl, lb, bestMetrics.maxScore);
-          };
-
-          updateCard(computeLeaderboard(bestAttempt, test));
-          container.appendChild(card);
-
-          authService
-            .fetchRealLeaderboardEntries(attempt.testId)
-            .then((realEntries) => {
-              if (renderToken !== this._hubRenderToken) return;
-              updateCard(computeLeaderboard(bestAttempt, test, realEntries));
-            })
-            .catch(() => {});
+          appendLeaderboardCard({ test, bestAttempt });
         } catch (err) {
           console.warn("[TestPro Leaderboard] Skipped malformed test card:", err?.message || err);
         }
       });
+
+      const unattemptedTests = this.tests.filter((t) => t?.id && !seenTests.has(t.id));
+      if (unattemptedTests.length > 0) {
+        let placeholder = null;
+        if (!seenTests.size) {
+          placeholder = document.createElement("div");
+          placeholder.className = "surface-card";
+          placeholder.style.cssText = "padding:28px; text-align:center;";
+          placeholder.innerHTML = `
+            <strong>Loading live rankings...</strong>
+            <p class="muted-text" style="margin-top:6px;">Fetching real participant scorecards from Firestore.</p>
+          `;
+          container.appendChild(placeholder);
+        }
+
+        Promise.allSettled(
+          unattemptedTests.map(async (test) => {
+            const entries = await authService.fetchRealLeaderboardEntries(test.id);
+            return { test, entries };
+          })
+        )
+          .then((results) => {
+            if (renderToken !== this._hubRenderToken) return;
+            if (placeholder) placeholder.remove();
+            let added = 0;
+            results.forEach((res) => {
+              if (res.status !== "fulfilled") return;
+              const { test, entries } = res.value;
+              if (Array.isArray(entries) && entries.length > 0) {
+                added += 1;
+                appendLeaderboardCard({ test, bestAttempt: null, initialRealEntries: entries });
+              }
+            });
+            if (!seenTests.size && added === 0) {
+              container.innerHTML = `
+                <div class="surface-card" style="padding:28px; text-align:center;">
+                  <strong>Complete a mock test to unlock your Leaderboard rank!</strong>
+                  <p class="muted-text" style="margin-top:6px;">Your Rank, Percentile, and live standing from real Firestore attempts appear here right after your first attempt.</p>
+                </div>
+              `;
+            }
+          })
+          .catch(() => {
+            if (renderToken !== this._hubRenderToken) return;
+            if (placeholder) {
+              placeholder.innerHTML = `
+                <strong>Complete a mock test to unlock your Leaderboard rank!</strong>
+                <p class="muted-text" style="margin-top:6px;">Your Rank, Percentile, and live standing from real Firestore attempts appear here right after your first attempt.</p>
+              `;
+            }
+          });
+      } else if (!seenTests.size) {
+        container.innerHTML = `
+          <div class="surface-card" style="padding:28px; text-align:center;">
+            <strong>Complete a mock test to unlock your Leaderboard rank!</strong>
+            <p class="muted-text" style="margin-top:6px;">Your Rank, Percentile, and live standing from real Firestore attempts appear here right after your first attempt.</p>
+          </div>
+        `;
+      }
       return;
     }
 
