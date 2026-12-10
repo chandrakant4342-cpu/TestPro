@@ -73,21 +73,22 @@ export function computeLeaderboard(attempt, test, realEntries = null) {
   const byUid = new Map();
   if (Array.isArray(realEntries)) {
     realEntries.forEach((entry) => {
-      if (!entry || typeof entry.score !== "number") return;
+      const numScore = Number(entry?.score);
+      if (!entry || !Number.isFinite(numScore)) return;
       const key = entry.uid || entry.name;
       if (!key) return;
       const prev = byUid.get(key);
       const isBetter =
         !prev ||
-        entry.score > prev.score ||
-        (entry.score === prev.score && (entry.attempts ?? 1) < (prev.attempts ?? 1));
+        numScore > prev.score ||
+        (numScore === prev.score && (entry.attempts ?? 1) < (prev.attempts ?? 1));
       if (isBetter) {
         byUid.set(key, {
           uid: key,
           name: entry.name || "Candidate",
-          score: entry.score,
-          accuracy: entry.accuracy ?? 0,
-          timeTakenSeconds: entry.timeTakenSeconds ?? 0,
+          score: numScore,
+          accuracy: Number(entry.accuracy ?? 0),
+          timeTakenSeconds: Number(entry.timeTakenSeconds ?? 0),
           attempts: Number(entry.attempts ?? 1),
           isUser: key === currentUid || Boolean(entry.isUser)
         });
@@ -122,8 +123,8 @@ export function computeLeaderboard(attempt, test, realEntries = null) {
     ? Number((((totalParticipants - userRow.rank) / (totalParticipants - 1)) * 100).toFixed(1))
     : 100;
 
-  const topEntries = ranked.slice(0, 10);
-  const displayRows = userRow.rank <= 10 ? topEntries : [...topEntries, userRow];
+  const topEntries = ranked.slice(0, 25);
+  const displayRows = userRow.rank <= 25 ? topEntries : [...topEntries, userRow];
 
   return {
     rank: userRow.rank,
