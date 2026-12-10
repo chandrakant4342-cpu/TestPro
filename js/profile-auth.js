@@ -36,8 +36,7 @@ function normalizeCloudProfile(raw, activeUser = null) {
 function isProfileComplete(profile) {
   if (!profile) return false;
   const validExam = profile.targetExam === "ssc" || profile.targetExam === "railway";
-  if (!profile.fullName || !profile.state || !validExam) return false;
-  return Boolean(profile.profileCompleted || (profile.dob && profile.country));
+  return Boolean(profile.fullName && profile.state && validExam);
 }
 
 function getInitials(name) {
