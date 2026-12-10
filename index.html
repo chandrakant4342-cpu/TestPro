@@ -87,18 +87,29 @@
 
           <div id="authSlot" class="auth-slot">
             <div id="authUserContainer" class="auth-user-container"></div>
-            <div id="navbarProfileChip" class="corner-profile-chip" hidden>
-              <span id="chipAvatar" class="chip-avatar"></span>
-              <div class="chip-info">
-                <strong id="chipName" class="chip-name"></strong>
-                <span id="chipMeta" class="chip-meta"></span>
+            <div id="navbarProfileWrap" class="profile-badge-wrap" hidden>
+              <button type="button" id="navbarProfileChip" class="corner-profile-chip" aria-haspopup="menu" aria-expanded="false">
+                <span id="chipAvatar" class="chip-avatar"></span>
+                <div class="chip-info">
+                  <strong id="chipName" class="chip-name"></strong>
+                  <span id="chipMeta" class="chip-meta"></span>
+                </div>
+                <svg class="chip-caret" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div id="navbarProfileMenu" class="profile-popover-menu" role="menu" aria-label="Profile options" hidden>
+                <button type="button" id="menuUpdateProfileBtn" class="popover-menu-item" role="menuitem">
+                  <span>Update Profile</span>
+                </button>
+                <button type="button" id="logoutBtn" class="popover-menu-item danger" role="menuitem">
+                  <span>Logout</span>
+                </button>
               </div>
-              <button type="button" id="editProfileChipBtn" class="chip-edit-btn" title="Edit Profile">Edit</button>
             </div>
             <button type="button" id="googleLoginBtn" class="nav-signin-btn">
               <span>Sign In</span>
             </button>
-            <button type="button" id="logoutBtn" class="btn btn-outline btn-sm" hidden>Logout</button>
           </div>
         </div>
       </div>
@@ -657,11 +668,24 @@
   </div>
 
   <!-- Fixed Top-Right Candidate Badge during Active Exam -->
-  <div id="examCandidateBadge" class="exam-candidate-badge glass-surface" hidden aria-live="polite">
-    <span id="examBadgeAvatar" class="chip-avatar"></span>
-    <div class="chip-info">
-      <strong id="examBadgeName" class="chip-name"></strong>
-      <span id="examBadgeMeta" class="chip-meta"></span>
+  <div id="examCandidateBadge" class="exam-candidate-wrap" hidden aria-live="polite">
+    <button type="button" id="examCandidateBadgeBtn" class="exam-candidate-badge glass-surface" aria-haspopup="menu" aria-expanded="false">
+      <span id="examBadgeAvatar" class="chip-avatar"></span>
+      <div class="chip-info">
+        <strong id="examBadgeName" class="chip-name"></strong>
+        <span id="examBadgeMeta" class="chip-meta"></span>
+      </div>
+      <svg class="chip-caret" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M5.5 7.5L10 12L14.5 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <div id="examProfileMenu" class="profile-popover-menu" role="menu" aria-label="Candidate profile options" hidden>
+      <button type="button" id="examMenuUpdateProfileBtn" class="popover-menu-item" role="menuitem">
+        <span>Update Profile</span>
+      </button>
+      <button type="button" id="examMenuLogoutBtn" class="popover-menu-item danger" role="menuitem">
+        <span>Logout</span>
+      </button>
     </div>
   </div>
 
