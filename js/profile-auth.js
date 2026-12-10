@@ -61,7 +61,8 @@ export async function initGoogleAuthWithProfile({
   onProfileReady,
   onAuthUserChanged,
   onNotify,
-  onUnconfigured
+  onUnconfigured,
+  onOverlayChange
 } = {}) {
   const loginBtn = document.getElementById("googleLoginBtn");
   const heroLoginBtn = document.getElementById("heroGoogleLoginBtn");
@@ -83,6 +84,7 @@ export async function initGoogleAuthWithProfile({
   let activeProfileComplete = false;
   let lastHandledUid = undefined;
   let isSigningIn = false;
+  let isModalOpenedAsOverlay = false;
 
   const loginButtons = [loginBtn, heroLoginBtn].filter(Boolean);
   const originalLabels = new Map(
@@ -145,6 +147,7 @@ export async function initGoogleAuthWithProfile({
 
   const hideProfileModal = () => {
     if (!modal) return;
+    isModalOpenedAsOverlay = false;
     modal.classList.add("hidden");
   };
 
@@ -190,15 +193,17 @@ export async function initGoogleAuthWithProfile({
 
         await authService.saveUserProfile(activeUser.uid, profileData);
 
+        const wasEditingOverlay = isModalOpenedAsOverlay;
         activeProfileComplete = true;
         hideProfileModal();
         if (onNotify) onNotify("Profile saved!");
-        if (onProfileReady) onProfileReady(profileData);
+        if (onProfileReady) onProfileReady(profileData, { wasEditingOverlay });
       } catch (err) {
         console.warn("[TestPro Profile] Firestore write fallback:", err?.message || err);
+        const wasEditingOverlay = isModalOpenedAsOverlay;
         activeProfileComplete = true;
         hideProfileModal();
-        if (onProfileReady) onProfileReady(profileData);
+        if (onProfileReady) onProfileReady(profileData, { wasEditingOverlay });
       } finally {
         if (saveBtn) {
           saveBtn.disabled = false;
@@ -212,6 +217,9 @@ export async function initGoogleAuthWithProfile({
   if (modal) {
     modal.addEventListener("click", (e) => {
       if (e.target === modal && activeProfileComplete) {
+        if (isModalOpenedAsOverlay && onOverlayChange?.("profile", false)) {
+          return;
+        }
         hideProfileModal();
       }
     });
@@ -346,6 +354,15 @@ export async function initGoogleAuthWithProfile({
         fullName: activeUser.displayName,
         photoURL: activeUser.photoURL
       });
+      if (activeProfileComplete) {
+        isModalOpenedAsOverlay = true;
+        onOverlayChange?.("profile", true);
+      }
+    },
+    closeProfileModalIfEditable: () => {
+      if (activeProfileComplete) {
+        hideProfileModal();
+      }
     },
     getProfile: () => {
       if (!activeUser) return null;
