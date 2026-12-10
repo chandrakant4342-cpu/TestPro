@@ -25,8 +25,10 @@ import {
 class TestProApp {
   constructor() {
     this.tests = [];
+    this.sectionStructures = {};
     this.testsLoaded = false;
     this.activeSectionId = (CONFIG.sections && CONFIG.sections[0]?.id) || "ssc";
+    this.activeSubSectionId = "sectional-test";
     this.currentView = "dashboard";
     this.hubTab = "history";
     this.deferredInstallPrompt = null;
@@ -94,6 +96,7 @@ class TestProApp {
       activeSectionLogo: document.getElementById("activeSectionLogo"),
       activeSectionTitle: document.getElementById("activeSectionTitle"),
       activeSectionSubtitle: document.getElementById("activeSectionSubtitle"),
+      subSectionFolders: document.getElementById("subSectionFolders"),
       testsCountLabel: document.getElementById("testsCountLabel"),
       testsGrid: document.getElementById("testsGrid"),
 
@@ -417,8 +420,13 @@ class TestProApp {
       const response = await fetch(CONFIG.data.testsUrl, { cache: "no-store" });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const payload = await response.json();
+      this.sectionStructures =
+        payload.sectionStructures && typeof payload.sectionStructures === "object"
+          ? payload.sectionStructures
+          : {};
       this.tests = Array.isArray(payload.tests) ? payload.tests : [];
       this.testsLoaded = true;
+      this._renderSubSectionFolders();
       this._renderTestsGrid(true);
     } catch (err) {
       console.error("[TestPro] Failed to load tests.json:", err);
@@ -445,11 +453,12 @@ class TestProApp {
     return Boolean(authService.getAuthState().isLoggedIn && this.currentProfile);
   }
 
-  _buildRouteState({ view, section, testId, hubTab, overlay, seq } = {}) {
+  _buildRouteState({ view, section, subSection, testId, hubTab, overlay, seq } = {}) {
     return {
       tpRoute: true,
       view: view || (this._isUnlocked() ? this.currentView : "landing"),
       section: section || this.activeSectionId || "ssc",
+      subSection: subSection || this.activeSubSectionId || "sectional-test",
       testId: testId !== undefined ? testId : this._activeTestId,
       hubTab: hubTab || this.hubTab || "history",
       overlay: overlay || null,
@@ -460,6 +469,7 @@ class TestProApp {
   _buildHash(state) {
     if (!state || state.view === "landing") return "#landing";
     const sec = encodeURIComponent(state.section || this.activeSectionId || "ssc");
+    const sub = encodeURIComponent(state.subSection || this.activeSubSectionId || "sectional-test");
     if (state.view === "instructions" && state.testId) {
       return `#instructions/${encodeURIComponent(state.testId)}`;
     }
@@ -472,22 +482,33 @@ class TestProApp {
     if (state.view === "myAnalytics") {
       return `#hub/${encodeURIComponent(state.hubTab || "history")}`;
     }
-    return `#dashboard/${sec}`;
+    return `#dashboard/${sec}/${sub}`;
   }
 
   _parseHash(hashStr) {
     const clean = String(hashStr || "").replace(/^#\/?/, "").trim();
-    const [seg, arg] = clean.split("/");
+    const [seg, arg, arg2] = clean.split("/");
     const decodedArg = arg ? decodeURIComponent(arg) : null;
+    const decodedArg2 = arg2 ? decodeURIComponent(arg2) : null;
 
     if (!clean || seg === "landing") {
-      return { view: "landing", section: this.activeSectionId, testId: null, hubTab: "history", overlay: null };
+      return {
+        view: "landing",
+        section: this.activeSectionId,
+        subSection: this.activeSubSectionId,
+        testId: null,
+        hubTab: "history",
+        overlay: null
+      };
     }
     if (seg === "dashboard") {
       const validSec = (CONFIG.sections || []).find((s) => s.id.toLowerCase() === String(decodedArg || "").toLowerCase());
+      const secId = validSec ? validSec.id : this.activeSectionId;
+      const validSub = decodedArg2 ? this._findSubSectionMeta(secId, decodedArg2, true) : null;
       return {
         view: "dashboard",
-        section: validSec ? validSec.id : this.activeSectionId,
+        section: secId,
+        subSection: validSub ? validSub.id : this.activeSubSectionId,
         testId: null,
         hubTab: "history",
         overlay: null
@@ -529,6 +550,7 @@ class TestProApp {
       cur?.tpRoute &&
       cur.view === nextState.view &&
       cur.section === nextState.section &&
+      cur.subSection === nextState.subSection &&
       cur.testId === nextState.testId &&
       cur.hubTab === nextState.hubTab &&
       cur.overlay === nextState.overlay
@@ -607,8 +629,20 @@ class TestProApp {
 
     if (initial.view === "dashboard" && initial.section) {
       this.selectSection(initial.section, { historyMode: "none" });
+      if (initial.subSection) {
+        this.selectSubSection(initial.subSection, { historyMode: "none" });
+      }
     }
-    this._syncHistory({ view: "dashboard", section: this.activeSectionId, testId: null, overlay: null }, "replace");
+    this._syncHistory(
+      {
+        view: "dashboard",
+        section: this.activeSectionId,
+        subSection: this.activeSubSectionId,
+        testId: null,
+        overlay: null
+      },
+      "replace"
+    );
   }
 
   _syncOverlayFromState(overlayName) {
@@ -702,6 +736,9 @@ class TestProApp {
     if (view === "dashboard") {
       if (targetState.section && targetState.section !== this.activeSectionId) {
         this.selectSection(targetState.section, { historyMode: "none" });
+      }
+      if (targetState.subSection && targetState.subSection !== this.activeSubSectionId) {
+        this.selectSubSection(targetState.subSection, { historyMode: "none" });
       }
       this.navigateView("dashboard", { historyMode: "none" });
     } else if (view === "instructions") {
@@ -885,11 +922,122 @@ class TestProApp {
     });
     this._positionSectionIndicator();
     this._renderActiveSectionBanner();
+    this._renderSubSectionFolders();
     this._renderTestsGrid(true);
 
     if (historyMode !== "none" && this.currentView === "dashboard" && this._isUnlocked()) {
-      this._syncHistory({ view: "dashboard", section: this.activeSectionId, testId: null, overlay: null }, historyMode);
+      this._syncHistory(
+        { view: "dashboard", section: this.activeSectionId, subSection: this.activeSubSectionId, testId: null, overlay: null },
+        historyMode
+      );
     }
+  }
+
+  _getSectionFoldersStructure(sectionId) {
+    const fromData = this.sectionStructures?.[String(sectionId || "").toLowerCase()];
+    if (Array.isArray(fromData) && fromData.length) return fromData;
+    return Array.isArray(CONFIG.sectionFolders) ? CONFIG.sectionFolders : [];
+  }
+
+  _findSubSectionMeta(sectionId, subId, strict = false) {
+    const rows = this._getSectionFoldersStructure(sectionId);
+    const normalized = String(subId || "").trim().toLowerCase();
+    for (const row of rows) {
+      const match = (row.folders || []).find((f) => f.id.toLowerCase() === normalized);
+      if (match) return match;
+    }
+    if (strict) return null;
+    for (const row of rows) {
+      if (row.folders?.length) return row.folders[row.folders.length - 1];
+    }
+    return { id: "sectional-test", label: "Sectional Test", group: "sectional" };
+  }
+
+  _getTestsForSection(sectionId) {
+    const activeKey = String(sectionId || "").toLowerCase();
+    return this.tests.filter(
+      (t) => String(t.section || t.category || "").trim().toLowerCase() === activeKey
+    );
+  }
+
+  _getTestsForFolder(sectionId, subSectionId) {
+    const folderKey = String(subSectionId || "sectional-test").trim().toLowerCase();
+    return this._getTestsForSection(sectionId).filter(
+      (t) => String(t.subSection || "sectional-test").trim().toLowerCase() === folderKey
+    );
+  }
+
+  selectSubSection(subSectionId, { historyMode = "push" } = {}) {
+    const target = this._findSubSectionMeta(this.activeSectionId, subSectionId, true);
+    if (!target || this.activeSubSectionId === target.id) return;
+
+    this.activeSubSectionId = target.id;
+    this._renderSubSectionFolders();
+    this._renderTestsGrid(true);
+
+    if (historyMode !== "none" && this.currentView === "dashboard" && this._isUnlocked()) {
+      this._syncHistory(
+        { view: "dashboard", section: this.activeSectionId, subSection: this.activeSubSectionId, testId: null, overlay: null },
+        historyMode
+      );
+    }
+  }
+
+  _renderSubSectionFolders() {
+    const container = this.dom.subSectionFolders;
+    if (!container) return;
+
+    const rows = this._getSectionFoldersStructure(this.activeSectionId);
+    const sectionTests = this._getTestsForSection(this.activeSectionId);
+    container.dataset.section = this.activeSectionId;
+    container.innerHTML = "";
+
+    const folderIconSvg = `
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M2.5 5.5C2.5 4.67 3.17 4 4 4H7.6L9.2 5.6H16C16.83 5.6 17.5 6.27 17.5 7.1V14.5C17.5 15.33 16.83 16 16 16H4C3.17 16 2.5 15.33 2.5 14.5V5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+    `;
+
+    rows.forEach((row) => {
+      const rowEl = document.createElement("div");
+      rowEl.className = "folder-row";
+      rowEl.dataset.group = row.group || "gk";
+
+      if (row.rowLabel) {
+        const labelEl = document.createElement("span");
+        labelEl.className = "folder-row-label";
+        labelEl.textContent = row.rowLabel;
+        rowEl.appendChild(labelEl);
+      }
+
+      const listEl = document.createElement("div");
+      listEl.className = "folder-chips";
+      listEl.setAttribute("role", "tablist");
+
+      (row.folders || []).forEach((folder) => {
+        const count = sectionTests.filter(
+          (t) => String(t.subSection || "sectional-test").trim().toLowerCase() === folder.id.toLowerCase()
+        ).length;
+        const isActive = folder.id === this.activeSubSectionId;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `folder-chip${isActive ? " active" : ""}`;
+        btn.dataset.subSectionId = folder.id;
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", String(isActive));
+        btn.innerHTML = `${folderIconSvg}<span class="folder-chip-title"></span><span class="folder-chip-count mono-num">${count}</span>`;
+        btn.querySelector(".folder-chip-title").textContent = folder.label;
+
+        btn.addEventListener("click", () => {
+          this.selectSubSection(folder.id);
+        });
+        listEl.appendChild(btn);
+      });
+
+      rowEl.appendChild(listEl);
+      container.appendChild(rowEl);
+    });
   }
 
   _renderActiveSectionBanner() {
@@ -951,25 +1099,24 @@ class TestProApp {
       ? `${stats.streak}d Streak`
       : `${stats.uniqueTests} Tests`;
 
+    this._renderSubSectionFolders();
     this._renderTestsGrid(false);
   }
 
   _renderTestsGrid(animateCards = false) {
     if (!this.testsLoaded) return;
-    const activeKey = this.activeSectionId.toLowerCase();
-    const filtered = this.tests.filter(
-      (t) => String(t.section || t.category || "").trim().toLowerCase() === activeKey
-    );
+    const filtered = this._getTestsForFolder(this.activeSectionId, this.activeSubSectionId);
 
     const activeMeta = getSectionMeta(this.activeSectionId);
-    this.dom.testsCountLabel.textContent = `${filtered.length} ${activeMeta.label} ${filtered.length === 1 ? "Test" : "Tests"}`;
+    const activeSubMeta = this._findSubSectionMeta(this.activeSectionId, this.activeSubSectionId);
+    this.dom.testsCountLabel.textContent = `${filtered.length} ${activeMeta.label} • ${activeSubMeta.label} ${filtered.length === 1 ? "Test" : "Tests"}`;
     this.dom.testsGrid.innerHTML = "";
 
     if (!filtered.length) {
       this.dom.testsGrid.innerHTML = `
-        <div class="surface-card" style="padding:28px; grid-column:1/-1; text-align:center;">
-          <strong>No mock tests in "${activeMeta.label}" yet.</strong>
-          <p class="muted-text" style="margin-top:6px;">Add a test block with <code>"section": "${activeMeta.id}"</code> inside <code>data/tests.json</code> to publish it automatically.</p>
+        <div class="surface-card folder-empty-state" style="padding:32px; grid-column:1/-1; text-align:center;">
+          <strong>No mock tests in "${activeMeta.label} — ${activeSubMeta.label}" yet.</strong>
+          <p class="muted-text" style="margin-top:6px;">This folder is ready and currently empty. Add test sets with <code>"section": "${activeMeta.id}"</code>, <code>"group": "${activeSubMeta.group}"</code>, and <code>"subSection": "${activeSubMeta.id}"</code> inside <code>data/tests.json</code> to show them here.</p>
         </div>
       `;
       return;
