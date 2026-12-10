@@ -5,6 +5,8 @@
       "section": "ssc",
       "title": "SSC CGL SET 1",
       "category": "SSC",
+      "group": "sectional",
+  "subSection": "sectional-test",
       "durationMinutes": 15,
       "positiveMarks": 2,
       "negativeMarks": 0.5,
