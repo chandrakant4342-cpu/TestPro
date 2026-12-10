@@ -126,13 +126,23 @@ class AuthSyncService {
     }
 
     try {
-      const result = await this._fb.authMod.signInWithPopup(this._auth, this._provider);
+      const provider = this._provider || new this._fb.authMod.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+      const result = await this._fb.authMod.signInWithPopup(this._auth, provider);
       return { ok: true, user: result.user };
     } catch (err) {
-      if (err?.code === "auth/popup-closed-by-user") {
+      const code = err?.code || "";
+      if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
         return { ok: false, reason: "cancelled" };
       }
-      return { ok: false, reason: "error", message: err?.message || "Sign-in failed" };
+      if (code === "auth/popup-blocked") {
+        return {
+          ok: false,
+          reason: "error",
+          message: "Popup was blocked by your browser. Please allow popups for Google Sign-In."
+        };
+      }
+      return { ok: false, reason: "error", message: err?.message || "Google Sign-In failed." };
     }
   }
 
@@ -144,6 +154,22 @@ class AuthSyncService {
       this.store = this._readLocal(CONFIG.authSettings.guestStorageKey);
       this._notify();
     }
+  }
+
+  async getUserProfile(uid) {
+    if (!uid || !this._db || !this._fb) return null;
+    const { doc, getDoc } = this._fb.fsMod;
+    const userRef = doc(this._db, CONFIG.authSettings.firestoreUsersCollection, uid);
+    const snap = await getDoc(userRef);
+    return snap.exists() ? snap.data() : null;
+  }
+
+  async saveUserProfile(uid, profileData) {
+    if (!uid || !this._db || !this._fb) return false;
+    const { doc, setDoc } = this._fb.fsMod;
+    const userRef = doc(this._db, CONFIG.authSettings.firestoreUsersCollection, uid);
+    await setDoc(userRef, { profile: profileData, ...profileData }, { merge: true });
+    return true;
   }
 
   async _handleUserChange(firebaseUser) {
