@@ -6,7 +6,7 @@
  */
 
 import { CONFIG } from "./config.js";
-import { authService } from "./auth.js";
+import { authService, sanitizePublicName } from "./auth.js";
 import { isAppOnline, requireOnlineForTest } from "./online-only.js";
 
 const OPTION_LETTERS = ["A", "B", "C", "D"];
@@ -60,15 +60,16 @@ export function calculateAttemptMetrics(attempt, test) {
   };
 }
 
-export function computeLeaderboard(attempt, test, realEntries = null) {
+export function computeLeaderboard(attempt, test, realEntries = null, { includeCurrentUser = true } = {}) {
   const authState = authService.getAuthState();
   const currentUid = authState.user?.uid || "current-user";
-  const userName = authService._profileFullName || authState.user?.displayName || "You";
-  const testId = test?.id || attempt.testId;
-  const metrics = calculateAttemptMetrics(attempt, test);
-  const userAttemptsForTest = authService
-    .getAttempts()
-    .filter((a) => a.testId === testId).length || 1;
+  const profileName = authService._profileFullName ? sanitizePublicName(authService._profileFullName) : "";
+  const userName = profileName || sanitizePublicName(authState.user?.displayName || "Candidate");
+  const testId = test?.id || attempt?.testId || "";
+  const metrics = attempt ? calculateAttemptMetrics(attempt, test) : null;
+  const userAttemptsForTest = testId
+    ? authService.getAttempts().filter((a) => a.testId === testId).length || 1
+    : 1;
 
   const byUid = new Map();
   if (Array.isArray(realEntries)) {
@@ -85,7 +86,7 @@ export function computeLeaderboard(attempt, test, realEntries = null) {
       if (isBetter) {
         byUid.set(key, {
           uid: key,
-          name: entry.name || "Candidate",
+          name: sanitizePublicName(entry.name),
           score: numScore,
           accuracy: Number(entry.accuracy ?? 0),
           timeTakenSeconds: Number(entry.timeTakenSeconds ?? 0),
@@ -97,18 +98,30 @@ export function computeLeaderboard(attempt, test, realEntries = null) {
   }
 
   // Ensure current user's real calculated attempt is represented accurately without fake competitors
-  const existingSelf = byUid.get(currentUid);
-  byUid.set(currentUid, {
-    uid: currentUid,
-    name: existingSelf?.name || userName,
-    score: metrics.score,
-    accuracy: metrics.accuracy,
-    timeTakenSeconds: attempt.timeTakenSeconds ?? 0,
-    attempts: Math.max(userAttemptsForTest, Number(existingSelf?.attempts ?? 1)),
-    isUser: true
-  });
+  if (includeCurrentUser && metrics) {
+    const existingSelf = byUid.get(currentUid);
+    byUid.set(currentUid, {
+      uid: currentUid,
+      name: profileName || sanitizePublicName(existingSelf?.name) || userName,
+      score: metrics.score,
+      accuracy: metrics.accuracy,
+      timeTakenSeconds: attempt?.timeTakenSeconds ?? 0,
+      attempts: Math.max(userAttemptsForTest, Number(existingSelf?.attempts ?? 1)),
+      isUser: true
+    });
+  }
 
   const entries = Array.from(byUid.values());
+  if (!entries.length) {
+    return {
+      rank: null,
+      totalParticipants: 0,
+      percentile: 0,
+      userRow: null,
+      displayRows: []
+    };
+  }
+
   entries.sort(
     (a, b) =>
       (b.score - a.score) ||
@@ -117,17 +130,19 @@ export function computeLeaderboard(attempt, test, realEntries = null) {
   );
 
   const ranked = entries.map((entry, idx) => ({ ...entry, rank: idx + 1 }));
-  const userRow = ranked.find((r) => r.isUser) || ranked[0];
+  const userRow = ranked.find((r) => r.isUser) || null;
   const totalParticipants = ranked.length;
-  const percentile = totalParticipants > 1
-    ? Number((((totalParticipants - userRow.rank) / (totalParticipants - 1)) * 100).toFixed(1))
-    : 100;
+  const percentile = userRow
+    ? (totalParticipants > 1
+        ? Number((((totalParticipants - userRow.rank) / (totalParticipants - 1)) * 100).toFixed(1))
+        : 100)
+    : null;
 
   const topEntries = ranked.slice(0, 25);
-  const displayRows = userRow.rank <= 25 ? topEntries : [...topEntries, userRow];
+  const displayRows = userRow && userRow.rank > 25 ? [...topEntries, userRow] : topEntries;
 
   return {
-    rank: userRow.rank,
+    rank: userRow?.rank ?? null,
     totalParticipants,
     percentile,
     userRow,
@@ -965,7 +980,7 @@ export class ExamEngine {
         <div class="stacked-seg seg-unattempted" style="width:${pctUnattempted}%" title="Unattempted: ${safeUnattempted}"></div>
       `;
 
-      const applyLeaderboardUI = (lb) => {
+      this._applyLeaderboardUI = (lb) => {
         const pLabel = lb.totalParticipants === 1 ? "1 Participant" : `${lb.totalParticipants} Participants`;
         this.dom.analyticsRankPill.textContent = `Rank #${lb.rank} • ${lb.percentile}%ile`;
         this.dom.breakdownStats.innerHTML = `
@@ -983,7 +998,7 @@ export class ExamEngine {
         renderLeaderboardRows(this.dom.analyticsLeaderboardList, lb, safeMaxScore);
       };
 
-      applyLeaderboardUI(computeLeaderboard(attempt, test));
+      this._applyLeaderboardUI(computeLeaderboard(attempt, test));
 
       this._analyticsLoadToken = (this._analyticsLoadToken || 0) + 1;
       const loadToken = this._analyticsLoadToken;
@@ -991,7 +1006,7 @@ export class ExamEngine {
         .fetchRealLeaderboardEntries(test.id)
         .then((realEntries) => {
           if (loadToken !== this._analyticsLoadToken || this.activeAnalyticsAttempt !== attempt) return;
-          applyLeaderboardUI(computeLeaderboard(attempt, test, realEntries));
+          this._applyLeaderboardUI(computeLeaderboard(attempt, test, realEntries));
         })
         .catch((err) => {
           console.warn("[TestPro Analytics] Real leaderboard refresh skipped:", err?.message || err);
@@ -1009,6 +1024,21 @@ export class ExamEngine {
     } finally {
       this.onNavigateView("analytics", { historyMode, testId: test.id });
     }
+  }
+
+  refreshLeaderboardIfActive() {
+    if (!this.activeAnalyticsAttempt || !this.activeAnalyticsTest || !this._applyLeaderboardUI) return;
+    const attempt = this.activeAnalyticsAttempt;
+    const test = this.activeAnalyticsTest;
+    this._analyticsLoadToken = (this._analyticsLoadToken || 0) + 1;
+    const loadToken = this._analyticsLoadToken;
+    authService
+      .fetchRealLeaderboardEntries(test.id)
+      .then((realEntries) => {
+        if (loadToken !== this._analyticsLoadToken || this.activeAnalyticsAttempt !== attempt) return;
+        this._applyLeaderboardUI(computeLeaderboard(attempt, test, realEntries));
+      })
+      .catch(() => {});
   }
 
   refreshAuthBanner() {
