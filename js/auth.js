@@ -23,6 +23,14 @@ export function normalizeTestKey(testId) {
   );
 }
 
+export function sanitizePublicName(rawName) {
+  const str = String(rawName || "").trim();
+  if (!str || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str)) {
+    return "Candidate";
+  }
+  return str;
+}
+
 function withTimeout(promise, ms = 8000, label = "Operation") {
   let timer = null;
   return Promise.race([
@@ -223,7 +231,7 @@ class AuthSyncService {
     const resultsCol = CONFIG.authSettings.firestoreTestResultsCollection || "testResults";
     const rankingsCol = CONFIG.authSettings.firestoreTestRankingsCollection || "testRankings";
     const lbRef = doc(this._db, lbCol, uid);
-    const updatedName = this._profileFullName || this.user?.displayName || "Candidate";
+    const updatedName = this.getPublicDisplayName();
     const writes = [
       setDoc(userRef, { profile: payload, ...payload }, { merge: true }),
       setDoc(
@@ -266,7 +274,10 @@ class AuthSyncService {
       if (curr.score === b.score && (curr.timeTakenSeconds ?? 0) < (b.timeTakenSeconds ?? 0)) return curr;
       return b;
     }, matching[0]);
-    const name = displayNameOverride || this._profileFullName || this.user?.displayName || "Candidate";
+    const name = sanitizePublicName(displayNameOverride || this._profileFullName || this.user?.displayName);
+    const totalQuestions =
+      best.totalQuestions ??
+      Math.max(0, Number(best.correct ?? 0) + Number(best.incorrect ?? 0) + Number(best.unattempted ?? 0));
     return {
       testId,
       testKey: targetKey,
@@ -280,6 +291,7 @@ class AuthSyncService {
       correct: best.correct ?? 0,
       incorrect: best.incorrect ?? 0,
       unattempted: best.unattempted ?? 0,
+      totalQuestions,
       attempts: matching.length,
       timeTakenSeconds: best.timeTakenSeconds ?? 0,
       submittedAt: best.submittedAt || new Date().toISOString(),
@@ -317,7 +329,7 @@ class AuthSyncService {
     const aggregateScore = Number(bestList.reduce((sum, t) => sum + (Number(t.score) || 0), 0).toFixed(2));
     return {
       uid: this.user?.uid || "",
-      displayName: displayNameOverride || this._profileFullName || this.user?.displayName || "Candidate",
+      displayName: sanitizePublicName(displayNameOverride || this._profileFullName || this.user?.displayName),
       attempts: attempts.length,
       score: aggregateScore,
       tests: testsMap,
@@ -582,14 +594,19 @@ class AuthSyncService {
     return normalized;
   }
 
+  getPublicDisplayName() {
+    return sanitizePublicName(this._profileFullName || this.user?.displayName || "Candidate");
+  }
+
   async _getDocsFresh(colRef, label) {
     const { getDocs, getDocsFromServer } = this._fb.fsMod;
     try {
       return typeof getDocsFromServer === "function"
         ? await withTimeout(getDocsFromServer(colRef), 6500, label)
         : await withTimeout(getDocs(colRef), 6500, label);
-    } catch {
-      return await withTimeout(getDocs(colRef), 5000, `${label} fallback`);
+    } catch (err) {
+      if (err?.code === "permission-denied") throw err;
+      return await withTimeout(getDocs(colRef), 4500, `${label} fallback`);
     }
   }
 
@@ -605,7 +622,11 @@ class AuthSyncService {
     const mergeEntry = (candidate) => {
       const numScore = Number(candidate?.score);
       if (!candidate || !Number.isFinite(numScore) || !candidate.uid) return;
-      const clean = { ...candidate, score: numScore };
+      const clean = {
+        ...candidate,
+        name: sanitizePublicName(candidate.name),
+        score: numScore
+      };
       const prev = entriesByUid.get(clean.uid);
       const isBetter =
         !prev ||
@@ -614,17 +635,19 @@ class AuthSyncService {
       if (isBetter) entriesByUid.set(clean.uid, clean);
     };
 
-    try {
-      const rankSnaps = await this._getDocsFresh(
-        collection(this._db, rankingsCol, normalizedKey, "participants"),
-        "Test rankings"
-      );
-      rankSnaps.forEach((docSnap) => {
+    const [rankRes, resultRes, lbRes] = await Promise.allSettled([
+      this._getDocsFresh(collection(this._db, rankingsCol, normalizedKey, "participants"), "Test rankings"),
+      this._getDocsFresh(collection(this._db, resultsCol, testId, "entries"), "Test results"),
+      this._getDocsFresh(collection(this._db, lbCol), "Shared leaderboard")
+    ]);
+
+    if (rankRes.status === "fulfilled" && rankRes.value) {
+      rankRes.value.forEach((docSnap) => {
         const d = docSnap.data() || {};
         const uid = d.uid || docSnap.id;
         mergeEntry({
           uid,
-          name: String(d.name || d.displayName || "Candidate").trim(),
+          name: sanitizePublicName(d.name || d.displayName),
           score: Number(d.score),
           maxScore: Number(d.maxScore ?? 0),
           accuracy: Number(d.accuracy ?? 0),
@@ -633,21 +656,17 @@ class AuthSyncService {
           isUser: uid === this.user?.uid
         });
       });
-    } catch (err) {
-      console.warn("[TestPro Leaderboard] testRankings read skipped:", err?.message || err);
+    } else if (rankRes.status === "rejected") {
+      console.warn("[TestPro Leaderboard] testRankings read skipped:", rankRes.reason?.message || rankRes.reason);
     }
 
-    try {
-      const resultSnaps = await this._getDocsFresh(
-        collection(this._db, resultsCol, testId, "entries"),
-        "Test results"
-      );
-      resultSnaps.forEach((docSnap) => {
+    if (resultRes.status === "fulfilled" && resultRes.value) {
+      resultRes.value.forEach((docSnap) => {
         const d = docSnap.data() || {};
         const uid = d.uid || docSnap.id;
         mergeEntry({
           uid,
-          name: String(d.name || d.displayName || "Candidate").trim(),
+          name: sanitizePublicName(d.name || d.displayName),
           score: Number(d.score),
           maxScore: Number(d.maxScore ?? 0),
           accuracy: Number(d.accuracy ?? 0),
@@ -656,16 +675,13 @@ class AuthSyncService {
           isUser: uid === this.user?.uid
         });
       });
-    } catch (err) {
-      console.warn("[TestPro Leaderboard] testResults read skipped:", err?.message || err);
     }
 
-    try {
-      const lbSnaps = await this._getDocsFresh(collection(this._db, lbCol), "Shared leaderboard");
-      lbSnaps.forEach((docSnap) => {
+    if (lbRes.status === "fulfilled" && lbRes.value) {
+      lbRes.value.forEach((docSnap) => {
         const d = docSnap.data() || {};
         const uid = d.uid || docSnap.id;
-        const name = String(d.displayName || d.name || d.fullName || "Candidate").trim();
+        const name = sanitizePublicName(d.displayName || d.name || d.fullName);
         const testsObj = d.tests || {};
         const directRec = testsObj[testId];
         const matchedKey = directRec
@@ -695,8 +711,6 @@ class AuthSyncService {
           });
         }
       });
-    } catch (err) {
-      console.warn("[TestPro Leaderboard] Shared leaderboard read skipped:", err?.message || err);
     }
 
     return Array.from(entriesByUid.values());
