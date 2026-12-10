@@ -1968,17 +1968,28 @@ body.exam-candidate-visible .exam-header {
   box-shadow: var(--shadow-md);
 }
 .pause-overlay-card h3 { margin: 2px 0 0; font-size: 1.2rem; font-weight: 800; }
-.question-pane { display: flex; flex-direction: column; min-height: 0; background: var(--bg); }
+.question-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  overflow-x: hidden;
+  background: var(--bg);
+}
 
 .question-topbar {
   padding: 14px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
 }
-.q-meta-left { display: flex; align-items: center; gap: 10px; }
+.q-meta-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
 .q-counter { font-weight: 700; font-size: 0.92rem; }
 .marks-pill { padding: 3px 9px; border-radius: 999px; background: var(--well); color: var(--text-secondary); font-size: 0.76rem; font-weight: 600; }
 
@@ -2004,19 +2015,40 @@ body.exam-candidate-visible .exam-header {
 }
 .bookmark-btn[aria-pressed="true"] svg { fill: var(--amber); }
 
-.question-stage { flex: 1; overflow-y: auto; padding: 24px; max-width: 860px; width: 100%; margin: 0 auto; }
+.question-stage {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 24px;
+  max-width: 860px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+}
 .question-stage.slide-fade { animation: slideFade 190ms var(--ease-snappy); }
 @keyframes slideFade {
   from { opacity: 0; transform: translateY(7px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-.question-stem { margin: 0 0 20px; font-size: 1.12rem; font-weight: 600; line-height: 1.6; color: var(--text-primary); }
+.question-stem {
+  margin: 0 0 20px;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--text-primary);
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
 .question-stem[lang="hi"] { font-family: var(--font-hi); font-size: 1.2rem; line-height: 1.72; }
-.options-list { display: flex; flex-direction: column; gap: 12px; }
+.options-list { display: flex; flex-direction: column; gap: 12px; min-width: 0; width: 100%; }
 
 .option-card {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 54px;
   padding: 13px 16px;
   border-radius: var(--radius-md);
@@ -2058,7 +2090,16 @@ body.exam-candidate-visible .exam-header {
   color: #FFFFFF;
 }
 [data-theme="dark"] .option-card.selected .option-letter { color: #081226; }
-.option-text { font-size: 0.98rem; font-weight: 500; line-height: 1.52; }
+.option-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.52;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
 .option-text[lang="hi"] { font-family: var(--font-hi); font-size: 1.06rem; line-height: 1.68; }
 [data-instr-lang="hi"] { font-family: var(--font-hi); }
 
@@ -2072,9 +2113,18 @@ body.exam-candidate-visible .exam-header {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
+  min-width: 0;
+  width: 100%;
 }
-.exam-footer .btn { min-height: 48px; }
-.exam-footer-left, .exam-footer-right { display: flex; align-items: center; gap: 10px; }
+.exam-footer .btn {
+  min-height: 48px;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 1.25;
+}
+.exam-footer-left, .exam-footer-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
 
 /* Palette Sidebar */
 .palette-pane { background: var(--surface); border-left: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
@@ -2779,6 +2829,29 @@ body.is-offline [data-requires-online="true"] {
   body.exam-candidate-visible .exam-header {
     padding-right: 12px;
   }
+  .exam-header {
+    height: auto;
+    min-height: 54px;
+    padding: 8px 14px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .exam-header-left {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  body.exam-candidate-visible .exam-header-left {
+    padding-right: 175px;
+  }
+  .exam-header-right {
+    flex: 1 1 100%;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    overflow: visible;
+  }
   .post-hero-card {
     padding: 20px 22px;
     gap: 16px;
@@ -2792,9 +2865,16 @@ body.is-offline [data-requires-online="true"] {
     width: 195px;
   }
   .exam-candidate-wrap {
-    top: 68px;
+    top: 8px;
     right: 12px;
-    max-width: calc(100vw - 24px);
+    max-width: min(168px, calc(100vw - 24px));
+  }
+  .exam-candidate-badge {
+    max-width: 100%;
+    padding: 3px 8px 3px 4px;
+  }
+  .exam-candidate-badge .chip-name {
+    max-width: 86px;
   }
 }
 
@@ -2846,14 +2926,21 @@ body.is-offline [data-requires-online="true"] {
   .folder-chips { width: 100%; gap: 7px; }
   .folder-chip { min-height: 36px; padding: 6px 11px; font-size: 0.82rem; }
 
-  .question-topbar, .question-stage, .exam-footer { padding-left: 16px; padding-right: 16px; }
-  .exam-footer { flex-direction: column; align-items: stretch; }
-  .exam-footer-left, .exam-footer-right { display: grid; grid-template-columns: 1fr 1fr; }
+  .question-topbar, .question-stage, .exam-footer { padding-left: 14px; padding-right: 14px; }
+  .question-stage { padding-top: 16px; padding-bottom: 16px; }
+  .question-stem { font-size: 1.02rem; margin-bottom: 14px; }
+  .question-stem[lang="hi"] { font-size: 1.08rem; }
+  .option-card { padding: 11px 12px; gap: 10px; min-height: 48px; }
+  .option-text { font-size: 0.94rem; }
+  .option-text[lang="hi"] { font-size: 1rem; }
+  .exam-footer { flex-direction: column; align-items: stretch; padding-top: 10px; padding-bottom: 10px; gap: 8px; }
+  .exam-footer-left, .exam-footer-right { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  .exam-footer .btn { min-height: 44px; padding: 8px 10px; font-size: 0.82rem; }
   .brand-subtext, .profile-name, .exam-brand-chip, .corner-profile-chip .chip-meta { display: none; }
   .corner-profile-chip { max-width: min(210px, calc(100vw - 120px)); }
   .corner-profile-chip .chip-name { max-width: 96px; }
-  .exam-header { height: auto; min-height: 58px; padding: 6px 12px; gap: 8px; flex-wrap: wrap; }
-  .exam-header-right { gap: 6px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .exam-header { height: auto; min-height: 54px; padding: 8px 12px; gap: 8px; flex-wrap: wrap; }
+  .exam-header-right { gap: 6px; overflow: visible; flex-wrap: wrap; }
 }
 
 @media (max-width: 480px) {
