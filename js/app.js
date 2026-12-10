@@ -1528,7 +1528,7 @@ class TestProApp {
               <div>
                 <span class="badge ${section.id === "railway" ? "badge-railway" : "badge-soft"} cat-badge-with-icon" style="margin-bottom:6px;">${section.logoSvg}<span>${section.label}</span></span>
                 <h3></h3>
-                <p class="muted-text" data-lb-sub></p>
+                <p class="muted-text mono-num" data-lb-sub></p>
               </div>
               <span class="badge badge-amber mono-num" data-lb-pill></span>
             </div>
