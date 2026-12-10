@@ -15,7 +15,11 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * 50; // r=50 -> 314.159
 export function computeLeaderboard(attempt, test, realEntries = null) {
   const authState = authService.getAuthState();
   const currentUid = authState.user?.uid || "current-user";
-  const userName = authState.user?.displayName || "You";
+  const userName = authService._profileFullName || authState.user?.displayName || "You";
+  const testId = test?.id || attempt.testId;
+  const userAttemptsForTest = authService
+    .getAttempts()
+    .filter((a) => a.testId === testId).length || 1;
 
   const byUid = new Map();
   if (Array.isArray(realEntries)) {
@@ -27,7 +31,7 @@ export function computeLeaderboard(attempt, test, realEntries = null) {
       const isBetter =
         !prev ||
         entry.score > prev.score ||
-        (entry.score === prev.score && (entry.timeTakenSeconds ?? 0) < (prev.timeTakenSeconds ?? 0));
+        (entry.score === prev.score && (entry.attempts ?? 1) < (prev.attempts ?? 1));
       if (isBetter) {
         byUid.set(key, {
           uid: key,
@@ -35,24 +39,32 @@ export function computeLeaderboard(attempt, test, realEntries = null) {
           score: entry.score,
           accuracy: entry.accuracy ?? 0,
           timeTakenSeconds: entry.timeTakenSeconds ?? 0,
+          attempts: Number(entry.attempts ?? 1),
           isUser: key === currentUid || Boolean(entry.isUser)
         });
       }
     });
   }
 
-  // Always reflect the current user's real attempt without inventing fake peers
+  // Ensure current user's real attempt is represented accurately without fake competitors
+  const existingSelf = byUid.get(currentUid);
   byUid.set(currentUid, {
     uid: currentUid,
-    name: userName,
+    name: existingSelf?.name || userName,
     score: attempt.score,
     accuracy: attempt.accuracy ?? 0,
     timeTakenSeconds: attempt.timeTakenSeconds ?? 0,
+    attempts: Math.max(userAttemptsForTest, Number(existingSelf?.attempts ?? 1)),
     isUser: true
   });
 
   const entries = Array.from(byUid.values());
-  entries.sort((a, b) => (b.score - a.score) || (a.timeTakenSeconds - b.timeTakenSeconds));
+  entries.sort(
+    (a, b) =>
+      (b.score - a.score) ||
+      ((a.attempts ?? 1) - (b.attempts ?? 1)) ||
+      ((a.timeTakenSeconds ?? 0) - (b.timeTakenSeconds ?? 0))
+  );
 
   const ranked = entries.map((entry, idx) => ({ ...entry, rank: idx + 1 }));
   const userRow = ranked.find((r) => r.isUser) || ranked[0];
@@ -84,6 +96,8 @@ export function renderLeaderboardRows(container, lb, maxScore) {
     row.className = `lb-row${entry.isUser ? " is-user" : ""}`;
     const rankClass = entry.rank <= 3 ? ` rank-${entry.rank}` : "";
     const youTag = entry.isUser ? `<span class="badge badge-blue">You</span>` : "";
+    const attCount = Number(entry.attempts ?? 1);
+    const attLabel = `${attCount} ${attCount === 1 ? "attempt" : "attempts"}`;
 
     row.innerHTML = `
       <span class="lb-rank-badge${rankClass}">#${entry.rank}</span>
@@ -91,7 +105,7 @@ export function renderLeaderboardRows(container, lb, maxScore) {
         <span class="lb-user-name"></span>
         ${youTag}
       </div>
-      <span class="lb-meta mono-num">${entry.accuracy}% acc • ${formatTimeMMSS(entry.timeTakenSeconds)}</span>
+      <span class="lb-meta mono-num">${attLabel} • ${entry.accuracy}% acc • ${formatTimeMMSS(entry.timeTakenSeconds)}</span>
       <strong class="lb-score">${formatMarks(entry.score)} / ${formatMarks(maxScore)}</strong>
     `;
     row.querySelector(".lb-user-name").textContent = entry.name;
