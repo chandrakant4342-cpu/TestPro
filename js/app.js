@@ -23,14 +23,12 @@ import {
   computeLeaderboard,
   formatMarks,
   formatTimeMMSS,
-  getLanguageMeta,
   getLocalizedQuestionData,
   getLocalizedText,
   getSectionMeta,
   getSupportedLanguages,
   getTestRules,
   normalizeLanguageCode,
-  populateLanguageSelect,
   renderLeaderboardRows,
   renderMathAwareText,
   syncSegmentedSlider
@@ -212,7 +210,6 @@ class TestProApp {
       themeToggleBtn: document.getElementById("themeToggleBtn"),
       examThemeToggleBtn: document.getElementById("examThemeToggleBtn"),
       installAppBtn: document.getElementById("installAppBtn"),
-      navLangSelect: document.getElementById("navLangSelect"),
       authSlot: document.getElementById("authSlot"),
       authUserContainer: document.getElementById("authUserContainer"),
       navbarProfileWrap: document.getElementById("navbarProfileWrap"),
@@ -348,31 +345,10 @@ class TestProApp {
       this.dom.brandName.textContent = rawName;
     }
     this.dom.brandSubtext.textContent = branding.logoSubtext || "";
-    const langKey = CONFIG.features.languageStorageKey || "testpro_default_lang";
-    try {
-      const savedLang = localStorage.getItem(langKey);
-      if (savedLang) {
-        CONFIG.features.defaultLanguage = normalizeLanguageCode(savedLang);
-      }
-    } catch {
-      // Ignore storage access errors
-    }
-    populateLanguageSelect(this.dom.navLangSelect, {
-      selectedCode: CONFIG.features.defaultLanguage || "en",
-      compact: false
-    });
-    this._syncNavLangButtons();
+    CONFIG.features.defaultLanguage = normalizeLanguageCode(CONFIG.features.defaultLanguage || "en");
 
     if (!features.enablePWAInstall) {
       this.dom.installAppBtn.hidden = true;
-    }
-  }
-
-  _syncNavLangButtons() {
-    const current = normalizeLanguageCode(CONFIG.features.defaultLanguage || "en");
-    CONFIG.features.defaultLanguage = current;
-    if (this.dom.navLangSelect) {
-      this.dom.navLangSelect.value = current;
     }
   }
 
@@ -410,23 +386,6 @@ class TestProApp {
     this.dom.examMenuLogoutBtn?.addEventListener("click", async () => {
       this._setProfileMenuOpen(null);
       await this.profileAuth?.logout?.();
-    });
-
-    this.dom.navLangSelect?.addEventListener("change", (e) => {
-      if (!CONFIG.features.enableBilingual) return;
-      const nextCode = normalizeLanguageCode(e.target.value);
-      CONFIG.features.defaultLanguage = nextCode;
-      try {
-        localStorage.setItem(CONFIG.features.languageStorageKey || "testpro_default_lang", nextCode);
-      } catch {
-        // Ignore storage errors
-      }
-      this._syncNavLangButtons();
-      const meta = getLanguageMeta(nextCode);
-      this.showToast(`Default language set to ${meta.nativeLabel} (${meta.label})`);
-      if (this.currentView === "myAnalytics") {
-        this._renderMyHubContent();
-      }
     });
 
     document.querySelectorAll("[data-nav-action]").forEach((btn) => {
