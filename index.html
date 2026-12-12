@@ -64,6 +64,8 @@
         }
         if (draftFound && draftFound.submitted === false && Array.isArray(draftFound.states)) {
           document.documentElement.classList.add("tp-resuming-exam");
+        } else if (typeof navigator !== "undefined" && navigator.onLine === false) {
+          document.documentElement.classList.add("tp-offline-screen");
         } else if (syncUid) {
           var profRaw = localStorage.getItem("testpro_profile_cache_v1_" + syncUid);
           if (profRaw) {
@@ -76,6 +78,7 @@
         }
         if (
           !document.documentElement.classList.contains("tp-resuming-exam") &&
+          !document.documentElement.classList.contains("tp-offline-screen") &&
           !document.documentElement.classList.contains("tp-fast-unlocked")
         ) {
           document.documentElement.classList.add("tp-fast-landing");
@@ -169,13 +172,31 @@
         <div class="offline-banner-copy">
           <span class="offline-dot" aria-hidden="true"></span>
           <div>
-            <strong>You are offline.</strong>
-            <span>Active internet connection is required to start, take, or submit mock tests.</span>
+            <strong>No Internet.</strong>
+            <span>Active internet connection is required to start or submit mock tests.</span>
           </div>
         </div>
-        <button type="button" id="retryOnlineBtn" class="btn btn-outline btn-sm">Retry Connection</button>
+        <button type="button" id="retryOnlineBtn" class="btn btn-outline btn-sm">Retry</button>
       </div>
     </div>
+
+    <!-- Clean No Internet Screen (shown offline when not inside an active local test draft) -->
+    <section id="noInternetScreen" class="no-internet-screen container" role="status" aria-live="polite" hidden>
+      <div class="no-internet-card surface-card">
+        <div class="no-internet-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M2.5 8.8A15.5 15.5 0 0 1 12 5.5c3.5 0 6.8 1.2 9.5 3.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M5.8 12.6A10.2 10.2 0 0 1 12 10.5c2.2 0 4.3.7 6.2 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M9.2 16.4A4.8 4.8 0 0 1 12 15.5c1 0 2 .3 2.8.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="12" cy="19.5" r="1.2" fill="currentColor"/>
+            <path d="M3.5 3.5L20.5 20.5" stroke="#F43F5E" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2 class="no-internet-title">No Internet</h2>
+        <p class="no-internet-subtitle">You appear to be offline or unable to reach TestPro servers. Check your internet connection and tap Retry.</p>
+        <button type="button" id="noInternetRetryBtn" class="btn btn-primary btn-lg">Retry</button>
+      </div>
+    </section>
 
     <!-- View 1: Dashboard & Test Series Hub -->
     <main id="viewDashboard" class="view view-active">
