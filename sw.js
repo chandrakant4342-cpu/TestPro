@@ -1,4 +1,4 @@
-const CACHE_NAME = "testpro-pwa-v16";
+const CACHE_NAME = "testpro-pwa-v17";
 const APP_SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -20,8 +20,15 @@ function isTestsRequest(url) {
   return url.origin === self.location.origin && /\/data\/.+\.json$/i.test(url.pathname);
 }
 
+function isFirebaseSdkCdnRequest(url) {
+  return url.hostname === "www.gstatic.com" && url.pathname.startsWith("/firebasejs/");
+}
+
 function isAuthOrFirebaseRequest(url) {
   if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
+    return false;
+  }
+  if (isFirebaseSdkCdnRequest(url)) {
     return false;
   }
   return (
@@ -58,6 +65,25 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
+
+  // Versioned Firebase SDK modules: allow fast browser HTTP cache when online, 503 if offline
+  if (isFirebaseSdkCdnRequest(url)) {
+    event.respondWith(
+      fetch(request).catch(() =>
+        new Response(
+          JSON.stringify({
+            error: "Service Unavailable: Internet connection required."
+          }),
+          {
+            status: 503,
+            statusText: "Service Unavailable",
+            headers: { "Content-Type": "application/json" }
+          }
+        )
+      )
+    );
+    return;
+  }
 
   // Never serve data/tests.json or Firebase/Google Auth from offline cache
   if (isTestsRequest(url) || isAuthOrFirebaseRequest(url)) {
