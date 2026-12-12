@@ -582,8 +582,11 @@
                   stroke-linejoin="round" />
               </svg>
             </span>
-            <span class="cbt-brand-text"><span class="brand-word-test">Test</span><span
-                class="brand-word-pro">Pro</span></span>
+            <span class="cbt-brand-stack">
+              <span class="cbt-brand-text"><span class="brand-word-test">Test</span><span
+                  class="brand-word-pro">Pro</span></span>
+              <span id="cbtHeaderCandidateSub" class="cbt-header-candidate-sub">Candidate</span>
+            </span>
           </div>
           <span id="examBrandBadge" class="exam-brand-chip">TestPro</span>
           <h2 id="examTestTitle" class="exam-title">Mock Test</h2>
@@ -628,18 +631,26 @@
             </svg>
           </button>
 
-          <select id="examLangSelect" class="lang-select-pill" aria-label="Select Question Language"
-            title="Select Question Language">
-            <option value="en">EN — English</option>
-            <option value="hi">HI — हिन्दी</option>
-            <option value="mr">MR — मराठी</option>
-            <option value="gu">GU — ગુજરાતી</option>
-            <option value="bn">BN — বাংলা</option>
-            <option value="ta">TA — தமிழ்</option>
-            <option value="te">TE — తెలుగు</option>
-            <option value="kn">KN — ಕನ್ನಡ</option>
-            <option value="pa">PA — ਪੰਜਾਬੀ</option>
-          </select>
+          <div class="cbt-lang-btn-wrap" title="Select Question Language">
+            <span class="cbt-lang-aa" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" class="icon-18">
+                <path d="M4.5 6.5H11.5M8 4.5V6.5M5.5 6.5C5.5 9.8 7.6 12.2 10.8 13.6M9.6 8.2C8.8 10.6 7 12.6 4.5 13.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M13.5 18.5L16.6 10.5L19.7 18.5M14.4 16H18.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <select id="examLangSelect" class="lang-select-pill" aria-label="Select Question Language"
+              title="Select Question Language">
+              <option value="en">EN — English</option>
+              <option value="hi">HI — हिन्दी</option>
+              <option value="mr">MR — मराठी</option>
+              <option value="gu">GU — ગુજરાતી</option>
+              <option value="bn">BN — বাংলা</option>
+              <option value="ta">TA — தமிழ்</option>
+              <option value="te">TE — తెలుగు</option>
+              <option value="kn">KN — ಕನ್ನಡ</option>
+              <option value="pa">PA — ਪੰਜਾਬੀ</option>
+            </select>
+          </div>
 
           <div id="sscZoomControls" class="ssc-zoom-group" role="group" aria-label="Question Font Size">
             <button type="button" id="sscZoomOutBtn" class="ssc-zoom-btn" title="Zoom Out (-)">Zoom (-)</button>
@@ -655,6 +666,10 @@
               <span class="cbt-hms-colon">:</span>
               <span id="railTimerS" class="cbt-hms-box">00</span>
             </span>
+            <svg viewBox="0 0 20 20" fill="none" class="cbt-timer-clock" aria-hidden="true">
+              <circle cx="10" cy="10.5" r="7" stroke="currentColor" stroke-width="1.6" />
+              <path d="M10 6.8V10.7L12.6 12.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
           </div>
 
           <div id="examTimerBox" class="timer-pill mono-num" aria-live="polite">
@@ -678,6 +693,10 @@
             <svg class="icon-pause icon-16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <rect x="5.5" y="4.5" width="3" height="11" rx="1" fill="currentColor" />
               <rect x="11.5" y="4.5" width="3" height="11" rx="1" fill="currentColor" />
+            </svg>
+            <svg class="icon-pause-circle icon-22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.6" />
+              <path d="M9.8 8.8V15.2M14.2 8.8V15.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
             </svg>
             <svg class="icon-play icon-16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M6.5 4.8L15.2 10L6.5 15.2V4.8Z" fill="currentColor" />
@@ -751,6 +770,7 @@
 
           <div class="question-topbar">
             <div class="q-meta-left">
+              <span id="examQNumCircle" class="cbt-q-num-badge mono-num">1</span>
               <span id="examQCounter" class="q-counter mono-num">Question 1 of 10</span>
               <span id="examQMarks" class="marks-pill mono-num" hidden></span>
             </div>
@@ -790,10 +810,15 @@
               </div>
               <button type="button" id="examBookmarkBtn" class="bookmark-btn" aria-pressed="false"
                 title="Bookmark Question">
-                <svg viewBox="0 0 20 20" fill="none" class="icon-18" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none" class="icon-18 icon-ribbon-bookmark" aria-hidden="true">
                   <path
                     d="M5.5 3.5H14.5C15.05 3.5 15.5 3.95 15.5 4.5V16.8L10 13.4L4.5 16.8V4.5C4.5 3.95 4.95 3.5 5.5 3.5Z"
                     stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                </svg>
+                <svg viewBox="0 0 20 20" fill="none" class="icon-18 icon-star-bookmark" aria-hidden="true">
+                  <path
+                    d="M10 2.6L12.3 7.25L17.4 8L13.7 11.6L14.57 16.7L10 14.3L5.43 16.7L6.3 11.6L2.6 8L7.7 7.25L10 2.6Z"
+                    stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" />
                 </svg>
                 <span>Bookmark</span>
               </button>
@@ -801,8 +826,11 @@
           </div>
 
           <div id="examQuestionStage" class="question-stage">
-            <div id="examLangFallbackNote" class="cbt-lang-fallback-note" hidden></div>
-            <p id="examQuestionStem" class="question-stem"></p>
+            <div class="cbt-q-prompt-card">
+              <div id="examMobileQHeading" class="cbt-mobile-q-heading">Question No. 1</div>
+              <div id="examLangFallbackNote" class="cbt-lang-fallback-note" hidden></div>
+              <p id="examQuestionStem" class="question-stem"></p>
+            </div>
             <div id="examOptionsList" class="options-list" role="radiogroup" aria-label="Answer Options"></div>
           </div>
 
