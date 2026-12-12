@@ -24,10 +24,92 @@ import {
   syncSegmentedSlider
 } from "./exam.js";
 
+export function normalizeModularTestSet(rawSet, defaults = {}) {
+  if (!rawSet || !rawSet.id) return null;
+
+  const rawSec = String(rawSet.section || "").trim().toLowerCase();
+  const rawExam = String(rawSet.exam || rawSet.category || "").trim().toLowerCase();
+  const resolvedSecInput =
+    defaults.section ||
+    (rawSec === "ssc" || rawSec === "railway" ? rawSec : "") ||
+    (rawExam === "railway" ? "railway" : "ssc");
+  const sectionMeta = getSectionMeta(resolvedSecInput);
+  const sectionId = sectionMeta.id;
+
+  const rawSub = String(
+    rawSet.subSection || defaults.subSection || rawSet.folder || rawSet.subject || "sectional-test"
+  )
+    .trim()
+    .toLowerCase();
+  const subSectionMap = {
+    economy: "economics",
+    "static-gk": "static",
+    "static gk": "static"
+  };
+  const subSection = subSectionMap[rawSub] || rawSub;
+  const group =
+    rawSet.group ||
+    defaults.group ||
+    (subSection === "science" ? "science" : subSection === "sectional-test" ? "sectional" : "gk");
+
+  const defaultPos = defaults.marking?.correct ?? defaults.positiveMarks ?? sectionMeta.marking?.positiveMarks ?? 2;
+  const defaultNeg = Math.abs(
+    defaults.marking?.wrong ?? defaults.negativeMarks ?? sectionMeta.marking?.negativeMarks ?? 0.5
+  );
+  const positiveMarks = Number(rawSet.positiveMarks ?? rawSet.marking?.correct ?? defaultPos);
+  const negativeMarks = Math.abs(Number(rawSet.negativeMarks ?? rawSet.marking?.wrong ?? defaultNeg));
+  const durationMinutes = Number(
+    rawSet.durationMinutes ?? defaults.defaultDurationMinutes ?? sectionMeta.marking?.durationMinutes ?? 20
+  );
+
+  const rawQuestions = Array.isArray(rawSet.questions) ? rawSet.questions : [];
+  const questions = rawQuestions.map((q, idx) => {
+    const qEn = q.question_en ?? q.en?.prompt ?? "";
+    const qHi = q.question_hi ?? q.hi?.prompt ?? qEn;
+    const optsEn = Array.isArray(q.options_en) ? q.options_en : Array.isArray(q.en?.options) ? q.en.options : [];
+    const optsHi = Array.isArray(q.options_hi)
+      ? q.options_hi
+      : Array.isArray(q.hi?.options)
+        ? q.hi.options
+        : optsEn;
+    const expEn = q.explanation_en ?? q.explanation?.en ?? "";
+    const expHi = q.explanation_hi ?? q.explanation?.hi ?? expEn;
+    const correctIdx = Number(q.correctIndex ?? q.answer ?? 0);
+
+    return {
+      id: q.id ?? idx + 1,
+      question_en: String(qEn),
+      question_hi: String(qHi),
+      options_en: optsEn.map((o) => String(o)),
+      options_hi: optsHi.map((o) => String(o)),
+      correctIndex: Number.isFinite(correctIdx) ? correctIdx : 0,
+      explanation_en: String(expEn),
+      explanation_hi: String(expHi)
+    };
+  });
+
+  return {
+    ...rawSet,
+    id: String(rawSet.id),
+    title: String(rawSet.title || rawSet.id),
+    section: sectionId,
+    category: rawSet.category || sectionMeta.label,
+    group,
+    subSection,
+    durationMinutes: Number.isFinite(durationMinutes) && durationMinutes > 0 ? durationMinutes : 20,
+    positiveMarks: Number.isFinite(positiveMarks) ? positiveMarks : defaultPos,
+    negativeMarks: Number.isFinite(negativeMarks) ? negativeMarks : defaultNeg,
+    questions
+  };
+}
+
 class TestProApp {
   constructor() {
     this.tests = [];
     this.sectionStructures = {};
+    this.subjectIndexes = CONFIG.data?.subjectIndexPaths || {};
+    this._subjectIndexCache = new Map();
+    this._subjectIndexInFlight = new Map();
     this.testsLoaded = false;
     this.activeSectionId = (CONFIG.sections && CONFIG.sections[0]?.id) || "ssc";
     this.activeSubSectionId = "sectional-test";
@@ -468,8 +550,52 @@ class TestProApp {
         payload.sectionStructures && typeof payload.sectionStructures === "object"
           ? payload.sectionStructures
           : {};
-      this.tests = Array.isArray(payload.tests) ? payload.tests : [];
+      if (payload.subjectIndexes && typeof payload.subjectIndexes === "object") {
+        this.subjectIndexes = payload.subjectIndexes;
+      }
+
+      const loadedTests = [];
+      const seenIds = new Set();
+      const pushUniqueTest = (testObj) => {
+        const normalized = normalizeModularTestSet(testObj);
+        if (!normalized || !normalized.id || seenIds.has(normalized.id)) return;
+        seenIds.add(normalized.id);
+        loadedTests.push(normalized);
+      };
+
+      const testFiles = Array.isArray(payload.testFiles) ? payload.testFiles : [];
+      if (testFiles.length > 0) {
+        const results = await Promise.allSettled(
+          testFiles.map(async (entry) => {
+            const filePath = typeof entry === "string" ? entry : entry?.path || entry?.file;
+            if (!filePath) return null;
+            const res = await fetch(filePath, { cache: "no-store" });
+            if (!res.ok) throw new Error(`HTTP ${res.status} for ${filePath}`);
+            const modData = await res.json();
+            return Array.isArray(modData?.tests) ? modData.tests : [modData];
+          })
+        );
+
+        results.forEach((res) => {
+          if (res.status === "fulfilled" && Array.isArray(res.value)) {
+            res.value.forEach(pushUniqueTest);
+          } else if (res.status === "rejected") {
+            console.warn("[TestPro] Failed to load modular test file:", res.reason?.message || res.reason);
+          }
+        });
+
+        if (loadedTests.length === 0 && (!Array.isArray(payload.tests) || payload.tests.length === 0)) {
+          throw new Error("No modular test sets could be loaded.");
+        }
+      }
+
+      if (Array.isArray(payload.tests)) {
+        payload.tests.forEach(pushUniqueTest);
+      }
+
+      this.tests = loadedTests;
       this.testsLoaded = true;
+      await this._loadSubjectFolderSets(this.activeSectionId, this.activeSubSectionId);
       this._renderSubSectionFolders();
       this._renderTestsGrid(true);
     } catch (err) {
@@ -989,6 +1115,7 @@ class TestProApp {
     this._renderActiveSectionBanner();
     this._renderSubSectionFolders();
     this._renderTestsGrid(true);
+    this._loadSubjectFolderSets(this.activeSectionId, this.activeSubSectionId);
 
     if (historyMode !== "none" && this.currentView === "dashboard" && this._isUnlocked()) {
       this._syncHistory(
@@ -1018,6 +1145,114 @@ class TestProApp {
     return { id: "sectional-test", label: "Sectional Test", group: "sectional" };
   }
 
+  _getSubjectIndexUrl(sectionId, subSectionId) {
+    const sec = String(sectionId || "").trim().toLowerCase();
+    const sub = String(subSectionId || "sectional-test").trim().toLowerCase();
+    return (
+      this.subjectIndexes?.[sec]?.[sub] ||
+      CONFIG.data?.subjectIndexPaths?.[sec]?.[sub] ||
+      null
+    );
+  }
+
+  _mergeTestsIntoCatalog(incomingTests) {
+    if (!Array.isArray(incomingTests) || !incomingTests.length) return 0;
+    const existingIds = new Set(this.tests.map((t) => t?.id).filter(Boolean));
+    let added = 0;
+    incomingTests.forEach((testObj) => {
+      if (!testObj || !testObj.id || existingIds.has(testObj.id)) return;
+      existingIds.add(testObj.id);
+      this.tests.push(testObj);
+      added += 1;
+    });
+    return added;
+  }
+
+  async _loadSubjectFolderSets(sectionId, subSectionId) {
+    const secKey = String(sectionId || "").trim().toLowerCase();
+    const subKey = String(subSectionId || "sectional-test").trim().toLowerCase();
+    const cacheKey = `${secKey}::${subKey}`;
+
+    if (this._subjectIndexCache.has(cacheKey)) {
+      const cached = this._subjectIndexCache.get(cacheKey);
+      if (this._mergeTestsIntoCatalog(cached) > 0 && this.testsLoaded) {
+        this._renderSubSectionFolders();
+        this._renderTestsGrid(false);
+      }
+      return cached;
+    }
+
+    if (this._subjectIndexInFlight.has(cacheKey)) {
+      return this._subjectIndexInFlight.get(cacheKey);
+    }
+
+    const indexUrl = this._getSubjectIndexUrl(secKey, subKey);
+    if (!indexUrl) {
+      this._subjectIndexCache.set(cacheKey, []);
+      return [];
+    }
+
+    const folderMeta = this._findSubSectionMeta(secKey, subKey, true);
+    const loadPromise = (async () => {
+      try {
+        const res = await fetch(indexUrl, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const payload = await res.json();
+
+        const defaults = {
+          section: secKey,
+          group: payload.group || folderMeta?.group,
+          subSection: subKey,
+          marking: payload.marking,
+          defaultDurationMinutes: payload.defaultDurationMinutes
+        };
+
+        const rawSets = [];
+        if (Array.isArray(payload.sets)) rawSets.push(...payload.sets);
+        if (Array.isArray(payload.tests)) rawSets.push(...payload.tests);
+
+        if (Array.isArray(payload.setFiles) && payload.setFiles.length > 0) {
+          const fileResults = await Promise.allSettled(
+            payload.setFiles.map(async (entry) => {
+              const p = typeof entry === "string" ? entry : entry?.path || entry?.file;
+              if (!p) return null;
+              const fRes = await fetch(p, { cache: "no-store" });
+              if (!fRes.ok) throw new Error(`HTTP ${fRes.status}`);
+              return await fRes.json();
+            })
+          );
+          fileResults.forEach((r) => {
+            if (r.status === "fulfilled" && r.value) {
+              if (Array.isArray(r.value.sets)) rawSets.push(...r.value.sets);
+              else if (Array.isArray(r.value.tests)) rawSets.push(...r.value.tests);
+              else rawSets.push(r.value);
+            }
+          });
+        }
+
+        const normalizedSets = rawSets
+          .map((item) => normalizeModularTestSet(item, defaults))
+          .filter(Boolean);
+
+        this._subjectIndexCache.set(cacheKey, normalizedSets);
+        const added = this._mergeTestsIntoCatalog(normalizedSets);
+        if (added > 0 && this.testsLoaded && this.activeSectionId === secKey && this.activeSubSectionId === subKey) {
+          this._renderSubSectionFolders();
+          this._renderTestsGrid(true);
+        }
+        return normalizedSets;
+      } catch (err) {
+        console.warn(`[TestPro] Subject folder index load skipped (${indexUrl}):`, err?.message || err);
+        return [];
+      } finally {
+        this._subjectIndexInFlight.delete(cacheKey);
+      }
+    })();
+
+    this._subjectIndexInFlight.set(cacheKey, loadPromise);
+    return loadPromise;
+  }
+
   _getTestsForSection(sectionId) {
     const activeKey = String(sectionId || "").toLowerCase();
     return this.tests.filter(
@@ -1039,6 +1274,7 @@ class TestProApp {
     this.activeSubSectionId = target.id;
     this._renderSubSectionFolders();
     this._renderTestsGrid(true);
+    this._loadSubjectFolderSets(this.activeSectionId, this.activeSubSectionId);
 
     if (historyMode !== "none" && this.currentView === "dashboard" && this._isUnlocked()) {
       this._syncHistory(
