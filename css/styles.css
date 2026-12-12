@@ -2353,6 +2353,48 @@ body.exam-candidate-visible .exam-header {
   color: var(--text-primary);
 }
 
+.lb-your-rank-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--soft-tint);
+  border: 1px dashed var(--primary);
+}
+
+.lb-your-rank-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lb-your-rank-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+}
+
+.lb-your-rank-meta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.lb-top-divider {
+  margin-top: 6px;
+  padding: 4px 2px 2px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
 /* Solutions Review */
 .solutions-section { display: flex; flex-direction: column; gap: 16px; }
 .solutions-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
