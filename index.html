@@ -751,14 +751,15 @@
           <div class="surface-card pause-overlay-card" role="dialog" aria-modal="true"
             aria-labelledby="pauseOverlayTitle" aria-live="polite">
             <div class="pause-card-head">
-              <span class="pause-icon-ring" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" class="icon-22">
-                  <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" />
-                  <path d="M9.75 8.8V15.2M14.25 8.8V15.2" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" />
-                </svg>
-              </span>
-              <span class="badge badge-amber">Exam Paused</span>
+              <div class="pause-head-top">
+                <span class="pause-icon-ring" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" class="icon-18">
+                    <rect x="5" y="4" width="3.5" height="12" rx="1.2" fill="currentColor" />
+                    <rect x="11.5" y="4" width="3.5" height="12" rx="1.2" fill="currentColor" />
+                  </svg>
+                </span>
+                <span class="badge badge-amber">Exam Paused</span>
+              </div>
               <h3 id="pauseOverlayTitle">Timer &amp; Questions Paused</h3>
               <p class="muted-text pause-overlay-sub">The countdown is frozen and questions are hidden. Your draft
                 progress is saved.</p>
