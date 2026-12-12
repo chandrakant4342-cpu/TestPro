@@ -8,6 +8,7 @@
 
 import { CONFIG } from "./config.js";
 import { authService } from "./auth.js";
+import { isAppOnline, reportOffline } from "./online-only.js";
 
 function normalizeCloudProfile(raw, activeUser = null) {
   if (!raw || typeof raw !== "object") return null;
@@ -501,6 +502,10 @@ export async function initGoogleAuthWithProfile({
 
   const triggerGoogleLogin = async () => {
     if (!CONFIG.features.enableGoogleLogin || isSigningIn) return;
+    if ((typeof navigator !== "undefined" && navigator.onLine === false) || !isAppOnline()) {
+      reportOffline();
+      return;
+    }
 
     setAuthLoading(true);
     try {
@@ -508,6 +513,10 @@ export async function initGoogleAuthWithProfile({
         await authService.waitUntilReady();
       }
       const authState = authService.getAuthState();
+      if (authService._offlineInitError || (typeof navigator !== "undefined" && navigator.onLine === false)) {
+        reportOffline();
+        return;
+      }
       if (!authState.isConfigured) {
         if (onUnconfigured) onUnconfigured();
         return;
@@ -515,7 +524,9 @@ export async function initGoogleAuthWithProfile({
 
       const res = await authService.signInWithGoogle();
       if (!res.ok) {
-        if (res.reason === "firebase_unconfigured") {
+        if (res.reason === "offline") {
+          reportOffline();
+        } else if (res.reason === "firebase_unconfigured") {
           if (onUnconfigured) onUnconfigured();
         } else if (res.reason === "error" && onNotify) {
           onNotify(res.message || "Google Sign-In failed.");
