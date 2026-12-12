@@ -1,4 +1,4 @@
-const CACHE_NAME = "testpro-pwa-v26";
+const CACHE_NAME = "testpro-pwa-v27";
 const APP_SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -9,6 +9,7 @@ const APP_SHELL_ASSETS = [
   "./js/profile-auth.js",
   "./js/landing-gate.js",
   "./js/online-only.js",
+  "./js/translator.js",
   "./js/exam.js",
   "./js/app.js",
   "./icons/icon.svg",
@@ -25,7 +26,11 @@ function isFirebaseSdkCdnRequest(url) {
 }
 
 function isAuthOrFirebaseRequest(url) {
-  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
+  if (
+    url.hostname === "fonts.googleapis.com" ||
+    url.hostname === "fonts.gstatic.com" ||
+    url.hostname === "translate.googleapis.com"
+  ) {
     return false;
   }
   if (isFirebaseSdkCdnRequest(url)) {
