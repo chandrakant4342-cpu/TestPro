@@ -1,0 +1,613 @@
+{
+  "id": "railway-polity-salient-features-of-the-constitution",
+  "section": "railway",
+  "title": "Salient Features of the Constitution",
+  "category": "Railway",
+  "group": "gk",
+  "subSection": "polity",
+  "durationMinutes": 25,
+  "positiveMarks": 1,
+  "negativeMarks": 0.33,
+  "questions": [
+    {
+      "id": 1,
+      "question_en": "Consider the following statements regarding the length and nature of the Indian Constitution:\n1. It is the lengthiest written constitution in the world.\n2. Originally in 1949, it contained a Preamble, 395 Articles, and 8 Schedules.\nWhich of the statements given above is/are correct?",
+      "question_hi": "भारतीय संविधान की लंबाई और प्रकृति के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. यह विश्व का सबसे लंबा लिखित संविधान है।\n2. 1949 में मूल रूप से इसमें एक प्रस्तावना, 395 अनुच्छेद और 8 अनुसूचियां थीं।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. The Indian Constitution is the lengthiest written constitution globally and originally had 395 Articles and 8 Schedules before subsequent amendments.",
+      "explanation_hi": "दोनों कथन सही हैं। भारतीय संविधान विश्व का सबसे लंबा लिखित संविधान है और बाद के संशोधनों से पहले इसमें मूल रूप से 395 अनुच्छेद और 8 अनुसूचियां थीं।"
+    },
+    {
+      "id": 2,
+      "question_en": "Which of the following pairs of borrowed constitutional features and their source countries is/are INCORRECTLY matched?\n1. Concurrent List — Australia\n2. Directive Principles of State Policy — Ireland\n3. Fundamental Rights — United Kingdom\n4. Amendment of the Constitution — South Africa",
+      "question_hi": "उधार ली गई संवैधानिक विशेषताओं और उनके स्रोत देशों के निम्नलिखित युग्मों में से कौन-सा/से गलत सुमेलित है/हैं?\n1. समवर्ती सूची — ऑस्ट्रेलिया\n2. राज्य के नीति निदेशक तत्व — आयरलैंड\n3. मौलिक अधिकार — यूनाइटेड किंगडम\n4. संविधान में संशोधन — दक्षिण अफ्रीका",
+      "options_en": [
+        "1 and 2 only",
+        "3 only",
+        "2 and 4 only",
+        "1, 3 and 4 only"
+      ],
+      "options_hi": [
+        "केवल 1 और 2",
+        "केवल 3",
+        "केवल 2 और 4",
+        "केवल 1, 3 और 4"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Fundamental Rights are borrowed from the USA (not the UK). Concurrent List (Australia), DPSP (Ireland), and Constitutional Amendment procedure (South Africa) are all correctly matched.",
+      "explanation_hi": "मौलिक अधिकार अमेरिका (USA) से लिए गए हैं, यूनाइटेड किंगडम से नहीं। समवर्ती सूची (ऑस्ट्रेलिया), नीति निदेशक तत्व (आयरलैंड) और संविधान संशोधन प्रक्रिया (दक्षिण अफ्रीका) सही सुमेलित हैं।"
+    },
+    {
+      "id": 3,
+      "question_en": "Assertion (A): The Indian Constitution is neither rigid nor flexible, but a synthesis of both.\nReason (R): Some provisions can be amended by a simple majority of Parliament, while others require a special majority and ratification by half of the states.",
+      "question_hi": "कथन (A): भारतीय संविधान न तो कठोर है और न ही लचीला, बल्कि दोनों का समन्वय है।\nकारण (R): कुछ प्रावधानों में संसद के साधारण बहुमत से संशोधन हो सकता है, जबकि अन्य के लिए विशेष बहुमत और आधे राज्यों के अनुसमर्थन की आवश्यकता होती है।",
+      "options_en": [
+        "Both A and R are true and R is the correct explanation of A",
+        "Both A and R are true, but R is NOT the correct explanation of A",
+        "A is true, but R is false",
+        "A is false, but R is true"
+      ],
+      "options_hi": [
+        "A और R दोनों सत्य हैं तथा R, A की सही व्याख्या है",
+        "A और R दोनों सत्य हैं, किंतु R, A की सही व्याख्या नहीं है",
+        "A सत्य है, लेकिन R असत्य है",
+        "A असत्य है, लेकिन R सत्य है"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Both A and R are true, and R directly explains why the Indian Constitution combines rigidity (like the US) and flexibility (like the UK).",
+      "explanation_hi": "A और R दोनों सत्य हैं, और R यह स्पष्ट करता है कि भारतीय संविधान कठोरता (अमेरिका की तरह) और लचीलेपन (ब्रिटेन की तरह) का समन्वय क्यों है।"
+    },
+    {
+      "id": 4,
+      "question_en": "Consider the following statements regarding the Federal System with Unitary Bias in India:\n1. The Constitution uses the term 'Federation' in Article 1.\n2. Emergency provisions can convert the federal system into a unitary one without a constitutional amendment.",
+      "question_hi": "भारत में एकात्मक झुकाव वाली संघीय व्यवस्था के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. संविधान के अनुच्छेद 1 में 'महासंघ' (Federation) शब्द का प्रयोग किया गया है।\n2. आपातकालीन प्रावधान बिना संविधान संशोधन के संघीय व्यवस्था को एकात्मक व्यवस्था में बदल सकते हैं।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Statement 1 is incorrect because Article 1 describes India as a 'Union of States' rather than a 'Federation'. Statement 2 is correct.",
+      "explanation_hi": "कथन 1 गलत है क्योंकि अनुच्छेद 1 भारत को 'महासंघ' के बजाय 'राज्यों का संघ' (Union of States) कहता है। कथन 2 सही है।"
+    },
+    {
+      "id": 5,
+      "question_en": "Which of the following features represent the Parliamentary Form of Government in India?\n1. Majority party rule\n2. Collective responsibility of the executive to the legislature\n3. Directly elected Head of State for a fixed term\n4. Leadership of the Prime Minister or Chief Minister",
+      "question_hi": "निम्नलिखित में से कौन-सी विशेषताएं भारत में सरकार के संसदीय स्वरूप को दर्शाती हैं?\n1. बहुमत वाले दल का शासन\n2. कार्यपालिका का विधायिका के प्रति सामूहिक उत्तरदायित्व\n3. निश्चित अवधि के लिए राष्ट्राध्यक्ष का प्रत्यक्ष निर्वाचन\n4. प्रधानमंत्री या मुख्यमंत्री का नेतृत्व",
+      "options_en": [
+        "1, 2 and 4 only",
+        "1, 3 and 4 only",
+        "2 and 3 only",
+        "1, 2, 3 and 4"
+      ],
+      "options_hi": [
+        "केवल 1, 2 और 4",
+        "केवल 1, 3 और 4",
+        "केवल 2 और 3",
+        "1, 2, 3 और 4"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "In India, the Head of State (President) is indirectly elected (not directly elected like the US President). Statements 1, 2, and 4 are core features of the parliamentary system.",
+      "explanation_hi": "भारत में राष्ट्राध्यक्ष (राष्ट्रपति) अप्रत्यक्ष रूप से निर्वाचित होता है (अमेरिकी राष्ट्रपति की तरह प्रत्यक्ष नहीं)। कथन 1, 2 और 4 संसदीय प्रणाली की प्रमुख विशेषताएं हैं।"
+    },
+    {
+      "id": 6,
+      "question_en": "Consider the following statements about Fundamental Rights in the Indian Constitution:\n1. They are justiciable in nature, meaning courts can enforce them.\n2. They are absolute and unlimited in every situation, even during a National Emergency.",
+      "question_hi": "भारतीय संविधान में मौलिक अधिकारों के बारे में निम्नलिखित कथनों पर विचार कीजिए:\n1. ये प्रकृति में न्याययोग्य (justiciable) हैं, अर्थात् न्यायालय इन्हें लागू कर सकते हैं।\n2. ये हर स्थिति में पूर्ण और असीमित हैं, यहाँ तक कि राष्ट्रीय आपातकाल के दौरान भी।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Statement 1 is correct. Statement 2 is incorrect because Fundamental Rights are subject to reasonable restrictions and certain rights (except Articles 20 and 21) can be suspended during an Emergency.",
+      "explanation_hi": "कथन 1 सही है। कथन 2 गलत है क्योंकि मौलिक अधिकार युक्तियुक्त निर्बंधनों के अधीन हैं और आपातकाल के दौरान कुछ अधिकार (अनुच्छेद 20 और 21 को छोड़कर) निलंबित किए जा सकते हैं।"
+    },
+    {
+      "id": 7,
+      "question_en": "Which Constitutional Amendment Act added the words 'Socialist', 'Secular', and 'Integrity' to the Preamble of the Indian Constitution?",
+      "question_hi": "किस संविधान संशोधन अधिनियम ने भारतीय संविधान की प्रस्तावना में 'समाजवादी', 'पंथनिरपेक्ष' और 'अखंडता' शब्द जोड़े?",
+      "options_en": [
+        "24th Amendment Act, 1971",
+        "42nd Amendment Act, 1976",
+        "44th Amendment Act, 1978",
+        "52nd Amendment Act, 1985"
+      ],
+      "options_hi": [
+        "24वां संशोधन अधिनियम, 1971",
+        "42वां संशोधन अधिनियम, 1976",
+        "44वां संशोधन अधिनियम, 1978",
+        "52वां संशोधन अधिनियम, 1985"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The 42nd Constitutional Amendment Act of 1976 amended the Preamble once and added three new words: Socialist, Secular, and Integrity.",
+      "explanation_hi": "1976 के 42वें संविधान संशोधन अधिनियम ने प्रस्तावना में एकमात्र संशोधन करते हुए तीन नए शब्द—समाजवादी, पंथनिरपेक्ष और अखंडता—जोड़े।"
+    },
+    {
+      "id": 8,
+      "question_en": "Consider the following statements regarding Directive Principles of State Policy (DPSP):\n1. They are contained in Part IV of the Constitution.\n2. They are legally enforceable by courts if violated by the State.",
+      "question_hi": "राज्य के नीति निदेशक तत्वों (DPSP) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. ये संविधान के भाग IV में निहित हैं।\n2. राज्य द्वारा उल्लंघन होने पर ये न्यायालयों द्वारा कानूनी रूप से प्रवर्तनीय (enforceable) हैं।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Statement 1 is correct. Statement 2 is incorrect because DPSPs are non-justiciable (not legally enforceable by courts), though they are fundamental in the governance of the country.",
+      "explanation_hi": "कथन 1 सही है। कथन 2 गलत है क्योंकि नीति निदेशक तत्व गैर-न्यायोचित (न्यायालयों द्वारा प्रवर्तनीय नहीं) हैं, हालांकि ये देश के शासन में मूलभूत हैं।"
+    },
+    {
+      "id": 9,
+      "question_en": "Fundamental Duties were added to the Indian Constitution on the recommendation of which committee?",
+      "question_hi": "मौलिक कर्तव्यों को भारतीय संविधान में किस समिति की सिफारिश पर जोड़ा गया था?",
+      "options_en": [
+        "Sarkaria Commission",
+        "Swaran Singh Committee",
+        "Verma Committee",
+        "Punchhi Commission"
+      ],
+      "options_hi": [
+        "सरकारिया आयोग",
+        "स्वर्ण सिंह समिति",
+        "वर्मा समिति",
+        "पुंछी आयोग"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Fundamental Duties were added in Part IV-A (Article 51A) by the 42nd Amendment Act, 1976 on the recommendation of the Swaran Singh Committee.",
+      "explanation_hi": "स्वर्ण सिंह समिति की सिफारिश पर 42वें संशोधन अधिनियम, 1976 द्वारा भाग IV-A (अनुच्छेद 51A) में मौलिक कर्तव्य जोड़े गए थे।"
+    },
+    {
+      "id": 10,
+      "question_en": "How many Fundamental Duties are listed in Article 51A of the Indian Constitution after the 86th Constitutional Amendment Act, 2002?",
+      "question_hi": "86वें संविधान संशोधन अधिनियम, 2002 के बाद भारतीय संविधान के अनुच्छेद 51A में कितने मौलिक कर्तव्य सूचीबद्ध हैं?",
+      "options_en": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "options_hi": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Initially 10 Fundamental Duties were added in 1976, and the 11th duty (providing opportunities for education to a child between 6 and 14 years) was added by the 86th Amendment Act, 2002.",
+      "explanation_hi": "1976 में प्रारंभ में 10 मौलिक कर्तव्य जोड़े गए थे, और 11वां कर्तव्य (6 से 14 वर्ष तक के बच्चे को शिक्षा के अवसर प्रदान करना) 86वें संशोधन अधिनियम, 2002 द्वारा जोड़ा गया।"
+    },
+    {
+      "id": 11,
+      "question_en": "Consider the following statements regarding Secularism in India:\n1. The Indian Constitution does not patronize any particular religion as the state religion.\n2. Under Indian secularism, the state has zero authority to regulate any secular activity associated with religious practices.",
+      "question_hi": "भारत में पंथनिरपेक्षता के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. भारतीय संविधान किसी विशेष धर्म को राजकीय धर्म के रूप में संरक्षण नहीं देता है।\n2. भारतीय पंथनिरपेक्षता के तहत, राज्य को धार्मिक प्रथाओं से जुड़ी किसी भी लौकिक (secular) गतिविधि को विनियमित करने का कोई अधिकार नहीं है।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Statement 1 is correct. Statement 2 is incorrect because the Constitution empowers the State to regulate economic, financial, political, or other secular activities associated with religious practice (Article 25(2)(a)).",
+      "explanation_hi": "कथन 1 सही है। कथन 2 गलत है क्योंकि संविधान राज्य को धार्मिक प्रथा से जुड़ी आर्थिक, वित्तीय, राजनीतिक या अन्य लौकिक गतिविधियों को विनियमित करने का अधिकार देता है (अनुच्छेद 25(2)(a))।"
+    },
+    {
+      "id": 12,
+      "question_en": "Which Constitutional Amendment lowered the minimum voting age in India from 21 years to 18 years?",
+      "question_hi": "किस संविधान संशोधन ने भारत में मतदान की न्यूनतम आयु 21 वर्ष से घटाकर 18 वर्ष कर दी?",
+      "options_en": [
+        "44th Amendment Act, 1978",
+        "52nd Amendment Act, 1985",
+        "61st Amendment Act, 1988",
+        "73rd Amendment Act, 1992"
+      ],
+      "options_hi": [
+        "44वां संशोधन अधिनियम, 1978",
+        "52वां संशोधन अधिनियम, 1985",
+        "61वां संशोधन अधिनियम, 1988",
+        "73वां संशोधन अधिनियम, 1992"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "The 61st Constitutional Amendment Act, 1988 amended Article 326 to reduce the voting age for Lok Sabha and State Legislative Assembly elections from 21 to 18 years.",
+      "explanation_hi": "61वें संविधान संशोधन अधिनियम, 1988 ने अनुच्छेद 326 में संशोधन करके लोकसभा और राज्य विधानसभा चुनावों के लिए मतदान की आयु 21 से घटाकर 18 वर्ष कर दी।"
+    },
+    {
+      "id": 13,
+      "question_en": "Consider the following statements about Single Citizenship in India:\n1. Every Indian citizen has only one citizenship, i.e., citizenship of India.\n2. A person born in a particular state of India is constitutionally a citizen of that state separately from the Union.",
+      "question_hi": "भारत में एकल नागरिकता के बारे में निम्नलिखित कथनों पर विचार कीजिए:\n1. प्रत्येक भारतीय नागरिक के पास केवल एक नागरिकता है, अर्थात् भारत की नागरिकता।\n2. भारत के किसी विशेष राज्य में जन्मा व्यक्ति संवैधानिक रूप से संघ से अलग उस राज्य का भी नागरिक होता है।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Statement 1 is correct. Statement 2 is incorrect because India follows single citizenship across the entire country—there is no separate state citizenship.",
+      "explanation_hi": "कथन 1 सही है। कथन 2 गलत है क्योंकि भारत में पूरे देश के लिए एकल नागरिकता है—किसी राज्य की अलग नागरिकता नहीं होती।"
+    },
+    {
+      "id": 14,
+      "question_en": "Assertion (A): India has an integrated and independent judiciary.\nReason (R): The Supreme Court stands at the apex of the judicial system with High Courts and subordinate courts functioning below it.",
+      "question_hi": "कथन (A): भारत में एकीकृत और स्वतंत्र न्यायपालिका है।\nकारण (R): न्यायिक व्यवस्था के शीर्ष पर सर्वोच्च न्यायालय स्थित है, जिसके अधीन उच्च न्यायालय और अधीनस्थ न्यायालय कार्य करते हैं।",
+      "options_en": [
+        "Both A and R are true and R is the correct explanation of A",
+        "Both A and R are true, but R is NOT the correct explanation of A",
+        "A is true, but R is false",
+        "A is false, but R is true"
+      ],
+      "options_hi": [
+        "A और R दोनों सत्य हैं तथा R, A की सही व्याख्या है",
+        "A और R दोनों सत्य हैं, किंतु R, A की सही व्याख्या नहीं है",
+        "A सत्य है, लेकिन R असत्य है",
+        "A असत्य है, लेकिन R सत्य है"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Both A and R are true, and the hierarchical pyramid with the Supreme Court at the top enforcing both central and state laws illustrates the integrated judiciary.",
+      "explanation_hi": "A और R दोनों सत्य हैं, और शीर्ष पर सर्वोच्च न्यायालय के साथ केंद्र व राज्य दोनों कानूनों को लागू करने वाली पदानुक्रमित व्यवस्था एकीकृत न्यायपालिका को दर्शाती है।"
+    },
+    {
+      "id": 15,
+      "question_en": "Which of the following Constitutional Amendment Acts gave constitutional status to Panchayati Raj Institutions (Part IX)?",
+      "question_hi": "निम्नलिखित में से किस संविधान संशोधन अधिनियम ने पंचायती राज संस्थाओं (भाग IX) को संवैधानिक दर्जा दिया?",
+      "options_en": [
+        "71st Amendment Act, 1992",
+        "72nd Amendment Act, 1992",
+        "73rd Amendment Act, 1992",
+        "74th Amendment Act, 1992"
+      ],
+      "options_hi": [
+        "71वां संशोधन अधिनियम, 1992",
+        "72वां संशोधन अधिनियम, 1992",
+        "73वां संशोधन अधिनियम, 1992",
+        "74वां संशोधन अधिनियम, 1992"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "The 73rd Constitutional Amendment Act of 1992 added Part IX and the Eleventh Schedule for Panchayats, while the 74th Amendment Act of 1992 added Part IX-A and the Twelfth Schedule for Municipalities.",
+      "explanation_hi": "1992 के 73वें संविधान संशोधन अधिनियम ने पंचायतों के लिए भाग IX और ग्यारहवीं अनुसूची जोड़ी, जबकि 1992 के 74वें संशोधन ने नगरपालिकाओं के लिए भाग IX-A और बारहवीं अनुसूची जोड़ी।"
+    },
+    {
+      "id": 16,
+      "question_en": "Consider the following pairs of Constitutional Amendments and their subject matter:\n1. 74th Amendment Act, 1992 — Municipalities\n2. 97th Amendment Act, 2011 — Co-operative Societies\n3. 101st Amendment Act, 2016 — Goods and Services Tax (GST)\nHow many of the pairs given above are correctly matched?",
+      "question_hi": "संविधान संशोधनों और उनके विषय के निम्नलिखित युग्मों पर विचार कीजिए:\n1. 74वां संशोधन अधिनियम, 1992 — नगरपालिकाएं\n2. 97वां संशोधन अधिनियम, 2011 — सहकारी समितियां\n3. 101वां संशोधन अधिनियम, 2016 — वस्तु एवं सेवा कर (GST)\nउपर्युक्त युग्मों में से कितने सही सुमेलित हैं?",
+      "options_en": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "options_hi": [
+        "केवल एक",
+        "केवल दो",
+        "सभी तीन",
+        "कोई नहीं"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "All three pairs are correctly matched: 74th Amendment (Municipalities), 97th Amendment (Co-operative Societies), and 101st Amendment (GST).",
+      "explanation_hi": "तीनों युग्म सही सुमेलित हैं: 74वां संशोधन (नगरपालिकाएं), 97वां संशोधन (सहकारी समितियां) और 101वां संशोधन (GST)।"
+    },
+    {
+      "id": 17,
+      "question_en": "Which of the following is NOT one of the three types of Emergency provided in the Indian Constitution?",
+      "question_hi": "निम्नलिखित में से कौन-सा भारतीय संविधान में दिए गए आपातकाल के तीन प्रकारों में से एक नहीं है?",
+      "options_en": [
+        "National Emergency (Article 352)",
+        "President's Rule / State Emergency (Article 356)",
+        "Financial Emergency (Article 360)",
+        "Internal Economic Emergency (Article 365)"
+      ],
+      "options_hi": [
+        "राष्ट्रीय आपातकाल (अनुच्छेद 352)",
+        "राष्ट्रपति शासन / राज्य आपातकाल (अनुच्छेद 356)",
+        "वित्तीय आपातकाल (अनुच्छेद 360)",
+        "आंतरिक आर्थिक आपातकाल (अनुच्छेद 365)"
+      ],
+      "correctIndex": 3,
+      "explanation_en": "The Indian Constitution provides for three types of emergencies: National Emergency (Art. 352), State Emergency / President's Rule (Art. 356), and Financial Emergency (Art. 360).",
+      "explanation_hi": "भारतीय संविधान में तीन प्रकार के आपातकाल का प्रावधान है: राष्ट्रीय आपातकाल (अनुच्छेद 352), राज्य आपातकाल/राष्ट्रपति शासन (अनुच्छेद 356) और वित्तीय आपातकाल (अनुच्छेद 360)।"
+    },
+    {
+      "id": 18,
+      "question_en": "Consider the following statements regarding the term 'Republic' in the Indian Constitution:\n1. It means that the head of the state is elected rather than hereditary.\n2. It implies political sovereignty is vested in the people and there is no privileged class.",
+      "question_hi": "भारतीय संविधान में 'गणराज्य' (Republic) शब्द के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. इसका अर्थ है कि राष्ट्राध्यक्ष वंशानुगत होने के बजाय निर्वाचित होता है।\n2. इसका आशय है कि राजनीतिक संप्रभुता जनता में निहित है और कोई विशेषाधिकार प्राप्त वर्ग नहीं है।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. A democratic republic combines elected head of state with popular sovereignty and absence of privileged classes.",
+      "explanation_hi": "दोनों कथन सही हैं। एक लोकतांत्रिक गणराज्य निर्वाचित राष्ट्राध्यक्ष के साथ जन-संप्रभुता और विशेषाधिकार प्राप्त वर्गों के अभाव को दर्शाता है।"
+    },
+    {
+      "id": 19,
+      "question_en": "Which of the following is a federal feature of the Indian Constitution?",
+      "question_hi": "निम्नलिखित में से कौन-सी भारतीय संविधान की एक संघीय (federal) विशेषता है?",
+      "options_en": [
+        "Single citizenship",
+        "Integrated judiciary",
+        "Division of powers between Centre and States",
+        "All-India Services"
+      ],
+      "options_hi": [
+        "एकल नागरिकता",
+        "एकीकृत न्यायपालिका",
+        "केंद्र और राज्यों के बीच शक्तियों का विभाजन",
+        "अखिल भारतीय सेवाएं"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Division of powers (via Seventh Schedule lists) is a federal feature, whereas single citizenship, integrated judiciary, and All-India Services are unitary features.",
+      "explanation_hi": "शक्तियों का विभाजन (सातवीं अनुसूची की सूचियों के माध्यम से) संघीय विशेषता है, जबकि एकल नागरिकता, एकीकृत न्यायपालिका और अखिल भारतीय सेवाएं एकात्मक विशेषताएं हैं।"
+    },
+    {
+      "id": 20,
+      "question_en": "Which of the following is a unitary feature of the Indian Constitution?",
+      "question_hi": "निम्नलिखित में से कौन-सी भारतीय संविधान की एक एकात्मक (unitary) विशेषता है?",
+      "options_en": [
+        "Written Constitution",
+        "Supremacy of the Constitution",
+        "Bicameralism",
+        "Appointment of Governor by the Centre"
+      ],
+      "options_hi": [
+        "लिखित संविधान",
+        "संविधान की सर्वोच्चता",
+        "द्विसदनीय व्यवस्था",
+        "केंद्र द्वारा राज्यपाल की नियुक्ति"
+      ],
+      "correctIndex": 3,
+      "explanation_en": "Appointment of State Governors by the President (Centre) is a unitary feature. Written Constitution, supremacy of the Constitution, and bicameralism are federal features.",
+      "explanation_hi": "राष्ट्रपति (केंद्र) द्वारा राज्यों के राज्यपालों की नियुक्ति एक एकात्मक विशेषता है। लिखित संविधान, संविधान की सर्वोच्चता और द्विसदनीयता संघीय विशेषताएं हैं।"
+    },
+    {
+      "id": 21,
+      "question_en": "Consider the following statements regarding the Government of India Act, 1935:\n1. It was a major source of administrative and institutional features for the Indian Constitution.\n2. The Federal Scheme and Office of Governor were drawn from it.",
+      "question_hi": "भारत शासन अधिनियम, 1935 के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. यह भारतीय संविधान के लिए प्रशासनिक और संस्थागत विशेषताओं का एक प्रमुख स्रोत था।\n2. संघीय तंत्र और राज्यपाल का कार्यालय इसी से लिए गए थे।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. The Government of India Act, 1935 deeply influenced the structural and administrative framework of the Indian Constitution.",
+      "explanation_hi": "दोनों कथन सही हैं। भारत शासन अधिनियम, 1935 ने भारतीय संविधान के संरचनात्मक और प्रशासनिक ढांचे को गहराई से प्रभावित किया।"
+    },
+    {
+      "id": 22,
+      "question_en": "Match the following borrowed features with their correct country:\nA. Parliamentary government — 1. Canada\nB. Federation with a strong Centre — 2. UK\nC. Suspension of Fundamental Rights during Emergency — 3. Germany\nD. Ideals of Liberty, Equality and Fraternity — 4. France",
+      "question_hi": "निम्नलिखित उधार ली गई विशेषताओं का उनके सही देश से मिलान कीजिए:\nA. संसदीय सरकार — 1. कनाडा\nB. सशक्त केंद्र के साथ संघीय व्यवस्था — 2. ब्रिटेन (UK)\nC. आपातकाल के दौरान मौलिक अधिकारों का निलंबन — 3. जर्मनी\nD. स्वतंत्रता, समता और बंधुत्व के आदर्श — 4. फ्रांस",
+      "options_en": [
+        "A-2, B-1, C-3, D-4",
+        "A-1, B-2, C-3, D-4",
+        "A-2, B-3, C-1, D-4",
+        "A-4, B-1, C-2, D-3"
+      ],
+      "options_hi": [
+        "A-2, B-1, C-3, D-4",
+        "A-1, B-2, C-3, D-4",
+        "A-2, B-3, C-1, D-4",
+        "A-4, B-1, C-2, D-3"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Parliamentary government (UK), Federation with strong Centre (Canada), Suspension of Fundamental Rights during Emergency (Germany - Weimar), and Liberty, Equality, Fraternity (France) match A-2, B-1, C-3, D-4.",
+      "explanation_hi": "संसदीय सरकार (ब्रिटेन), सशक्त केंद्र के साथ संघीय व्यवस्था (कनाडा), आपातकाल में मौलिक अधिकारों का निलंबन (जर्मनी) और स्वतंत्रता, समता, बंधुत्व (फ्रांस) का सही मिलान A-2, B-1, C-3, D-4 है।"
+    },
+    {
+      "id": 23,
+      "question_en": "Consider the following statements about Universal Adult Franchise in India:\n1. Every citizen who is not less than 18 years of age has the right to vote without discrimination based on caste, race, religion, sex, literacy, or wealth.\n2. It makes democracy broad-based and upholds the principle of equality.",
+      "question_hi": "भारत में सार्वभौमिक वयस्क मताधिकार के बारे में निम्नलिखित कथनों पर विचार कीजिए:\n1. 18 वर्ष या उससे अधिक आयु के प्रत्येक नागरिक को जाति, नस्ल, धर्म, लिंग, साक्षरता या संपत्ति के आधार पर बिना भेदभाव के मत देने का अधिकार है।\n2. यह लोकतंत्र को व्यापक आधार प्रदान करता है और समानता के सिद्धांत को बनाए रखता है।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. Universal adult franchise ensures equal political participation regardless of socioeconomic status or education.",
+      "explanation_hi": "दोनों कथन सही हैं। सार्वभौमिक वयस्क मताधिकार सामाजिक-आर्थिक स्थिति या शिक्षा के बावजूद समान राजनीतिक भागीदारी सुनिश्चित करता है।"
+    },
+    {
+      "id": 24,
+      "question_en": "Which of the following is a Constitutional Body in India?",
+      "question_hi": "निम्नलिखित में से कौन-सा भारत में एक संवैधानिक निकाय (Constitutional Body) है?",
+      "options_en": [
+        "NITI Aayog",
+        "National Human Rights Commission",
+        "Election Commission of India",
+        "Central Information Commission"
+      ],
+      "options_hi": [
+        "नीति आयोग (NITI Aayog)",
+        "राष्ट्रीय मानवाधिकार आयोग",
+        "भारत निर्वाचन आयोग",
+        "केंद्रीय सूचना आयोग"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "The Election Commission of India is established under Article 324 of the Constitution. NITI Aayog is an extra-constitutional body, while NHRC and CIC are statutory bodies.",
+      "explanation_hi": "भारत निर्वाचन आयोग संविधान के अनुच्छेद 324 के तहत स्थापित संवैधानिक निकाय है। नीति आयोग गैर-संवैधानिक निकाय है, जबकि NHRC और CIC सांविधिक निकाय हैं।"
+    },
+    {
+      "id": 25,
+      "question_en": "Consider the following statements regarding the balance between Fundamental Rights and DPSPs:\n1. Fundamental Rights are meant to protect individual liberty and political democracy.\n2. DPSPs aim to establish social and economic democracy by guiding State policy.",
+      "question_hi": "मौलिक अधिकारों और नीति निदेशक तत्वों (DPSPs) के बीच संतुलन के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. मौलिक अधिकार व्यक्तिगत स्वतंत्रता और राजनीतिक लोकतंत्र की रक्षा के लिए हैं।\n2. नीति निदेशक तत्व राज्य की नीति का मार्गदर्शन करके सामाजिक और आर्थिक लोकतंत्र स्थापित करने का लक्ष्य रखते हैं।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. Together, Fundamental Rights and DPSPs form the conscience and social philosophy of the Indian Constitution.",
+      "explanation_hi": "दोनों कथन सही हैं। मौलिक अधिकार और नीति निदेशक तत्व मिलकर भारतीय संविधान की अंतरात्मा और सामाजिक दर्शन बनाते हैं।"
+    },
+    {
+      "id": 26,
+      "question_en": "Why is the 42nd Constitutional Amendment Act, 1976 popularly known as a 'Mini-Constitution'?",
+      "question_hi": "42वें संविधान संशोधन अधिनियम, 1976 को लोकप्रिय रूप से 'लघु-संविधान' (Mini-Constitution) क्यों कहा जाता है?",
+      "options_en": [
+        "Because it repealed the entire Constitution of 1950",
+        "Because it made extensive amendments across numerous articles and parts of the Constitution",
+        "Because it abolished all Fundamental Rights permanently",
+        "Because it replaced Parliament with a presidential council"
+      ],
+      "options_hi": [
+        "क्योंकि इसने 1950 के पूरे संविधान को समाप्त कर दिया था",
+        "क्योंकि इसने संविधान के अनेक अनुच्छेदों और भागों में व्यापक संशोधन किए थे",
+        "क्योंकि इसने सभी मौलिक अधिकारों को स्थायी रूप से समाप्त कर दिया था",
+        "क्योंकि इसने संसद के स्थान पर एक राष्ट्रपति परिषद स्थापित की थी"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "It is called a 'Mini-Constitution' due to the large number of significant changes it introduced across the Preamble, Fundamental Duties, Parliament, judiciary, and executive.",
+      "explanation_hi": "प्रस्तावना, मौलिक कर्तव्यों, संसद, न्यायपालिका और कार्यपालिका में किए गए व्यापक परिवर्तनों के कारण इसे 'लघु-संविधान' कहा जाता है।"
+    },
+    {
+      "id": 27,
+      "question_en": "Consider the following statements about the independence of judiciary in India:\n1. Security of tenure is provided to judges of the Supreme Court and High Courts.\n2. The conduct of a judge of the Supreme Court or a High Court cannot be discussed in Parliament except upon a motion for removal.",
+      "question_hi": "भारत में न्यायपालिका की स्वतंत्रता के बारे में निम्नलिखित कथनों पर विचार कीजिए:\n1. सर्वोच्च न्यायालय और उच्च न्यायालयों के न्यायाधीशों को कार्यकाल की सुरक्षा प्रदान की गई है।\n2. सर्वोच्च न्यायालय या उच्च न्यायालय के न्यायाधीश के आचरण पर संसद में केवल हटाने के प्रस्ताव को छोड़कर चर्चा नहीं की जा सकती।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. Security of tenure, fixed service conditions, charged expenses, and restrictions on discussing judges' conduct in legislatures protect judicial independence.",
+      "explanation_hi": "दोनों कथन सही हैं। कार्यकाल की सुरक्षा, निश्चित सेवा शर्तें, भारित व्यय और विधानमंडलों में न्यायाधीशों के आचरण पर चर्चा पर रोक न्यायपालिका की स्वतंत्रता की रक्षा करते हैं।"
+    },
+    {
+      "id": 28,
+      "question_en": "Which of the following is NOT a feature of a parliamentary government as practiced in India?",
+      "question_hi": "निम्नलिखित में से कौन-सी भारत में प्रचलित संसदीय सरकार की विशेषता नहीं है?",
+      "options_en": [
+        "Nominal and real executives",
+        "Membership of ministers in the legislature",
+        "Dissolution of the lower house (Lok Sabha)",
+        "Strict separation of powers between executive and legislature like the US system"
+      ],
+      "options_hi": [
+        "नाममात्र और वास्तविक कार्यपालिका",
+        "विधायिका में मंत्रियों की सदस्यता",
+        "निचले सदन (लोकसभा) का विघटन",
+        "अमेरिकी प्रणाली की तरह कार्यपालिका और विधायिका के बीच कठोर शक्ति पृथक्करण"
+      ],
+      "correctIndex": 3,
+      "explanation_en": "Unlike the US presidential system based on strict separation of powers, the Indian parliamentary system has close coordination and overlap between the executive and the legislature.",
+      "explanation_hi": "कठोर शक्ति पृथक्करण पर आधारित अमेरिकी अध्यक्षीय प्रणाली के विपरीत, भारतीय संसदीय प्रणाली में कार्यपालिका और विधायिका के बीच घनिष्ठ समन्वय होता है।"
+    },
+    {
+      "id": 29,
+      "question_en": "Consider the following statements regarding the Tenth Schedule of the Indian Constitution:\n1. It deals with disqualification on grounds of defection.\n2. It was added by the 52nd Constitutional Amendment Act, 1985.",
+      "question_hi": "भारतीय संविधान की दसवीं अनुसूची के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. यह दलबदल के आधार पर निरर्हता से संबंधित है।\n2. इसे 52वें संविधान संशोधन अधिनियम, 1985 द्वारा जोड़ा गया था।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. The 52nd Amendment Act of 1985 inserted the Tenth Schedule containing anti-defection provisions for members of Parliament and State Legislatures.",
+      "explanation_hi": "दोनों कथन सही हैं। 1985 के 52वें संशोधन अधिनियम ने संसद और राज्य विधानमंडलों के सदस्यों के लिए दलबदल विरोधी प्रावधानों वाली दसवीं अनुसूची जोड़ी।"
+    },
+    {
+      "id": 30,
+      "question_en": "Assertion (A): The Indian Constitution draws upon several global constitutions and the Government of India Act, 1935.\nReason (R): Borrowing provisions and adapting them to Indian conditions does not make the Constitution a mere bag of borrowings, as its core structural and philosophical framework is adapted to India's needs.",
+      "question_hi": "कथन (A): भारतीय संविधान कई वैश्विक संविधानों और भारत शासन अधिनियम, 1935 से प्रावधान ग्रहण करता है।\nकारण (R): प्रावधानों को लेकर भारतीय परिस्थितियों के अनुरूप ढालने से संविधान मात्र उधार का थैला नहीं बन जाता, क्योंकि इसका मूल संरचनात्मक और दार्शनिक ढांचा भारत की आवश्यकताओं के अनुसार अनुकूलित किया गया है।",
+      "options_en": [
+        "Both A and R are true and R is the correct explanation of A",
+        "Both A and R are true, but R is NOT the correct explanation of A",
+        "A is true, but R is false",
+        "A is false, but R is true"
+      ],
+      "options_hi": [
+        "A और R दोनों सत्य हैं तथा R, A की सही व्याख्या है",
+        "A और R दोनों सत्य हैं, किंतु R, A की सही व्याख्या नहीं है",
+        "A सत्य है, लेकिन R असत्य है",
+        "A असत्य है, लेकिन R सत्य है"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Both A and R are true, and R directly addresses the critique of 'bag of borrowings' by explaining how borrowed features were modified to suit Indian polity.",
+      "explanation_hi": "A और R दोनों सत्य हैं, और R यह स्पष्ट करता है कि बाहर से लिए गए प्रावधानों को भारतीय राजव्यवस्था के अनुकूल ढालने से संविधान मात्र 'उधार का थैला' नहीं बनता।"
+    }
+  ]
+}
