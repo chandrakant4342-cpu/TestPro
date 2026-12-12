@@ -1314,6 +1314,9 @@ class TestProApp {
     this._syncExamCandidateBadge();
     this._syncOfflineScreenState(isAppOnline());
     if (viewName === "dashboard") {
+      if (this.testsLoaded) {
+        this._renderTestsGrid(false);
+      }
       window.requestAnimationFrame(() => this._positionSectionIndicator());
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
