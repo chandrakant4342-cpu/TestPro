@@ -170,6 +170,27 @@ export const CONFIG = {
 
   languages: SUPPORTED_LANGUAGES,
 
+  translation: {
+    enabled: true,
+    primarySourceLang: "en",
+    secondarySourceLang: "hi",
+    autoTranslateLanguages: ["mr", "gu", "bn", "ta", "te", "kn", "pa"],
+    // Supported providers: "google-gtx" | "mymemory" | "libretranslate" | "custom"
+    provider: "google-gtx",
+    endpoint: "https://translate.googleapis.com/translate_a/single",
+    fallbackProvider: "mymemory",
+    fallbackEndpoint: "https://api.mymemory.translated.net/get",
+    apiKey: "",
+    apiKeyHeader: "",
+    timeoutMs: 6500,
+    minIntervalMs: 320,
+    maxConcurrent: 1,
+    cooldownOnRateLimitMs: 25000,
+    cooldownOnCorsBlockMs: 45000,
+    cacheStoragePrefix: "testpro_tr_v1::",
+    cacheMaxEntries: 400
+  },
+
   data: {
     testsUrl: "./data/tests.json",
     subjectIndexPaths: {
