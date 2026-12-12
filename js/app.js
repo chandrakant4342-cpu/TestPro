@@ -227,6 +227,8 @@ class TestProApp {
       examBadgeName: document.getElementById("examBadgeName"),
       railPaletteAvatar: document.getElementById("railPaletteAvatar"),
       railPaletteName: document.getElementById("railPaletteName"),
+      sscCenterCandidateName: document.getElementById("sscCenterCandidateName"),
+      sscHeaderAvatar: document.getElementById("sscHeaderAvatar"),
       examProfileMenu: document.getElementById("examProfileMenu"),
       examMenuUpdateProfileBtn: document.getElementById("examMenuUpdateProfileBtn"),
       examMenuLogoutBtn: document.getElementById("examMenuLogoutBtn"),
@@ -1445,6 +1447,12 @@ class TestProApp {
     }
     if (this.dom.railPaletteName) {
       this.dom.railPaletteName.textContent = sanitizePublicName(this.currentProfile.fullName);
+    }
+    if (this.dom.sscCenterCandidateName) {
+      this.dom.sscCenterCandidateName.textContent = sanitizePublicName(this.currentProfile.fullName);
+    }
+    if (this.dom.sscHeaderAvatar) {
+      this._renderAvatarInto(this.dom.sscHeaderAvatar, this.currentProfile);
     }
 
     this._syncExamCandidateBadge();
