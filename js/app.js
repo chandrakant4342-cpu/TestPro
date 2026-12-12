@@ -57,13 +57,21 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
     economy: "economics",
     "static-gk": "static",
     "static gk": "static",
-    "current affairs": "current-affairs"
+    "current affairs": "current-affairs",
+    "full mock": "full-mock",
+    fullmock: "full-mock"
   };
   const subSection = subSectionMap[rawSub] || rawSub;
   const group =
     rawSet.group ||
     defaults.group ||
-    (subSection === "science" ? "science" : subSection === "sectional-test" ? "sectional" : "gk");
+    (subSection === "science"
+      ? "science"
+      : subSection === "sectional-test"
+        ? "sectional"
+        : subSection === "full-mock"
+          ? "full-mock"
+          : "gk");
 
   const defaultPos = defaults.marking?.correct ?? defaults.positiveMarks ?? sectionMeta.marking?.positiveMarks ?? 2;
   const defaultNeg = Math.abs(
