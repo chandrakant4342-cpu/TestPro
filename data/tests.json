@@ -53,6 +53,17 @@
             "group": "sectional"
           }
         ]
+      },
+      {
+        "rowLabel": null,
+        "group": "full-mock",
+        "folders": [
+          {
+            "id": "full-mock",
+            "label": "FULL MOCK",
+            "group": "full-mock"
+          }
+        ]
       }
     ],
     "railway": [
@@ -108,6 +119,17 @@
             "group": "sectional"
           }
         ]
+      },
+      {
+        "rowLabel": null,
+        "group": "full-mock",
+        "folders": [
+          {
+            "id": "full-mock",
+            "label": "FULL MOCK",
+            "group": "full-mock"
+          }
+        ]
       }
     ]
   },
@@ -115,13 +137,16 @@
     "./data/ssc/sectional/ssc-cgl-set-1.json",
     "./data/ssc/sectional/ssc-cgl-set-2.json",
     "./data/ssc/sectional/ssc-cgl-set-3.json",
+    "./data/ssc/sectional/ssc-cgl-set-4.json",
     "./data/railway/sectional/railway-set-1.json",
     "./data/railway/sectional/railway-set-2.json",
+    "./data/railway/sectional/railway-set-3.json",
     "./data/ssc/polity/making-of-constitution-set-1.json",
     "./data/railway/polity/making-of-constitution-set-1.json",
     "./data/railway/science/railway-science-set-1.json",
     "./data/railway/science/railway-science-set-2.json",
-    "./data/ssc/polity/salient-features-of-the-constitution.json"
+    "./data/ssc/polity/salient-features-of-the-constitution.json",
+    "./data/railway/polity/salient-features-of-the-constitution.json"
   ],
   "tests": []
 }
