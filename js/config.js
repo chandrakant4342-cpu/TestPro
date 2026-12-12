@@ -6,6 +6,18 @@
  * any core application code.
  */
 
+export const SUPPORTED_LANGUAGES = [
+  { code: "en", label: "English", nativeLabel: "English", shortLabel: "EN" },
+  { code: "hi", label: "Hindi", nativeLabel: "हिन्दी", shortLabel: "HI" },
+  { code: "mr", label: "Marathi", nativeLabel: "मराठी", shortLabel: "MR" },
+  { code: "gu", label: "Gujarati", nativeLabel: "ગુજરાતી", shortLabel: "GU" },
+  { code: "bn", label: "Bengali", nativeLabel: "বাংলা", shortLabel: "BN" },
+  { code: "ta", label: "Tamil", nativeLabel: "தமிழ்", shortLabel: "TA" },
+  { code: "te", label: "Telugu", nativeLabel: "తెలుగు", shortLabel: "TE" },
+  { code: "kn", label: "Kannada", nativeLabel: "ಕನ್ನಡ", shortLabel: "KN" },
+  { code: "pa", label: "Punjabi", nativeLabel: "ਪੰਜਾਬੀ", shortLabel: "PA" }
+];
+
 export const CONFIG = {
   branding: {
     appName: "TestPro",
@@ -148,12 +160,15 @@ export const CONFIG = {
     enableGoogleLogin: true,
     enableBilingual: true,
     defaultLanguage: "en",
+    languageStorageKey: "testpro_default_lang",
     defaultTheme: "system",
     themeStorageKey: "testpro_theme",
     enableSoundEffects: false,
     enablePWAInstall: true,
     enableBookmarks: true
   },
+
+  languages: SUPPORTED_LANGUAGES,
 
   data: {
     testsUrl: "./data/tests.json",
