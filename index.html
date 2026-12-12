@@ -551,6 +551,18 @@
           <h2 id="examTestTitle" class="exam-title">Mock Test</h2>
         </div>
 
+        <div id="examCenteredBrand" class="cbt-centered-brand" aria-label="TestPro">
+          <span class="cbt-brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="2" width="20" height="20" rx="6" fill="#0284C7"/>
+              <path d="M6.5 7.5H17.5V9.8H13.1V17.5H10.9V9.8H6.5V7.5Z" fill="#FFFFFF"/>
+              <circle cx="17.2" cy="16.4" r="3.2" fill="#10B981"/>
+              <path d="M15.8 16.4L16.7 17.3L18.6 15.4" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="cbt-brand-text"><span class="brand-word-test">Test</span><span class="brand-word-pro">Pro</span></span>
+        </div>
+
         <div class="exam-header-right">
           <button type="button" id="examThemeToggleBtn" class="theme-toggle-btn theme-toggle-sm"
             aria-label="Switch color theme" title="Toggle Dark / Light Mode">
@@ -572,6 +584,17 @@
             <span data-lang-chip="hi">HI</span>
           </button>
 
+          <div id="railTimerWrap" class="cbt-timer-wrap mono-num" aria-live="polite">
+            <span class="cbt-timer-label">Time Left</span>
+            <span class="cbt-hms-boxes">
+              <span id="railTimerH" class="cbt-hms-box">00</span>
+              <span class="cbt-hms-colon">:</span>
+              <span id="railTimerM" class="cbt-hms-box">00</span>
+              <span class="cbt-hms-colon">:</span>
+              <span id="railTimerS" class="cbt-hms-box">00</span>
+            </span>
+          </div>
+
           <div id="examTimerBox" class="timer-pill mono-num" aria-live="polite">
             <svg viewBox="0 0 20 20" fill="none" class="icon-16" aria-hidden="true">
               <circle cx="10" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7" />
@@ -579,6 +602,13 @@
             </svg>
             <span id="examTimerText">10:00</span>
           </div>
+
+          <button type="button" id="examFullscreenBtn" class="btn btn-outline btn-sm cbt-fullscreen-btn" title="Toggle Full Screen">
+            <svg viewBox="0 0 20 20" fill="none" class="icon-16" aria-hidden="true">
+              <path d="M3.5 7.5V3.5H7.5M12.5 3.5H16.5V7.5M16.5 12.5V16.5H12.5M7.5 16.5H3.5V12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="examFullscreenText">Full Screen</span>
+          </button>
 
           <button type="button" id="examPauseBtn" class="pause-pill" aria-pressed="false" title="Pause Exam">
             <svg class="icon-pause icon-16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -616,20 +646,55 @@
         </div>
         <!-- Question Canvas -->
         <div class="question-pane">
+          <div id="railSectionBar" class="cbt-section-bar">
+            <div class="cbt-section-tabs">
+              <span class="cbt-sections-label">SECTIONS</span>
+              <span class="cbt-section-divider" aria-hidden="true">|</span>
+              <button type="button" id="railActiveSectionTab" class="cbt-section-tab active">Test</button>
+            </div>
+          </div>
+
           <div class="question-topbar">
             <div class="q-meta-left">
               <span id="examQCounter" class="q-counter mono-num">Question 1 of 10</span>
               <span id="examQMarks" class="marks-pill mono-num" hidden></span>
             </div>
-            <button type="button" id="examBookmarkBtn" class="bookmark-btn" aria-pressed="false"
-              title="Bookmark Question">
-              <svg viewBox="0 0 20 20" fill="none" class="icon-18" aria-hidden="true">
-                <path
-                  d="M5.5 3.5H14.5C15.05 3.5 15.5 3.95 15.5 4.5V16.8L10 13.4L4.5 16.8V4.5C4.5 3.95 4.95 3.5 5.5 3.5Z"
-                  stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
-              </svg>
-              <span>Bookmark</span>
-            </button>
+            <div class="q-meta-right">
+              <div id="railQuestionTools" class="cbt-question-tools">
+                <div class="cbt-tool-group cbt-marks-group">
+                  <span class="cbt-tool-label">Marks</span>
+                  <span id="railMarkPos" class="cbt-mark-pill pos mono-num">+1</span>
+                  <span id="railMarkNeg" class="cbt-mark-pill neg mono-num">-0.33</span>
+                </div>
+                <div class="cbt-tool-group cbt-time-group">
+                  <span class="cbt-tool-label">Time</span>
+                  <strong id="railQuestionTime" class="cbt-q-time mono-num">00:00</strong>
+                </div>
+                <div class="cbt-tool-group cbt-lang-group">
+                  <label for="railLangSelect" class="cbt-tool-label">View in</label>
+                  <select id="railLangSelect" class="cbt-lang-select" aria-label="View question in language">
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी (Hindi)</option>
+                  </select>
+                </div>
+                <button type="button" id="railReportBtn" class="cbt-report-btn" title="Report Question Issue">
+                  <svg viewBox="0 0 20 20" fill="none" class="icon-16" aria-hidden="true">
+                    <path d="M10 3L18 17H2L10 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M10 8V11.8M10 14.3H10.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                  </svg>
+                  <span>Report</span>
+                </button>
+              </div>
+              <button type="button" id="examBookmarkBtn" class="bookmark-btn" aria-pressed="false"
+                title="Bookmark Question">
+                <svg viewBox="0 0 20 20" fill="none" class="icon-18" aria-hidden="true">
+                  <path
+                    d="M5.5 3.5H14.5C15.05 3.5 15.5 3.95 15.5 4.5V16.8L10 13.4L4.5 16.8V4.5C4.5 3.95 4.95 3.5 5.5 3.5Z"
+                    stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                </svg>
+                <span>Bookmark</span>
+              </button>
+            </div>
           </div>
 
           <div id="examQuestionStage" class="question-stage">
@@ -660,6 +725,13 @@
         <!-- Question Palette Sidebar / Mobile Slide-Over Drawer -->
         <div id="paletteBackdrop" class="palette-backdrop"></div>
         <aside id="questionPaletteDrawer" class="palette-pane" aria-label="Question Palette">
+          <div id="railPaletteUser" class="cbt-palette-user">
+            <span id="railPaletteAvatar" class="chip-avatar">TP</span>
+            <div class="cbt-palette-user-meta">
+              <strong id="railPaletteName" class="cbt-palette-user-name">Candidate</strong>
+            </div>
+          </div>
+
           <div class="palette-header">
             <h3>Question Palette</h3>
             <button type="button" id="closePaletteBtn" class="btn btn-ghost btn-sm mobile-only"
@@ -667,6 +739,11 @@
           </div>
 
           <div id="paletteSummary" class="palette-summary"></div>
+
+          <div id="railPaletteSectionHead" class="cbt-palette-section-head">
+            <span class="cbt-pal-sec-prefix">SECTION :</span>
+            <strong id="railPaletteSectionName">Test</strong>
+          </div>
 
           <div class="palette-grid-wrap">
             <div id="paletteGrid" class="palette-grid"></div>
@@ -682,6 +759,10 @@
           </div>
 
           <div class="palette-footer mobile-only">
+            <div id="railPaletteActionGrid" class="cbt-palette-actions">
+              <button type="button" id="railQuestionPaperBtn" class="btn btn-outline btn-sm">Question Paper</button>
+              <button type="button" id="railInstructionsBtn" class="btn btn-outline btn-sm">Instructions</button>
+            </div>
             <button type="button" id="drawerSubmitBtn" class="btn btn-primary btn-block"
               data-requires-online="true">Submit Test</button>
           </div>
