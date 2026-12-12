@@ -585,8 +585,29 @@
     <section id="viewExam" class="view exam-shell" hidden>
       <header class="exam-header">
         <div class="exam-header-left">
+          <div id="sscBrandBlock" class="ssc-left-brand" aria-label="TestPro">
+            <span class="cbt-brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="2" width="20" height="20" rx="6" fill="#0284C7" />
+                <path d="M6.5 7.5H17.5V9.8H13.1V17.5H10.9V9.8H6.5V7.5Z" fill="#FFFFFF" />
+                <circle cx="17.2" cy="16.4" r="3.2" fill="#10B981" />
+                <path d="M15.8 16.4L16.7 17.3L18.6 15.4" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="cbt-brand-text"><span class="brand-word-test">Test</span><span
+                class="brand-word-pro">Pro</span></span>
+          </div>
           <span id="examBrandBadge" class="exam-brand-chip">TestPro</span>
           <h2 id="examTestTitle" class="exam-title">Mock Test</h2>
+        </div>
+
+        <div id="sscHeaderCenter" class="ssc-header-center">
+          <div id="sscCenterTestTitle" class="ssc-center-title">Mock Test</div>
+          <div class="ssc-center-candidate">
+            <span class="ssc-candidate-label">Candidate :</span>
+            <strong id="sscCenterCandidateName" class="ssc-candidate-name">Candidate</strong>
+          </div>
         </div>
 
         <div id="examCenteredBrand" class="cbt-centered-brand" aria-label="TestPro">
@@ -630,6 +651,11 @@
             <option value="kn">KN — ಕನ್ನಡ</option>
             <option value="pa">PA — ਪੰਜਾਬੀ</option>
           </select>
+
+          <div id="sscZoomControls" class="ssc-zoom-group" role="group" aria-label="Question Font Size">
+            <button type="button" id="sscZoomOutBtn" class="ssc-zoom-btn" title="Zoom Out (-)">Zoom (-)</button>
+            <button type="button" id="sscZoomInBtn" class="ssc-zoom-btn" title="Zoom In (+)">Zoom (+)</button>
+          </div>
 
           <div id="railTimerWrap" class="cbt-timer-wrap mono-num" aria-live="polite">
             <span class="cbt-timer-label">Time Left</span>
@@ -690,8 +716,24 @@
           <button type="button" id="examSubmitBtn" class="btn btn-primary btn-sm" data-requires-online="true">
             Submit Test
           </button>
+
+          <div id="sscHeaderCandidateChip" class="ssc-header-avatar-box" title="Candidate Profile">
+            <span id="sscHeaderAvatar" class="chip-avatar">TP</span>
+          </div>
         </div>
       </header>
+
+      <div id="sscSubHeaderBar" class="ssc-sub-bar">
+        <div class="ssc-sub-left">
+          <span id="sscPartBadge" class="ssc-part-badge">PART-A</span>
+          <span id="sscPartSectionName" class="ssc-part-name">General Awareness</span>
+        </div>
+        <div class="ssc-sub-links" role="navigation" aria-label="SSC Exam Quick Links">
+          <button type="button" id="sscSymbolsBtn" class="ssc-sub-link-btn">SYMBOLS</button>
+          <button type="button" id="sscInstructionsBtn" class="ssc-sub-link-btn">INSTRUCTIONS</button>
+          <button type="button" id="sscSummaryBtn" class="ssc-sub-link-btn">OVERALL TEST SUMMARY</button>
+        </div>
+      </div>
 
       <div id="examWorkspace" class="exam-workspace">
         <div id="examPauseOverlay" class="exam-pause-overlay" hidden>
@@ -732,7 +774,7 @@
                   <strong id="railQuestionTime" class="cbt-q-time mono-num">00:00</strong>
                 </div>
                 <div class="cbt-tool-group cbt-lang-group">
-                  <label for="railLangSelect" class="cbt-tool-label">View in</label>
+                  <label for="railLangSelect" id="railLangLabel" class="cbt-tool-label">View in</label>
                   <select id="railLangSelect" class="cbt-lang-select" aria-label="View question in language">
                     <option value="en">English (EN)</option>
                     <option value="hi">हिन्दी (HI)</option>
@@ -788,6 +830,10 @@
               <button type="button" id="saveNextBtn" class="btn btn-primary">
                 Save &amp; Next
               </button>
+              <button type="button" id="sscFooterSubmitBtn" class="btn btn-emerald ssc-footer-submit"
+                data-requires-online="true">
+                Submit Test
+              </button>
             </div>
           </footer>
         </div>
@@ -815,6 +861,22 @@
           </div>
 
           <div id="paletteSummary" class="palette-summary"></div>
+
+          <div id="sscAnalysisWrap" class="ssc-analysis-wrap">
+            <div class="ssc-analysis-title">Section Analysis</div>
+            <table class="ssc-analysis-table" aria-label="Section Question Summary">
+              <thead>
+                <tr>
+                  <th>Section</th>
+                  <th>Ans</th>
+                  <th>Not Ans</th>
+                  <th>Review</th>
+                  <th>Not Vis</th>
+                </tr>
+              </thead>
+              <tbody id="sscAnalysisBody"></tbody>
+            </table>
+          </div>
 
           <div id="railPaletteSectionHead" class="cbt-palette-section-head">
             <span class="cbt-pal-sec-prefix">SECTION :</span>
