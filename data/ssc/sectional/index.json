@@ -9,6 +9,11 @@
     "wrong": -0.5,
     "unattempted": 0
   },
-  "defaultDurationMinutes": 20,
+  "defaultDurationMinutes": 15,
+  "setFiles": [
+    "./data/ssc/sectional/ssc-cgl-set-1.json",
+    "./data/ssc/sectional/ssc-cgl-set-2.json",
+    "./data/ssc/sectional/ssc-cgl-set-3.json"
+  ],
   "sets": []
 }
