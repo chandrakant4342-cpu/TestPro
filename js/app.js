@@ -488,17 +488,7 @@ class TestProApp {
       setDashDrawerOpen(false);
       this.profileAuth?.openProfileModal?.();
     });
-    const showNotificationsModal = () => {
-      const attempts = authService.getAttempts();
-      const recent = attempts.slice(0, 4);
-      const html = recent.length
-        ? `<ul class="rules-list">${recent
-            .map((a) => `<li><strong>${a.testTitle || a.testId}</strong> — Score ${formatMarks(a.score)}/${formatMarks(a.maxScore)} (${formatMarks(a.accuracy)}% accuracy)</li>`)
-            .join("")}</ul>`
-        : `<p>No recent test notifications yet. Complete any SSC or Railway mock test to track score updates here.</p>`;
-      this.openInfoModal("Notifications & Activity", html);
-    };
-    this.dom.dashNotifyBtn?.addEventListener("click", showNotificationsModal);
+    this.dom.dashNotifyBtn?.addEventListener("click", () => this._openNotificationsModal());
     this.dom.dashHelpBtn?.addEventListener("click", () => {
       setDashDrawerOpen(false);
       this.openInfoModal(
@@ -601,16 +591,7 @@ class TestProApp {
          </ul>`
       );
     });
-    this.dom.anNotifyBtn?.addEventListener("click", () => {
-      const attempts = authService.getAttempts();
-      const recent = attempts.slice(0, 4);
-      const html = recent.length
-        ? `<ul class="rules-list">${recent
-            .map((a) => `<li><strong>${a.testTitle || a.testId}</strong> — Score ${formatMarks(a.score)}/${formatMarks(a.maxScore)} (${formatMarks(a.accuracy)}% accuracy)</li>`)
-            .join("")}</ul>`
-        : `<p>No recent test notifications yet. Complete a mock test to track score updates here.</p>`;
-      this.openInfoModal("Notifications & Activity", html);
-    });
+    this.dom.anNotifyBtn?.addEventListener("click", () => this._openNotificationsModal());
 
     document.querySelectorAll("[data-an-nav]").forEach((navBtn) => {
       navBtn.addEventListener("click", () => {
@@ -621,7 +602,7 @@ class TestProApp {
         setAnDrawerOpen(false);
         if (key === "dashboard") {
           this.navigateView("dashboard");
-        } else if (key === "tests" || key === "qbank") {
+        } else if (key === "tests") {
           this.navigateView("dashboard");
           window.requestAnimationFrame(() => {
             document.querySelector(".catalog-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1603,22 +1584,13 @@ class TestProApp {
       document.querySelectorAll("[data-dash-nav]").forEach((b) =>
         b.classList.toggle("active", b.dataset.dashNav === "dashboard")
       );
-      if (this.dom.dashNotifyBadge) {
-        const attCount = authService.getAttempts().length;
-        this.dom.dashNotifyBadge.textContent = String(attCount);
-        this.dom.dashNotifyBadge.hidden = attCount <= 0;
-      }
     }
     if (viewName === "analytics") {
       document.querySelectorAll("[data-an-nav]").forEach((b) =>
         b.classList.toggle("active", b.dataset.anNav === "analytics")
       );
-      if (this.dom.anNotifyBadge) {
-        const attCount = authService.getAttempts().length;
-        this.dom.anNotifyBadge.textContent = String(attCount);
-        this.dom.anNotifyBadge.hidden = attCount <= 0;
-      }
     }
+    this._syncNotificationBadges();
     this._syncExamCandidateBadge();
     this._syncOfflineScreenState(isAppOnline());
     if (viewName === "dashboard") {
@@ -2164,9 +2136,129 @@ class TestProApp {
     window.requestAnimationFrame(step);
   }
 
+  _notifSeenKey() {
+    const uid = authService.getAuthState().user?.uid || "guest";
+    return `testpro_notif_seen_at_v1::${uid}`;
+  }
+
+  _getRealNotifications() {
+    const attempts = authService.getAttempts();
+    const bookmarks = authService.getBookmarks();
+    const items = [];
+
+    attempts.slice(0, 6).forEach((att) => {
+      const ts = Date.parse(att.submittedAt || "");
+      const matchedTest = this.tests.find((t) => t.id === att.testId) || null;
+      const calc = calculateAttemptMetrics(att, matchedTest);
+      const dt = !Number.isNaN(ts)
+        ? new Date(ts).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
+        : "Completed";
+      items.push({
+        id: `att_${att.attemptId}`,
+        kind: "attempt",
+        timestamp: Number.isFinite(ts) ? ts : 0,
+        title: `${att.testTitle || att.testId || "Mock Test"} completed`,
+        detail: `Score ${formatMarks(calc.score)}/${formatMarks(calc.maxScore)} • ${formatMarks(calc.accuracy)}% accuracy • ${dt}`,
+        attempt: att,
+        test: matchedTest
+      });
+    });
+
+    if (bookmarks.length > 0) {
+      items.push({
+        id: "bookmarks_summary",
+        kind: "bookmark",
+        timestamp: 0,
+        title: `${bookmarks.length} bookmarked question${bookmarks.length === 1 ? "" : "s"} saved`,
+        detail: "Available under Bookmarks for quick GK & formula revision."
+      });
+    }
+
+    return items;
+  }
+
+  _syncNotificationBadges() {
+    const items = this._getRealNotifications();
+    const key = this._notifSeenKey();
+    let seenAt = null;
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw !== null) {
+        const parsed = Number(raw);
+        if (Number.isFinite(parsed)) seenAt = parsed;
+      } else {
+        const latestTs = items.reduce((mx, item) => Math.max(mx, Number(item.timestamp || 0)), 0);
+        seenAt = latestTs || Date.now();
+        localStorage.setItem(key, String(seenAt));
+      }
+    } catch {
+      seenAt = Date.now();
+    }
+
+    const unreadCount = items.filter((n) => Number(n.timestamp || 0) > (seenAt ?? 0)).length;
+    [this.dom.dashNotifyBadge, this.dom.anNotifyBadge].forEach((badgeEl) => {
+      if (!badgeEl) return;
+      badgeEl.textContent = unreadCount > 9 ? "9+" : String(unreadCount);
+      badgeEl.hidden = unreadCount <= 0;
+    });
+  }
+
+  _openNotificationsModal() {
+    const items = this._getRealNotifications();
+    const maxTs = Math.max(Date.now(), ...items.map((i) => Number(i.timestamp || 0)));
+    try {
+      localStorage.setItem(this._notifSeenKey(), String(maxTs));
+    } catch {
+      // Ignore storage write errors
+    }
+    this._syncNotificationBadges();
+
+    if (!items.length) {
+      this.openInfoModal(
+        "Notifications",
+        `<div class="notif-empty">
+           <strong>No new notifications</strong>
+           <p class="muted-text" style="margin-top:6px;">Real test completion results, rank standings, and saved bookmark updates will appear here.</p>
+         </div>`
+      );
+      return;
+    }
+
+    const listHtml = items
+      .map(
+        (n, idx) => `
+          <div class="notif-item" data-notif-idx="${idx}">
+            <div class="notif-copy">
+              <strong></strong>
+              <p class="muted-text"></p>
+            </div>
+            ${n.kind === "attempt" && n.test ? `<button type="button" class="btn btn-outline btn-sm" data-notif-open="${idx}">View</button>` : ""}
+          </div>
+        `
+      )
+      .join("");
+
+    this.openInfoModal("Notifications & Activity", `<div class="notif-list">${listHtml}</div>`);
+    this.dom.infoModalBody?.querySelectorAll(".notif-item").forEach((el) => {
+      const idx = Number(el.dataset.notifIdx);
+      const item = items[idx];
+      if (!item) return;
+      el.querySelector("strong").textContent = item.title;
+      el.querySelector("p").textContent = item.detail;
+      const openBtn = el.querySelector("[data-notif-open]");
+      if (openBtn && item.attempt && item.test) {
+        openBtn.addEventListener("click", () => {
+          this.dom.infoModal.hidden = true;
+          this.examEngine.showAnalytics(item.attempt, item.test);
+        });
+      }
+    });
+  }
+
   _refreshDashboardData() {
     this._renderSubSectionFolders();
     this._renderTestsGrid(false);
+    this._syncNotificationBadges();
   }
 
   _renderTestsGrid(animateCards = false) {
