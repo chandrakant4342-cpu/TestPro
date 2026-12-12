@@ -503,35 +503,6 @@ button, input {
 
 .nav-actions { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; flex-shrink: 0; }
 
-.nav-lang-pill,
-.nav-lang-select {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 36px;
-  padding: 0 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-primary);
-  font-family: var(--font-ui);
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  max-width: 170px;
-  text-overflow: ellipsis;
-  transition: border-color 150ms ease, background-color 150ms ease;
-}
-.nav-lang-select:focus-visible {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-glow);
-}
-.nav-lang-pill:hover,
-.nav-lang-select:hover { border-color: var(--primary); background: var(--soft-tint); }
-.nav-lang-pill .active { color: var(--text-primary); font-weight: 700; }
-
 .nav-signin-btn {
   min-height: 36px;
   padding: 0 16px;
@@ -4300,7 +4271,6 @@ body.is-offline [data-requires-online="true"] {
 }
 
 @media (max-width: 1023.98px) {
-  .nav-lang-select,
   .lang-select-pill,
   body.is-railway-cbt .cbt-lang-select,
   body.is-ssc-cbt .cbt-lang-select,
@@ -4309,7 +4279,6 @@ body.is-offline [data-requires-online="true"] {
     height: 44px;
     font-size: 0.85rem;
   }
-  .nav-lang-select { max-width: 175px; }
   .lang-select-pill { max-width: 170px; }
   body.is-railway-cbt .cbt-lang-select,
   body.is-ssc-cbt .cbt-lang-select { max-width: min(190px, 100%); }
@@ -4661,8 +4630,6 @@ body.is-offline [data-requires-online="true"] {
   .cat-tab { min-height: 44px; padding: 8px 14px; }
   .nav-link-btn { min-height: 44px; padding: 8px 13px; font-size: 0.85rem; }
 
-  .nav-lang-pill,
-  .nav-lang-select { min-height: 44px; padding: 0 11px; font-size: 0.8rem; max-width: 152px; }
   .theme-toggle-btn { width: 44px; height: 44px; }
   .install-btn { min-height: 44px; padding: 0 12px; font-size: 0.8rem; }
   .nav-signin-btn { min-height: 44px; padding: 0 14px; font-size: 0.84rem; }
@@ -4748,8 +4715,6 @@ body.is-offline [data-requires-online="true"] {
   .catalog-section { padding: 10px 14px 44px; }
   .navbar-inner { gap: 6px 8px; }
   .nav-actions { gap: 6px; }
-  .nav-lang-pill,
-  .nav-lang-select { display: inline-flex; min-height: 44px; padding: 0 10px; font-size: 0.78rem; gap: 4px; max-width: 132px; }
   .nav-pill { min-height: 44px; padding: 0 10px; font-size: 0.78rem; }
   .corner-profile-chip { max-width: min(176px, calc(100vw - 88px)); padding: 4px 9px 4px 5px; gap: 6px; }
   .corner-profile-chip .chip-name { max-width: 82px; }
