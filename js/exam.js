@@ -8,6 +8,7 @@
 import { CONFIG } from "./config.js";
 import { authService, normalizeTestKey, sanitizePublicName } from "./auth.js";
 import { isAppOnline, requireOnlineForTest } from "./online-only.js";
+import { downloadPerformanceReportPdf } from "./pdf-report.js";
 import {
   getCachedTranslation,
   isAutoTranslatableLang,
@@ -2311,45 +2312,57 @@ export class ExamEngine {
     if (!attempt || !test) return;
 
     const calc = calculateAttemptMetrics(attempt, test);
-    const sections = calculateSectionBreakdown(attempt, test);
+    const rules = getTestRules(test);
+    const totalDurationSec = Number(rules.durationMinutes || 60) * 60;
+    const sections = calculateSectionBreakdown(attempt, test).map((s) => ({
+      ...s,
+      timeText: formatTimeMMSS(s.timeSpentSeconds)
+    }));
     const lb = this._latestAnalyticsLb;
-    const dt = attempt.submittedAt ? new Date(attempt.submittedAt).toLocaleString() : new Date().toLocaleString();
-    const lines = [
-      `${CONFIG.branding.appName || "TestPro"} — Performance Report`,
-      `Test: ${test.title || attempt.testTitle || "Mock Test"}`,
-      `Section: ${getSectionMeta(test.section || test.category).label}`,
-      `Completed: ${dt}`,
-      `Time Taken: ${formatTimeMMSS(attempt.timeTakenSeconds)}`,
-      `Attempt ID: #${String(attempt.attemptId || "").slice(-8).toUpperCase() || "N/A"}`,
-      "",
-      "--- Overall Summary ---",
-      `Score: ${formatMarks(calc.score)} / ${formatMarks(calc.maxScore)} (${calc.scorePercent}%)`,
-      `Accuracy: ${formatMarks(calc.accuracy)}%`,
-      `Rank: ${lb?.rank ? `#${lb.rank} / ${lb.totalParticipants}` : "#1"}`,
-      `Percentile: ${lb?.percentile !== null && lb?.percentile !== undefined ? `${lb.percentile}%` : "100%"}`,
-      `Attempted: ${calc.totalAttempts} / ${calc.totalQuestions}`,
-      `Correct: ${calc.correct} | Incorrect: ${calc.incorrect} | Not Attempted: ${calc.notAttempted}`,
-      "",
-      "--- Section-wise Breakdown ---",
-      ...sections.map(
-        (s) => `${s.label}: ${formatMarks(s.accuracy)}% accuracy (${s.correct}/${s.total} correct) | Time: ${formatTimeMMSS(s.timeSpentSeconds)}`
-      )
-    ];
+    const dt = attempt.submittedAt ? new Date(attempt.submittedAt) : new Date();
+    const completedText = !Number.isNaN(dt.getTime())
+      ? dt.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
+      : "Recent";
+    const secMeta = getSectionMeta(test.section || test.category);
+    const rawSub = String(test.subject || test.subSection || "Mock Test").trim();
+    const subLabelMap = {
+      "sectional-test": "Sectional Test",
+      "full-mock": "Full Mock",
+      "current-affairs": "Current Affairs",
+      "static": "Static GK"
+    };
+    const subName = subLabelMap[rawSub.toLowerCase()] || rawSub;
+    const candidateName = authService.getPublicDisplayName();
+    const rankNum = lb?.rank ?? 1;
+    const totalParticipants = lb?.totalParticipants ?? 1;
+    const pctVal = lb?.percentile !== null && lb?.percentile !== undefined ? lb.percentile : 100;
 
     try {
-      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${normalizeTestKey(test.id || test.title)}_report.txt`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      this.onNotify?.("Performance report exported.");
+      downloadPerformanceReportPdf({
+        filenameBase: `${normalizeTestKey(test.id || test.title)}_TestPro_Report`,
+        candidateName,
+        examSubtitle: `${secMeta.label} • ${subName} • Mock Test`,
+        testTitle: test.title || attempt.testTitle || "Mock Test",
+        attemptShortId: String(attempt.attemptId || "TP01").slice(-8).toUpperCase(),
+        completedText,
+        timeTakenText: `${formatTimeMMSS(attempt.timeTakenSeconds)} / ${formatTimeMMSS(totalDurationSec)}`,
+        scoreText: `${formatMarks(calc.score)} / ${formatMarks(calc.maxScore)}`,
+        scorePercent: calc.scorePercent,
+        accuracyText: `${formatMarks(calc.accuracy)}%`,
+        rankText: `#${rankNum}`,
+        participantsText: `of ${totalParticipants} participant${totalParticipants === 1 ? "" : "s"}`,
+        percentileText: `${pctVal}%`,
+        attempted: calc.totalAttempts,
+        totalQuestions: calc.totalQuestions,
+        correct: calc.correct,
+        incorrect: calc.incorrect,
+        unattempted: calc.notAttempted,
+        sections
+      });
+      this.onNotify?.("PDF Report Card downloaded.");
     } catch (err) {
-      console.warn("[TestPro Analytics] Report export skipped:", err?.message || err);
-      this.onNotify?.("Could not export report on this browser.");
+      console.warn("[TestPro Analytics] PDF report export failed:", err?.message || err);
+      this.onNotify?.("Could not generate PDF report on this browser.");
     }
   }
 
@@ -2385,7 +2398,14 @@ export class ExamEngine {
         this.dom.anBreadcrumbTestTitle.textContent = testTitle;
       }
       if (this.dom.anExamSubtitle) {
-        const subName = String(test.subject || test.subSection || "Mock Test").trim();
+        const rawSub = String(test.subject || test.subSection || "Mock Test").trim();
+        const subMap = {
+          "sectional-test": "Sectional Test",
+          "full-mock": "Full Mock",
+          "current-affairs": "Current Affairs",
+          static: "Static GK"
+        };
+        const subName = subMap[rawSub.toLowerCase()] || rawSub;
         this.dom.anExamSubtitle.textContent = `${secMeta.label} • ${subName} • Mock Test`;
       }
       this.dom.analyticsTestTitle.textContent = testTitle;
