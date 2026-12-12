@@ -621,9 +621,20 @@
             <span id="examPauseText">Pause</span>
           </button>
 
-          <button type="button" id="mobilePaletteToggle" class="btn btn-ghost btn-sm mobile-only"
-            aria-label="Open Question Palette">
-            Palette
+          <button type="button" id="mobilePaletteToggle" class="btn btn-outline btn-sm mobile-only cbt-palette-toggle-btn"
+            aria-label="Toggle Question Palette" aria-expanded="false">
+            <svg viewBox="0 0 20 20" fill="none" class="icon-16" aria-hidden="true">
+              <rect x="3" y="3.5" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.6"/>
+              <rect x="8.5" y="3.5" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.6"/>
+              <rect x="14" y="3.5" width="3" height="4" rx="1" fill="currentColor"/>
+              <rect x="3" y="9" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.6"/>
+              <rect x="8.5" y="9" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.6"/>
+              <rect x="14" y="9" width="3" height="4" rx="1" fill="currentColor"/>
+              <rect x="3" y="14.5" width="4" height="2.5" rx="1" stroke="currentColor" stroke-width="1.4"/>
+              <rect x="8.5" y="14.5" width="4" height="2.5" rx="1" stroke="currentColor" stroke-width="1.4"/>
+            </svg>
+            <span id="mobilePaletteToggleText">Show Palette</span>
+            <span id="mobilePaletteBadge" class="cbt-pal-badge mono-num">0/0</span>
           </button>
 
           <button type="button" id="examSubmitBtn" class="btn btn-primary btn-sm" data-requires-online="true">
@@ -726,10 +737,16 @@
         <div id="paletteBackdrop" class="palette-backdrop"></div>
         <aside id="questionPaletteDrawer" class="palette-pane" aria-label="Question Palette">
           <div id="railPaletteUser" class="cbt-palette-user">
-            <span id="railPaletteAvatar" class="chip-avatar">TP</span>
-            <div class="cbt-palette-user-meta">
-              <strong id="railPaletteName" class="cbt-palette-user-name">Candidate</strong>
+            <div class="cbt-palette-user-left">
+              <span id="railPaletteAvatar" class="chip-avatar">TP</span>
+              <div class="cbt-palette-user-meta">
+                <strong id="railPaletteName" class="cbt-palette-user-name">Candidate</strong>
+              </div>
             </div>
+            <button type="button" id="railHidePaletteBtn" class="btn btn-outline btn-sm mobile-only cbt-hide-pal-btn"
+              aria-label="Hide Question Palette">
+              Hide Palette
+            </button>
           </div>
 
           <div class="palette-header">
