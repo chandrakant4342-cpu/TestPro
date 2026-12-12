@@ -14,6 +14,7 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * 50; // r=50 -> 314.159
 const DRAFT_STORAGE_PREFIX = "testpro_exam_draft_v1::";
 const ACTIVE_DRAFT_PTR_PREFIX = "testpro_active_exam_v1::";
 const TEST_SNAPSHOT_PREFIX = "testpro_active_test_snap_v1::";
+const PALETTE_HIDDEN_KEY = "testpro_cbt_palette_hidden_v1";
 
 export function calculateAttemptMetrics(attempt, test) {
   const safeQuestions = Array.isArray(test?.questions) ? test.questions : [];
@@ -523,8 +524,10 @@ export class ExamEngine {
     });
 
     document.addEventListener("fullscreenchange", () => {
+      const isFs = Boolean(document.fullscreenElement);
+      document.body.classList.toggle("is-exam-fullscreen", isFs);
       if (this.dom.examFullscreenText) {
-        this.dom.examFullscreenText.textContent = document.fullscreenElement ? "Exit Full Screen" : "Full Screen";
+        this.dom.examFullscreenText.textContent = isFs ? "Exit Full Screen" : "Full Screen";
       }
     });
 
@@ -559,7 +562,7 @@ export class ExamEngine {
     const openSubmit = () => {
       const wasDrawerOpen = this.dom.questionPaletteDrawer.classList.contains("open");
       this._togglePaletteDrawer(false, { syncHistory: false });
-    this.dom.examWorkspace?.classList.remove("is-tablet-palette-hidden");
+    this.dom.examWorkspace?.classList.remove("is-palette-collapsed");
     document.body.classList.remove("is-railway-cbt");
       this._openSubmitModal({ replaceOverlay: wasDrawerOpen });
     };
@@ -924,7 +927,7 @@ export class ExamEngine {
   _openRailwayQuestionPaperModal() {
     if (!this.session || !this.onOpenInfoModal) return;
     this._togglePaletteDrawer(false, { syncHistory: false });
-    this.dom.examWorkspace?.classList.remove("is-tablet-palette-hidden");
+    this.dom.examWorkspace?.classList.remove("is-palette-collapsed");
     document.body.classList.remove("is-railway-cbt");
     const lang = CONFIG.features.enableBilingual ? this.session.lang : "en";
     const itemsHtml = this.session.test.questions
@@ -967,7 +970,7 @@ export class ExamEngine {
   _openRailwayInstructionsModal() {
     if (!this.session || !this.onOpenInfoModal) return;
     this._togglePaletteDrawer(false, { syncHistory: false });
-    this.dom.examWorkspace?.classList.remove("is-tablet-palette-hidden");
+    this.dom.examWorkspace?.classList.remove("is-palette-collapsed");
     document.body.classList.remove("is-railway-cbt");
     const { test, rules } = this.session;
     this.onOpenInfoModal(
@@ -1043,7 +1046,8 @@ export class ExamEngine {
     this.dom.examLangToggle.hidden = !CONFIG.features.enableBilingual;
     this.dom.examBookmarkBtn.hidden = !CONFIG.features.enableBookmarks;
 
-    this.dom.examWorkspace?.classList.remove("is-tablet-palette-hidden");
+    const savedHidden = this._readInlinePalettePref();
+    this.dom.examWorkspace?.classList.toggle("is-palette-collapsed", Boolean(isRailway && this._isInlinePaletteViewport() && savedHidden));
     this.dom.questionPaletteDrawer?.classList.remove("open");
     this.dom.paletteBackdrop?.classList.remove("open");
     this._setPausedState(false);
@@ -1123,7 +1127,8 @@ export class ExamEngine {
     this.dom.examLangToggle.hidden = !CONFIG.features.enableBilingual;
     this.dom.examBookmarkBtn.hidden = !CONFIG.features.enableBookmarks;
 
-    this.dom.examWorkspace?.classList.remove("is-tablet-palette-hidden");
+    const savedHidden = this._readInlinePalettePref();
+    this.dom.examWorkspace?.classList.toggle("is-palette-collapsed", Boolean(isRailway && this._isInlinePaletteViewport() && savedHidden));
     this.dom.questionPaletteDrawer?.classList.remove("open");
     this.dom.paletteBackdrop?.classList.remove("open");
     this._setPausedState(isPaused);
@@ -1161,8 +1166,8 @@ export class ExamEngine {
     }
     this._setPausedState(false);
     this.dom.submitModal.hidden = true;
-    this._togglePaletteDrawer(false, { syncHistory: false });
-    this.dom.examWorkspace?.classList.remove("is-tablet-palette-hidden");
+    this._togglePaletteDrawer(false, { syncHistory: false, persistPref: false });
+    this.dom.examWorkspace?.classList.remove("is-palette-collapsed");
     document.body.classList.remove("is-railway-cbt");
   }
 
@@ -1181,7 +1186,7 @@ export class ExamEngine {
     if (nextPaused) {
       this._recordElapsedForCurrent();
       this.session.isPaused = true;
-      this._togglePaletteDrawer(false);
+      this._togglePaletteDrawer(false, { persistPref: false });
     } else {
       this.session.isPaused = false;
       this.session.lastTickAt = Date.now();
@@ -1397,7 +1402,7 @@ export class ExamEngine {
       btn.setAttribute("aria-label", `Question ${idx + 1}: ${this._classifyState(st)}`);
       btn.addEventListener("click", () => {
         this._jumpToQuestion(idx);
-        if (!this._isTabletInlinePalette()) {
+        if (!this._isInlinePaletteViewport()) {
           this._togglePaletteDrawer(false);
         }
       });
@@ -1459,18 +1464,33 @@ export class ExamEngine {
     }
   }
 
-  _isTabletInlinePalette() {
+  _readInlinePalettePref() {
+    try {
+      return sessionStorage.getItem(PALETTE_HIDDEN_KEY) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  _writeInlinePalettePref(hidden) {
+    try {
+      sessionStorage.setItem(PALETTE_HIDDEN_KEY, hidden ? "1" : "0");
+    } catch {
+      // Ignore storage access errors
+    }
+  }
+
+  _isInlinePaletteViewport() {
     return Boolean(
       this.session?.isRailway &&
         typeof window !== "undefined" &&
-        window.innerWidth >= 768 &&
-        window.innerWidth < 1024
+        window.innerWidth >= 768
     );
   }
 
   _isPaletteCurrentlyVisible() {
-    if (this._isTabletInlinePalette()) {
-      return !this.dom.examWorkspace?.classList.contains("is-tablet-palette-hidden");
+    if (this._isInlinePaletteViewport()) {
+      return !this.dom.examWorkspace?.classList.contains("is-palette-collapsed");
     }
     if (typeof window !== "undefined" && window.innerWidth >= 1024) {
       return true;
@@ -1479,6 +1499,13 @@ export class ExamEngine {
   }
 
   _syncPaletteToggleUI() {
+    if (this._isInlinePaletteViewport()) {
+      const savedHidden = this._readInlinePalettePref();
+      this.dom.examWorkspace?.classList.toggle("is-palette-collapsed", savedHidden);
+    } else {
+      this.dom.examWorkspace?.classList.remove("is-palette-collapsed");
+    }
+
     const visible = this._isPaletteCurrentlyVisible();
     if (this.dom.mobilePaletteToggle) {
       this.dom.mobilePaletteToggle.setAttribute("aria-expanded", String(visible));
@@ -1494,11 +1521,15 @@ export class ExamEngine {
     }
   }
 
-  _togglePaletteDrawer(open, { syncHistory = true } = {}) {
-    if (this._isTabletInlinePalette()) {
+  _togglePaletteDrawer(open, { syncHistory = true, persistPref = true } = {}) {
+    if (this._isInlinePaletteViewport()) {
       this.dom.questionPaletteDrawer.classList.remove("open");
       this.dom.paletteBackdrop.classList.remove("open");
-      this.dom.examWorkspace?.classList.toggle("is-tablet-palette-hidden", !open);
+      const shouldCollapse = !open;
+      if (persistPref) {
+        this._writeInlinePalettePref(shouldCollapse);
+      }
+      this.dom.examWorkspace?.classList.toggle("is-palette-collapsed", shouldCollapse);
       this._syncPaletteToggleUI();
       return;
     }
@@ -1545,7 +1576,7 @@ export class ExamEngine {
     this.pendingAutoSubmit = false;
     this._setPausedState(false);
     this.dom.submitModal.hidden = true;
-    this._togglePaletteDrawer(false);
+    this._togglePaletteDrawer(false, { persistPref: false });
 
     const { test, rules, states, totalSeconds, remainingSeconds, lang } = this.session;
     const totalTimeTaken = Math.max(1, totalSeconds - Math.max(0, remainingSeconds));
