@@ -13,6 +13,7 @@ const OPTION_LETTERS = ["A", "B", "C", "D"];
 const RING_CIRCUMFERENCE = 2 * Math.PI * 50; // r=50 -> 314.159
 const DRAFT_STORAGE_PREFIX = "testpro_exam_draft_v1::";
 const ACTIVE_DRAFT_PTR_PREFIX = "testpro_active_exam_v1::";
+const TEST_SNAPSHOT_PREFIX = "testpro_active_test_snap_v1::";
 
 export function calculateAttemptMetrics(attempt, test) {
   const safeQuestions = Array.isArray(test?.questions) ? test.questions : [];
@@ -776,11 +777,38 @@ export class ExamEngine {
     }
   }
 
+  _getTestSnapshotKey(testId, ownerId = this._draftOwnerId()) {
+    return `${TEST_SNAPSHOT_PREFIX}${ownerId}::${normalizeTestKey(testId)}`;
+  }
+
+  _saveTestSnapshot(test, ownerId = this._draftOwnerId()) {
+    if (!test || !test.id) return;
+    try {
+      sessionStorage.setItem(this._getTestSnapshotKey(test.id, ownerId), JSON.stringify(test));
+    } catch {
+      // Ignore storage quota restrictions
+    }
+  }
+
+  loadCachedTestSnapshot(testId, ownerOverride = null) {
+    if (!testId) return null;
+    try {
+      const ownerId = ownerOverride || this._draftOwnerId();
+      const raw = sessionStorage.getItem(this._getTestSnapshotKey(testId, ownerId));
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && parsed.id === testId && Array.isArray(parsed.questions) ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+
   _clearDraft(testId) {
     if (!testId) return;
     try {
       const ownerId = this._draftOwnerId();
       localStorage.removeItem(this._getDraftStorageKey(testId, ownerId));
+      sessionStorage.removeItem(this._getTestSnapshotKey(testId, ownerId));
       const ptrRaw = localStorage.getItem(this._getActiveDraftPtrKey(ownerId));
       if (ptrRaw) {
         const ptr = JSON.parse(ptrRaw);
@@ -830,6 +858,7 @@ export class ExamEngine {
     this._updateTimerDisplay();
     this._renderExamQuestion(true);
     this._renderPalette();
+    this._saveTestSnapshot(test, this.session.ownerId);
     this._persistDraft({ setActivePointer: true });
     this.onNavigateView("exam", { historyMode, testId: test.id });
 
@@ -903,6 +932,7 @@ export class ExamEngine {
     this._updateTimerDisplay();
     this._renderExamQuestion(false);
     this._renderPalette();
+    this._saveTestSnapshot(test, this.session.ownerId);
     this._persistDraft({ setActivePointer: true });
     this.onNavigateView("exam", { historyMode, testId: test.id });
     document.documentElement.classList.remove("tp-resuming-exam");
