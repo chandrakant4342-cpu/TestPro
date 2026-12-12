@@ -147,7 +147,8 @@ class TestProApp {
       onAttemptSaved: () => this._refreshDashboardData(),
       onNotify: (msg) => this.showToast(msg),
       onRequestGoogleLogin: () => this.handleGoogleSignIn(),
-      onOverlayChange: (name, isOpen, options) => this._handleOverlayHistory(name, isOpen, options)
+      onOverlayChange: (name, isOpen, options) => this._handleOverlayHistory(name, isOpen, options),
+      onOpenInfoModal: (title, html) => this.openInfoModal(title, html)
     });
   }
 
@@ -174,6 +175,8 @@ class TestProApp {
       examCandidateBadgeBtn: document.getElementById("examCandidateBadgeBtn"),
       examBadgeAvatar: document.getElementById("examBadgeAvatar"),
       examBadgeName: document.getElementById("examBadgeName"),
+      railPaletteAvatar: document.getElementById("railPaletteAvatar"),
+      railPaletteName: document.getElementById("railPaletteName"),
       examProfileMenu: document.getElementById("examProfileMenu"),
       examMenuUpdateProfileBtn: document.getElementById("examMenuUpdateProfileBtn"),
       examMenuLogoutBtn: document.getElementById("examMenuLogoutBtn"),
@@ -1366,6 +1369,12 @@ class TestProApp {
     if (this.dom.examCandidateBadge) {
       this._renderAvatarInto(this.dom.examBadgeAvatar, this.currentProfile);
       this.dom.examBadgeName.textContent = sanitizePublicName(this.currentProfile.fullName);
+    }
+    if (this.dom.railPaletteAvatar) {
+      this._renderAvatarInto(this.dom.railPaletteAvatar, this.currentProfile);
+    }
+    if (this.dom.railPaletteName) {
+      this.dom.railPaletteName.textContent = sanitizePublicName(this.currentProfile.fullName);
     }
 
     this._syncExamCandidateBadge();
