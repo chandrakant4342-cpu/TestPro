@@ -7,8 +7,10 @@
 
 export function initLandingGate({ onAfterUnlock } = {}) {
   const landingSection = document.getElementById("landingShowcaseSection");
+  const dashShell = document.getElementById("dashUnlockedShell");
   const heroBand = document.getElementById("dashboardHeroBand");
   const testsSection = document.getElementById("testsCatalogSection");
+  const appNavbar = document.getElementById("appNavbar");
 
   const triggerEntrance = (container) => {
     if (!container) return;
@@ -31,9 +33,14 @@ export function initLandingGate({ onAfterUnlock } = {}) {
 
     clearFrame0Classes();
     if (landingSection) landingSection.hidden = isUnlocked;
+    if (dashShell) dashShell.hidden = !isUnlocked;
     if (heroBand) heroBand.hidden = !isUnlocked;
     if (testsSection) testsSection.hidden = !isUnlocked;
     document.body.classList.toggle("is-landing-gated", !isUnlocked);
+    const viewDash = document.getElementById("viewDashboard");
+    if (appNavbar && viewDash && !viewDash.hidden) {
+      appNavbar.hidden = isUnlocked;
+    }
 
     if (isUnlocked) {
       window.requestAnimationFrame(() => {
@@ -59,6 +66,7 @@ export function initLandingGate({ onAfterUnlock } = {}) {
     document.documentElement.classList.contains("tp-offline-screen")
   ) {
     if (landingSection) landingSection.hidden = true;
+    if (dashShell) dashShell.hidden = true;
     if (heroBand) heroBand.hidden = true;
     if (testsSection) testsSection.hidden = true;
   } else if (document.documentElement.classList.contains("tp-fast-unlocked")) {
