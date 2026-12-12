@@ -27,6 +27,45 @@
         var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
         document.documentElement.setAttribute("data-theme", theme);
       } catch (e) { }
+
+      try {
+        var syncUid = null;
+        for (var i = 0; i < localStorage.length; i++) {
+          var k = localStorage.key(i);
+          if (k && k.indexOf("firebase:authUser:") === 0) {
+            var rawUser = localStorage.getItem(k);
+            if (rawUser && rawUser !== "null") {
+              var parsedUser = JSON.parse(rawUser);
+              if (parsedUser && parsedUser.uid) {
+                syncUid = parsedUser.uid;
+                break;
+              }
+            }
+          }
+        }
+        var owner = syncUid || "guest";
+        var draftFound = null;
+        var hash = String(window.location.hash || "").replace(/^#\/?/, "");
+        if (hash.indexOf("exam/") === 0) {
+          var tid = decodeURIComponent(hash.slice(5).split("/")[0] || "");
+          var normKey = tid.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || "default_test";
+          var directRaw = localStorage.getItem("testpro_exam_draft_v1::" + owner + "::" + normKey);
+          if (directRaw) draftFound = JSON.parse(directRaw);
+        }
+        if (!draftFound) {
+          var ptrRaw = localStorage.getItem("testpro_active_exam_v1::" + owner);
+          if (ptrRaw) {
+            var ptr = JSON.parse(ptrRaw);
+            if (ptr && ptr.testKey) {
+              var activeRaw = localStorage.getItem("testpro_exam_draft_v1::" + owner + "::" + ptr.testKey);
+              if (activeRaw) draftFound = JSON.parse(activeRaw);
+            }
+          }
+        }
+        if (draftFound && draftFound.submitted === false && Array.isArray(draftFound.states)) {
+          document.documentElement.classList.add("tp-resuming-exam");
+        }
+      } catch (e) { }
     })();
   </script>
 </head>
@@ -122,6 +161,14 @@
         <button type="button" id="retryOnlineBtn" class="btn btn-outline btn-sm">Retry Connection</button>
       </div>
     </div>
+
+    <!-- Minimal Pre-Mount Shell shown ONLY when immediately resuming an active exam draft -->
+    <section id="examResumePendingShell" class="exam-resume-pending" aria-live="polite">
+      <div class="auth-pending-card">
+        <span class="auth-pending-spinner" aria-hidden="true"></span>
+        <p class="auth-pending-text">Resuming your test...</p>
+      </div>
+    </section>
 
     <!-- View 1: Dashboard & Test Series Hub -->
     <main id="viewDashboard" class="view view-active">
