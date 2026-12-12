@@ -1,0 +1,14 @@
+{
+  "exam": "Railway",
+  "section": "railway",
+  "group": "gk",
+  "subSection": "economics",
+  "subject": "Economy",
+  "marking": {
+    "correct": 1,
+    "wrong": -0.33,
+    "unattempted": 0
+  },
+  "defaultDurationMinutes": 20,
+  "sets": []
+}

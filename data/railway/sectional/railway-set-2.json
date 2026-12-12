@@ -1,0 +1,613 @@
+{
+  "id": "railway-set-2",
+  "section": "railway",
+  "title": "RAILWAY SET 2",
+  "category": "Railway",
+  "group": "sectional",
+  "subSection": "sectional-test",
+  "durationMinutes": 30,
+  "positiveMarks": 1,
+  "negativeMarks": 0.33,
+  "questions": [
+    {
+      "id": "rw2-q1",
+      "question_en": "Consider the following statements regarding the 'Kavach' Automatic Train Protection (ATP) system of Indian Railways:\n1. It is an indigenously developed system designed by RDSO in collaboration with Indian industry.\n2. It automatically applies brakes if the loco pilot fails to control train speed near a red signal.\nWhich of the statements given above is/are correct?",
+      "question_hi": "भारतीय रेलवे की 'कवच' (Kavach) स्वचालित ट्रेन सुरक्षा प्रणाली के संबंध में निम्नलिखित कथनों पर विचार करें:\n1. यह भारतीय उद्योग के सहयोग से RDSO द्वारा स्वदेशी रूप से विकसित एक प्रणाली है।\n2. यदि लोको पायलट लाल सिग्नल के पास ट्रेन की गति नियंत्रित करने में विफल रहता है, तो यह स्वचालित रूप से ब्रेक लगा देती है।\nउपरोक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. Kavach is India's indigenous SIL-4 certified Automatic Train Protection system developed by RDSO that prevents SPAD (Signal Passing at Danger) and head-on collisions.",
+      "explanation_hi": "दोनों कथन सही हैं। कवच RDSO द्वारा विकसित भारत की स्वदेशी SIL-4 प्रमाणित स्वचालित ट्रेन सुरक्षा प्रणाली है, जो लाल सिग्नल पार करने (SPAD) और आमने-सामने की टक्कर को रोकती है।"
+    },
+    {
+      "id": "rw2-q2",
+      "question_en": "Assertion (A): A concave mirror is commonly used as a reflector in vehicle headlights.\nReason (R): When a light source is placed at the principal focus of a concave mirror, it produces a powerful parallel beam of light.\nSelect the correct option:",
+      "question_hi": "अभिकथन (A): वाहनों की हेडलाइट्स में परावर्तक के रूप में आमतौर पर अवतल दर्पण का उपयोग किया जाता है।\nकारण (R): जब प्रकाश स्रोत को अवतल दर्पण के मुख्य फोकस पर रखा जाता है, तो यह प्रकाश का एक शक्तिशाली समानांतर पुंज उत्पन्न करता है।\nसही विकल्प चुनें:",
+      "options_en": [
+        "Both A and R are true, and R is the correct explanation of A",
+        "Both A and R are true, but R is not the correct explanation of A",
+        "A is true, but R is false",
+        "A is false, but R is true"
+      ],
+      "options_hi": [
+        "A और R दोनों सत्य हैं, और R, A की सही व्याख्या है",
+        "A और R दोनों सत्य हैं, लेकिन R, A की सही व्याख्या नहीं है",
+        "A सत्य है, लेकिन R असत्य है",
+        "A असत्य है, लेकिन R सत्य है"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Rays originating from the principal focus of a concave mirror reflect parallel to the principal axis, giving a long, focused beam ideal for headlights.",
+      "explanation_hi": "अवतल दर्पण के मुख्य फोकस से निकलने वाली किरणें परावर्तन के बाद मुख्य अक्ष के समानांतर हो जाती हैं, जिससे हेडलाइट के लिए दूर तक जाने वाला समानांतर प्रकाश पुंज बनता है।"
+    },
+    {
+      "id": "rw2-q3",
+      "question_en": "Which of the following statements about the Dedicated Freight Corridors (DFC) in India is NOT correct?",
+      "question_hi": "भारत में डेडिकेटेड फ्रेट कॉरिडोर (DFC) के बारे में निम्नलिखित में से कौन-सा कथन सही नहीं है?",
+      "options_en": [
+        "The Eastern Dedicated Freight Corridor runs between Ludhiana (Punjab) and Sonnagar (Bihar).",
+        "The Western Dedicated Freight Corridor connects Dadri (Uttar Pradesh) to Jawaharlal Nehru Port Trust (Maharashtra).",
+        "DFC tracks are exclusively designed for high-speed passenger Vande Bharat trains.",
+        "DFCCIL is a Special Purpose Vehicle under the Ministry of Railways."
+      ],
+      "options_hi": [
+        "ईस्टर्न डेडिकेटेड फ्रेट कॉरिडोर लुधियाना (पंजाब) और सोननगर (बिहार) के बीच चलता है।",
+        "वेस्टर्न डेडिकेटेड फ्रेट कॉरिडोर दादरी (उत्तर प्रदेश) को जवाहरलाल नेहरू पोर्ट ट्रस्ट (महाराष्ट्र) से जोड़ता है।",
+        "DFC ट्रैक विशेष रूप से हाई-स्पीड यात्री वंदे भारत ट्रेनों के लिए डिज़ाइन किए गए हैं।",
+        "DFCCIL रेल मंत्रालय के अधीन एक विशेष प्रयोजन वाहन (SPV) है।"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "DFC corridors are dedicated specifically to heavy-haul freight/goods trains so passenger tracks are decongested.",
+      "explanation_hi": "DFC कॉरिडोर विशेष रूप से मालगाड़ियों (फ्रेट ट्रेनों) के संचालन के लिए बनाए गए हैं ताकि यात्री रेल लाइनों पर भीड़ कम हो सके।"
+    },
+    {
+      "id": "rw2-q4",
+      "question_en": "An electric bulb is rated 220 V and 110 W. When it is operated on 110 V, the power consumed will be:",
+      "question_hi": "एक विद्युत बल्ब पर 220 V और 110 W अंकित है। जब इसे 110 V पर चलाया जाता है, तो इसके द्वारा उपभुक्त शक्ति कितनी होगी?",
+      "options_en": [
+        "110 W",
+        "55 W",
+        "27.5 W",
+        "220 W"
+      ],
+      "options_hi": [
+        "110 W",
+        "55 W",
+        "27.5 W",
+        "220 W"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Resistance R = V²/P = (220 × 220)/110 = 440 Ω. At V' = 110 V, P' = V'²/R = (110 × 110)/440 = 27.5 W.",
+      "explanation_hi": "प्रतिरोध R = V²/P = (220 × 220)/110 = 440 Ω। जब V' = 110 V हो, तो P' = V'²/R = (110 × 110)/440 = 27.5 W होगा।"
+    },
+    {
+      "id": "rw2-q5",
+      "question_en": "Consider the following statements regarding Plaster of Paris (POP):\n1. Its chemical formula is CaSO₄·½H₂O.\n2. It is prepared by heating gypsum at 373 K.\n3. On mixing with water, it changes back into gypsum forming a hard solid mass.\nHow many of the above statements are correct?",
+      "question_hi": "प्लास्टर ऑफ पेरिस (POP) के संबंध में निम्नलिखित कथनों पर विचार करें:\n1. इसका रासायनिक सूत्र CaSO₄·½H₂O है।\n2. इसे जिप्सम को 373 K पर गर्म करके तैयार किया जाता है।\n3. पानी के साथ मिलाने पर यह पुनः जिप्सम में बदलकर एक कठोर ठोस पदार्थ बनाता है।\nउपरोक्त में से कितने कथन सही हैं?",
+      "options_en": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "options_hi": [
+        "केवल एक",
+        "केवल दो",
+        "तीनों सही हैं",
+        "कोई नहीं"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "All three statements are accurate from NCERT Class 10 Acids, Bases and Salts: heating gypsum (CaSO₄·2H₂O) at 373 K loses 1.5 water molecules to form POP.",
+      "explanation_hi": "NCERT कक्षा 10 के अनुसार तीनों कथन सही हैं: जिप्सम (CaSO₄·2H₂O) को 373 K पर गर्म करने से यह जल के डेढ़ अणु त्यागकर प्लास्टर ऑफ पेरिस बनाता है।"
+    },
+    {
+      "id": "rw2-q6",
+      "question_en": "Match the following cell organelles with their primary functions:\n1. Lysosome — (a) Protein synthesis\n2. Ribosome — (b) Suicidal bag / cellular digestion\n3. Mitochondria — (c) Packaging and dispatching materials\n4. Golgi apparatus — (d) ATP synthesis",
+      "question_hi": "निम्नलिखित कोशिकांगों का उनके मुख्य कार्यों से मिलान करें:\n1. लाइसोसोम — (a) प्रोटीन संश्लेषण\n2. राइबोसोम — (b) आत्मघाती थैली / कोशिकीय पाचन\n3. माइटोकॉन्ड्रिया — (c) पदार्थों की पैकेजिंग और प्रेषण\n4. गॉल्जी उपकरण — (d) ATP संश्लेषण",
+      "options_en": [
+        "1-(b), 2-(a), 3-(d), 4-(c)",
+        "1-(a), 2-(b), 3-(c), 4-(d)",
+        "1-(b), 2-(d), 3-(a), 4-(c)",
+        "1-(c), 2-(a), 3-(d), 4-(b)"
+      ],
+      "options_hi": [
+        "1-(b), 2-(a), 3-(d), 4-(c)",
+        "1-(a), 2-(b), 3-(c), 4-(d)",
+        "1-(b), 2-(d), 3-(a), 4-(c)",
+        "1-(c), 2-(a), 3-(d), 4-(b)"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Lysosomes contain digestive enzymes (1-b), Ribosomes synthesize proteins (2-a), Mitochondria generate ATP (3-d), and Golgi apparatus packages molecules (4-c).",
+      "explanation_hi": "लाइसोसोम में पाचक एंजाइम होते हैं (1-b), राइबोसोम प्रोटीन बनाता है (2-a), माइटोकॉन्ड्रिया ATP उत्पन्न करता है (3-d), और गॉल्जी उपकरण अणुओं की पैकेजिंग करता है (4-c)।"
+    },
+    {
+      "id": "rw2-q7",
+      "question_en": "Consider the following statements about the Finance Commission of India:\n1. It is constituted by the President of India every five years under Article 280 of the Constitution.\n2. Its recommendations on the distribution of net proceeds of taxes between the Union and the States are binding on the Government.\nWhich of the statements given above is/are correct?",
+      "question_hi": "भारत के वित्त आयोग के बारे में निम्नलिखित कथनों पर विचार करें:\n1. इसका गठन भारत के राष्ट्रपति द्वारा संविधान के अनुच्छेद 280 के तहत प्रत्येक पाँच वर्ष में किया जाता है।\n2. संघ और राज्यों के बीच करों की शुद्ध आय के वितरण पर इसकी सिफारिशें सरकार के लिए बाध्यकारी होती हैं।\nउपरोक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Statement 1 is correct (Article 280). Statement 2 is incorrect because Finance Commission recommendations are advisory in nature, not legally binding.",
+      "explanation_hi": "कथन 1 सही है (अनुच्छेद 280)। कथन 2 गलत है क्योंकि वित्त आयोग की सिफारिशें सलाहकार प्रकृति की होती हैं, कानूनी रूप से बाध्यकारी नहीं।"
+    },
+    {
+      "id": "rw2-q8",
+      "question_en": "Which of the following rivers flows through a rift valley between the Vindhya and Satpura mountain ranges?",
+      "question_hi": "निम्नलिखित में से कौन-सी नदी विंध्य और सतपुड़ा पर्वत श्रृंखलाओं के बीच एक भ्रंश घाटी (Rift Valley) से होकर बहती है?",
+      "options_en": [
+        "Godavari",
+        "Narmada",
+        "Mahanadi",
+        "Kaveri"
+      ],
+      "options_hi": [
+        "गोदावरी",
+        "नर्मदा",
+        "महानदी",
+        "कावेरी"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Narmada originates near Amarkantak and flows westward through a rift valley flanked by the Vindhyas to the north and Satpuras to the south.",
+      "explanation_hi": "नर्मदा अमरकंटक के पास से निकलती है और उत्तर में विंध्य तथा दक्षिण में सतपुड़ा पर्वत श्रृंखलाओं के बीच स्थित भ्रंश घाटी से होकर पश्चिम की ओर बहती है।"
+    },
+    {
+      "id": "rw2-q9",
+      "question_en": "Consider the following pairs of Classical Dances and their respective States:\n1. Sattriya — Assam\n2. Kuchipudi — Tamil Nadu\n3. Mohiniyattam — Kerala\nWhich of the above pairs are correctly matched?",
+      "question_hi": "शास्त्रीय नृत्यों और उनके संबंधित राज्यों के निम्नलिखित युग्मों पर विचार करें:\n1. सत्त्रिया — असम\n2. कुचिपुड़ी — तमिलनाडु\n3. मोहिनीअट्टम — केरल\nउपरोक्त में से कौन-से युग्म सही सुमेलित हैं?",
+      "options_en": [
+        "1 and 2 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "options_hi": [
+        "केवल 1 और 2",
+        "केवल 1 और 3",
+        "केवल 2 और 3",
+        "1, 2 और 3"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Sattriya belongs to Assam and Mohiniyattam to Kerala, whereas Kuchipudi is the classical dance of Andhra Pradesh (not Tamil Nadu).",
+      "explanation_hi": "सत्त्रिया असम का और मोहिनीअट्टम केरल का शास्त्रीय नृत्य है, जबकि कुचिपुड़ी आंध्र प्रदेश का शास्त्रीय नृत्य है (तमिलनाडु का नहीं)।"
+    },
+    {
+      "id": "rw2-q10",
+      "question_en": "During anaerobic respiration in human muscle cells under lack of oxygen, pyruvate is converted into:",
+      "question_hi": "ऑक्सीजन की कमी के कारण मानव पेशी कोशिकाओं में अवायवीय श्वसन के दौरान, पाइरूवेट किसमें परिवर्तित हो जाता है?",
+      "options_en": [
+        "Ethanol and Carbon dioxide",
+        "Lactic acid and Energy",
+        "Acetic acid and Water",
+        "Methanol and Oxygen"
+      ],
+      "options_hi": [
+        "इथेनॉल और कार्बन डाइऑक्साइड",
+        "लैक्टिक अम्ल और ऊर्जा",
+        "एसिटिक अम्ल और जल",
+        "मेथनॉल और ऑक्सीजन"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "In muscle cells, lack of oxygen converts 3-carbon pyruvate into 3-carbon lactic acid, which causes muscle cramps during sudden strenuous activity.",
+      "explanation_hi": "पेशी कोशिकाओं में ऑक्सीजन के अभाव में 3-कार्बन वाला पाइरूवेट 3-कार्बन वाले लैक्टिक अम्ल में बदल जाता है, जिससे अचानक अधिक व्यायाम करने पर मांसपेशियों में ऐंठन होती है।"
+    },
+    {
+      "id": "rw2-q11",
+      "question_en": "Consider the following statements regarding the 73rd Constitutional Amendment Act, 1992:\n1. It added Part IX and the Eleventh Schedule to the Constitution of India.\n2. It mandates reservation of not less than one-third of the total number of seats for women in Panchayats.\nWhich of the statements given above is/are correct?",
+      "question_hi": "73वें संविधान संशोधन अधिनियम, 1992 के संबंध में निम्नलिखित कथनों पर विचार करें:\n1. इसने भारत के संविधान में भाग IX और ग्यारहवीं अनुसूची को जोड़ा।\n2. यह पंचायतों में महिलाओं के लिए कुल सीटों की संख्या के कम से कम एक-तिहाई आरक्षण को अनिवार्य बनाता है।\nउपरोक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. The 73rd Amendment gave constitutional status to Panchayati Raj Institutions with 29 subjects in the 11th Schedule and minimum 1/3rd reservation for women.",
+      "explanation_hi": "दोनों कथन सही हैं। 73वें संशोधन ने पंचायती राज संस्थाओं को संवैधानिक दर्जा दिया, 11वीं अनुसूची में 29 विषय जोड़े और महिलाओं के लिए न्यूनतम एक-तिहाई आरक्षण अनिवार्य किया।"
+    },
+    {
+      "id": "rw2-q12",
+      "question_en": "Which Indian Railway zone became the first fully electrified broad-gauge railway zone in the country?",
+      "question_hi": "कौन-सा भारतीय रेलवे ज़ोन देश का पहला पूर्णतः विद्युतीकृत ब्रॉड-गेज रेलवे ज़ोन बना?",
+      "options_en": [
+        "West Central Railway",
+        "Northern Railway",
+        "Southern Railway",
+        "Eastern Railway"
+      ],
+      "options_hi": [
+        "पश्चिम मध्य रेलवे",
+        "उत्तर रेलवे",
+        "दक्षिण रेलवे",
+        "पूर्व रेलवे"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "West Central Railway (headquartered at Jabalpur) was the first railway zone in India to achieve 100% electrification of its broad-gauge network.",
+      "explanation_hi": "पश्चिम मध्य रेलवे (मुख्यालय जबलपुर) अपने ब्रॉड-गेज नेटवर्क का 100% विद्युतीकरण हासिल करने वाला भारत का पहला रेलवे ज़ोन बना।"
+    },
+    {
+      "id": "rw2-q13",
+      "question_en": "Assertion (A): Carbon forms a very large number of covalent compounds.\nReason (R): Carbon exhibits the unique property of catenation and has a valency of four (tetravalency).\nSelect the correct option:",
+      "question_hi": "अभिकथन (A): कार्बन बड़ी संख्या में सहसंयोजक यौगिक बनाता है।\nकारण (R): कार्बन शृंखलन (Catenation) का अद्वितीय गुण प्रदर्शित करता है और इसकी संयोजकता चार (चतुःसंयोजकता) होती है।\nसही विकल्प चुनें:",
+      "options_en": [
+        "Both A and R are true, and R is the correct explanation of A",
+        "Both A and R are true, but R is not the correct explanation of A",
+        "A is true, but R is false",
+        "A is false, but R is true"
+      ],
+      "options_hi": [
+        "A और R दोनों सत्य हैं, और R, A की सही व्याख्या है",
+        "A और R दोनों सत्य हैं, लेकिन R, A की सही व्याख्या नहीं है",
+        "A सत्य है, लेकिन R असत्य है",
+        "A असत्य है, लेकिन R सत्य है"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Catenation (self-linking of carbon atoms) and tetravalency allow carbon to form long chains, branched structures, and rings with strong covalent bonds.",
+      "explanation_hi": "शृंखलन (कार्बन परमाणुओं के आपस में जुड़ने की क्षमता) और चतुःसंयोजकता के कारण कार्बन मजबूत सहसंयोजक आबंधों वाली लंबी शृंखलाएं, शाखित संरचनाएं और वलय बना पाता है।"
+    },
+    {
+      "id": "rw2-q14",
+      "question_en": "Who among the following presided over the Belgaum Session (1924) of the Indian National Congress?",
+      "question_hi": "निम्नलिखित में से किसने भारतीय राष्ट्रीय कांग्रेस के बेलगाम अधिवेशन (1924) की अध्यक्षता की थी?",
+      "options_en": [
+        "Sarojini Naidu",
+        "Mahatma Gandhi",
+        "Subhas Chandra Bose",
+        "C.R. Das"
+      ],
+      "options_hi": [
+        "सरोजिनी नायडू",
+        "महात्मा गांधी",
+        "सुभाष चंद्र बोस",
+        "सी.आर. दास"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The 1924 Belgaum session in Karnataka was the only session of the Indian National Congress presided over by Mahatma Gandhi.",
+      "explanation_hi": "कर्नाटक में हुआ 1924 का बेलगाम अधिवेशन भारतीय राष्ट्रीय कांग्रेस का एकमात्र अधिवेशन था जिसकी अध्यक्षता महात्मा गांधी ने की थी।"
+    },
+    {
+      "id": "rw2-q15",
+      "question_en": "Consider the following statements about the Monetary Policy Committee (MPC) of India:\n1. It is a statutory body constituted under the Reserve Bank of India Act, 1934.\n2. The Governor of the Reserve Bank of India acts as its ex-officio Chairperson.\n3. It consists of 6 members in total.\nHow many of the above statements are correct?",
+      "question_hi": "भारत की मौद्रिक नीति समिति (MPC) के बारे में निम्नलिखित कथनों पर विचार करें:\n1. यह भारतीय रिज़र्व बैंक अधिनियम, 1934 के तहत गठित एक वैधानिक निकाय है।\n2. भारतीय रिज़र्व बैंक के गवर्नर इसके पदेन अध्यक्ष के रूप में कार्य करते हैं।\n3. इसमें कुल 6 सदस्य होते हैं।\nउपरोक्त में से कितने कथन सही हैं?",
+      "options_en": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "options_hi": [
+        "केवल एक",
+        "केवल दो",
+        "तीनों सही हैं",
+        "कोई नहीं"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "All three statements are correct. MPC has 6 members (3 from RBI including the Governor as Chairperson, and 3 appointed by the Central Government) to fix the benchmark policy repo rate.",
+      "explanation_hi": "तीनों कथन सही हैं। MPC में कुल 6 सदस्य होते हैं (अध्यक्ष के रूप में गवर्नर सहित RBI से 3, और केंद्र सरकार द्वारा नियुक्त 3) जो नीतिगत रेपो दर तय करते हैं।"
+    },
+    {
+      "id": "rw2-q16",
+      "question_en": "If the focal length of a convex lens is +25 cm, what is its optical power?",
+      "question_hi": "यदि किसी उत्तल लेंस की फोकस दूरी +25 cm है, तो इसकी प्रकाशीय क्षमता (Power) क्या होगी?",
+      "options_en": [
+        "+4.0 D",
+        "-4.0 D",
+        "+0.25 D",
+        "+2.5 D"
+      ],
+      "options_hi": [
+        "+4.0 D",
+        "-4.0 D",
+        "+0.25 D",
+        "+2.5 D"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Power P = 1 / f(in metres) = 1 / 0.25 m = +4.0 Dioptre (D).",
+      "explanation_hi": "क्षमता P = 1 / f (मीटर में) = 1 / 0.25 m = +4.0 डायोप्टर (D)।"
+    },
+    {
+      "id": "rw2-q17",
+      "question_en": "Which of the following Biosphere Reserves in India are included in UNESCO's World Network of Biosphere Reserves?\n1. Nilgiri\n2. Nokrek\n3. Panna\n4. Manas\nSelect the correct answer using the code given below:",
+      "question_hi": "भारत के निम्नलिखित में से कौन-से जैवमंडल आरक्षित क्षेत्र (Biosphere Reserves) यूनेस्को के विश्व जैवमंडल आरक्षित क्षेत्र नेटवर्क में शामिल हैं?\n1. नीलगिरि\n2. नोकरेक\n3. पन्ना\n4. मानस\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनें:",
+      "options_en": [
+        "1 and 2 only",
+        "1, 2 and 3 only",
+        "2, 3 and 4 only",
+        "1, 2, 3 and 4"
+      ],
+      "options_hi": [
+        "केवल 1 और 2",
+        "केवल 1, 2 और 3",
+        "केवल 2, 3 और 4",
+        "1, 2, 3 और 4"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Nilgiri (2000), Nokrek (2009), and Panna (2020) are part of UNESCO's World Network of Biosphere Reserves, while Manas is not yet included in that UNESCO network.",
+      "explanation_hi": "नीलगिरि (2000), नोकरेक (2009), और पन्ना (2020) यूनेस्को के विश्व जैवमंडल आरक्षित क्षेत्र नेटवर्क में शामिल हैं, जबकि मानस अभी इस नेटवर्क में शामिल नहीं है।"
+    },
+    {
+      "id": "rw2-q18",
+      "question_en": "In the human eye, where is the image of an object formed in a person with normal vision?",
+      "question_hi": "सामान्य दृष्टि वाले व्यक्ति की मानव आँख में किसी वस्तु का प्रतिबिंब कहाँ बनता है?",
+      "options_en": [
+        "Cornea",
+        "Iris",
+        "Retina",
+        "Pupil"
+      ],
+      "options_hi": [
+        "कॉर्निया",
+        "परितारिका (Iris)",
+        "दृष्टिपटल (Retina)",
+        "पुतली (Pupil)"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "The eye lens forms a real and inverted image of the object on the light-sensitive screen called the retina.",
+      "explanation_hi": "नेत्र लेंस प्रकाश-संवेदी पर्दे यानी दृष्टिपटल (रेटिना) पर वस्तु का वास्तविक और उल्टा प्रतिबिंब बनाता है।"
+    },
+    {
+      "id": "rw2-q19",
+      "question_en": "Consider the following statements regarding the Right to Constitutional Remedies (Article 32):\n1. Dr. B.R. Ambedkar called Article 32 the 'heart and soul' of the Indian Constitution.\n2. Under Article 32, the Supreme Court can issue writs only for the enforcement of Fundamental Rights.\nWhich of the statements given above is/are correct?",
+      "question_hi": "संवैधानिक उपचारों के अधिकार (अनुच्छेद 32) के संबंध में निम्नलिखित कथनों पर विचार करें:\n1. डॉ. बी.आर. अम्बेडकर ने अनुच्छेद 32 को भारतीय संविधान का 'हृदय और आत्मा' कहा था।\n2. अनुच्छेद 32 के तहत सर्वोच्च न्यायालय केवल मौलिक अधिकारों के प्रवर्तन के लिए ही रिट जारी कर सकता है।\nउपरोक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. Unlike High Courts (Article 226), which can issue writs for other legal rights too, the Supreme Court's writ jurisdiction under Article 32 is strictly for Fundamental Rights.",
+      "explanation_hi": "दोनों कथन सही हैं। उच्च न्यायालयों (अनुच्छेद 226) के विपरीत, सर्वोच्च न्यायालय अनुच्छेद 32 के तहत केवल मौलिक अधिकारों के प्रवर्तन के लिए ही रिट जारी कर सकता है।"
+    },
+    {
+      "id": "rw2-q20",
+      "question_en": "Which of the following is the correct order of reactivity of metals in decreasing order?",
+      "question_hi": "धातुओं की अभिक्रियाशीलता का घटते क्रम में सही अनुक्रम निम्नलिखित में से कौन-सा है?",
+      "options_en": [
+        "Potassium > Sodium > Calcium > Magnesium",
+        "Sodium > Potassium > Magnesium > Calcium",
+        "Calcium > Magnesium > Potassium > Sodium",
+        "Magnesium > Calcium > Sodium > Potassium"
+      ],
+      "options_hi": [
+        "पोटैशियम > सोडियम > कैल्शियम > मैग्नीशियम",
+        "सोडियम > पोटैशियम > मैग्नीशियम > कैल्शियम",
+        "कैल्शियम > मैग्नीशियम > पोटैशियम > सोडियम",
+        "मैग्नीशियम > कैल्शियम > सोडियम > पोटैशियम"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "According to the NCERT reactivity series, Potassium (K) is the most reactive among these, followed by Sodium (Na), Calcium (Ca), and Magnesium (Mg).",
+      "explanation_hi": "NCERT अभिक्रियाशीलता श्रेणी के अनुसार, इनमें पोटैशियम (K) सबसे अधिक अभिक्रियाशील है, उसके बाद सोडियम (Na), कैल्शियम (Ca), और मैग्नीशियम (Mg) आते हैं।"
+    },
+    {
+      "id": "rw2-q21",
+      "question_en": "Consider the following statements about 'Amrit Bharat Station Scheme':\n1. It aims at the continuous development and modernization of railway stations across India with a long-term vision.\n2. It includes provisions for roof plazas, improved passenger amenities, and multi-modal integration.\nWhich of the statements given above is/are correct?",
+      "question_hi": "'अमृत भारत स्टेशन योजना' के बारे में निम्नलिखित कथनों पर विचार करें:\n1. इसका उद्देश्य दीर्घकालिक दृष्टिकोण के साथ पूरे भारत में रेलवे स्टेशनों का निरंतर विकास और आधुनिकीकरण करना है।\n2. इसमें रूफ प्लाजा, बेहतर यात्री सुविधाओं और मल्टी-मॉडल एकीकरण के प्रावधान शामिल हैं।\nउपरोक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. The Amrit Bharat Station Scheme focuses on phased redevelopment of over 1,300 stations with modern amenities and local architectural integration.",
+      "explanation_hi": "दोनों कथन सही हैं। अमृत भारत स्टेशन योजना आधुनिक सुविधाओं और स्थानीय वास्तुकला के एकीकरण के साथ 1,300 से अधिक स्टेशनों के चरणबद्ध पुनर्विकास पर केंद्रित है।"
+    },
+    {
+      "id": "rw2-q22",
+      "question_en": "Which of the following battles laid the foundation of British rule in Bengal in 1757?",
+      "question_hi": "निम्नलिखित में से किस युद्ध ने 1757 में बंगाल में ब्रिटिश शासन की नींव रखी थी?",
+      "options_en": [
+        "Battle of Buxar",
+        "Battle of Plassey",
+        "Battle of Wandiwash",
+        "Third Battle of Panipat"
+      ],
+      "options_hi": [
+        "बक्सर का युद्ध",
+        "प्लासी का युद्ध",
+        "वांडीवाश का युद्ध",
+        "पानीपत का तीसरा युद्ध"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The Battle of Plassey (23 June 1757), fought between Robert Clive's forces and Nawab Siraj-ud-Daulah, marked the beginning of East India Company's political control in Bengal.",
+      "explanation_hi": "प्लासी का युद्ध (23 जून 1757), जो रॉबर्ट क्लाइव की सेना और नवाब सिराजुद्दौला के बीच लड़ा गया था, बंगाल में ईस्ट इंडिया कंपनी के राजनीतिक नियंत्रण की शुरुआत का प्रतीक था।"
+    },
+    {
+      "id": "rw2-q23",
+      "question_en": "Consider the following statements regarding Blood Groups in humans:\n1. Individuals with blood group 'O negative' are considered universal red cell donors.\n2. Individuals with blood group 'AB positive' are considered universal plasma/red cell recipients.\nWhich of the statements given above is/are correct?",
+      "question_hi": "मनुष्यों में रक्त समूहों के संबंध में निम्नलिखित कथनों पर विचार करें:\n1. 'O नेगेटिव' रक्त समूह वाले व्यक्तियों को सार्वत्रिक लाल रक्त कोशिका दाता (Universal Donor) माना जाता है।\n2. 'AB पॉजिटिव' रक्त समूह वाले व्यक्तियों को सार्वत्रिक प्राप्तकर्ता (Universal Recipient) माना जाता है।\nउपरोक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "O negative RBCs lack A, B, and Rh antigens (universal red cell donor), while AB positive plasma lacks anti-A and anti-B antibodies (universal RBC recipient).",
+      "explanation_hi": "O नेगेटिव लाल रक्त कोशिकाओं में A, B और Rh एंटीजन नहीं होते (सार्वत्रिक दाता), जबकि AB पॉजिटिव रक्त में एंटी-A और एंटी-B एंटीबॉडी नहीं होते (सार्वत्रिक प्राप्तकर्ता)।"
+    },
+    {
+      "id": "rw2-q24",
+      "question_en": "Which strait separates India from Sri Lanka and connects the Bay of Bengal with the Gulf of Mannar?",
+      "question_hi": "कौन-सा जलडमरूमध्य भारत को श्रीलंका से अलग करता है और बंगाल की खाड़ी को मन्नार की खाड़ी से जोड़ता है?",
+      "options_en": [
+        "Ten Degree Channel",
+        "Palk Strait",
+        "Duncan Passage",
+        "Malacca Strait"
+      ],
+      "options_hi": [
+        "दस डिग्री चैनल",
+        "पाक जलडमरूमध्य (Palk Strait)",
+        "डंकन पैसेज",
+        "मलक्का जलडमरूमध्य"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The Palk Strait lies between Tamil Nadu (India) and the Jaffna District of Sri Lanka, linking the Bay of Bengal in the northeast with Palk Bay / Gulf of Mannar in the southwest.",
+      "explanation_hi": "पाक जलडमरूमध्य तमिलनाडु (भारत) और श्रीलंका के जाफना जिले के बीच स्थित है, जो उत्तर-पूर्व में बंगाल की खाड़ी को दक्षिण-पश्चिम में पाक खाड़ी / मन्नार की खाड़ी से जोड़ता है।"
+    },
+    {
+      "id": "rw2-q25",
+      "question_en": "A body of mass 5 kg is moving with a uniform velocity of 4 m/s. What is its kinetic energy?",
+      "question_hi": "5 kg द्रव्यमान का एक पिंड 4 m/s के एकसमान वेग से गति कर रहा है। इसकी गतिज ऊर्जा (Kinetic Energy) क्या है?",
+      "options_en": [
+        "20 J",
+        "40 J",
+        "80 J",
+        "10 J"
+      ],
+      "options_hi": [
+        "20 J",
+        "40 J",
+        "80 J",
+        "10 J"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Kinetic Energy KE = ½ mv² = ½ × 5 × (4)² = ½ × 5 × 16 = 40 Joules.",
+      "explanation_hi": "गतिज ऊर्जा KE = ½ mv² = ½ × 5 × (4)² = ½ × 5 × 16 = 40 जूल।"
+    },
+    {
+      "id": "rw2-q26",
+      "question_en": "Consider the following pairs of International Organizations and their Headquarters:\n1. International Labour Organization (ILO) — Geneva\n2. UNESCO — Paris\n3. International Court of Justice (ICJ) — Vienna\nWhich of the pairs given above are correctly matched?",
+      "question_hi": "अंतर्राष्ट्रीय संगठनों और उनके मुख्यालयों के निम्नलिखित युग्मों पर विचार करें:\n1. अंतर्राष्ट्रीय श्रम संगठन (ILO) — जिनेवा\n2. यूनेस्को (UNESCO) — पेरिस\n3. अंतर्राष्ट्रीय न्यायालय (ICJ) — वियना\nउपरोक्त में से कौन-से युग्म सही सुमेलित हैं?",
+      "options_en": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "options_hi": [
+        "केवल 1 और 2",
+        "केवल 2 और 3",
+        "केवल 1 और 3",
+        "1, 2 और 3"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "ILO is headquartered in Geneva and UNESCO in Paris, whereas the International Court of Justice (ICJ) is located at The Hague (Netherlands), not Vienna.",
+      "explanation_hi": "ILO का मुख्यालय जिनेवा में और UNESCO का पेरिस में है, जबकि अंतर्राष्ट्रीय न्यायालय (ICJ) हेग (नीदरलैंड) में स्थित है, वियना में नहीं।"
+    },
+    {
+      "id": "rw2-q27",
+      "question_en": "Which plant hormone is responsible for promoting cell division, especially in areas of rapid growth such as fruits and seeds?",
+      "question_hi": "कौन-सा पादप हार्मोन विशेष रूप से फलों और बीजों जैसे तीव्र वृद्धि वाले क्षेत्रों में कोशिका विभाजन को बढ़ावा देने के लिए उत्तरदायी है?",
+      "options_en": [
+        "Abscisic acid",
+        "Cytokinin",
+        "Ethylene",
+        "Gibberellin"
+      ],
+      "options_hi": [
+        "एब्सिसिक अम्ल",
+        "साइटोकाइनिन",
+        "एथिलीन",
+        "जिबरेलिन"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Cytokinins promote cell division (cytokinesis) and are present in high concentrations in regions of rapid cell division like fruits and seeds.",
+      "explanation_hi": "साइटोकाइनिन कोशिका विभाजन को प्रेरित करता है और फलों तथा बीजों जैसे तीव्र कोशिका विभाजन वाले क्षेत्रों में अधिक सांद्रता में पाया जाता है।"
+    },
+    {
+      "id": "rw2-q28",
+      "question_en": "Assertion (A): The sky appears dark instead of blue to an astronaut in outer space.\nReason (R): There is no atmosphere in outer space to scatter sunlight.\nSelect the correct option:",
+      "question_hi": "अभिकथन (A): बाह्य अंतरिक्ष में किसी अंतरिक्ष यात्री को आकाश नीले के बजाय काला दिखाई देता है।\nकारण (R): बाह्य अंतरिक्ष में सूर्य के प्रकाश का प्रकीर्णन करने के लिए कोई वायुमंडल नहीं है।\nसही विकल्प चुनें:",
+      "options_en": [
+        "Both A and R are true, and R is the correct explanation of A",
+        "Both A and R are true, but R is not the correct explanation of A",
+        "A is true, but R is false",
+        "A is false, but R is true"
+      ],
+      "options_hi": [
+        "A और R दोनों सत्य हैं, और R, A की सही व्याख्या है",
+        "A और R दोनों सत्य हैं, लेकिन R, A की सही व्याख्या नहीं है",
+        "A सत्य है, लेकिन R असत्य है",
+        "A असत्य है, लेकिन R सत्य है"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Without atmospheric molecules and fine particles, Rayleigh scattering does not occur in space, so the sky appears dark.",
+      "explanation_hi": "वायुमंडलीय अणुओं और सूक्ष्म कणों के अभाव में अंतरिक्ष में प्रकाश का प्रकीर्णन नहीं होता है, इसलिए आकाश काला दिखाई देता है।"
+    },
+    {
+      "id": "rw2-q29",
+      "question_en": "Under which Five-Year Plan was the slogan 'Garibi Hatao' (Remove Poverty) and self-reliance prominently emphasized?",
+      "question_hi": "किस पंचवर्षीय योजना के तहत 'गरीबी हटाओ' और आत्मनिर्भरता पर प्रमुख रूप से जोर दिया गया था?",
+      "options_en": [
+        "Third Five-Year Plan",
+        "Fifth Five-Year Plan",
+        "Seventh Five-Year Plan",
+        "Second Five-Year Plan"
+      ],
+      "options_hi": [
+        "तीसरी पंचवर्षीय योजना",
+        "पाँचवीं पंचवर्षीय योजना",
+        "सातवीं पंचवर्षीय योजना",
+        "दूसरी पंचवर्षीय योजना"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The Fifth Five-Year Plan (1974–1978) focused on poverty eradication ('Garibi Hatao'), employment, and attainment of self-reliance.",
+      "explanation_hi": "पाँचवीं पंचवर्षीय योजना (1974–1978) गरीबी उन्मूलन ('गरीबी हटाओ'), रोजगार और आत्मनिर्भरता की प्राप्ति पर केंद्रित थी।"
+    },
+    {
+      "id": "rw2-q30",
+      "question_en": "Consider the following statements regarding the UPI (Unified Payments Interface) system in India:\n1. It was developed by the National Payments Corporation of India (NPCI).\n2. It facilitates real-time inter-bank peer-to-peer and person-to-merchant transactions.\nWhich of the statements given above is/are correct?",
+      "question_hi": "भारत में UPI (यूनिफाइड पेमेंट्स इंटरफेस) प्रणाली के संबंध में निम्नलिखित कथनों पर विचार करें:\n1. इसे भारतीय राष्ट्रीय भुगतान निगम (NPCI) द्वारा विकसित किया गया था।\n2. यह वास्तविक समय (Real-time) में अंतर-बैंक पीयर-टू-पीयर और व्यक्ति-से-व्यापारी लेनदेन की सुविधा प्रदान करता है।\nउपरोक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. UPI is an instant real-time payment system developed by NPCI regulated by the Reserve Bank of India.",
+      "explanation_hi": "दोनों कथन सही हैं। UPI भारतीय रिज़र्व बैंक द्वारा विनियमित NPCI द्वारा विकसित एक त्वरित रीयल-टाइम भुगतान प्रणाली है।"
+    }
+  ]
+}

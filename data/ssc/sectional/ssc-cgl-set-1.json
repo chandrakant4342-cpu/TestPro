@@ -1,0 +1,513 @@
+{
+  "id": "ssc-cgl-set-1",
+  "section": "ssc",
+  "title": "SSC CGL SET 1",
+  "category": "SSC",
+  "group": "sectional",
+  "subSection": "sectional-test",
+  "durationMinutes": 15,
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "questions": [
+    {
+      "id": 1,
+      "question_en": "Which Article of the Constitution of India empowers the President to promulgate ordinances during the recess of Parliament?",
+      "question_hi": "भारतीय संविधान का कौन-सा अनुच्छेद संसद के विश्रांतिकाल के दौरान राष्ट्रपति को अध्यादेश जारी करने की शक्ति प्रदान करता है?",
+      "options_en": [
+        "Article 110",
+        "Article 123",
+        "Article 143",
+        "Article 213"
+      ],
+      "options_hi": [
+        "अनुच्छेद 110",
+        "अनुच्छेद 123",
+        "अनुच्छेद 143",
+        "अनुच्छेद 213"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Article 123 empowers the President of India to promulgate ordinances when either House of Parliament is not in session. Article 213 grants a similar power to the Governor of a state.",
+      "explanation_hi": "अनुच्छेद 123 भारत के राष्ट्रपति को संसद का सत्र न चलने की स्थिति में अध्यादेश जारी करने की शक्ति देता है। अनुच्छेद 213 राज्यों के राज्यपाल को यही शक्ति देता है।"
+    },
+    {
+      "id": 2,
+      "question_en": "The famous 'Rani ki Vav' (Queen's Stepwell), a UNESCO World Heritage Site located in Patan, Gujarat, was built during the rule of which dynasty?",
+      "question_hi": "गुजरात के पाटन में स्थित यूनेस्को विश्व धरोहर स्थल 'रानी की वाव' का निर्माण किस राजवंश के शासनकाल में हुआ था?",
+      "options_en": [
+        "Chalukya (Solanki) Dynasty",
+        "Rashtrakuta Dynasty",
+        "Pratihara Dynasty",
+        "Chauhan Dynasty"
+      ],
+      "options_hi": [
+        "चालुक्य (सोलंकी) राजवंश",
+        "राष्ट्रकूट राजवंश",
+        "प्रतिहार राजवंश",
+        "चौहान राजवंश"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Rani ki Vav was commissioned in the 11th century by Queen Udayamati in memory of King Bhima I of the Solanki (Chalukya) dynasty of Gujarat.",
+      "explanation_hi": "रानी की वाव का निर्माण 11वीं शताब्दी में गुजरात के सोलंकी (चालुक्य) वंश के राजा भीम प्रथम की स्मृति में रानी उदयमती द्वारा करवाया गया था।"
+    },
+    {
+      "id": 3,
+      "question_en": "Which classical dance form of India is traditionally performed by male monks (Bhokots) in monasteries called 'Sattras'?",
+      "question_hi": "भारत का कौन-सा शास्त्रीय नृत्य पारंपरिक रूप से 'सत्र' (Sattras) नामक मठों में पुरुष भिक्षुओं (भोकोतों) द्वारा किया जाता है?",
+      "options_en": [
+        "Manipuri",
+        "Sattriya",
+        "Kathakali",
+        "Odissi"
+      ],
+      "options_hi": [
+        "मणिपुरी",
+        "सत्त्रिया",
+        "कथकली",
+        "ओडिसी"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Sattriya originated in the Vaishnavite monasteries (Sattras) of Assam and was introduced in the 15th century by the saint-scholar Srimanta Sankardev.",
+      "explanation_hi": "सत्त्रिया नृत्य की उत्पत्ति असम के वैष्णव मठों (सत्रों) में हुई थी और इसे 15वीं शताब्दी में संत-विद्वान श्रीमंत शंकरदेव ने आरंभ किया था।"
+    },
+    {
+      "id": 4,
+      "question_en": "In macroeconomics, what does 'GDP Deflator' measure?",
+      "question_hi": "समष्टि अर्थशास्त्र (Macroeconomics) में 'जीडीपी डिफ्लेटर' (GDP Deflator) क्या मापता है?",
+      "options_en": [
+        "Ratio of fiscal deficit to nominal GDP",
+        "Ratio of nominal GDP to real GDP multiplied by 100",
+        "Percentage change in unemployment rate",
+        "Difference between GNP and NNP"
+      ],
+      "options_hi": [
+        "राजकोषीय घाटे और मौद्रिक जीडीपी का अनुपात",
+        "मौद्रिक जीडीपी (Nominal GDP) और वास्तविक जीडीपी (Real GDP) का अनुपात × 100",
+        "बेरोजगारी दर में प्रतिशत परिवर्तन",
+        "जीएनपी (GNP) और एनएनपी (NNP) के बीच का अंतर"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "GDP Deflator = (Nominal GDP / Real GDP) × 100. It reflects overall price inflation across all domestically produced goods and services in an economy.",
+      "explanation_hi": "जीडीपी डिफ्लेटर = (मौद्रिक जीडीपी / वास्तविक जीडीपी) × 100 होता है। यह अर्थव्यवस्था में उत्पादित सभी घरेलू वस्तुओं और सेवाओं के समग्र मूल्य स्तर में परिवर्तन को दर्शाता है।"
+    },
+    {
+      "id": 5,
+      "question_en": "Which of the following rivers flows through a rift valley between the Vindhya and Satpura mountain ranges?",
+      "question_hi": "निम्नलिखित में से कौन-सी नदी विंध्य और सतपुड़ा पर्वत श्रृंखलाओं के बीच एक भ्रंश घाटी (Rift Valley) से होकर बहती है?",
+      "options_en": [
+        "Godavari",
+        "Narmada",
+        "Mahanadi",
+        "Krishna"
+      ],
+      "options_hi": [
+        "गोदावरी",
+        "नर्मदा",
+        "महानदी",
+        "कृष्णा"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The Narmada river originates at Amarkantak and flows westward through a structural rift valley bounded by the Vindhya range in the north and the Satpura range in the south.",
+      "explanation_hi": "नर्मदा नदी अमरकंटक से निकलती है और उत्तर में विंध्य तथा दक्षिण में सतपुड़ा पर्वत श्रृंखलाओं के बीच स्थित भ्रंश घाटी से होकर पश्चिम दिशा में बहती है।"
+    },
+    {
+      "id": 6,
+      "question_en": "Who among the following presided over the 1929 Lahore Session of the Indian National Congress where the resolution for 'Purna Swaraj' was passed?",
+      "question_hi": "भारतीय राष्ट्रीय कांग्रेस के 1929 के लाहौर अधिवेशन की अध्यक्षता किसने की थी, जिसमें 'पूर्ण स्वराज' का प्रस्ताव पारित किया गया था?",
+      "options_en": [
+        "Motilal Nehru",
+        "Jawaharlal Nehru",
+        "Subhas Chandra Bose",
+        "Sardar Vallabhbhai Patel"
+      ],
+      "options_hi": [
+        "मोतीलाल नेहरू",
+        "जवाहरलाल नेहरू",
+        "सुभाष चंद्र बोस",
+        "सरदार वल्लभभाई पटेल"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Jawaharlal Nehru presided over the Lahore Session in December 1929, declaring Purna Swaraj (complete independence) as the Congress goal and fixing 26 January 1930 as Independence Day.",
+      "explanation_hi": "दिसंबर 1929 के लाहौर अधिवेशन की अध्यक्षता जवाहरलाल नेहरू ने की थी, जिसमें 'पूर्ण स्वराज' को लक्ष्य घोषित किया गया और 26 जनवरी 1930 को स्वतंत्रता दिवस मनाने का निर्णय लिया गया।"
+    },
+    {
+      "id": 7,
+      "question_en": "Which cell organelle is known as the 'suicidal bag' of the cell due to the presence of hydrolytic digestive enzymes?",
+      "question_hi": "जल-अपघटनी (Hydrolytic) पाचक एंजाइमों की उपस्थिति के कारण किस कोशिकांग को कोशिका की 'आत्मघाती थैली' कहा जाता है?",
+      "options_en": [
+        "Ribosome",
+        "Golgi Apparatus",
+        "Lysosome",
+        "Peroxisome"
+      ],
+      "options_hi": [
+        "राइबोसोम",
+        "गॉल्जीकाय",
+        "लाइसोसोम",
+        "पेरॉक्सिसोम"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Lysosomes contain powerful digestive enzymes capable of breaking down worn-out organelles or digesting the cell itself when damaged, earning the name 'suicidal bags'.",
+      "explanation_hi": "लाइसोसोम में शक्तिशाली पाचक एंजाइम होते हैं जो क्षतिग्रस्त कोशिकांगों या स्वयं पूरी कोशिका को पचा सकते हैं, इसलिए इन्हें 'आत्मघाती थैली' कहा जाता है।"
+    },
+    {
+      "id": 8,
+      "question_en": "By which Constitutional Amendment Act were Fundamental Duties added to Part IV-A of the Indian Constitution?",
+      "question_hi": "किस संविधान संशोधन अधिनियम द्वारा भारतीय संविधान के भाग IV-A में मौलिक कर्तव्यों को जोड़ा गया था?",
+      "options_en": [
+        "42nd Amendment Act, 1976",
+        "44th Amendment Act, 1978",
+        "86th Amendment Act, 2002",
+        "52nd Amendment Act, 1985"
+      ],
+      "options_hi": [
+        "42वां संशोधन अधिनियम, 1976",
+        "44वां संशोधन अधिनियम, 1978",
+        "86वां संशोधन अधिनियम, 2002",
+        "52वां संशोधन अधिनियम, 1985"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "On the recommendation of the Swaran Singh Committee, the 42nd Constitutional Amendment Act, 1976 inserted Part IV-A (Article 51A) containing 10 Fundamental Duties (later raised to 11 by the 86th Amendment).",
+      "explanation_hi": "स्वर्ण सिंह समिति की सिफारिश पर 42वें संविधान संशोधन अधिनियम, 1976 द्वारा भाग IV-A (अनुच्छेद 51A) जोड़कर 10 मौलिक कर्तव्य शामिल किए गए (बाद में 86वें संशोधन से इनकी संख्या 11 हो गई)।"
+    },
+    {
+      "id": 9,
+      "question_en": "Pandit Shivkumar Sharma was a globally renowned exponent of which Indian musical instrument?",
+      "question_hi": "पंडित शिवकुमार शर्मा किस भारतीय वाद्य यंत्र के विश्व प्रसिद्ध वादक थे?",
+      "options_en": [
+        "Sarod",
+        "Santoor",
+        "Shehnai",
+        "Tabla"
+      ],
+      "options_hi": [
+        "सरोद",
+        "संतूर",
+        "शहनाई",
+        "तबला"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Pandit Shivkumar Sharma elevated the Kashmiri folk instrument 'Santoor' to international prominence in Hindustani classical music.",
+      "explanation_hi": "पंडित शिवकुमार शर्मा ने कश्मीर के लोक वाद्य यंत्र 'संतूर' को हिंदुस्तानी शास्त्रीय संगीत में अंतरराष्ट्रीय पहचान दिलाई।"
+    },
+    {
+      "id": 10,
+      "question_en": "Which chemical compound is commonly known as 'Baking Soda'?",
+      "question_hi": "किस रासायनिक यौगिक को सामान्यतः 'बेकिंग सोडा' (खाने का सोडा) कहा जाता है?",
+      "options_en": [
+        "Sodium Carbonate",
+        "Sodium Bicarbonate",
+        "Calcium Oxychloride",
+        "Sodium Hydroxide"
+      ],
+      "options_hi": [
+        "सोडियम कार्बोनेट",
+        "सोडियम बाइकार्बोनेट",
+        "कैल्शियम ऑक्सीक्लोराइड",
+        "सोडियम हाइड्रॉक्साइड"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Sodium Bicarbonate (NaHCO3) is baking soda, whereas Sodium Carbonate decahydrate (Na2CO3·10H2O) is washing soda.",
+      "explanation_hi": "सोडियम बाइकार्बोनेट (NaHCO3) को बेकिंग सोडा कहा जाता है, जबकि सोडियम कार्बोनेट (Na2CO3·10H2O) को धावन सोडा (Washing Soda) कहते हैं।"
+    },
+    {
+      "id": 11,
+      "question_en": "In the context of Indian Geography, 'Karewas' are thick deposits of glacial clay and other materials found mainly in which region?",
+      "question_hi": "भारतीय भूगोल के संदर्भ में, 'करेवा' (Karewas) हिमनद चिकनी मिट्टी और अन्य पदार्थों के मोटे निक्षेप हैं जो मुख्य रूप से किस क्षेत्र में पाए जाते हैं?",
+      "options_en": [
+        "Rann of Kutch",
+        "Kashmir Valley",
+        "Malabar Coast",
+        "Sundarbans Delta"
+      ],
+      "options_hi": [
+        "कच्छ का रण",
+        "कश्मीर घाटी",
+        "मालाबार तट",
+        "सुंदरबन डेल्टा"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Karewas are lacustrine deposits in the Kashmir Valley that are famous for the cultivation of Zafran (a local variety of saffron), almonds, and apples.",
+      "explanation_hi": "करेवा कश्मीर घाटी में पाए जाने वाले सरोवरीय निक्षेप हैं, जो जाफरान (केसर की स्थानीय किस्म), बादाम और सेब की खेती के लिए प्रसिद्ध हैं।"
+    },
+    {
+      "id": 12,
+      "question_en": "Who was the founder of the 'Satya Shodhak Samaj' established in Maharashtra in 1873?",
+      "question_hi": "1873 में महाराष्ट्र में स्थापित 'सत्यशोधक समाज' के संस्थापक कौन थे?",
+      "options_en": [
+        "Gopal Hari Deshmukh",
+        "Jyotirao Phule",
+        "Mahadev Govind Ranade",
+        "B.R. Ambedkar"
+      ],
+      "options_hi": [
+        "गोपाल हरि देशमुख",
+        "ज्योतिराव फुले",
+        "महादेव गोविंद रानाडे",
+        "बी.आर. आंबेडकर"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Jyotirao Phule founded the Satya Shodhak Samaj (Truth-Seekers' Society) in Pune in 1873 to fight caste discrimination and promote education among marginalized communities.",
+      "explanation_hi": "ज्योतिराव फुले ने 1873 में पुणे में जातिगत भेदभाव के विरुद्ध संघर्ष करने और वंचित वर्गों में शिक्षा को बढ़ावा देने के लिए सत्यशोधक समाज की स्थापना की थी।"
+    },
+    {
+      "id": 13,
+      "question_en": "Which Five-Year Plan of India was based on the 'Mahalanobis Model' focusing on rapid industrialization and heavy industries?",
+      "question_hi": "भारत की कौन-सी पंचवर्षीय योजना तीव्र औद्योगीकरण और भारी उद्योगों पर केंद्रित 'महालनोबिस मॉडल' पर आधारित थी?",
+      "options_en": [
+        "First Five-Year Plan",
+        "Second Five-Year Plan",
+        "Third Five-Year Plan",
+        "Fourth Five-Year Plan"
+      ],
+      "options_hi": [
+        "प्रथम पंचवर्षीय योजना",
+        "द्वितीय पंचवर्षीय योजना",
+        "तृतीय पंचवर्षीय योजना",
+        "चतुर्थ पंचवर्षीय योजना"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The Second Five-Year Plan (1956–1961) was drafted on the P.C. Mahalanobis model and prioritized heavy and basic industries.",
+      "explanation_hi": "द्वितीय पंचवर्षीय योजना (1956–1961) पी.सी. महालनोबिस मॉडल पर तैयार की गई थी और इसमें भारी एवं बुनियादी उद्योगों को प्राथमिकता दी गई थी।"
+    },
+    {
+      "id": 14,
+      "question_en": "Which vitamin deficiency causes 'Beriberi', affecting the nervous and cardiovascular systems?",
+      "question_hi": "किस विटामिन की कमी से 'बेरी-बेरी' रोग होता है, जो तंत्रिका और हृदय प्रणाली को प्रभावित करता है?",
+      "options_en": [
+        "Vitamin B1 (Thiamine)",
+        "Vitamin B2 (Riboflavin)",
+        "Vitamin B12 (Cobalamin)",
+        "Vitamin C (Ascorbic Acid)"
+      ],
+      "options_hi": [
+        "विटामिन B1 (थायमिन)",
+        "विटामिन B2 (राइबोफ्लेविन)",
+        "विटामिन B12 (कोबालामिन)",
+        "विटामिन C (एस्कॉर्बिक अम्ल)"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Deficiency of Vitamin B1 (Thiamine) leads to Beriberi. Vitamin C deficiency causes Scurvy, while Vitamin B12 deficiency leads to pernicious anemia.",
+      "explanation_hi": "विटामिन B1 (थायमिन) की कमी से बेरी-बेरी रोग होता है। विटामिन C की कमी से स्कर्वी तथा विटामिन B12 की कमी से पर्निशियस एनीमिया होता है।"
+    },
+    {
+      "id": 15,
+      "question_en": "Which writ issued by the Supreme Court or High Court literally means 'We Command'?",
+      "question_hi": "सर्वोच्च न्यायालय या उच्च न्यायालय द्वारा जारी किस रिट का शाब्दिक अर्थ 'हम आदेश देते हैं' (We Command) होता है?",
+      "options_en": [
+        "Habeas Corpus",
+        "Mandamus",
+        "Certiorari",
+        "Quo Warranto"
+      ],
+      "options_hi": [
+        "बंदी प्रत्यक्षीकरण (Habeas Corpus)",
+        "परमादेश (Mandamus)",
+        "उत्प्रेषण (Certiorari)",
+        "अधिकार पृच्छा (Quo Warranto)"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Mandamus literally translates to 'We Command' and is issued by a higher court to a public official or lower court asking them to perform their official duty.",
+      "explanation_hi": "परमादेश (Mandamus) का शाब्दिक अर्थ 'हम आदेश देते हैं' है। इसे उच्च न्यायालय द्वारा किसी लोक अधिकारी या निचली अदालत को अपने कर्तव्य का पालन करने के लिए जारी किया जाता है।"
+    },
+    {
+      "id": 16,
+      "question_en": "In which state is the 'Hornbill Festival', often called the 'Festival of Festivals', celebrated annually in December?",
+      "question_hi": "दिसंबर में प्रतिवर्ष मनाया जाने वाला 'हॉर्नबिल महोत्सव' (जिसे 'त्योहारों का त्योहार' भी कहा जाता है) किस राज्य में आयोजित होता है?",
+      "options_en": [
+        "Mizoram",
+        "Nagaland",
+        "Arunachal Pradesh",
+        "Meghalaya"
+      ],
+      "options_hi": [
+        "मिजोरम",
+        "नागालैंड",
+        "अरुणाचल प्रदेश",
+        "मेघालय"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The Hornbill Festival is celebrated every year from December 1 to 10 at Kisama Heritage Village near Kohima, Nagaland, showcasing Naga tribal culture.",
+      "explanation_hi": "हॉर्नबिल महोत्सव प्रतिवर्ष 1 से 10 दिसंबर तक नागालैंड के कोहिमा के पास किसामा हेरिटेज विलेज में नागा जनजातीय संस्कृति को प्रदर्शित करने के लिए मनाया जाता है।"
+    },
+    {
+      "id": 17,
+      "question_en": "What is the SI unit of electrical resistance?",
+      "question_hi": "विद्युत प्रतिरोध (Electrical Resistance) का SI मात्रक क्या है?",
+      "options_en": [
+        "Ampere",
+        "Volt",
+        "Ohm",
+        "Siemens"
+      ],
+      "options_hi": [
+        "एम्पीयर",
+        "वोल्ट",
+        "ओम (Ohm)",
+        "सीमेंस"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "The SI unit of electrical resistance is the Ohm (Ω), named after German physicist Georg Simon Ohm. Siemens is the SI unit of electrical conductance.",
+      "explanation_hi": "विद्युत प्रतिरोध का SI मात्रक ओम (Ω) है, जिसका नाम जर्मन भौतिक विज्ञानी जॉर्ज साइमन ओम के नाम पर रखा गया है। सीमेंस विद्युत चालकता का मात्रक है।"
+    },
+    {
+      "id": 18,
+      "question_en": "Who composed the famous Sanskrit play 'Mrichchhakatika' (The Little Clay Cart)?",
+      "question_hi": "प्रसिद्ध संस्कृत नाटक 'मृच्छकटिकम्' (मिट्टी की गाड़ी) की रचना किसने की थी?",
+      "options_en": [
+        "Kalidasa",
+        "Shudraka",
+        "Vishakhadatta",
+        "Bhasa"
+      ],
+      "options_hi": [
+        "कालिदास",
+        "शूद्रक",
+        "विशाखदत्त",
+        "भास"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Mrichchhakatika is a ten-act Sanskrit drama attributed to King Shudraka, depicting the love story of Charudatta and Vasantasena in ancient Ujjayini.",
+      "explanation_hi": "मृच्छकटिकम् राजा शूद्रक द्वारा रचित दस अंकों का संस्कृत नाटक है, जिसमें प्राचीन उज्जयिनी के चारुदत्त और वसंतसेना की कथा वर्णित है।"
+    },
+    {
+      "id": 19,
+      "question_en": "Which strait separates the Andaman Islands from the Nicobar Islands in the Bay of Bengal?",
+      "question_hi": "बंगाल की खाड़ी में कौन-सा जलडमरूमध्य/चैनल अंडमान द्वीप समूह को निकोबार द्वीप समूह से अलग करता है?",
+      "options_en": [
+        "Eight Degree Channel",
+        "Nine Degree Channel",
+        "Ten Degree Channel",
+        "Duncan Passage"
+      ],
+      "options_hi": [
+        "आठ डिग्री चैनल",
+        "नौ डिग्री चैनल",
+        "दस डिग्री चैनल",
+        "डंकन दर्रा"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "The Ten Degree Channel (along 10°N latitude) separates Little Andaman from Car Nicobar.",
+      "explanation_hi": "दस डिग्री चैनल (10° उत्तरी अक्षांश के साथ) लघु अंडमान को कार निकोबार से अलग करता है।"
+    },
+    {
+      "id": 20,
+      "question_en": "Under the PM-KISAN (Pradhan Mantri Kisan Samman Nidhi) scheme, eligible farmer families receive annual financial support of how much amount?",
+      "question_hi": "पीएम-किसान (प्रधानमंत्री किसान सम्मान निधि) योजना के अंतर्गत पात्र किसान परिवारों को प्रतिवर्ष कितनी वित्तीय सहायता प्रदान की जाती है?",
+      "options_en": [
+        "₹4,000 in two installments",
+        "₹6,000 in three equal installments",
+        "₹8,000 in four installments",
+        "₹10,000 in two installments"
+      ],
+      "options_hi": [
+        "दो किस्तों में ₹4,000",
+        "तीन समान किस्तों में ₹6,000",
+        "चार किस्तों में ₹8,000",
+        "दो किस्तों में ₹10,000"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Launched in 2019, PM-KISAN provides ₹6,000 per year directly into the bank accounts of eligible farmer families in three equal installments of ₹2,000 every four months.",
+      "explanation_hi": "2019 में शुरू की गई पीएम-किसान योजना के तहत पात्र किसान परिवारों को हर चार महीने में ₹2,000 की तीन समान किस्तों में कुल ₹6,000 प्रतिवर्ष दिए जाते हैं।"
+    },
+    {
+      "id": 21,
+      "question_en": "In which year was the 'Battle of Plassey' fought between the forces of the British East India Company led by Robert Clive and Siraj-ud-Daulah?",
+      "question_hi": "रॉबर्ट क्लाइव के नेतृत्व वाली ब्रिटिश ईस्ट इंडिया कंपनी की सेना और सिराजुद्दौला के बीच 'प्लासी का युद्ध' किस वर्ष लड़ा गया था?",
+      "options_en": [
+        "1757",
+        "1764",
+        "1761",
+        "1748"
+      ],
+      "options_hi": [
+        "1757",
+        "1764",
+        "1761",
+        "1748"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "The Battle of Plassey was fought on 23 June 1757 in Bengal, marking the decisive beginning of British political dominance in India.",
+      "explanation_hi": "प्लासी का युद्ध 23 जून 1757 को बंगाल में लड़ा गया था, जिसने भारत में ब्रिटिश राजनीतिक प्रभुत्व की निर्णायक शुरुआत की।"
+    },
+    {
+      "id": 22,
+      "question_en": "Which hormone is secreted by the 'Islets of Langerhans' in the pancreas to lower blood glucose levels?",
+      "question_hi": "रक्त शर्करा (ग्लूकोज) के स्तर को कम करने के लिए अग्न्याशय (Pancreas) के 'लैंगरहैंस की द्वीपिकाओं' द्वारा कौन-सा हार्मोन स्रावित होता है?",
+      "options_en": [
+        "Glucagon",
+        "Insulin",
+        "Thyroxine",
+        "Adrenaline"
+      ],
+      "options_hi": [
+        "ग्लूकागन",
+        "इंसुलिन",
+        "थायरोक्सिन",
+        "एड्रेनालाईन"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Beta cells of the Islets of Langerhans in the pancreas secrete Insulin, which lowers blood glucose, while Alpha cells secrete Glucagon, which raises it.",
+      "explanation_hi": "अग्न्याशय में लैंगरहैंस की द्वीपिकाओं की बीटा कोशिकाएं इंसुलिन स्रावित करती हैं जो रक्त शर्करा को कम करता है, जबकि अल्फा कोशिकाएं ग्लूकागन स्रावित करती हैं।"
+    },
+    {
+      "id": 23,
+      "question_en": "Which Indian athlete became the first Indian to win a gold medal in athletics at the Olympic Games (Tokyo 2020)?",
+      "question_hi": "ओलंपिक खेलों (टोक्यो 2020) में एथलेटिक्स में स्वर्ण पदक जीतने वाले पहले भारतीय एथलीट कौन बने?",
+      "options_en": [
+        "Abhinav Bindra",
+        "Neeraj Chopra",
+        "Ravi Kumar Dahiya",
+        "Bajrang Punia"
+      ],
+      "options_hi": [
+        "अभिनव बिंद्रा",
+        "नीरज चोपड़ा",
+        "रवि कुमार दहिया",
+        "बजरंग पुनिया"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Neeraj Chopra won India's first-ever Olympic gold medal in track and field (Men's Javelin Throw) with a throw of 87.58 m at Tokyo 2020.",
+      "explanation_hi": "नीरज चोपड़ा ने टोक्यो 2020 में पुरुषों की भाला फेंक स्पर्धा में 87.58 मीटर के थ्रो के साथ एथलेटिक्स में भारत का पहला ओलंपिक स्वर्ण पदक जीता।"
+    },
+    {
+      "id": 24,
+      "question_en": "Which gas is primarily responsible for the 'Greenhouse Effect' and global warming due to human fossil fuel combustion?",
+      "question_hi": "मानव द्वारा जीवाश्म ईंधन के दहन के कारण होने वाले 'ग्रीनहाउस प्रभाव' और ग्लोबल वार्मिंग के लिए मुख्य रूप से कौन-सी गैस उत्तरदायी है?",
+      "options_en": [
+        "Nitrogen",
+        "Carbon Dioxide",
+        "Argon",
+        "Neon"
+      ],
+      "options_hi": [
+        "नाइट्रोजन",
+        "कार्बन डाइऑक्साइड",
+        "आर्गन",
+        "नियॉन"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Carbon dioxide (CO2) is the primary anthropogenic greenhouse gas trapping outgoing infrared radiation in Earth's atmosphere.",
+      "explanation_hi": "कार्बन डाइऑक्साइड (CO2) पृथ्वी के वायुमंडल में अवरक्त विकिरण को रोककर रखने वाली प्रमुख मानवजनित ग्रीनहाउस गैस है।"
+    },
+    {
+      "id": 25,
+      "question_en": "Who is the ex-officio Chairman of the Rajya Sabha (Council of States) in India?",
+      "question_hi": "भारत में राज्यसभा का पदेन सभापति (Ex-officio Chairman) कौन होता है?",
+      "options_en": [
+        "President of India",
+        "Vice-President of India",
+        "Prime Minister of India",
+        "Speaker of Lok Sabha"
+      ],
+      "options_hi": [
+        "भारत के राष्ट्रपति",
+        "भारत के उपराष्ट्रपति",
+        "भारत के प्रधानमंत्री",
+        "लोकसभा अध्यक्ष"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Under Article 64 of the Indian Constitution, the Vice-President of India is the ex-officio Chairman of the Rajya Sabha.",
+      "explanation_hi": "भारतीय संविधान के अनुच्छेद 64 के अनुसार, भारत के उपराष्ट्रपति राज्यसभा के पदेन सभापति होते हैं।"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "exam": "SSC",
+  "section": "ssc",
+  "group": "english",
+  "subSection": "english",
+  "subject": "English",
+  "marking": {
+    "correct": 2,
+    "wrong": -0.5,
+    "unattempted": 0
+  },
+  "defaultDurationMinutes": 20,
+  "sets": []
+}
