@@ -1,0 +1,513 @@
+{
+  "id": "ssc-cgl-set-4",
+  "section": "ssc",
+  "title": "SSC CGL SET 4",
+  "category": "SSC",
+  "group": "sectional",
+  "subSection": "sectional-test",
+  "durationMinutes": 15,
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "questions": [
+    {
+      "id": 1,
+      "question_en": "Which ruler of the Delhi Sultanate introduced the token currency of copper and brass coins on par with silver tanka, which later failed due to widespread forgery?",
+      "question_hi": "दिल्ली सल्तनत के किस शासक ने चांदी के टंका के बराबर तांबे और पीतल के सिक्कों की सांकेतिक मुद्रा (token currency) चलाई थी, जो बाद में व्यापक जाली मुद्रा के कारण विफल हो गई?",
+      "options_en": [
+        "Alauddin Khalji",
+        "Muhammad bin Tughluq",
+        "Firoz Shah Tughluq",
+        "Ghiyasuddin Balban"
+      ],
+      "options_hi": [
+        "अलाउद्दीन खिलजी",
+        "मुहम्मद बिन तुगलक",
+        "फिरोज शाह तुगलक",
+        "गियासुद्दीन बलबन"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Muhammad bin Tughluq introduced bronze/copper token currency around 1329–30 AD, inspired by paper currency in China and Persia, which failed due to lack of state monopoly over minting.",
+      "explanation_hi": "मुहम्मद बिन तुगलक ने 1329–30 ई. के आसपास चीन और फारस से प्रेरित होकर तांबे/कांसे की सांकेतिक मुद्रा चलाई, जो टकसाल पर राज्य के एकाधिकार के अभाव में विफल हो गई।"
+    },
+    {
+      "id": 2,
+      "question_en": "With reference to the Harappan Civilization, at which of the following sites was a tidal dockyard discovered?",
+      "question_hi": "हड़प्पा सभ्यता के संदर्भ में, निम्नलिखित में से किस स्थल पर ज्वारीय गोदीबाड़ा (tidal dockyard) की खोज की गई थी?",
+      "options_en": [
+        "Kalibangan",
+        "Lothal",
+        "Banawali",
+        "Rakhigarhi"
+      ],
+      "options_hi": [
+        "कालीबंगा",
+        "लोथल",
+        "बनावली",
+        "राखीगढ़ी"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Lothal (located near the Bhogava river in Gujarat) featured a brick-built tidal dockyard connected to the Gulf of Khambhat.",
+      "explanation_hi": "लोथल (गुजरात में भोगवा नदी के पास स्थित) में खंभात की खाड़ी से जुड़ा ईंटों से निर्मित एक ज्वारीय गोदीबाड़ा पाया गया था।"
+    },
+    {
+      "id": 3,
+      "question_en": "In which session of the Indian National Congress was the resolution on 'Purna Swaraj' (Complete Independence) passed under the presidentship of Jawaharlal Nehru?",
+      "question_hi": "भारतीय राष्ट्रीय कांग्रेस के किस अधिवेशन में जवाहरलाल नेहरू की अध्यक्षता में 'पूर्ण स्वराज' का प्रस्ताव पारित किया गया था?",
+      "options_en": [
+        "Calcutta Session, 1928",
+        "Lahore Session, 1929",
+        "Karachi Session, 1931",
+        "Lucknow Session, 1936"
+      ],
+      "options_hi": [
+        "कलकत्ता अधिवेशन, 1928",
+        "लाहौर अधिवेशन, 1929",
+        "कराची अधिवेशन, 1931",
+        "लखनऊ अधिवेशन, 1936"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "At the Lahore Session in December 1929, Congress passed the Purna Swaraj resolution and decided to celebrate January 26, 1930 as the first Independence Day.",
+      "explanation_hi": "दिसंबर 1929 के लाहौर अधिवेशन में कांग्रेस ने पूर्ण स्वराज का प्रस्ताव पारित किया और 26 जनवरी 1930 को प्रथम स्वतंत्रता दिवस मनाने का निर्णय लिया।"
+    },
+    {
+      "id": 4,
+      "question_en": "Who among the following deciphered the Brahmi and Kharosthi scripts used in Ashokan inscriptions in 1837?",
+      "question_hi": "निम्नलिखित में से किसने 1837 में अशोक के अभिलेखों में प्रयुक्त ब्राह्मी और खरोष्ठी लिपियों को पढ़ा (decipher) था?",
+      "options_en": [
+        "Alexander Cunningham",
+        "James Prinsep",
+        "Mortimer Wheeler",
+        "John Marshall"
+      ],
+      "options_hi": [
+        "अलेक्जेंडर कनिंघम",
+        "जेम्स प्रिंसेप",
+        "मॉर्टिमर व्हीलर",
+        "जॉन मार्शल"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "James Prinsep, an officer in the mint of the East India Company, deciphered Brahmi and Kharosthi in 1837.",
+      "explanation_hi": "ईस्ट इंडिया कंपनी की टकसाल के अधिकारी जेम्स प्रिंसेप ने 1837 में ब्राह्मी और खरोष्ठी लिपियों का सफल वाचन किया।"
+    },
+    {
+      "id": 5,
+      "question_en": "Consider the following statements regarding the Pitt's India Act of 1784:\n1. It distinguished between the commercial and political functions of the East India Company.\n2. It established a Board of Control to manage political affairs, creating a system of double government.\nWhich of the statements given above is/are correct?",
+      "question_hi": "1784 के पिट्स इंडिया एक्ट के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. इसने ईस्ट इंडिया कंपनी के वाणिज्यिक और राजनीतिक कार्यों के बीच अंतर स्पष्ट किया।\n2. इसने राजनीतिक मामलों के प्रबंधन के लिए नियंत्रण बोर्ड (Board of Control) की स्थापना की, जिससे द्वैध शासन प्रणाली बनी।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. The Court of Directors managed commercial affairs while the newly created Board of Control supervised civil, military, and revenue affairs.",
+      "explanation_hi": "दोनों कथन सही हैं। निदेशक मंडल (Court of Directors) वाणिज्यिक मामलों को देखता था जबकि नवगठित नियंत्रण बोर्ड (Board of Control) नागरिक, सैन्य और राजस्व मामलों का पर्यवेक्षण करता था।"
+    },
+    {
+      "id": 6,
+      "question_en": "Under which Article of the Constitution of India can the President promulgate an Ordinance during the recess of Parliament?",
+      "question_hi": "भारतीय संविधान के किस अनुच्छेद के तहत राष्ट्रपति संसद के विश्रांतिकाल (recess) के दौरान अध्यादेश (Ordinance) प्रख्यापित कर सकते हैं?",
+      "options_en": [
+        "Article 110",
+        "Article 123",
+        "Article 143",
+        "Article 213"
+      ],
+      "options_hi": [
+        "अनुच्छेद 110",
+        "अनुच्छेद 123",
+        "अनुच्छेद 143",
+        "अनुच्छेद 213"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Article 123 empowers the President to promulgate ordinances when either or both Houses of Parliament are not in session; Article 213 gives similar power to Governors.",
+      "explanation_hi": "अनुच्छेद 123 राष्ट्रपति को संसद के सत्र में न होने पर अध्यादेश जारी करने की शक्ति देता है; अनुच्छेद 213 राज्यपाल को यह शक्ति देता है।"
+    },
+    {
+      "id": 7,
+      "question_en": "Which of the following Articles of the Indian Constitution cannot be suspended even during the operation of a National Emergency under Article 352?",
+      "question_hi": "अनुच्छेद 352 के तहत राष्ट्रीय आपातकाल के प्रवर्तन के दौरान भी भारतीय संविधान के निम्नलिखित में से किन अनुच्छेदों को निलंबित नहीं किया जा सकता है?",
+      "options_en": [
+        "Articles 14 and 19",
+        "Articles 20 and 21",
+        "Articles 21 and 25",
+        "Articles 19 and 32"
+      ],
+      "options_hi": [
+        "अनुच्छेद 14 और 19",
+        "अनुच्छेद 20 और 21",
+        "अनुच्छेद 21 और 25",
+        "अनुच्छेद 19 और 32"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "By the 44th Constitutional Amendment Act, 1978, the President cannot suspend the right to move the court for the enforcement of Fundamental Rights guaranteed by Articles 20 and 21.",
+      "explanation_hi": "44वें संविधान संशोधन अधिनियम, 1978 के अनुसार, राष्ट्रपति अनुच्छेद 20 और 21 द्वारा प्रदत्त मौलिक अधिकारों के प्रवर्तन के लिए न्यायालय जाने के अधिकार को निलंबित नहीं कर सकते।"
+    },
+    {
+      "id": 8,
+      "question_en": "Which Constitutional Amendment Act made the Right to Education a Fundamental Right under Article 21A for children aged 6 to 14 years?",
+      "question_hi": "किस संविधान संशोधन अधिनियम ने 6 से 14 वर्ष की आयु के बच्चों के लिए शिक्षा के अधिकार को अनुच्छेद 21A के तहत मौलिक अधिकार बनाया?",
+      "options_en": [
+        "84th Amendment Act, 2000",
+        "86th Amendment Act, 2002",
+        "91st Amendment Act, 2003",
+        "93rd Amendment Act, 2005"
+      ],
+      "options_hi": [
+        "84वां संशोधन अधिनियम, 2000",
+        "86वां संशोधन अधिनियम, 2002",
+        "91वां संशोधन अधिनियम, 2003",
+        "93वां संशोधन अधिनियम, 2005"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The 86th Amendment Act, 2002 inserted Article 21A, modified Article 45 in DPSP, and added the 11th Fundamental Duty under Article 51A(k).",
+      "explanation_hi": "86वें संशोधन अधिनियम, 2002 ने अनुच्छेद 21A जोड़ा, नीति निदेशक तत्वों में अनुच्छेद 45 को संशोधित किया और अनुच्छेद 51A(k) के तहत 11वां मौलिक कर्तव्य जोड़ा।"
+    },
+    {
+      "id": 9,
+      "question_en": "Who is the ex-officio Chairman of the Inter-State Council established under Article 263 of the Indian Constitution?",
+      "question_hi": "भारतीय संविधान के अनुच्छेद 263 के तहत स्थापित अंतर-राज्य परिषद (Inter-State Council) का पदेन अध्यक्ष कौन होता है?",
+      "options_en": [
+        "President of India",
+        "Prime Minister of India",
+        "Union Home Minister",
+        "Chief Justice of India"
+      ],
+      "options_hi": [
+        "भारत के राष्ट्रपति",
+        "भारत के प्रधानमंत्री",
+        "केंद्रीय गृह मंत्री",
+        "भारत के मुख्य न्यायाधीश"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The Prime Minister serves as the Chairman of the Inter-State Council, which was formally constituted in 1990 on the recommendation of the Sarkaria Commission.",
+      "explanation_hi": "प्रधानमंत्री अंतर-राज्य परिषद के अध्यक्ष होते हैं, जिसका औपचारिक गठन 1990 में सरकारिया आयोग की सिफारिश पर किया गया था।"
+    },
+    {
+      "id": 10,
+      "question_en": "Which river is known as 'Tsangpo' in Tibet and 'Jamuna' in Bangladesh?",
+      "question_hi": "किस नदी को तिब्बत में 'त्सांगपो' (Tsangpo) और बांग्लादेश में 'जमुना' के नाम से जाना जाता है?",
+      "options_en": [
+        "Ganga",
+        "Brahmaputra",
+        "Teesta",
+        "Meghna"
+      ],
+      "options_hi": [
+        "गंगा",
+        "ब्रह्मपुत्र",
+        "तीस्ता",
+        "मेघना"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The Brahmaputra originates near Chemayungdung glacier in Tibet as Yarlung Tsangpo, enters Arunachal Pradesh as Siang/Dihang, and is called Jamuna in Bangladesh.",
+      "explanation_hi": "ब्रह्मपुत्र तिब्बत में चेमायुंगडुंग ग्लेशियर के पास यारलुंग त्सांगपो के रूप में निकलती है, अरुणाचल प्रदेश में सियांग/दिहांग कहलाती है और बांग्लादेश में जमुना कहलाती है।"
+    },
+    {
+      "id": 11,
+      "question_en": "Which of the following soils is also known as 'Regur Soil' and is ideal for cotton cultivation in the Deccan Plateau?",
+      "question_hi": "निम्नलिखित में से किस मृदा को 'रेगुर मृदा' भी कहा जाता है और यह दक्कन के पठार में कपास की खेती के लिए आदर्श है?",
+      "options_en": [
+        "Alluvial soil",
+        "Black soil",
+        "Laterite soil",
+        "Red and Yellow soil"
+      ],
+      "options_hi": [
+        "जलोढ़ मृदा",
+        "काली मृदा (Black soil)",
+        "लैटेराइट मृदा",
+        "लाल और पीली मृदा"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Black cotton soil (Regur) has high clay content and moisture-retaining capacity, developing deep cracks during dry weather.",
+      "explanation_hi": "काली कपास मृदा (रेगुर) में चिकनी मिट्टी की मात्रा अधिक होती है और नमी धारण करने की क्षमता उच्च होती है।"
+    },
+    {
+      "id": 12,
+      "question_en": "The 'Ten Degree Channel' separates which of the following island groups?",
+      "question_hi": "'दस डिग्री चैनल' (Ten Degree Channel) निम्नलिखित में से किन द्वीप समूहों को अलग करता है?",
+      "options_en": [
+        "Minicoy and Maldives",
+        "Lakshadweep and Minicoy",
+        "Andaman Islands and Nicobar Islands",
+        "South Andaman and Little Andaman"
+      ],
+      "options_hi": [
+        "मिनिकॉय और मालदीव",
+        "लक्षद्वीप और मिनिकॉय",
+        "अंडमान द्वीप समूह और निकोबार द्वीप समूह",
+        "दक्षिण अंडमान और लिटिल अंडमान"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "The Ten Degree Channel (along 10° N latitude) separates Little Andaman (Andaman group) from Car Nicobar (Nicobar group).",
+      "explanation_hi": "दस डिग्री चैनल (10° उत्तरी अक्षांश पर) लिटिल अंडमान को कार निकोबार से अलग करता है।"
+    },
+    {
+      "id": 13,
+      "question_en": "Which atmospheric layer contains the ozone layer that absorbs harmful ultraviolet (UV) radiation from the Sun?",
+      "question_hi": "किस वायुमंडलीय परत में ओजोन परत पाई जाती है जो सूर्य से आने वाली हानिकारक पराबैंगनी (UV) किरणों को अवशोषित करती है?",
+      "options_en": [
+        "Troposphere",
+        "Stratosphere",
+        "Mesosphere",
+        "Thermosphere"
+      ],
+      "options_hi": [
+        "क्षोभमंडल (Troposphere)",
+        "समतापमंडल (Stratosphere)",
+        "मध्यमंडल (Mesosphere)",
+        "बाह्य वायुमंडल (Thermosphere)"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The stratosphere extends up to ~50 km and houses the ozone layer (highest concentration around 20–30 km), causing temperature to rise with altitude.",
+      "explanation_hi": "समतापमंडल लगभग 50 km की ऊंचाई तक फैला है और इसमें ओजोन परत स्थित है, जिसके कारण ऊंचाई के साथ तापमान बढ़ता है।"
+    },
+    {
+      "id": 14,
+      "question_en": "Which of the following is NOT included in the calculation of Gross Domestic Product (GDP) of a country?",
+      "question_hi": "किसी देश के सकल घरेलू उत्पाद (GDP) की गणना में निम्नलिखित में से किसे शामिल नहीं किया जाता है?",
+      "options_en": [
+        "Value of final goods produced within domestic territory",
+        "Value of intermediate goods used in production",
+        "Value of final services rendered by residents and non-residents inside the domestic boundary",
+        "Government final consumption expenditure"
+      ],
+      "options_hi": [
+        "घरेलू सीमा के भीतर उत्पादित अंतिम वस्तुओं का मूल्य",
+        "उत्पादन में प्रयुक्त मध्यवर्ती वस्तुओं (intermediate goods) का मूल्य",
+        "घरेलू सीमा के भीतर निवासियों और गैर-निवासियों द्वारा दी गई अंतिम सेवाओं का मूल्य",
+        "सरकार का अंतिम उपभोग व्यय"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Intermediate goods are excluded from GDP to avoid the problem of double counting, as their value is already embedded in the final goods.",
+      "explanation_hi": "दोहरी गणना की समस्या से बचने के लिए मध्यवर्ती वस्तुओं को GDP से बाहर रखा जाता है, क्योंकि उनका मूल्य पहले से ही अंतिम वस्तुओं में शामिल होता है।"
+    },
+    {
+      "id": 15,
+      "question_en": "Which committee recommended the establishment of the National Bank for Agriculture and Rural Development (NABARD) in 1982?",
+      "question_hi": "1982 में राष्ट्रीय कृषि और ग्रामीण विकास बैंक (NABARD) की स्थापना की सिफारिश किस समिति ने की थी?",
+      "options_en": [
+        "Narasimham Committee",
+        "B. Sivaraman Committee (CRAFICARD)",
+        "Kelkar Committee",
+        "Rangarajan Committee"
+      ],
+      "options_hi": [
+        "नरसिम्हम समिति",
+        "बी. शिवरामन समिति (CRAFICARD)",
+        "केलकर समिति",
+        "रंगराजन समिति"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "NABARD was established on July 12, 1982 on the recommendations of the Committee to Review Arrangements for Institutional Credit for Agriculture and Rural Development (CRAFICARD), chaired by B. Sivaraman.",
+      "explanation_hi": "NABARD की स्थापना 12 जुलाई 1982 को बी. शिवरामन की अध्यक्षता वाली समिति (CRAFICARD) की सिफारिशों पर की गई थी।"
+    },
+    {
+      "id": 16,
+      "question_en": "What is 'Stagflation' in macroeconomics?",
+      "question_hi": "समष्टि अर्थशास्त्र में 'स्टैगफ्लेशन' (Stagflation) क्या है?",
+      "options_en": [
+        "High economic growth accompanied by deflation",
+        "Persistent high inflation combined with high unemployment and stagnant economic growth",
+        "Rapid fall in prices due to excess aggregate supply",
+        "Zero inflation with full employment"
+      ],
+      "options_hi": [
+        "अवस्फीति के साथ उच्च आर्थिक वृद्धि",
+        "उच्च बेरोजगारी और स्थिर/धीमी आर्थिक वृद्धि के साथ लगातार उच्च मुद्रास्फीति",
+        "अत्यधिक समग्र आपूर्ति के कारण कीमतों में तीव्र गिरावट",
+        "पूर्ण रोजगार के साथ शून्य मुद्रास्फीति"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Stagflation is the simultaneous occurrence of economic stagnation (slow growth and high unemployment) and high inflation.",
+      "explanation_hi": "स्टैगफ्लेशन आर्थिक गतिरोध (धीमी वृद्धि व उच्च बेरोजगारी) और उच्च मुद्रास्फीति के एक साथ उत्पन्न होने की स्थिति है।"
+    },
+    {
+      "id": 17,
+      "question_en": "Which metal is alloyed with copper to make Bronze?",
+      "question_hi": "कांसा (Bronze) बनाने के लिए तांबे (Copper) के साथ किस धातु को मिलाया जाता है?",
+      "options_en": [
+        "Zinc",
+        "Tin",
+        "Nickel",
+        "Lead"
+      ],
+      "options_hi": [
+        "जस्ता (Zinc)",
+        "टिन (Tin)",
+        "निकेल (Nickel)",
+        "सीसा (Lead)"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Bronze is an alloy of Copper (Cu) and Tin (Sn), whereas Brass is an alloy of Copper (Cu) and Zinc (Zn).",
+      "explanation_hi": "कांसा (Bronze) तांबा (Cu) और टिन (Sn) की मिश्रधातु है, जबकि पीतल (Brass) तांबा (Cu) और जस्ता (Zn) की मिश्रधातु है।"
+    },
+    {
+      "id": 18,
+      "question_en": "Which gland in the human body is known as the 'Master Gland' because it secretes hormones that regulate several other endocrine glands?",
+      "question_hi": "मानव शरीर की किस ग्रंथि को 'मास्टर ग्रंथि' (Master Gland) कहा जाता है क्योंकि यह कई अन्य अंतःस्रावी ग्रंथियों को नियंत्रित करने वाले हार्मोन स्रावित करती है?",
+      "options_en": [
+        "Thyroid gland",
+        "Adrenal gland",
+        "Pituitary gland",
+        "Pineal gland"
+      ],
+      "options_hi": [
+        "थायरॉइड ग्रंथि",
+        "अधिवृक्क (Adrenal) ग्रंथि",
+        "पीयूष ग्रंथि (Pituitary gland)",
+        "पीनियल ग्रंथि"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "The pituitary gland (hypophysis), located at the base of the brain and regulated by the hypothalamus, controls thyroid, adrenal, and gonadal glands.",
+      "explanation_hi": "मस्तिष्क के आधार पर स्थित पीयूष ग्रंथि (Pituitary gland) थायरॉइड, अधिवृक्क और जनन ग्रंथियों की क्रियाओं को नियंत्रित करती है।"
+    },
+    {
+      "id": 19,
+      "question_en": "Which of the following diseases is caused by a protozoan parasite transmitted by the female Anopheles mosquito?",
+      "question_hi": "निम्नलिखित में से कौन-सा रोग मादा एनोफिलीज मच्छर द्वारा संचरित एक प्रोटोजोआ परजीवी के कारण होता है?",
+      "options_en": [
+        "Dengue",
+        "Malaria",
+        "Chikungunya",
+        "Filariasis"
+      ],
+      "options_hi": [
+        "डेंगू",
+        "मलेरिया",
+        "चिकनगुनिया",
+        "फाइलेरिया"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Malaria is caused by the protozoan Plasmodium (P. vivax, P. falciparum, etc.) and transmitted by the bite of an infected female Anopheles mosquito.",
+      "explanation_hi": "मलेरिया प्लाज्मोडियम नामक प्रोटोजोआ के कारण होता है और संक्रमित मादा एनोफिलीज मच्छर के काटने से फैलता है।"
+    },
+    {
+      "id": 20,
+      "question_en": "What is the SI unit of luminous intensity?",
+      "question_hi": "ज्योति तीव्रता (luminous intensity) का SI मात्रक क्या है?",
+      "options_en": [
+        "Mole",
+        "Candela",
+        "Kelvin",
+        "Lumen"
+      ],
+      "options_hi": [
+        "मोल",
+        "कैंडेला (Candela)",
+        "केल्विन",
+        "ल्यूमेन"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Candela (cd) is one of the seven base SI units and measures luminous intensity; lumen is the derived SI unit of luminous flux.",
+      "explanation_hi": "कैंडेला (cd) सात मूल SI मात्रकों में से एक है जो ज्योति तीव्रता मापता है; ल्यूमेन ज्योति फ्लक्स का व्युत्पन्न मात्रक है।"
+    },
+    {
+      "id": 21,
+      "question_en": "Which classical dance form of India originated in Assam and was introduced in the 15th century by the Vaishnava saint Srimanta Sankardev?",
+      "question_hi": "भारत के किस शास्त्रीय नृत्य की उत्पत्ति असम में हुई थी और इसे 15वीं शताब्दी में वैष्णव संत श्रीमंत शंकरदेव द्वारा प्रस्तुत किया गया था?",
+      "options_en": [
+        "Manipuri",
+        "Sattriya",
+        "Odissi",
+        "Kuchipudi"
+      ],
+      "options_hi": [
+        "मणिपुरी",
+        "सत्त्रिया (Sattriya)",
+        "ओडिसी",
+        "कुचिपुड़ी"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Sattriya was introduced by Srimanta Sankardev as a medium for propagating the Vaishnava faith in Assam's monasteries (Sattras) and was recognized as a classical dance by Sangeet Natak Akademi in 2000.",
+      "explanation_hi": "सत्त्रिया नृत्य को श्रीमंत शंकरदेव ने असम के मठों (सत्रों) में वैष्णव धर्म के प्रचार के माध्यम के रूप में शुरू किया था; इसे वर्ष 2000 में शास्त्रीय नृत्य की मान्यता मिली।"
+    },
+    {
+      "id": 22,
+      "question_en": "Pandit Shivkumar Sharma was a globally renowned Indian maestro associated with which musical instrument?",
+      "question_hi": "पंडित शिवकुमार शर्मा किस वाद्य यंत्र से जुड़े एक विश्व प्रसिद्ध भारतीय संगीतकार थे?",
+      "options_en": [
+        "Sarod",
+        "Santoor",
+        "Shehnai",
+        "Tabla"
+      ],
+      "options_hi": [
+        "सरोद",
+        "संतूर (Santoor)",
+        "शहनाई",
+        "तबला"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Pandit Shivkumar Sharma popularized the Santoor (a hammered dulcimer from Jammu & Kashmir) on the Indian classical music stage.",
+      "explanation_hi": "पंडित शिवकुमार शर्मा ने जम्मू-कश्मीर के लोक वाद्य संतूर को भारतीय शास्त्रीय संगीत के मंच पर प्रतिष्ठित किया।"
+    },
+    {
+      "id": 23,
+      "question_en": "Which National Park in Assam is famous worldwide for housing the largest population of the Indian One-Horned Rhinoceros?",
+      "question_hi": "असम का कौन-सा राष्ट्रीय उद्यान भारतीय एक सींग वाले गैंडे (One-Horned Rhinoceros) की सबसे बड़ी आबादी के लिए विश्व भर में प्रसिद्ध है?",
+      "options_en": [
+        "Manas National Park",
+        "Kaziranga National Park",
+        "Nameri National Park",
+        "Dibru-Saikhowa National Park"
+      ],
+      "options_hi": [
+        "मानस राष्ट्रीय उद्यान",
+        "काजीरंगा राष्ट्रीय उद्यान",
+        "नामेरी राष्ट्रीय उद्यान",
+        "डिब्रू-सैखोवा राष्ट्रीय उद्यान"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Kaziranga National Park (a UNESCO World Heritage Site in Assam) hosts about two-thirds of the world's great one-horned rhinoceroses.",
+      "explanation_hi": "काजीरंगा राष्ट्रीय उद्यान (असम स्थित यूनेस्को विश्व धरोहर स्थल) में विश्व के लगभग दो-तिहाई एक सींग वाले गैंडे पाए जाते हैं।"
+    },
+    {
+      "id": 24,
+      "question_en": "Who was the first Indian woman to win an individual Olympic medal?",
+      "question_hi": "व्यक्तिगत ओलंपिक पदक जीतने वाली पहली भारतीय महिला कौन थीं?",
+      "options_en": [
+        "P.T. Usha",
+        "Karnam Malleswari",
+        "Mary Kom",
+        "Saina Nehwal"
+      ],
+      "options_hi": [
+        "पी.टी. उषा",
+        "कर्णम मल्लेश्वरी",
+        "मैरी कॉम",
+        "साइना नेहवाल"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Weightlifter Karnam Malleswari won a bronze medal in the women's 69 kg category at the 2000 Sydney Olympics.",
+      "explanation_hi": "भारोत्तोलक कर्णम मल्लेश्वरी ने 2000 सिडनी ओलंपिक में महिलाओं के 69 किग्रा वर्ग में कांस्य पदक जीता था।"
+    },
+    {
+      "id": 25,
+      "question_en": "In which state is the 'Hornbill Festival' celebrated annually in December to showcase Naga tribal heritage and culture?",
+      "question_hi": "नागा जनजातीय विरासत और संस्कृति को प्रदर्शित करने के लिए प्रतिवर्ष दिसंबर में 'हॉर्नबिल महोत्सव' किस राज्य में मनाया जाता है?",
+      "options_en": [
+        "Manipur",
+        "Nagaland",
+        "Mizoram",
+        "Arunachal Pradesh"
+      ],
+      "options_hi": [
+        "मणिपुर",
+        "नागालैंड",
+        "मिजोरम",
+        "अरुणाचल प्रदेश"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The Hornbill Festival, known as the 'Festival of Festivals', is held every year from December 1 to 10 at Kisama Heritage Village in Nagaland.",
+      "explanation_hi": "'त्योहारों का त्योहार' कहा जाने वाला हॉर्नबिल महोत्सव प्रतिवर्ष 1 से 10 दिसंबर तक नागालैंड के किसामा हेरिटेज विलेज में आयोजित किया जाता है।"
+    }
+  ]
+}
