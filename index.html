@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="./css/styles.css?v=8" />
   <script>
@@ -108,11 +108,17 @@
         </nav>
 
         <div class="nav-actions">
-          <button type="button" id="navLangToggleBtn" class="nav-lang-pill" title="Switch Language (English / Hindi)">
-            <span data-nav-lang="en" class="active">English</span>
-            <span class="sep">/</span>
-            <span data-nav-lang="hi">हिंदी</span>
-          </button>
+          <select id="navLangSelect" class="nav-lang-select" aria-label="Select Test Language" title="Select Test Language">
+            <option value="en">English (EN)</option>
+            <option value="hi">हिन्दी — Hindi (HI)</option>
+            <option value="mr">मराठी — Marathi (MR)</option>
+            <option value="gu">ગુજરાતી — Gujarati (GU)</option>
+            <option value="bn">বাংলা — Bengali (BN)</option>
+            <option value="ta">தமிழ் — Tamil (TA)</option>
+            <option value="te">తెలుగు — Telugu (TE)</option>
+            <option value="kn">ಕನ್ನಡ — Kannada (KN)</option>
+            <option value="pa">ਪੰਜਾਬੀ — Punjabi (PA)</option>
+          </select>
 
           <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Switch color theme"
             title="Toggle Dark / Light Mode">
@@ -516,13 +522,19 @@
           <div id="instrLangBlock" class="instr-block lang-setup-block">
             <div>
               <h3>Default Question Language</h3>
-              <p class="muted-text">You can also switch between English and Hindi anytime during the test.</p>
+              <p class="muted-text">You can switch between all 9 languages anytime during the test.</p>
             </div>
-            <div class="segmented-control has-slider" role="group" aria-label="Default Language">
-              <span class="seg-indicator" aria-hidden="true"></span>
-              <button type="button" class="seg-btn active" data-instr-lang="en">English</button>
-              <button type="button" class="seg-btn" data-instr-lang="hi">हिन्दी (Hindi)</button>
-            </div>
+            <select id="instrLangSelect" class="cbt-lang-select cbt-lang-select-lg" aria-label="Default Question Language">
+              <option value="en">English (EN)</option>
+              <option value="hi">हिन्दी — Hindi (HI)</option>
+              <option value="mr">मराठी — Marathi (MR)</option>
+              <option value="gu">ગુજરાતી — Gujarati (GU)</option>
+              <option value="bn">বাংলা — Bengali (BN)</option>
+              <option value="ta">தமிழ் — Tamil (TA)</option>
+              <option value="te">తెలుగు — Telugu (TE)</option>
+              <option value="kn">ಕನ್ನಡ — Kannada (KN)</option>
+              <option value="pa">ਪੰਜਾਬੀ — Punjabi (PA)</option>
+            </select>
           </div>
 
           <div class="instructions-footer">
@@ -578,11 +590,17 @@
             </svg>
           </button>
 
-          <button type="button" id="examLangToggle" class="lang-pill" title="Switch Language">
-            <span data-lang-chip="en" class="active">EN</span>
-            <span class="sep">/</span>
-            <span data-lang-chip="hi">HI</span>
-          </button>
+          <select id="examLangSelect" class="lang-select-pill" aria-label="Select Question Language" title="Select Question Language">
+            <option value="en">EN — English</option>
+            <option value="hi">HI — हिन्दी</option>
+            <option value="mr">MR — मराठी</option>
+            <option value="gu">GU — ગુજરાતી</option>
+            <option value="bn">BN — বাংলা</option>
+            <option value="ta">TA — தமிழ்</option>
+            <option value="te">TE — తెలుగు</option>
+            <option value="kn">KN — ಕನ್ನಡ</option>
+            <option value="pa">PA — ਪੰਜਾਬੀ</option>
+          </select>
 
           <div id="railTimerWrap" class="cbt-timer-wrap mono-num" aria-live="polite">
             <span class="cbt-timer-label">Time Left</span>
@@ -684,8 +702,15 @@
                 <div class="cbt-tool-group cbt-lang-group">
                   <label for="railLangSelect" class="cbt-tool-label">View in</label>
                   <select id="railLangSelect" class="cbt-lang-select" aria-label="View question in language">
-                    <option value="en">English</option>
-                    <option value="hi">हिन्दी (Hindi)</option>
+                    <option value="en">English (EN)</option>
+                    <option value="hi">हिन्दी (HI)</option>
+                    <option value="mr">मराठी (MR)</option>
+                    <option value="gu">ગુજરાતી (GU)</option>
+                    <option value="bn">বাংলা (BN)</option>
+                    <option value="ta">தமிழ் (TA)</option>
+                    <option value="te">తెలుగు (TE)</option>
+                    <option value="kn">ಕನ್ನಡ (KN)</option>
+                    <option value="pa">ਪੰਜਾਬੀ (PA)</option>
                   </select>
                 </div>
                 <button type="button" id="railReportBtn" class="cbt-report-btn" title="Report Question Issue">
@@ -709,6 +734,7 @@
           </div>
 
           <div id="examQuestionStage" class="question-stage">
+            <div id="examLangFallbackNote" class="cbt-lang-fallback-note" hidden></div>
             <p id="examQuestionStem" class="question-stem"></p>
             <div id="examOptionsList" class="options-list" role="radiogroup" aria-label="Answer Options"></div>
           </div>
@@ -797,11 +823,17 @@
             <p id="analyticsTimestamp" class="muted-text mono-num"></p>
           </div>
           <div class="analytics-top-actions">
-            <button type="button" id="analyticsLangToggle" class="lang-pill">
-              <span data-analytics-lang="en" class="active">EN</span>
-              <span class="sep">/</span>
-              <span data-analytics-lang="hi">HI</span>
-            </button>
+            <select id="analyticsLangSelect" class="lang-select-pill" aria-label="Select Solution Language" title="Select Solution Language">
+              <option value="en">EN — English</option>
+              <option value="hi">HI — हिन्दी</option>
+              <option value="mr">MR — मराठी</option>
+              <option value="gu">GU — ગુજરાતી</option>
+              <option value="bn">BN — বাংলা</option>
+              <option value="ta">TA — தமிழ்</option>
+              <option value="te">తెలుగు (TE)</option>
+              <option value="kn">KN — ಕನ್ನಡ</option>
+              <option value="pa">PA — ਪੰਜਾਬੀ</option>
+            </select>
             <button type="button" id="reattemptBtn" class="btn btn-primary" data-requires-online="true">Re-attempt
               Test</button>
           </div>
