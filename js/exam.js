@@ -582,6 +582,7 @@ export class ExamEngine {
       sscFooterSubmitBtn: document.getElementById("sscFooterSubmitBtn"),
       sscCenterTestTitle: document.getElementById("sscCenterTestTitle"),
       sscCenterCandidateName: document.getElementById("sscCenterCandidateName"),
+      cbtHeaderCandidateSub: document.getElementById("cbtHeaderCandidateSub"),
       sscZoomOutBtn: document.getElementById("sscZoomOutBtn"),
       sscZoomInBtn: document.getElementById("sscZoomInBtn"),
       sscHeaderAvatar: document.getElementById("sscHeaderAvatar"),
@@ -593,8 +594,10 @@ export class ExamEngine {
       sscSummaryBtn: document.getElementById("sscSummaryBtn"),
       railSectionBar: document.getElementById("railSectionBar"),
       railActiveSectionTab: document.getElementById("railActiveSectionTab"),
+      examQNumCircle: document.getElementById("examQNumCircle"),
       examQCounter: document.getElementById("examQCounter"),
       examQMarks: document.getElementById("examQMarks"),
+      examMobileQHeading: document.getElementById("examMobileQHeading"),
       railMarkPos: document.getElementById("railMarkPos"),
       railMarkNeg: document.getElementById("railMarkNeg"),
       railQuestionTime: document.getElementById("railQuestionTime"),
@@ -1214,6 +1217,9 @@ export class ExamEngine {
       if (this.dom.sscCenterCandidateName) {
         this.dom.sscCenterCandidateName.textContent = userName;
       }
+      if (this.dom.cbtHeaderCandidateSub) {
+        this.dom.cbtHeaderCandidateSub.textContent = userName;
+      }
       if (this.dom.sscPartBadge) {
         this.dom.sscPartBadge.textContent = test.part || "PART-A";
       }
@@ -1612,6 +1618,12 @@ export class ExamEngine {
     const question = test.questions[currentIndex];
     const qState = states[currentIndex];
 
+    if (this.dom.examQNumCircle) {
+      this.dom.examQNumCircle.textContent = String(currentIndex + 1);
+    }
+    if (this.dom.examMobileQHeading) {
+      this.dom.examMobileQHeading.textContent = `Question No. ${currentIndex + 1}`;
+    }
     this.dom.examQCounter.textContent = (this.session.isRailway || this.session.isSsc)
       ? `Question No. ${currentIndex + 1} of ${test.questions.length}`
       : `Question ${currentIndex + 1} of ${test.questions.length}`;
