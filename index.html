@@ -64,6 +64,21 @@
         }
         if (draftFound && draftFound.submitted === false && Array.isArray(draftFound.states)) {
           document.documentElement.classList.add("tp-resuming-exam");
+        } else if (syncUid) {
+          var profRaw = localStorage.getItem("testpro_profile_cache_v1_" + syncUid);
+          if (profRaw) {
+            var profObj = JSON.parse(profRaw);
+            var validExam = profObj && (profObj.targetExam === "ssc" || profObj.targetExam === "railway");
+            if (profObj && profObj.uid === syncUid && profObj.fullName && profObj.state && validExam) {
+              document.documentElement.classList.add("tp-fast-unlocked");
+            }
+          }
+        }
+        if (
+          !document.documentElement.classList.contains("tp-resuming-exam") &&
+          !document.documentElement.classList.contains("tp-fast-unlocked")
+        ) {
+          document.documentElement.classList.add("tp-fast-landing");
         }
       } catch (e) { }
     })();
@@ -162,25 +177,8 @@
       </div>
     </div>
 
-    <!-- Minimal Pre-Mount Shell shown ONLY when immediately resuming an active exam draft -->
-    <section id="examResumePendingShell" class="exam-resume-pending" aria-live="polite">
-      <div class="auth-pending-card">
-        <span class="auth-pending-spinner" aria-hidden="true"></span>
-        <p class="auth-pending-text">Resuming your test...</p>
-      </div>
-    </section>
-
     <!-- View 1: Dashboard & Test Series Hub -->
     <main id="viewDashboard" class="view view-active">
-      <section id="authPendingShell" class="auth-pending-shell" aria-live="polite">
-        <div class="container">
-          <div class="auth-pending-card">
-            <span class="auth-pending-spinner" aria-hidden="true"></span>
-            <p class="auth-pending-text">Restoring your session...</p>
-          </div>
-        </div>
-      </section>
-
       <!-- Auth-Gated Modern Landing Showcase (hidden once signed in & profile complete) -->
       <section id="landingShowcaseSection" class="landing-hero-wrap" hidden>
         <div class="container">
