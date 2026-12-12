@@ -39,6 +39,38 @@ function isProfileComplete(profile) {
   return Boolean(profile.fullName && profile.state && validExam);
 }
 
+const PROFILE_CACHE_PREFIX = "testpro_profile_cache_v1_";
+
+function readCachedProfileForUid(uid) {
+  if (!uid) return null;
+  try {
+    const raw = localStorage.getItem(`${PROFILE_CACHE_PREFIX}${uid}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && parsed.uid === uid && isProfileComplete(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedProfileForUid(uid, profile) {
+  if (!uid || !profile) return;
+  try {
+    localStorage.setItem(`${PROFILE_CACHE_PREFIX}${uid}`, JSON.stringify(profile));
+  } catch {
+    // Ignore storage write restriction
+  }
+}
+
+function clearCachedProfileForUid(uid) {
+  if (!uid) return;
+  try {
+    localStorage.removeItem(`${PROFILE_CACHE_PREFIX}${uid}`);
+  } catch {
+    // Ignore storage delete restriction
+  }
+}
+
 function getInitials(name) {
   return (name || "TP")
     .trim()
@@ -249,6 +281,7 @@ export async function initGoogleAuthWithProfile({
         const wasEditingOverlay = isModalOpenedAsOverlay;
         activeProfile = profileData;
         activeProfileComplete = true;
+        writeCachedProfileForUid(activeUser.uid, profileData);
 
         if (wasEditingOverlay) {
           setModalMode("view", profileData);
@@ -347,15 +380,30 @@ export async function initGoogleAuthWithProfile({
     const targetUid = activeUser.uid;
     let profile = null;
     let partialCloudProfile = null;
+    let fetchSucceeded = false;
 
     try {
-      const data = await authService.getUserProfile(targetUid);
-      if (seq !== authCheckSeq || activeUser?.uid !== targetUid) return;
-      if (data) {
-        const normalized = normalizeCloudProfile(data, activeUser);
-        partialCloudProfile = normalized;
-        if (isProfileComplete(normalized)) {
-          profile = normalized;
+      if (typeof authService.getUserProfileWithStatus === "function") {
+        const res = await authService.getUserProfileWithStatus(targetUid);
+        if (seq !== authCheckSeq || activeUser?.uid !== targetUid) return;
+        fetchSucceeded = Boolean(res?.ok);
+        if (res?.data) {
+          const normalized = normalizeCloudProfile(res.data, activeUser);
+          partialCloudProfile = normalized;
+          if (isProfileComplete(normalized)) {
+            profile = normalized;
+          }
+        }
+      } else {
+        const data = await authService.getUserProfile(targetUid);
+        if (seq !== authCheckSeq || activeUser?.uid !== targetUid) return;
+        fetchSucceeded = true;
+        if (data) {
+          const normalized = normalizeCloudProfile(data, activeUser);
+          partialCloudProfile = normalized;
+          if (isProfileComplete(normalized)) {
+            profile = normalized;
+          }
         }
       }
     } catch (err) {
@@ -364,17 +412,26 @@ export async function initGoogleAuthWithProfile({
 
     if (seq !== authCheckSeq || activeUser?.uid !== targetUid) return;
 
+    if (!profile && !fetchSucceeded) {
+      const cached = readCachedProfileForUid(targetUid);
+      if (cached) {
+        profile = cached;
+      }
+    }
+
     try {
       if (isProfileComplete(profile)) {
         activeProfile = profile;
         activeProfileComplete = true;
         authService._profileFullName = profile.fullName || "";
+        writeCachedProfileForUid(targetUid, profile);
         hideProfileModal();
         if (onAuthUserChanged) onAuthUserChanged(activeUser, profile);
         if (onProfileReady) onProfileReady(profile);
       } else {
         activeProfile = null;
         activeProfileComplete = false;
+        if (fetchSucceeded) clearCachedProfileForUid(targetUid);
         if (onAuthUserChanged) onAuthUserChanged(activeUser, null);
         showProfileModal(
           partialCloudProfile || {
@@ -429,10 +486,12 @@ export async function initGoogleAuthWithProfile({
   });
 
   const performLogout = async () => {
+    const prevUid = activeUser?.uid;
     authCheckSeq += 1;
     activeProfile = null;
     activeProfileComplete = false;
     lastHandledUid = null;
+    if (prevUid) clearCachedProfileForUid(prevUid);
     hideProfileModal();
 
     try {
