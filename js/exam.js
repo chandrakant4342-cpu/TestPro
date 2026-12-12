@@ -615,8 +615,57 @@ export class ExamEngine {
     });
   }
 
+  _getPersistedUidSync() {
+    try {
+      for (let i = 0; i < localStorage.length; i += 1) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("firebase:authUser:")) {
+          const raw = localStorage.getItem(k);
+          if (raw && raw !== "null") {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.uid) return parsed.uid;
+          }
+        }
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+    return null;
+  }
+
   _draftOwnerId() {
-    return authService.getAuthState()?.user?.uid || "guest";
+    return (
+      this.session?.ownerId ||
+      authService.getAuthState()?.user?.uid ||
+      this._getPersistedUidSync() ||
+      "guest"
+    );
+  }
+
+  peekInitialResumeDraft(hashStr = "") {
+    try {
+      const ownerId = this._draftOwnerId();
+      const clean = String(hashStr || "").replace(/^#\/?/, "").trim();
+      if (clean.startsWith("exam/")) {
+        const rawTid = decodeURIComponent(clean.slice(5).split("/")[0] || "");
+        if (rawTid) {
+          const directDraft = this.loadDraft(rawTid, ownerId);
+          if (directDraft) {
+            return { testId: rawTid, draft: directDraft, ownerId };
+          }
+        }
+      }
+      const ptr = this.getActiveDraftRef(ownerId);
+      if (ptr?.testId) {
+        const activeDraft = this.loadDraft(ptr.testId, ownerId);
+        if (activeDraft) {
+          return { testId: ptr.testId, draft: activeDraft, ownerId };
+        }
+      }
+    } catch {
+      // Ignore malformed draft data
+    }
+    return null;
   }
 
   _getDraftStorageKey(testId, ownerId = this._draftOwnerId()) {
@@ -627,10 +676,10 @@ export class ExamEngine {
     return `${ACTIVE_DRAFT_PTR_PREFIX}${ownerId}`;
   }
 
-  loadDraft(testId) {
+  loadDraft(testId, ownerOverride = null) {
     if (!testId) return null;
     try {
-      const ownerId = this._draftOwnerId();
+      const ownerId = ownerOverride || this._draftOwnerId();
       const raw = localStorage.getItem(this._getDraftStorageKey(testId, ownerId));
       if (!raw) return null;
       const parsed = JSON.parse(raw);
@@ -642,14 +691,14 @@ export class ExamEngine {
     }
   }
 
-  getActiveDraftRef() {
+  getActiveDraftRef(ownerOverride = null) {
     try {
-      const ownerId = this._draftOwnerId();
+      const ownerId = ownerOverride || this._draftOwnerId();
       const raw = localStorage.getItem(this._getActiveDraftPtrKey(ownerId));
       if (!raw) return null;
       const ptr = JSON.parse(raw);
       if (!ptr || !ptr.testId) return null;
-      const draft = this.loadDraft(ptr.testId);
+      const draft = this.loadDraft(ptr.testId, ownerId);
       if (!draft) {
         localStorage.removeItem(this._getActiveDraftPtrKey(ownerId));
         return null;
@@ -753,6 +802,7 @@ export class ExamEngine {
     const totalSeconds = rules.durationMinutes * 60;
 
     this.session = {
+      ownerId: this._draftOwnerId(),
       test,
       rules,
       lang: CONFIG.features.enableBilingual ? lang : "en",
@@ -830,6 +880,7 @@ export class ExamEngine {
 
     const savedLang = draft.selectedLang === "hi" ? "hi" : "en";
     this.session = {
+      ownerId: draft.uid || this._draftOwnerId(),
       test,
       rules,
       lang: CONFIG.features.enableBilingual ? savedLang : "en",
@@ -854,6 +905,7 @@ export class ExamEngine {
     this._renderPalette();
     this._persistDraft({ setActivePointer: true });
     this.onNavigateView("exam", { historyMode, testId: test.id });
+    document.documentElement.classList.remove("tp-resuming-exam");
 
     if (remainingSeconds <= 0) {
       window.setTimeout(() => this.finishExam(true), 60);
