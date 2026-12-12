@@ -6,11 +6,13 @@
  */
 
 import { CONFIG } from "./config.js";
-import { authService, sanitizePublicName } from "./auth.js";
+import { authService, normalizeTestKey, sanitizePublicName } from "./auth.js";
 import { isAppOnline, requireOnlineForTest } from "./online-only.js";
 
 const OPTION_LETTERS = ["A", "B", "C", "D"];
 const RING_CIRCUMFERENCE = 2 * Math.PI * 50; // r=50 -> 314.159
+const DRAFT_STORAGE_PREFIX = "testpro_exam_draft_v1::";
+const ACTIVE_DRAFT_PTR_PREFIX = "testpro_active_exam_v1::";
 
 export function calculateAttemptMetrics(attempt, test) {
   const safeQuestions = Array.isArray(test?.questions) ? test.questions : [];
@@ -337,6 +339,7 @@ export class ExamEngine {
 
     this.session = null;
     this.timerInterval = null;
+    this._tickSaveCounter = 0;
     this.pendingAutoSubmit = false;
     this.activeAnalyticsAttempt = null;
     this.activeAnalyticsTest = null;
@@ -345,6 +348,7 @@ export class ExamEngine {
 
     this._cacheDom();
     this._bindEvents();
+    this._bindDraftLifecycleEvents();
   }
 
   _cacheDom() {
@@ -357,6 +361,7 @@ export class ExamEngine {
       instrRulesList: document.getElementById("instrRulesList"),
       instrLangBlock: document.getElementById("instrLangBlock"),
       instrReadyCheck: document.getElementById("instrReadyCheck"),
+      startFreshExamBtn: document.getElementById("startFreshExamBtn"),
       startExamBtn: document.getElementById("startExamBtn"),
 
       // Exam
@@ -436,15 +441,32 @@ export class ExamEngine {
     });
 
     this.dom.instrReadyCheck.addEventListener("change", () => {
-      this.dom.startExamBtn.disabled = !this.dom.instrReadyCheck.checked || !isAppOnline();
+      const blocked = !this.dom.instrReadyCheck.checked || !isAppOnline();
+      this.dom.startExamBtn.disabled = blocked;
+      if (this.dom.startFreshExamBtn) this.dom.startFreshExamBtn.disabled = blocked;
     });
 
     this.dom.startExamBtn.addEventListener("click", async () => {
       if (!this.pendingTest) return;
       const ok = await requireOnlineForTest("start the exam", { onNotify: this.onNotify });
       if (!ok) return;
+      const draft = this.loadDraft(this.pendingTest.id);
+      if (draft) {
+        this.resumeExamFromDraft(this.pendingTest, draft);
+        return;
+      }
       this.startExam(this.pendingTest, this.selectedLang);
     });
+
+    if (this.dom.startFreshExamBtn) {
+      this.dom.startFreshExamBtn.addEventListener("click", async () => {
+        if (!this.pendingTest) return;
+        const ok = await requireOnlineForTest("start the exam", { onNotify: this.onNotify });
+        if (!ok) return;
+        this._clearDraft(this.pendingTest.id);
+        this.startExam(this.pendingTest, this.selectedLang);
+      });
+    }
 
     // Exam controls
     this.dom.examPauseBtn.addEventListener("click", () => this._togglePause());
@@ -454,6 +476,7 @@ export class ExamEngine {
       if (!this.session || this.session.isPaused || !CONFIG.features.enableBilingual) return;
       this.session.lang = this.session.lang === "en" ? "hi" : "en";
       this._renderExamQuestion(false);
+      this._persistDraft();
     });
 
     this.dom.examBookmarkBtn.addEventListener("click", async () => {
@@ -525,7 +548,8 @@ export class ExamEngine {
    * --------------------------------------------------------------------- */
   openInstructions(test, { historyMode = "push" } = {}) {
     this.pendingTest = test;
-    this.selectedLang = CONFIG.features.defaultLanguage || "en";
+    const existingDraft = this.loadDraft(test.id);
+    this.selectedLang = existingDraft?.selectedLang || CONFIG.features.defaultLanguage || "en";
     const rules = getTestRules(test);
     const totalMarks = Number((test.questions.length * rules.positiveMarks).toFixed(2));
 
@@ -550,7 +574,15 @@ export class ExamEngine {
     this.dom.instrLangBlock.hidden = !CONFIG.features.enableBilingual;
     this._syncInstructionLangButtons();
     this.dom.instrReadyCheck.checked = true;
-    this.dom.startExamBtn.disabled = !isAppOnline();
+    const blocked = !isAppOnline();
+    this.dom.startExamBtn.disabled = blocked;
+    if (this.dom.startFreshExamBtn) {
+      this.dom.startFreshExamBtn.hidden = !existingDraft;
+      this.dom.startFreshExamBtn.disabled = blocked;
+    }
+    this.dom.startExamBtn.textContent = existingDraft
+      ? `Resume Saved Attempt (Q${(existingDraft.currentQuestionIndex || 0) + 1})`
+      : "I am ready to begin";
 
     this.onNavigateView("instructions", { historyMode, testId: test.id });
     window.requestAnimationFrame(() => this._syncInstructionLangButtons());
@@ -562,6 +594,154 @@ export class ExamEngine {
     });
     const segGroup = this.dom.instrLangBlock?.querySelector(".segmented-control");
     syncSegmentedSlider(segGroup);
+  }
+
+  /* -----------------------------------------------------------------------
+   * In-Progress Draft Persistence (Survives Page Reloads)
+   * --------------------------------------------------------------------- */
+  _bindDraftLifecycleEvents() {
+    const flush = () => {
+      if (this.session) {
+        this._recordElapsedForCurrent();
+        this._persistDraft();
+      }
+    };
+    window.addEventListener("pagehide", flush);
+    window.addEventListener("beforeunload", flush);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        flush();
+      }
+    });
+  }
+
+  _draftOwnerId() {
+    return authService.getAuthState()?.user?.uid || "guest";
+  }
+
+  _getDraftStorageKey(testId, ownerId = this._draftOwnerId()) {
+    return `${DRAFT_STORAGE_PREFIX}${ownerId}::${normalizeTestKey(testId)}`;
+  }
+
+  _getActiveDraftPtrKey(ownerId = this._draftOwnerId()) {
+    return `${ACTIVE_DRAFT_PTR_PREFIX}${ownerId}`;
+  }
+
+  loadDraft(testId) {
+    if (!testId) return null;
+    try {
+      const ownerId = this._draftOwnerId();
+      const raw = localStorage.getItem(this._getDraftStorageKey(testId, ownerId));
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || parsed.submitted !== false || !Array.isArray(parsed.states)) return null;
+      if (parsed.testKey !== normalizeTestKey(testId) && parsed.testId !== testId) return null;
+      return parsed;
+    } catch {
+      return null;
+    }
+  }
+
+  getActiveDraftRef() {
+    try {
+      const ownerId = this._draftOwnerId();
+      const raw = localStorage.getItem(this._getActiveDraftPtrKey(ownerId));
+      if (!raw) return null;
+      const ptr = JSON.parse(raw);
+      if (!ptr || !ptr.testId) return null;
+      const draft = this.loadDraft(ptr.testId);
+      if (!draft) {
+        localStorage.removeItem(this._getActiveDraftPtrKey(ownerId));
+        return null;
+      }
+      return ptr;
+    } catch {
+      return null;
+    }
+  }
+
+  _persistDraft({ setActivePointer = true } = {}) {
+    if (!this.session || !this.session.test?.id) return;
+    try {
+      const ownerId = this._draftOwnerId();
+      const { test, currentIndex, lang, totalSeconds, remainingSeconds, isPaused, startedAt, states } = this.session;
+      const sectionMeta = getSectionMeta(test.section || test.category);
+      const testKey = normalizeTestKey(test.id);
+      const savedAt = Date.now();
+      const answers = {};
+
+      test.questions.forEach((q, idx) => {
+        const sel = states[idx]?.selectedIndex;
+        if (sel !== null && sel !== undefined) {
+          answers[String(q.id)] = sel;
+        }
+      });
+
+      const payload = {
+        version: 1,
+        testId: test.id,
+        testKey,
+        uid: ownerId,
+        section: sectionMeta.id,
+        subSection: test.subSection || "sectional-test",
+        currentQuestionIndex: currentIndex,
+        selectedLang: lang,
+        totalSeconds,
+        remainingSeconds: Math.max(0, Math.floor(remainingSeconds)),
+        isPaused: Boolean(isPaused),
+        startedAt: startedAt || savedAt,
+        savedAt,
+        submitted: false,
+        answers,
+        states: states.map((st) => ({
+          selectedIndex: st.selectedIndex ?? null,
+          visited: Boolean(st.visited),
+          marked: Boolean(st.marked),
+          timeSpentSeconds: Number(st.timeSpentSeconds || 0)
+        }))
+      };
+
+      localStorage.setItem(this._getDraftStorageKey(test.id, ownerId), JSON.stringify(payload));
+      if (setActivePointer) {
+        localStorage.setItem(
+          this._getActiveDraftPtrKey(ownerId),
+          JSON.stringify({
+            testId: test.id,
+            testKey,
+            section: sectionMeta.id,
+            subSection: test.subSection || "sectional-test",
+            updatedAt: savedAt
+          })
+        );
+      }
+    } catch (err) {
+      console.warn("[TestPro Draft] Failed to save in-progress draft:", err?.message || err);
+    }
+  }
+
+  _clearActiveDraftPointer() {
+    try {
+      localStorage.removeItem(this._getActiveDraftPtrKey());
+    } catch {
+      // Ignore storage delete errors
+    }
+  }
+
+  _clearDraft(testId) {
+    if (!testId) return;
+    try {
+      const ownerId = this._draftOwnerId();
+      localStorage.removeItem(this._getDraftStorageKey(testId, ownerId));
+      const ptrRaw = localStorage.getItem(this._getActiveDraftPtrKey(ownerId));
+      if (ptrRaw) {
+        const ptr = JSON.parse(ptrRaw);
+        if (ptr && (ptr.testId === testId || ptr.testKey === normalizeTestKey(testId))) {
+          localStorage.removeItem(this._getActiveDraftPtrKey(ownerId));
+        }
+      }
+    } catch {
+      // Ignore storage delete errors
+    }
   }
 
   /* -----------------------------------------------------------------------
@@ -580,6 +760,7 @@ export class ExamEngine {
       totalSeconds,
       remainingSeconds: totalSeconds,
       isPaused: false,
+      startedAt: Date.now(),
       lastTickAt: Date.now(),
       states: test.questions.map((_, idx) => ({
         selectedIndex: null,
@@ -589,6 +770,7 @@ export class ExamEngine {
       }))
     };
 
+    this._tickSaveCounter = 0;
     this.dom.examBrandBadge.textContent = CONFIG.branding.appName;
     this.dom.examTestTitle.textContent = test.title;
     this.dom.examLangToggle.hidden = !CONFIG.features.enableBilingual;
@@ -598,12 +780,97 @@ export class ExamEngine {
     this._updateTimerDisplay();
     this._renderExamQuestion(true);
     this._renderPalette();
+    this._persistDraft({ setActivePointer: true });
     this.onNavigateView("exam", { historyMode, testId: test.id });
 
     this.timerInterval = window.setInterval(() => this._tickTimer(), 1000);
   }
 
-  abortSession() {
+  resumeExamFromDraft(test, draft, { historyMode = "replace" } = {}) {
+    if (!test || !draft || draft.submitted !== false) {
+      this.startExam(test, this.selectedLang, { historyMode });
+      return;
+    }
+
+    this._stopTimer();
+    const rules = getTestRules(test);
+    const totalSeconds = Number(draft.totalSeconds) > 0 ? Number(draft.totalSeconds) : rules.durationMinutes * 60;
+    const qCount = test.questions.length;
+    const currentIndex = Math.max(0, Math.min(qCount - 1, Number(draft.currentQuestionIndex) || 0));
+
+    const states = test.questions.map((q, idx) => {
+      const saved = draft.states?.[idx];
+      const maxOpts = Array.isArray(q.options_en) ? q.options_en.length : 4;
+      const rawSel = saved?.selectedIndex;
+      const selectedIndex =
+        typeof rawSel === "number" && Number.isInteger(rawSel) && rawSel >= 0 && rawSel < maxOpts ? rawSel : null;
+      return {
+        selectedIndex,
+        visited: idx === currentIndex ? true : Boolean(saved?.visited),
+        marked: Boolean(saved?.marked),
+        timeSpentSeconds: Math.max(0, Number(saved?.timeSpentSeconds || 0))
+      };
+    });
+
+    let remainingSeconds = Number(draft.remainingSeconds);
+    if (!Number.isFinite(remainingSeconds)) remainingSeconds = totalSeconds;
+    remainingSeconds = Math.max(0, Math.min(totalSeconds, Math.floor(remainingSeconds)));
+
+    const isPaused = Boolean(draft.isPaused);
+    if (!isPaused && Number.isFinite(Number(draft.savedAt))) {
+      const elapsedWhileAway = Math.max(0, Math.floor((Date.now() - Number(draft.savedAt)) / 1000));
+      if (elapsedWhileAway > 0) {
+        const deducted = Math.min(remainingSeconds, elapsedWhileAway);
+        remainingSeconds = Math.max(0, remainingSeconds - deducted);
+        if (states[currentIndex]) {
+          states[currentIndex].timeSpentSeconds += deducted;
+        }
+      }
+    }
+
+    const savedLang = draft.selectedLang === "hi" ? "hi" : "en";
+    this.session = {
+      test,
+      rules,
+      lang: CONFIG.features.enableBilingual ? savedLang : "en",
+      currentIndex,
+      totalSeconds,
+      remainingSeconds,
+      isPaused,
+      startedAt: Number(draft.startedAt) || Date.now(),
+      lastTickAt: Date.now(),
+      states
+    };
+
+    this._tickSaveCounter = 0;
+    this.dom.examBrandBadge.textContent = CONFIG.branding.appName;
+    this.dom.examTestTitle.textContent = test.title;
+    this.dom.examLangToggle.hidden = !CONFIG.features.enableBilingual;
+    this.dom.examBookmarkBtn.hidden = !CONFIG.features.enableBookmarks;
+
+    this._setPausedState(isPaused);
+    this._updateTimerDisplay();
+    this._renderExamQuestion(false);
+    this._renderPalette();
+    this._persistDraft({ setActivePointer: true });
+    this.onNavigateView("exam", { historyMode, testId: test.id });
+
+    if (remainingSeconds <= 0) {
+      window.setTimeout(() => this.finishExam(true), 60);
+      return;
+    }
+
+    this.timerInterval = window.setInterval(() => this._tickTimer(), 1000);
+  }
+
+  abortSession({ clearActivePointer = true } = {}) {
+    if (this.session) {
+      this._recordElapsedForCurrent();
+      this._persistDraft({ setActivePointer: false });
+    }
+    if (clearActivePointer) {
+      this._clearActiveDraftPointer();
+    }
     this._stopTimer();
     this.pendingAutoSubmit = false;
     this.session = null;
@@ -634,6 +901,7 @@ export class ExamEngine {
     }
 
     this._setPausedState(nextPaused);
+    this._persistDraft();
   }
 
   _setPausedState(paused) {
@@ -651,6 +919,12 @@ export class ExamEngine {
     if (!this.session || this.session.isPaused) return;
     this.session.remainingSeconds -= 1;
     this._updateTimerDisplay();
+
+    this._tickSaveCounter += 1;
+    if (this._tickSaveCounter >= 2) {
+      this._tickSaveCounter = 0;
+      this._persistDraft();
+    }
 
     if (this.session.remainingSeconds <= 0) {
       this.finishExam(true);
@@ -735,6 +1009,7 @@ export class ExamEngine {
         playFeedbackTone(620, 35);
         this._updateOptionsSelectionUI();
         this._renderPalette();
+        this._persistDraft();
       });
       this.dom.examOptionsList.appendChild(btn);
     });
@@ -801,6 +1076,7 @@ export class ExamEngine {
     this.session.states[index].visited = true;
     this._renderExamQuestion(true);
     this._renderPalette();
+    this._persistDraft();
   }
 
   _goToRelative(delta) {
@@ -815,6 +1091,7 @@ export class ExamEngine {
     st.marked = false;
     this._updateOptionsSelectionUI();
     this._renderPalette();
+    this._persistDraft();
   }
 
   _saveAndNext() {
@@ -826,6 +1103,7 @@ export class ExamEngine {
       this._jumpToQuestion(this.session.currentIndex + 1);
     } else {
       this._renderPalette();
+      this._persistDraft();
       this.onNotify("Response saved. Ready to submit when finished.");
     }
   }
@@ -839,6 +1117,7 @@ export class ExamEngine {
       this._jumpToQuestion(this.session.currentIndex + 1);
     } else {
       this._renderPalette();
+      this._persistDraft();
     }
   }
 
@@ -927,6 +1206,7 @@ export class ExamEngine {
     });
 
     const completedTest = test;
+    this._clearDraft(completedTest.id);
     this.session = null;
     this.analyticsLang = lang;
     if (this.onAttemptSaved) this.onAttemptSaved(attemptRecord);
