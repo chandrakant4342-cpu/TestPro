@@ -943,6 +943,78 @@ body.exam-candidate-visible .exam-header {
   50% { transform: translate(2px, -3px); }
 }
 
+.telegram-follow-bar {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--blue-border);
+  background: linear-gradient(135deg, #F0F9FF 0%, #FFFFFF 55%, #E0F2FE 100%);
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.telegram-follow-bar:hover {
+  transform: translateY(-2px);
+  border-color: rgba(34, 158, 217, 0.45);
+  box-shadow: 0 8px 20px rgba(34, 158, 217, 0.14);
+}
+
+.telegram-follow-bar:focus-visible {
+  outline: 2px solid #229ED9;
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] .telegram-follow-bar {
+  background: linear-gradient(135deg, #0F172A 0%, #111C33 56%, #162644 100%);
+  border-color: rgba(56, 189, 248, 0.24);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .telegram-follow-bar:hover {
+  border-color: rgba(56, 189, 248, 0.48);
+  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.22);
+}
+
+.telegram-follow-label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.telegram-follow-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 8px rgba(34, 158, 217, 0.28));
+}
+
+.telegram-follow-url {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #0284C7;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  text-align: center;
+}
+
+[data-theme="dark"] .telegram-follow-url {
+  color: #38BDF8;
+}
+
+.telegram-follow-bar:hover .telegram-follow-url {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Catalog & Dual-Color SSC / Railway Switcher */
 .catalog-section {
   padding: 10px 20px 56px;
@@ -2933,6 +3005,16 @@ body.is-offline [data-requires-online="true"] {
     align-self: center;
     width: min(240px, 100%);
     justify-content: center;
+  }
+  .telegram-follow-bar {
+    margin-top: 10px;
+    padding: 11px 14px;
+    border-radius: 14px;
+    gap: 6px 8px;
+  }
+  .telegram-follow-label,
+  .telegram-follow-url {
+    font-size: 0.85rem;
   }
   .landing-hero-wrap { padding: 18px 0 36px; }
   .landing-hero-card { padding: 22px 18px; border-radius: 20px; }
