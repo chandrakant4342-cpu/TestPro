@@ -236,10 +236,6 @@ class TestProApp {
       logoutBtn: document.getElementById("logoutBtn"),
 
       categoryTabs: document.getElementById("categoryTabs"),
-      activeSectionBanner: document.getElementById("activeSectionBanner"),
-      activeSectionLogo: document.getElementById("activeSectionLogo"),
-      activeSectionTitle: document.getElementById("activeSectionTitle"),
-      activeSectionSubtitle: document.getElementById("activeSectionSubtitle"),
       subSectionFolders: document.getElementById("subSectionFolders"),
       testsCountLabel: document.getElementById("testsCountLabel"),
       testsGrid: document.getElementById("testsGrid"),
@@ -2141,19 +2137,6 @@ class TestProApp {
     const sec = getSectionMeta(this.activeSectionId);
     if (this.dom.dashBreadcrumbExam) {
       this.dom.dashBreadcrumbExam.textContent = sec.fullTitle || `${sec.label} Exams`;
-    }
-    if (this.dom.activeSectionBanner) {
-      this.dom.activeSectionBanner.dataset.section = sec.id;
-    }
-    if (this.dom.activeSectionLogo) {
-      this.dom.activeSectionLogo.innerHTML = sec.logoSvg;
-      this.dom.activeSectionLogo.classList.toggle("is-railway", sec.id === "railway");
-    }
-    if (this.dom.activeSectionTitle) {
-      this.dom.activeSectionTitle.textContent = sec.fullTitle || sec.label;
-    }
-    if (this.dom.activeSectionSubtitle) {
-      this.dom.activeSectionSubtitle.textContent = sec.subtitle || "";
     }
   }
 
