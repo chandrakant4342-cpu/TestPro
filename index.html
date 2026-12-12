@@ -1340,34 +1340,42 @@
               <p id="analyticsTimestamp" class="muted-text mono-num an-meta-line"></p>
             </div>
             <div class="analytics-top-actions">
+              <div id="analyticsLangControl" class="an-lang-control" role="group" aria-label="Analysis display language">
+                <button type="button" id="anLangEnBtn" class="an-lang-btn active" data-an-lang="en" aria-pressed="true">EN</button>
+                <button type="button" id="anLangHiBtn" class="an-lang-btn" data-an-lang="hi" aria-pressed="false">हिन्दी</button>
+                <label class="an-lang-more-wrap" title="More analysis languages">
+                  <span id="anLangMoreLabel" class="an-lang-more-label" aria-hidden="true">&#9662;</span>
+                  <select id="analyticsLangSelect" class="an-lang-select" aria-label="Choose analysis display language"></select>
+                </label>
+              </div>
               <button type="button" id="anViewSolutionsBtn" class="btn btn-outline btn-sm">
                 <svg viewBox="0 0 20 20" fill="none" class="icon-16" aria-hidden="true">
                   <path d="M11 4.5H15.5V9M15.5 4.5L9.5 10.5M14.5 12V15C14.5 15.6 14 16 13.5 16H5C4.4 16 4 15.6 4 15V6.5C4 5.9 4.4 5.5 5 5.5H8"
                     stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
-                <span>View Solutions</span>
+                <span id="anViewSolutionsLabel">View Solutions</span>
               </button>
               <button type="button" id="anExportReportBtn" class="btn btn-outline btn-sm">
                 <svg viewBox="0 0 20 20" fill="none" class="icon-16" aria-hidden="true">
                   <path d="M10 3.5V12.2M10 12.2L6.8 9M10 12.2L13.2 9M4.5 14V15.3C4.5 15.9 4.95 16.3 5.5 16.3H14.5C15.05 16.3 15.5 15.9 15.5 15.3V14"
                     stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
-                <span>Export Report</span>
+                <span id="anExportReportLabel">Export Report</span>
               </button>
               <button type="button" id="reattemptBtn" class="btn btn-primary btn-sm" data-requires-online="true">
                 <svg viewBox="0 0 20 20" fill="none" class="icon-16" aria-hidden="true">
                   <path d="M15.5 9.8A5.6 5.6 0 1 1 13.9 5.9M15.5 4V6.8H12.7" stroke="currentColor" stroke-width="1.6"
                     stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
-                <span>Re-attempt Test</span>
+                <span id="anReattemptLabel">Re-attempt Test</span>
               </button>
             </div>
           </div>
 
           <div id="guestSyncBanner" class="sync-banner" hidden>
             <div>
-              <strong>Saved locally in Guest Mode.</strong>
-              <span>Sign in with Google to sync your score &amp; bookmarks across devices.</span>
+              <strong id="anGuestSyncTitle">Saved locally in Guest Mode.</strong>
+              <span id="anGuestSyncDesc">Sign in with Google to sync your score &amp; bookmarks across devices.</span>
             </div>
             <button type="button" id="analyticsGoogleBtn" class="btn btn-primary btn-sm">Continue with Google</button>
           </div>
@@ -1378,8 +1386,8 @@
             <div class="surface-card an-score-card">
               <div class="an-card-head">
                 <div>
-                  <h3>Score &amp; Accuracy</h3>
-                  <p class="an-card-sub">Overall Attempt Summary</p>
+                  <h3 id="anScoreCardTitle">Score &amp; Accuracy</h3>
+                  <p id="anScoreCardSub" class="an-card-sub">Overall Attempt Summary</p>
                 </div>
               </div>
               <div class="an-dual-rings">
@@ -1395,7 +1403,7 @@
                     </div>
                   </div>
                   <div class="ring-caption">
-                    <h4>Total Score</h4>
+                    <h4 id="anTotalScoreCaption">Total Score</h4>
                     <p id="ringScorePercent" class="muted-text mono-num">0% of max marks</p>
                   </div>
                 </div>
@@ -1408,11 +1416,11 @@
                     </svg>
                     <div class="ring-center">
                       <strong id="ringAccuracyValue" class="mono-num">0%</strong>
-                      <span>Accuracy</span>
+                      <span id="anRingAccuracyInner">Accuracy</span>
                     </div>
                   </div>
                   <div class="ring-caption">
-                    <h4>Attempt Accuracy</h4>
+                    <h4 id="anAttemptAccuracyCaption">Attempt Accuracy</h4>
                     <p id="ringAccuracySub" class="muted-text mono-num">0 Correct &bull; 0 Incorrect</p>
                   </div>
                 </div>
@@ -1423,7 +1431,7 @@
             <!-- Middle Card: Performance & Rank Summary -->
             <div class="surface-card breakdown-card">
               <div class="breakdown-head">
-                <h3>Performance &amp; Rank Summary</h3>
+                <h3 id="anPerfRankTitle">Performance &amp; Rank Summary</h3>
                 <span id="analyticsRankPill" class="badge badge-amber mono-num">Rank #1 &bull; 100%ile</span>
               </div>
               <div id="stackedProgressBar" class="stacked-bar" aria-label="Correct Incorrect Unattempted ratio"></div>
@@ -1435,8 +1443,8 @@
             <div class="surface-card an-section-card">
               <div class="an-card-head">
                 <div>
-                  <h3>Section-wise Performance</h3>
-                  <p class="an-card-sub">Subject breakdown</p>
+                  <h3 id="anSectionPerfTitle">Section-wise Performance</h3>
+                  <p id="anSectionPerfSub" class="an-card-sub">Subject breakdown</p>
                 </div>
               </div>
               <div id="anSectionBreakdownList" class="an-section-list"></div>
@@ -1447,7 +1455,7 @@
           <section id="analyticsLeaderboardCard" class="surface-card leaderboard-card">
             <div class="leaderboard-head">
               <div>
-                <h3>Mock Test Leaderboard</h3>
+                <h3 id="anLeaderboardTitle">Mock Test Leaderboard</h3>
                 <p id="leaderboardSubtitle" class="muted-text mono-num">Top performers &amp; your live standing</p>
               </div>
               <span id="leaderboardCohortBadge" class="badge badge-amber mono-num">Your Rank: #1 (100%ile)</span>
@@ -1458,7 +1466,15 @@
           <!-- Detailed Solutions -->
           <div id="analyticsSolutionsSection" class="solutions-section">
             <div class="solutions-header">
-              <h3>Detailed Solutions</h3>
+              <div class="solutions-title-row">
+                <h3 id="anSolutionsTitle">Detailed Solutions</h3>
+                <button type="button" id="anSolLangToggleBtn" class="an-sol-lang-pill"
+                  aria-label="Switch solutions language between English and Hindi"
+                  title="Switch language (EN / हिन्दी)">
+                  <span class="an-sol-lang-ico" aria-hidden="true">अ/A</span>
+                  <span id="anSolLangLabel" class="an-sol-lang-text">EN / हिन्दी</span>
+                </button>
+              </div>
               <div id="solutionFilters" class="solution-filters" role="tablist"></div>
             </div>
             <div id="solutionsList" class="solutions-list"></div>
