@@ -23,9 +23,14 @@ import {
   computeLeaderboard,
   formatMarks,
   formatTimeMMSS,
+  getLanguageMeta,
+  getLocalizedQuestionData,
   getLocalizedText,
   getSectionMeta,
+  getSupportedLanguages,
   getTestRules,
+  normalizeLanguageCode,
+  populateLanguageSelect,
   renderLeaderboardRows,
   renderMathAwareText,
   syncSegmentedSlider
@@ -71,9 +76,10 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
   );
 
   const rawQuestions = Array.isArray(rawSet.questions) ? rawSet.questions : [];
+  const langList = getSupportedLanguages();
   const questions = rawQuestions.map((q, idx) => {
-    const qEn = q.question_en ?? q.en?.prompt ?? "";
-    const qHi = q.question_hi ?? q.hi?.prompt ?? qEn;
+    const qEn = q.question_en ?? q.en?.prompt ?? q.en?.question ?? "";
+    const qHi = q.question_hi ?? q.hi?.prompt ?? q.hi?.question ?? qEn;
     const optsEn = Array.isArray(q.options_en) ? q.options_en : Array.isArray(q.en?.options) ? q.en.options : [];
     const optsHi = Array.isArray(q.options_hi)
       ? q.options_hi
@@ -84,6 +90,40 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
     const expHi = q.explanation_hi ?? q.explanation?.hi ?? expEn;
     const correctIdx = Number(q.correctIndex ?? q.answer ?? 0);
 
+    const translations = {};
+    const extraLangFields = {};
+    langList.forEach(({ code }) => {
+      const flatQ = q[`question_${code}`];
+      const flatO = q[`options_${code}`];
+      const flatE = q[`explanation_${code}`];
+      const nested = q[code] && typeof q[code] === "object" ? q[code] : null;
+      const trans = q.translations?.[code] && typeof q.translations[code] === "object" ? q.translations[code] : null;
+      const expMapVal = q.explanation && typeof q.explanation === "object" ? q.explanation[code] : undefined;
+
+      const resolvedPrompt = flatQ ?? nested?.prompt ?? nested?.question ?? trans?.prompt ?? trans?.question;
+      const resolvedOpts = Array.isArray(flatO)
+        ? flatO
+        : Array.isArray(nested?.options)
+          ? nested.options
+          : Array.isArray(trans?.options)
+            ? trans.options
+            : null;
+      const resolvedExp = flatE ?? expMapVal ?? nested?.explanation ?? trans?.explanation;
+
+      if (resolvedPrompt !== undefined || (resolvedOpts && resolvedOpts.length) || resolvedExp !== undefined) {
+        translations[code] = {
+          prompt: resolvedPrompt !== undefined ? String(resolvedPrompt) : "",
+          options: resolvedOpts ? resolvedOpts.map((o) => String(o)) : [],
+          explanation: resolvedExp !== undefined ? String(resolvedExp) : ""
+        };
+        if (code !== "en" && code !== "hi") {
+          extraLangFields[`question_${code}`] = translations[code].prompt;
+          extraLangFields[`options_${code}`] = translations[code].options;
+          extraLangFields[`explanation_${code}`] = translations[code].explanation;
+        }
+      }
+    });
+
     return {
       id: q.id ?? idx + 1,
       question_en: String(qEn),
@@ -92,7 +132,9 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
       options_hi: optsHi.map((o) => String(o)),
       correctIndex: Number.isFinite(correctIdx) ? correctIdx : 0,
       explanation_en: String(expEn),
-      explanation_hi: String(expHi)
+      explanation_hi: String(expHi),
+      ...extraLangFields,
+      translations
     };
   });
 
@@ -162,7 +204,7 @@ class TestProApp {
       themeToggleBtn: document.getElementById("themeToggleBtn"),
       examThemeToggleBtn: document.getElementById("examThemeToggleBtn"),
       installAppBtn: document.getElementById("installAppBtn"),
-      navLangToggleBtn: document.getElementById("navLangToggleBtn"),
+      navLangSelect: document.getElementById("navLangSelect"),
       authSlot: document.getElementById("authSlot"),
       authUserContainer: document.getElementById("authUserContainer"),
       navbarProfileWrap: document.getElementById("navbarProfileWrap"),
@@ -296,6 +338,19 @@ class TestProApp {
       this.dom.brandName.textContent = rawName;
     }
     this.dom.brandSubtext.textContent = branding.logoSubtext || "";
+    const langKey = CONFIG.features.languageStorageKey || "testpro_default_lang";
+    try {
+      const savedLang = localStorage.getItem(langKey);
+      if (savedLang) {
+        CONFIG.features.defaultLanguage = normalizeLanguageCode(savedLang);
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+    populateLanguageSelect(this.dom.navLangSelect, {
+      selectedCode: CONFIG.features.defaultLanguage || "en",
+      compact: false
+    });
     this._syncNavLangButtons();
 
     if (!features.enablePWAInstall) {
@@ -304,10 +359,11 @@ class TestProApp {
   }
 
   _syncNavLangButtons() {
-    const current = CONFIG.features.defaultLanguage || "en";
-    this.dom.navLangToggleBtn?.querySelectorAll("[data-nav-lang]").forEach((el) => {
-      el.classList.toggle("active", el.dataset.navLang === current);
-    });
+    const current = normalizeLanguageCode(CONFIG.features.defaultLanguage || "en");
+    CONFIG.features.defaultLanguage = current;
+    if (this.dom.navLangSelect) {
+      this.dom.navLangSelect.value = current;
+    }
   }
 
   _bindGlobalEvents() {
@@ -346,15 +402,21 @@ class TestProApp {
       await this.profileAuth?.logout?.();
     });
 
-    this.dom.navLangToggleBtn?.addEventListener("click", () => {
+    this.dom.navLangSelect?.addEventListener("change", (e) => {
       if (!CONFIG.features.enableBilingual) return;
-      CONFIG.features.defaultLanguage = CONFIG.features.defaultLanguage === "hi" ? "en" : "hi";
+      const nextCode = normalizeLanguageCode(e.target.value);
+      CONFIG.features.defaultLanguage = nextCode;
+      try {
+        localStorage.setItem(CONFIG.features.languageStorageKey || "testpro_default_lang", nextCode);
+      } catch {
+        // Ignore storage errors
+      }
       this._syncNavLangButtons();
-      this.showToast(
-        CONFIG.features.defaultLanguage === "hi"
-          ? "Default language set to हिन्दी (Hindi)"
-          : "Default language set to English"
-      );
+      const meta = getLanguageMeta(nextCode);
+      this.showToast(`Default language set to ${meta.nativeLabel} (${meta.label})`);
+      if (this.currentView === "myAnalytics") {
+        this._renderMyHubContent();
+      }
     });
 
     document.querySelectorAll("[data-nav-action]").forEach((btn) => {
@@ -1803,7 +1865,7 @@ class TestProApp {
         <div class="test-specs">
           <div class="spec-row"><span>Questions</span><strong>${qCount}</strong></div>
           <div class="spec-row"><span>Duration</span><strong>${rules.durationMinutes} min</strong></div>
-          <div class="spec-row"><span>Languages</span><strong>EN / HI</strong></div>
+          <div class="spec-row"><span>Languages</span><strong>9 Languages</strong></div>
           <div class="spec-row"><span>Mode</span><strong>CBT Mock</strong></div>
         </div>
         ${progressMarkup}
@@ -2217,8 +2279,9 @@ class TestProApp {
         if (!test || !question) return;
 
         const section = getSectionMeta(test.section || test.category);
-        const lang = CONFIG.features.defaultLanguage || "en";
-        const options = getLocalizedText(question, "options", lang) || [];
+        const lang = normalizeLanguageCode(CONFIG.features.defaultLanguage || "en");
+        const loc = getLocalizedQuestionData(question, lang);
+        const options = loc.options || [];
         const card = document.createElement("article");
         card.className = "surface-card solution-card";
         card.innerHTML = `
@@ -2233,16 +2296,16 @@ class TestProApp {
           </div>
         `;
         const stemEl = card.querySelector(".question-stem");
-        stemEl.setAttribute("lang", lang);
-        renderMathAwareText(stemEl, getLocalizedText(question, "question", lang) || "");
+        stemEl.setAttribute("lang", loc.actualLang);
+        renderMathAwareText(stemEl, loc.prompt || "");
 
         const ansEl = card.querySelector(".ans-text");
-        ansEl.setAttribute("lang", lang);
+        ansEl.setAttribute("lang", loc.actualLang);
         renderMathAwareText(ansEl, options[question.correctIndex] ?? "");
 
         const expEl = card.querySelector(".exp-text");
-        expEl.setAttribute("lang", lang);
-        renderMathAwareText(expEl, getLocalizedText(question, "explanation", lang) || "");
+        expEl.setAttribute("lang", loc.actualLang);
+        renderMathAwareText(expEl, loc.explanation || "");
         card.querySelector("button").addEventListener("click", async () => {
           await authService.toggleBookmark(test.id, question.id);
           this._renderMyHubContent();
