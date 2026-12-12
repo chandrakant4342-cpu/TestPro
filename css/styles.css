@@ -2261,6 +2261,14 @@ body.is-no-internet-screen .view:not(#viewExam) {
   font-size: 0.84rem;
   font-weight: 600;
   line-height: 1.45;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.cbt-lang-fallback-note.is-translating {
+  border-color: var(--blue-border);
+  background: var(--soft-tint);
+  color: var(--primary);
 }
 .cbt-sol-fallback-note {
   padding: 6px 10px;
@@ -2271,6 +2279,31 @@ body.is-no-internet-screen .view:not(#viewExam) {
   font-size: 0.8rem;
   font-weight: 600;
   line-height: 1.45;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cbt-sol-fallback-note.is-translating {
+  border-color: var(--blue-border);
+  background: var(--soft-tint);
+  color: var(--primary);
+}
+.tr-spinner {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  display: inline-block;
+  flex-shrink: 0;
+  animation: tpTrSpin 0.72s linear infinite;
+}
+.question-stem.is-translating {
+  opacity: 0.72;
+  transition: opacity 150ms ease;
+}
+@keyframes tpTrSpin {
+  to { transform: rotate(360deg); }
 }
 .options-list { display: flex; flex-direction: column; gap: 12px; min-width: 0; width: 100%; }
 
