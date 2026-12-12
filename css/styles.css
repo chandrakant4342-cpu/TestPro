@@ -1178,6 +1178,79 @@ html.tp-fast-landing #testsCatalogSection {
   display: none !important;
 }
 
+html.tp-offline-screen #landingShowcaseSection,
+html.tp-offline-screen #dashboardHeroBand,
+html.tp-offline-screen #testsCatalogSection,
+html.tp-offline-screen #googleLoginBtn,
+html.tp-offline-screen #offlineBlockBanner,
+html.tp-offline-screen .view:not(#viewExam) {
+  display: none !important;
+}
+
+html.tp-offline-screen #noInternetScreen {
+  display: flex !important;
+}
+
+body.is-no-internet-screen #offlineBlockBanner,
+body.is-no-internet-screen .view:not(#viewExam) {
+  display: none !important;
+}
+
+.no-internet-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 110px);
+  padding: 36px 20px 64px;
+}
+
+.no-internet-screen[hidden] {
+  display: none !important;
+}
+
+.no-internet-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 36px 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  border-radius: 22px;
+}
+
+.no-internet-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: rgba(244, 63, 94, 0.1);
+  color: var(--text-primary);
+  border: 1px solid rgba(244, 63, 94, 0.24);
+}
+
+.no-internet-icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+.no-internet-title {
+  margin: 4px 0 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.no-internet-subtitle {
+  margin: 0 0 6px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
 .landing-hero-wrap {
   position: relative;
   padding: 28px 0 48px;
