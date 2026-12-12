@@ -96,10 +96,10 @@ export function computeLeaderboard(attempt, test, remoteSummary = null, { includ
     const isBelowTop50 = Boolean(remoteSummary.isBelowTop50 && remoteSummary.currentUserEntry);
     const userRow = isBelowTop50
       ? {
-          ...remoteSummary.currentUserEntry,
-          name: userName,
-          isUser: true
-        }
+        ...remoteSummary.currentUserEntry,
+        name: userName,
+        isUser: true
+      }
       : userInTop || remoteSummary.currentUserEntry || null;
 
     if (!topEntries.length && includeCurrentUser && metrics) {
@@ -265,16 +265,16 @@ export function getSupportedLanguages() {
   return Array.isArray(CONFIG.languages) && CONFIG.languages.length
     ? CONFIG.languages
     : [
-        { code: "en", label: "English", nativeLabel: "English", shortLabel: "EN" },
-        { code: "hi", label: "Hindi", nativeLabel: "हिन्दी", shortLabel: "HI" },
-        { code: "mr", label: "Marathi", nativeLabel: "मराठी", shortLabel: "MR" },
-        { code: "gu", label: "Gujarati", nativeLabel: "ગુજરાતી", shortLabel: "GU" },
-        { code: "bn", label: "Bengali", nativeLabel: "বাংলা", shortLabel: "BN" },
-        { code: "ta", label: "Tamil", nativeLabel: "தமிழ்", shortLabel: "TA" },
-        { code: "te", label: "Telugu", nativeLabel: "తెలుగు", shortLabel: "TE" },
-        { code: "kn", label: "Kannada", nativeLabel: "ಕನ್ನಡ", shortLabel: "KN" },
-        { code: "pa", label: "Punjabi", nativeLabel: "ਪੰਜਾਬੀ", shortLabel: "PA" }
-      ];
+      { code: "en", label: "English", nativeLabel: "English", shortLabel: "EN" },
+      { code: "hi", label: "Hindi", nativeLabel: "हिन्दी", shortLabel: "HI" },
+      { code: "mr", label: "Marathi", nativeLabel: "मराठी", shortLabel: "MR" },
+      { code: "gu", label: "Gujarati", nativeLabel: "ગુજરાતી", shortLabel: "GU" },
+      { code: "bn", label: "Bengali", nativeLabel: "বাংলা", shortLabel: "BN" },
+      { code: "ta", label: "Tamil", nativeLabel: "தமிழ்", shortLabel: "TA" },
+      { code: "te", label: "Telugu", nativeLabel: "తెలుగు", shortLabel: "TE" },
+      { code: "kn", label: "Kannada", nativeLabel: "ಕನ್ನಡ", shortLabel: "KN" },
+      { code: "pa", label: "Punjabi", nativeLabel: "ਪੰਜਾਬੀ", shortLabel: "PA" }
+    ];
 }
 
 export function normalizeLanguageCode(rawCode) {
@@ -323,11 +323,11 @@ function readRawTranslationForLang(question, code) {
 
   const prompt = String(
     flatPrompt ??
-      nestedBlock?.prompt ??
-      nestedBlock?.question ??
-      transBlock?.prompt ??
-      transBlock?.question ??
-      ""
+    nestedBlock?.prompt ??
+    nestedBlock?.question ??
+    transBlock?.prompt ??
+    transBlock?.question ??
+    ""
   ).trim();
 
   const rawOpts = Array.isArray(flatOpts)
@@ -342,10 +342,10 @@ function readRawTranslationForLang(question, code) {
   const expObj = question.explanation && typeof question.explanation === "object" ? question.explanation : null;
   const explanation = String(
     flatExp ??
-      expObj?.[code] ??
-      nestedBlock?.explanation ??
-      transBlock?.explanation ??
-      ""
+    expObj?.[code] ??
+    nestedBlock?.explanation ??
+    transBlock?.explanation ??
+    ""
   ).trim();
 
   if (!prompt && options.length === 0) {
@@ -1194,10 +1194,10 @@ export class ExamEngine {
         this.dom.railPaletteSectionName.textContent = sectionLabel;
       }
       if (this.dom.railMarkPos) {
-        this.dom.railMarkPos.textContent = `+${formatMarks(rules.positiveMarks)}`;
+        this.dom.railMarkPos.textContent = `+${Number(rules.positiveMarks).toFixed(1)}`;
       }
       if (this.dom.railMarkNeg) {
-        this.dom.railMarkNeg.textContent = `-${formatMarks(rules.negativeMarks)}`;
+        this.dom.railMarkNeg.textContent = `-${Number(rules.negativeMarks).toFixed(2)}`;
       }
       if (this.dom.railLangLabel) {
         this.dom.railLangLabel.textContent = isSsc ? "Select Language" : "View in";
@@ -1669,7 +1669,7 @@ export class ExamEngine {
       btn.setAttribute("role", "radio");
       btn.setAttribute("aria-checked", String(qState.selectedIndex === idx));
       btn.innerHTML = `
-        <span class="option-letter">${OPTION_LETTERS[idx]}</span>
+        <span class="option-letter"><span class="opt-alpha">${OPTION_LETTERS[idx]}</span><span class="opt-num">${idx + 1}.</span></span>
         <span class="option-text"></span>
       `;
       const optLabel = btn.querySelector(".option-text");
@@ -1905,9 +1905,7 @@ export class ExamEngine {
 
   _isInlinePaletteViewport() {
     if (typeof window === "undefined") return false;
-    if (this.session?.isRailway) return window.innerWidth >= 768;
-    if (this.session?.isSsc) return window.innerWidth >= 1024;
-    return false;
+    return Boolean((this.session?.isRailway || this.session?.isSsc) && window.innerWidth >= 1024);
   }
 
   _isPaletteCurrentlyVisible() {
@@ -1934,10 +1932,17 @@ export class ExamEngine {
       this.dom.mobilePaletteToggle.classList.toggle("is-palette-open", visible);
     }
     if (this.dom.mobilePaletteToggleText) {
-      if (this.session?.isSsc && !this._isInlinePaletteViewport()) {
+      if (!this._isInlinePaletteViewport() && (this.session?.isSsc || this.session?.isRailway)) {
         this.dom.mobilePaletteToggleText.textContent = visible ? "Hide" : "Palette";
       } else {
         this.dom.mobilePaletteToggleText.textContent = visible ? "Hide Palette" : "Show Palette";
+      }
+    }
+    if (this.dom.markReviewNextBtn && this.session) {
+      if (!this._isInlinePaletteViewport() && (this.session.isSsc || this.session.isRailway)) {
+        this.dom.markReviewNextBtn.textContent = "Mark & Next";
+      } else {
+        this.dom.markReviewNextBtn.textContent = this.session.isSsc ? "Mark for Review" : "Mark for Review & Next";
       }
     }
     if (this.dom.mobilePaletteBadge && this.session) {
@@ -2209,7 +2214,7 @@ export class ExamEngine {
         if (!remoteSummary || loadToken !== this._analyticsLoadToken || this.activeAnalyticsAttempt !== attempt) return;
         this._applyLeaderboardUI(computeLeaderboard(attempt, test, remoteSummary, { includeCurrentUser: true }));
       })
-      .catch(() => {});
+      .catch(() => { });
   }
 
   refreshAuthBanner() {
