@@ -156,7 +156,38 @@ export const CONFIG = {
   },
 
   data: {
-    testsUrl: "./data/tests.json"
+    testsUrl: "./data/tests.json",
+    subjectIndexPaths: {
+      ssc: {
+        polity: "./data/ssc/polity/index.json",
+        history: "./data/ssc/history/index.json",
+        geography: "./data/ssc/geography/index.json",
+        economics: "./data/ssc/economy/index.json",
+        economy: "./data/ssc/economy/index.json",
+        science: "./data/ssc/science/index.json",
+        static: "./data/ssc/static-gk/index.json",
+        "static-gk": "./data/ssc/static-gk/index.json",
+        "current-affairs": "./data/ssc/current-affairs/index.json",
+        maths: "./data/ssc/maths/index.json",
+        reasoning: "./data/ssc/reasoning/index.json",
+        english: "./data/ssc/english/index.json",
+        "sectional-test": "./data/ssc/sectional/index.json"
+      },
+      railway: {
+        science: "./data/railway/science/index.json",
+        polity: "./data/railway/polity/index.json",
+        history: "./data/railway/history/index.json",
+        geography: "./data/railway/geography/index.json",
+        economics: "./data/railway/economy/index.json",
+        economy: "./data/railway/economy/index.json",
+        static: "./data/railway/static-gk/index.json",
+        "static-gk": "./data/railway/static-gk/index.json",
+        "current-affairs": "./data/railway/current-affairs/index.json",
+        maths: "./data/railway/maths/index.json",
+        reasoning: "./data/railway/reasoning/index.json",
+        "sectional-test": "./data/railway/sectional/index.json"
+      }
+    }
   },
 
   // Firebase Modular v10 Configuration (via CDN).
