@@ -587,6 +587,7 @@ export class ExamEngine {
       sscHeaderAvatar: document.getElementById("sscHeaderAvatar"),
       sscPartBadge: document.getElementById("sscPartBadge"),
       sscPartSectionName: document.getElementById("sscPartSectionName"),
+      sscAnalysisTitle: document.getElementById("sscAnalysisTitle"),
       sscSymbolsBtn: document.getElementById("sscSymbolsBtn"),
       sscInstructionsBtn: document.getElementById("sscInstructionsBtn"),
       sscSummaryBtn: document.getElementById("sscSummaryBtn"),
@@ -1102,16 +1103,16 @@ export class ExamEngine {
   }
 
   _applySscZoom() {
-    const clamped = Math.max(0.85, Math.min(1.35, Number(this.sscZoom) || 1));
-    this.sscZoom = Number(clamped.toFixed(2));
+    const clamped = Math.max(0.8125, Math.min(1.375, Number(this.sscZoom) || 1));
+    this.sscZoom = Number(clamped.toFixed(4));
     if (this.dom.viewExam) {
       this.dom.viewExam.style.setProperty("--ssc-zoom-scale", String(this.sscZoom));
     }
     if (this.dom.sscZoomOutBtn) {
-      this.dom.sscZoomOutBtn.disabled = this.sscZoom <= 0.85;
+      this.dom.sscZoomOutBtn.disabled = this.sscZoom <= 0.82;
     }
     if (this.dom.sscZoomInBtn) {
-      this.dom.sscZoomInBtn.disabled = this.sscZoom >= 1.35;
+      this.dom.sscZoomInBtn.disabled = this.sscZoom >= 1.37;
     }
   }
 
@@ -1215,6 +1216,9 @@ export class ExamEngine {
       }
       if (this.dom.sscPartBadge) {
         this.dom.sscPartBadge.textContent = test.part || "PART-A";
+      }
+      if (this.dom.sscAnalysisTitle) {
+        this.dom.sscAnalysisTitle.textContent = `${test.part || "PART-A"} Analysis`;
       }
       if (this.dom.sscPartSectionName) {
         this.dom.sscPartSectionName.textContent = sectionLabel;
@@ -1900,11 +1904,10 @@ export class ExamEngine {
   }
 
   _isInlinePaletteViewport() {
-    return Boolean(
-      (this.session?.isRailway || this.session?.isSsc) &&
-        typeof window !== "undefined" &&
-        window.innerWidth >= 768
-    );
+    if (typeof window === "undefined") return false;
+    if (this.session?.isRailway) return window.innerWidth >= 768;
+    if (this.session?.isSsc) return window.innerWidth >= 1024;
+    return false;
   }
 
   _isPaletteCurrentlyVisible() {
@@ -1931,7 +1934,11 @@ export class ExamEngine {
       this.dom.mobilePaletteToggle.classList.toggle("is-palette-open", visible);
     }
     if (this.dom.mobilePaletteToggleText) {
-      this.dom.mobilePaletteToggleText.textContent = visible ? "Hide Palette" : "Show Palette";
+      if (this.session?.isSsc && !this._isInlinePaletteViewport()) {
+        this.dom.mobilePaletteToggleText.textContent = visible ? "Hide" : "Palette";
+      } else {
+        this.dom.mobilePaletteToggleText.textContent = visible ? "Hide Palette" : "Show Palette";
+      }
     }
     if (this.dom.mobilePaletteBadge && this.session) {
       const counts = this._getPaletteCounts();
