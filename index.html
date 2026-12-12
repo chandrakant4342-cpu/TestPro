@@ -101,7 +101,7 @@
                 </button>
               </div>
             </div>
-            <button type="button" id="googleLoginBtn" class="nav-signin-btn">
+            <button type="button" id="googleLoginBtn" class="nav-signin-btn" hidden>
               <span>Sign In</span>
             </button>
           </div>
@@ -125,8 +125,17 @@
 
     <!-- View 1: Dashboard & Test Series Hub -->
     <main id="viewDashboard" class="view view-active">
+      <section id="authPendingShell" class="auth-pending-shell" aria-live="polite">
+        <div class="container">
+          <div class="auth-pending-card">
+            <span class="auth-pending-spinner" aria-hidden="true"></span>
+            <p class="auth-pending-text">Restoring your session...</p>
+          </div>
+        </div>
+      </section>
+
       <!-- Auth-Gated Modern Landing Showcase (hidden once signed in & profile complete) -->
-      <section id="landingShowcaseSection" class="landing-hero-wrap">
+      <section id="landingShowcaseSection" class="landing-hero-wrap" hidden>
         <div class="container">
           <div class="landing-hero-card mg-enter" style="--mg-delay: 0ms;">
             <div class="landing-left">
@@ -455,9 +464,14 @@
               <input type="checkbox" id="instrReadyCheck" checked />
               <span>I have read the instructions carefully.</span>
             </label>
-            <button type="button" id="startExamBtn" class="btn btn-primary btn-lg" data-requires-online="true">
-              I am ready to begin
-            </button>
+            <div class="instructions-actions" style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" id="startFreshExamBtn" class="btn btn-outline btn-lg" data-requires-online="true" hidden>
+                Start Fresh
+              </button>
+              <button type="button" id="startExamBtn" class="btn btn-primary btn-lg" data-requires-online="true">
+                I am ready to begin
+              </button>
+            </div>
           </div>
         </div>
       </div>
