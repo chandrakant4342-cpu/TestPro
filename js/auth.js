@@ -60,12 +60,69 @@ class AuthSyncService {
     this._db = null;
     this._provider = null;
     this._authUnsub = null;
+    this._initPromise = null;
     this._syncToken = 0;
     this._profileFullName = "";
     this._leaderboardCache = new Map();
+
+    // Pre-hydrate synchronously from browserLocalPersistence so cached UI renders immediately
+    const fbCfg = CONFIG.firebase || {};
+    const hasKeys = Boolean(
+      CONFIG.features.enableGoogleLogin &&
+      fbCfg.apiKey &&
+      fbCfg.authDomain &&
+      fbCfg.projectId &&
+      fbCfg.appId
+    );
+    if (hasKeys) {
+      this.isConfigured = true;
+      this.mode = "firebase";
+      const persistedUser = this._readPersistedUserSync();
+      if (persistedUser?.uid) {
+        this.user = persistedUser;
+        this.store = this._readLocal(`${CONFIG.authSettings.userCachePrefix}${persistedUser.uid}`);
+      }
+    }
+  }
+
+  _readPersistedUserSync() {
+    try {
+      for (let i = 0; i < localStorage.length; i += 1) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("firebase:authUser:")) {
+          const raw = localStorage.getItem(k);
+          if (raw && raw !== "null") {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.uid) {
+              return {
+                uid: parsed.uid,
+                displayName: parsed.displayName || "TestPro Learner",
+                email: parsed.email || "",
+                photoURL: parsed.photoURL || ""
+              };
+            }
+          }
+        }
+      }
+    } catch {
+      // Ignore storage access restrictions
+    }
+    return null;
+  }
+
+  async waitUntilReady() {
+    if (this.isReady) return this.getAuthState();
+    if (this._initPromise) return this._initPromise;
+    return this.init();
   }
 
   async init() {
+    if (this._initPromise) return this._initPromise;
+    this._initPromise = this._doInit();
+    return this._initPromise;
+  }
+
+  async _doInit() {
     const fbCfg = CONFIG.firebase || {};
     const hasKeys = Boolean(
       CONFIG.features.enableGoogleLogin &&
@@ -101,6 +158,9 @@ class AuthSyncService {
         await authMod.setPersistence(this._auth, authMod.browserLocalPersistence).catch((err) => {
           console.warn("[TestPro Auth] Persistence setup notice:", err?.message || err);
         });
+      }
+      if (typeof this._auth.authStateReady === "function") {
+        await withTimeout(this._auth.authStateReady(), 6000, "Auth state ready").catch(() => {});
       }
       this._db = fsMod.getFirestore(app);
       this._provider = new authMod.GoogleAuthProvider();
@@ -179,6 +239,9 @@ class AuthSyncService {
     }
 
     try {
+      if (typeof this._fb.authMod.setPersistence === "function" && this._fb.authMod.browserLocalPersistence) {
+        await this._fb.authMod.setPersistence(this._auth, this._fb.authMod.browserLocalPersistence).catch(() => {});
+      }
       const provider = this._provider || new this._fb.authMod.GoogleAuthProvider();
       provider.setCustomParameters({ prompt: "select_account" });
       const result = await this._fb.authMod.signInWithPopup(this._auth, provider);
@@ -210,20 +273,37 @@ class AuthSyncService {
   }
 
   async getUserProfileWithStatus(uid) {
-    if (!uid || !this._db || !this._fb) return { ok: false, data: null };
+    if (!uid || !this._db || !this._fb) {
+      return { ok: false, confirmedEmpty: false, source: "unavailable", data: null };
+    }
     const { doc, getDoc, getDocFromServer } = this._fb.fsMod;
     const userRef = doc(this._db, CONFIG.authSettings.firestoreUsersCollection, uid);
     try {
-      const snap = typeof getDocFromServer === "function"
-        ? await withTimeout(getDocFromServer(userRef), 7000, "Profile fetch")
-        : await withTimeout(getDoc(userRef), 7000, "Profile fetch");
-      return { ok: true, data: snap.exists() ? snap.data() : null };
+      if (typeof getDocFromServer === "function") {
+        const snap = await withTimeout(getDocFromServer(userRef), 7000, "Profile fetch");
+        return {
+          ok: true,
+          confirmedEmpty: !snap.exists(),
+          source: "server",
+          data: snap.exists() ? snap.data() : null
+        };
+      }
+      const snap = await withTimeout(getDoc(userRef), 7000, "Profile fetch");
+      return {
+        ok: true,
+        confirmedEmpty: !snap.exists(),
+        source: "cache",
+        data: snap.exists() ? snap.data() : null
+      };
     } catch {
       try {
         const snap = await withTimeout(getDoc(userRef), 5000, "Profile cache fetch");
-        return { ok: true, data: snap.exists() ? snap.data() : null };
+        if (snap.exists()) {
+          return { ok: true, confirmedEmpty: false, source: "cache", data: snap.data() };
+        }
+        return { ok: false, confirmedEmpty: false, source: "error", data: null };
       } catch {
-        return { ok: false, data: null };
+        return { ok: false, confirmedEmpty: false, source: "error", data: null };
       }
     }
   }
@@ -246,8 +326,8 @@ class AuthSyncService {
     const rankingsCol = CONFIG.authSettings.firestoreTestRankingsCollection || "testRankings";
     const lbRef = doc(this._db, lbCol, uid);
     const updatedName = this.getPublicDisplayName();
-    const writes = [
-      setDoc(userRef, { profile: payload, ...payload }, { merge: true }),
+    const primaryWrite = setDoc(userRef, { profile: payload, ...payload }, { merge: true });
+    const secondaryWrites = [
       setDoc(
         lbRef,
         {
@@ -271,11 +351,12 @@ class AuthSyncService {
         displayName: updatedName,
         updatedAt: new Date().toISOString()
       };
-      writes.push(setDoc(doc(this._db, resultsCol, tid, "entries", uid), nameUpdate, { merge: true }));
-      writes.push(setDoc(doc(this._db, rankingsCol, normalizedKey, "participants", uid), nameUpdate, { merge: true }));
+      secondaryWrites.push(setDoc(doc(this._db, resultsCol, tid, "entries", uid), nameUpdate, { merge: true }));
+      secondaryWrites.push(setDoc(doc(this._db, rankingsCol, normalizedKey, "participants", uid), nameUpdate, { merge: true }));
     });
 
-    await withTimeout(Promise.allSettled(writes), 8000, "Profile save");
+    await withTimeout(primaryWrite, 8000, "Profile save");
+    await withTimeout(Promise.allSettled(secondaryWrites), 5000, "Profile name sync").catch(() => {});
     this._leaderboardCache.clear();
     return true;
   }
@@ -554,6 +635,10 @@ class AuthSyncService {
     this._writeLocal(this._currentCacheKey(), this.store);
     this._leaderboardCache.delete(normalizeTestKey(normalized.testId));
 
+    if (!this.isReady && this._initPromise) {
+      await this._initPromise.catch(() => {});
+    }
+
     if (this.user && this._db && this._fb) {
       try {
         const { doc, setDoc } = this._fb.fsMod;
@@ -646,7 +731,11 @@ class AuthSyncService {
       forceRefresh = false
     } = {}
   ) {
-    if (!testId || !this._db || !this._fb) return null;
+    if (!testId) return null;
+    if (!this.isReady && this._initPromise) {
+      await this._initPromise.catch(() => {});
+    }
+    if (!this._db || !this._fb) return null;
 
     const {
       collection,
@@ -920,6 +1009,10 @@ class AuthSyncService {
     this.store.updatedAt = new Date().toISOString();
     this._writeLocal(this._currentCacheKey(), this.store);
     this._leaderboardCache.delete(normalizeTestKey(normalized.testId));
+
+    if (!this.isReady && this._initPromise) {
+      await this._initPromise.catch(() => {});
+    }
 
     if (this.user && this._db && this._fb) {
       try {
