@@ -110,6 +110,7 @@ class TestProApp {
     this.subjectIndexes = CONFIG.data?.subjectIndexPaths || {};
     this._subjectIndexCache = new Map();
     this._subjectIndexInFlight = new Map();
+    this._loadedTestFilePaths = new Set();
     this.testsLoaded = false;
     this.activeSectionId = (CONFIG.sections && CONFIG.sections[0]?.id) || "ssc";
     this.activeSubSectionId = "sectional-test";
@@ -345,10 +346,14 @@ class TestProApp {
     document.querySelectorAll("[data-nav-action]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const action = btn.dataset.navAction;
-        const unlocked = Boolean(authService.getAuthState().isLoggedIn && this.currentProfile);
-        if (!unlocked) {
+        const authState = authService.getAuthState();
+        if (!authState.isLoggedIn) {
           this.showToast("Please sign in with Google to access your exam hub.");
           this.handleGoogleSignIn();
+          return;
+        }
+        if (!this.currentProfile) {
+          this.profileAuth?.openProfileModal?.();
           return;
         }
         if (action === "tests") this.navigateView("dashboard");
@@ -478,7 +483,9 @@ class TestProApp {
         const wasUnlocked = this._isUnlocked();
         const prevSection = this.activeSectionId;
         this._applyCandidateProfile(profile);
-        if (profile?.targetExam) {
+        const initialHash = this._parseHash(window.location.hash);
+        const hasExplicitHashSection = initialHash?.view === "dashboard" && Boolean(initialHash?.section);
+        if (profile?.targetExam && (wasEditingOverlay || !hasExplicitHashSection)) {
           this.selectSection(profile.targetExam, { historyMode: "none" });
         }
         if (wasEditingOverlay) {
@@ -557,11 +564,17 @@ class TestProApp {
       const loadedTests = [];
       const seenIds = new Set();
       const pushUniqueTest = (testObj) => {
-        const normalized = normalizeModularTestSet(testObj);
-        if (!normalized || !normalized.id || seenIds.has(normalized.id)) return;
-        seenIds.add(normalized.id);
-        loadedTests.push(normalized);
+        try {
+          const normalized = normalizeModularTestSet(testObj);
+          if (!normalized || !normalized.id || seenIds.has(normalized.id)) return;
+          seenIds.add(normalized.id);
+          loadedTests.push(normalized);
+        } catch (normErr) {
+          console.warn("[TestPro] Skipped malformed test item:", normErr?.message || normErr);
+        }
       };
+
+      const canonicalPath = (p) => String(p || "").trim().replace(/^\.\//, "").toLowerCase();
 
       const testFiles = Array.isArray(payload.testFiles) ? payload.testFiles : [];
       if (testFiles.length > 0) {
@@ -569,18 +582,22 @@ class TestProApp {
           testFiles.map(async (entry) => {
             const filePath = typeof entry === "string" ? entry : entry?.path || entry?.file;
             if (!filePath) return null;
-            const res = await fetch(filePath, { cache: "no-store" });
-            if (!res.ok) throw new Error(`HTTP ${res.status} for ${filePath}`);
-            const modData = await res.json();
-            return Array.isArray(modData?.tests) ? modData.tests : [modData];
+            try {
+              const res = await fetch(filePath, { cache: "no-store" });
+              if (!res.ok) throw new Error(`HTTP ${res.status} for ${filePath}`);
+              const modData = await res.json();
+              this._loadedTestFilePaths.add(canonicalPath(filePath));
+              return Array.isArray(modData?.tests) ? modData.tests : [modData];
+            } catch (fileErr) {
+              console.warn(`[TestPro] Failed to parse modular test file (${filePath}):`, fileErr?.message || fileErr);
+              return null;
+            }
           })
         );
 
         results.forEach((res) => {
           if (res.status === "fulfilled" && Array.isArray(res.value)) {
             res.value.forEach(pushUniqueTest);
-          } else if (res.status === "rejected") {
-            console.warn("[TestPro] Failed to load modular test file:", res.reason?.message || res.reason);
           }
         });
 
@@ -1212,26 +1229,41 @@ class TestProApp {
         if (Array.isArray(payload.tests)) rawSets.push(...payload.tests);
 
         if (Array.isArray(payload.setFiles) && payload.setFiles.length > 0) {
-          const fileResults = await Promise.allSettled(
-            payload.setFiles.map(async (entry) => {
-              const p = typeof entry === "string" ? entry : entry?.path || entry?.file;
-              if (!p) return null;
-              const fRes = await fetch(p, { cache: "no-store" });
-              if (!fRes.ok) throw new Error(`HTTP ${fRes.status}`);
-              return await fRes.json();
-            })
-          );
-          fileResults.forEach((r) => {
-            if (r.status === "fulfilled" && r.value) {
-              if (Array.isArray(r.value.sets)) rawSets.push(...r.value.sets);
-              else if (Array.isArray(r.value.tests)) rawSets.push(...r.value.tests);
-              else rawSets.push(r.value);
-            }
+          const canonicalPath = (p) => String(p || "").trim().replace(/^\.\//, "").toLowerCase();
+          const pendingFiles = payload.setFiles.filter((entry) => {
+            const p = typeof entry === "string" ? entry : entry?.path || entry?.file;
+            return Boolean(p && !this._loadedTestFilePaths.has(canonicalPath(p)));
           });
+          if (pendingFiles.length > 0) {
+            const fileResults = await Promise.allSettled(
+              pendingFiles.map(async (entry) => {
+                const p = typeof entry === "string" ? entry : entry?.path || entry?.file;
+                const fRes = await fetch(p, { cache: "no-store" });
+                if (!fRes.ok) throw new Error(`HTTP ${fRes.status}`);
+                const parsed = await fRes.json();
+                this._loadedTestFilePaths.add(canonicalPath(p));
+                return parsed;
+              })
+            );
+            fileResults.forEach((r) => {
+              if (r.status === "fulfilled" && r.value) {
+                if (Array.isArray(r.value.sets)) rawSets.push(...r.value.sets);
+                else if (Array.isArray(r.value.tests)) rawSets.push(...r.value.tests);
+                else rawSets.push(r.value);
+              }
+            });
+          }
         }
 
         const normalizedSets = rawSets
-          .map((item) => normalizeModularTestSet(item, defaults))
+          .map((item) => {
+            try {
+              return normalizeModularTestSet(item, defaults);
+            } catch (itemErr) {
+              console.warn(`[TestPro] Skipped malformed set in ${indexUrl}:`, itemErr?.message || itemErr);
+              return null;
+            }
+          })
           .filter(Boolean);
 
         this._subjectIndexCache.set(cacheKey, normalizedSets);
