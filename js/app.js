@@ -2280,7 +2280,7 @@ class TestProApp {
 
         const section = getSectionMeta(test.section || test.category);
         const lang = normalizeLanguageCode(CONFIG.features.defaultLanguage || "en");
-        const loc = getLocalizedQuestionData(question, lang);
+        const loc = getLocalizedQuestionData(question, lang, { testId: test.id });
         const options = loc.options || [];
         const card = document.createElement("article");
         card.className = "surface-card solution-card";
