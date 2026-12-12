@@ -175,6 +175,7 @@ class TestProApp {
     this.hubTab = "history";
     this.deferredInstallPrompt = null;
     this.profileMenuOpen = null;
+    this.dashSearchQuery = "";
     this.currentTheme = this._resolveInitialTheme();
     this.displayedStats = null;
     this.profileAuth = null;
@@ -274,6 +275,31 @@ class TestProApp {
       anMenuLogoutBtn: document.getElementById("anMenuLogoutBtn"),
       anSearchInput: document.getElementById("anSearchInput"),
 
+      dashUnlockedShell: document.getElementById("dashUnlockedShell"),
+      dashSidebar: document.getElementById("dashSidebar"),
+      dashSidebarBackdrop: document.getElementById("dashSidebarBackdrop"),
+      dashSidebarToggleBtn: document.getElementById("dashSidebarToggleBtn"),
+      dashBrandBtn: document.getElementById("dashBrandBtn"),
+      dashBreadHomeBtn: document.getElementById("dashBreadHomeBtn"),
+      dashBreadcrumbExam: document.getElementById("dashBreadcrumbExam"),
+      dashSearchInput: document.getElementById("dashSearchInput"),
+      dashNotifyBtn: document.getElementById("dashNotifyBtn"),
+      dashNotifyBadge: document.getElementById("dashNotifyBadge"),
+      dashThemeToggleBtn: document.getElementById("dashThemeToggleBtn"),
+      dashProfileWrap: document.getElementById("dashProfileWrap"),
+      dashProfileBtn: document.getElementById("dashProfileBtn"),
+      dashProfileAvatar: document.getElementById("dashProfileAvatar"),
+      dashProfileName: document.getElementById("dashProfileName"),
+      dashProfileMenu: document.getElementById("dashProfileMenu"),
+      dashMenuProfileBtn: document.getElementById("dashMenuProfileBtn"),
+      dashMenuLogoutBtn: document.getElementById("dashMenuLogoutBtn"),
+      dashSettingsBtn: document.getElementById("dashSettingsBtn"),
+      dashHelpBtn: document.getElementById("dashHelpBtn"),
+      dashCollapseSidebarBtn: document.getElementById("dashCollapseSidebarBtn"),
+      dashSideUserBtn: document.getElementById("dashSideUserBtn"),
+      dashSideAvatar: document.getElementById("dashSideAvatar"),
+      dashSideUserName: document.getElementById("dashSideUserName"),
+
       infoModal: document.getElementById("infoModal"),
       infoModalTitle: document.getElementById("infoModalTitle"),
       infoModalBody: document.getElementById("infoModalBody"),
@@ -340,7 +366,7 @@ class TestProApp {
       themeMeta.setAttribute("content", this.currentTheme === "dark" ? palette.background : palette.primary);
     }
 
-    [this.dom?.themeToggleBtn, this.dom?.examThemeToggleBtn, this.dom?.analyticsThemeToggleBtn].forEach((btn) => {
+    [this.dom?.themeToggleBtn, this.dom?.examThemeToggleBtn, this.dom?.analyticsThemeToggleBtn, this.dom?.dashThemeToggleBtn].forEach((btn) => {
       if (btn) {
         btn.setAttribute("aria-pressed", String(this.currentTheme === "dark"));
         btn.title = this.currentTheme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
@@ -398,6 +424,11 @@ class TestProApp {
       this._setProfileMenuOpen(this.profileMenuOpen === "analytics" ? null : "analytics");
     });
 
+    this.dom.dashProfileBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      this._setProfileMenuOpen(this.profileMenuOpen === "dashboard" ? null : "dashboard");
+    });
+
     const handleOpenUpdateProfile = () => {
       this._setProfileMenuOpen(null);
       this.profileAuth?.openProfileModal();
@@ -405,6 +436,8 @@ class TestProApp {
     this.dom.menuUpdateProfileBtn?.addEventListener("click", handleOpenUpdateProfile);
     this.dom.examMenuUpdateProfileBtn?.addEventListener("click", handleOpenUpdateProfile);
     this.dom.anMenuProfileBtn?.addEventListener("click", handleOpenUpdateProfile);
+    this.dom.dashMenuProfileBtn?.addEventListener("click", handleOpenUpdateProfile);
+    this.dom.dashSideUserBtn?.addEventListener("click", handleOpenUpdateProfile);
 
     this.dom.logoutBtn?.addEventListener("click", () => {
       this._setProfileMenuOpen(null);
@@ -415,6 +448,111 @@ class TestProApp {
     };
     this.dom.examMenuLogoutBtn?.addEventListener("click", handleDropdownLogout);
     this.dom.anMenuLogoutBtn?.addEventListener("click", handleDropdownLogout);
+    this.dom.dashMenuLogoutBtn?.addEventListener("click", handleDropdownLogout);
+
+    // Home Dashboard Sidebar, Drawer & Topbar Controls
+    const setDashDrawerOpen = (open) => {
+      if (this.dom.dashSidebar) this.dom.dashSidebar.classList.toggle("open", Boolean(open));
+      if (this.dom.dashSidebarBackdrop) this.dom.dashSidebarBackdrop.classList.toggle("open", Boolean(open));
+      if (this.dom.dashSidebarToggleBtn) {
+        this.dom.dashSidebarToggleBtn.setAttribute("aria-expanded", String(Boolean(open)));
+      }
+    };
+    this._setDashDrawerOpen = setDashDrawerOpen;
+
+    try {
+      if (localStorage.getItem("testpro_dash_sidebar_collapsed") === "1") {
+        this.dom.dashUnlockedShell?.classList.add("is-sidebar-collapsed");
+      }
+    } catch {
+      // Ignore storage restrictions
+    }
+
+    this.dom.dashSidebarToggleBtn?.addEventListener("click", () => {
+      const next = !this.dom.dashSidebar?.classList.contains("open");
+      setDashDrawerOpen(next);
+    });
+    this.dom.dashSidebarBackdrop?.addEventListener("click", () => setDashDrawerOpen(false));
+    this.dom.dashCollapseSidebarBtn?.addEventListener("click", () => {
+      const collapsed = this.dom.dashUnlockedShell?.classList.toggle("is-sidebar-collapsed");
+      try {
+        localStorage.setItem("testpro_dash_sidebar_collapsed", collapsed ? "1" : "0");
+      } catch {
+        // Ignore storage restrictions
+      }
+    });
+    this.dom.dashBrandBtn?.addEventListener("click", () => {
+      setDashDrawerOpen(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    this.dom.dashBreadHomeBtn?.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    this.dom.dashSettingsBtn?.addEventListener("click", () => {
+      setDashDrawerOpen(false);
+      this.profileAuth?.openProfileModal?.();
+    });
+    const showNotificationsModal = () => {
+      const attempts = authService.getAttempts();
+      const recent = attempts.slice(0, 4);
+      const html = recent.length
+        ? `<ul class="rules-list">${recent
+            .map((a) => `<li><strong>${a.testTitle || a.testId}</strong> — Score ${formatMarks(a.score)}/${formatMarks(a.maxScore)} (${formatMarks(a.accuracy)}% accuracy)</li>`)
+            .join("")}</ul>`
+        : `<p>No recent test notifications yet. Complete any SSC or Railway mock test to track score updates here.</p>`;
+      this.openInfoModal("Notifications & Activity", html);
+    };
+    this.dom.dashNotifyBtn?.addEventListener("click", showNotificationsModal);
+    this.dom.dashHelpBtn?.addEventListener("click", () => {
+      setDashDrawerOpen(false);
+      this.openInfoModal(
+        "Help & Support",
+        `<p>Welcome to <strong>TestPro — SSC &amp; Railway CBT Hub</strong>.</p>
+         <ul class="rules-list" style="margin-top:8px;">
+           <li>All mock tests and subject sets are completely free &amp; unlocked.</li>
+           <li>Real exam marking applies automatically: <strong>+2 / -0.5</strong> for SSC and <strong>+1 / -0.33</strong> for Railway sets.</li>
+           <li>Active tests auto-save progress in case of page refresh.</li>
+           <li>Join Telegram updates at <strong>https://t.me/testproyourexampartner</strong>.</li>
+         </ul>`
+      );
+    });
+    this.dom.dashSearchInput?.addEventListener("input", (e) => {
+      this.dashSearchQuery = String(e.target.value || "").trim().toLowerCase();
+      this._renderTestsGrid(false);
+    });
+
+    document.querySelectorAll("[data-dash-nav]").forEach((navBtn) => {
+      navBtn.addEventListener("click", () => {
+        const key = navBtn.dataset.dashNav;
+        document.querySelectorAll("[data-dash-nav]").forEach((b) =>
+          b.classList.toggle("active", b.dataset.dashNav === key)
+        );
+        setDashDrawerOpen(false);
+        if (key === "dashboard") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else if (key === "tests") {
+          this.dom.dashSearchInput && (this.dom.dashSearchInput.value = "");
+          this.dashSearchQuery = "";
+          this._renderTestsGrid(false);
+          document.getElementById("testsCatalogSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (key === "pyq") {
+          this.selectSubSection("sectional-test");
+          document.getElementById("testsCatalogSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (key === "analytics") {
+          const latestAttempt = authService.getAttempts()[0];
+          const matchedTest = latestAttempt ? this.tests.find((t) => t.id === latestAttempt.testId) : null;
+          if (latestAttempt && matchedTest) {
+            this.examEngine.showAnalytics(latestAttempt, matchedTest);
+          } else {
+            this.openMyAnalytics("history");
+          }
+        } else if (key === "leaderboard") {
+          this.openMyAnalytics("leaderboard");
+        } else if (key === "bookmarks") {
+          this.openMyAnalytics("bookmarks");
+        }
+      });
+    });
 
     // Performance Analytics Sidebar, Drawer & Topbar Controls
     const setAnDrawerOpen = (open) => {
@@ -559,6 +697,7 @@ class TestProApp {
     this.dom.themeToggleBtn.addEventListener("click", () => this._toggleTheme());
     this.dom.examThemeToggleBtn.addEventListener("click", () => this._toggleTheme());
     this.dom.analyticsThemeToggleBtn?.addEventListener("click", () => this._toggleTheme());
+    this.dom.dashThemeToggleBtn?.addEventListener("click", () => this._toggleTheme());
 
     if (window.matchMedia) {
       window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
@@ -593,19 +732,28 @@ class TestProApp {
         this.profileMenuOpen &&
         !this.dom.navbarProfileWrap?.contains(e.target) &&
         !this.dom.examCandidateBadge?.contains(e.target) &&
-        !this.dom.anProfileWrap?.contains(e.target)
+        !this.dom.anProfileWrap?.contains(e.target) &&
+        !this.dom.dashProfileWrap?.contains(e.target)
       ) {
         this._setProfileMenuOpen(null);
       }
     });
 
     document.addEventListener("keydown", (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" && this.currentView === "analytics") {
-        e.preventDefault();
-        this.dom.anSearchInput?.focus();
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        if (this.currentView === "analytics") {
+          e.preventDefault();
+          this.dom.anSearchInput?.focus();
+        } else if (this.currentView === "dashboard" && this._isUnlocked()) {
+          e.preventDefault();
+          this.dom.dashSearchInput?.focus();
+        }
       }
       if (e.key === "Escape" && this.dom.anSidebar?.classList.contains("open")) {
         this._setAnDrawerOpen?.(false);
+      }
+      if (e.key === "Escape" && this.dom.dashSidebar?.classList.contains("open")) {
+        this._setDashDrawerOpen?.(false);
       }
       if (e.key === "Escape" && this.profileMenuOpen) {
         const prev = this.profileMenuOpen;
@@ -613,6 +761,7 @@ class TestProApp {
         if (prev === "navbar") this.dom.navbarProfileChip?.focus();
         else if (prev === "exam") this.dom.examCandidateBadgeBtn?.focus();
         else if (prev === "analytics") this.dom.anProfileBtn?.focus();
+        else if (prev === "dashboard") this.dom.dashProfileBtn?.focus();
       }
     });
 
@@ -971,6 +1120,7 @@ class TestProApp {
       this.tests = loadedTests;
       this.testsLoaded = true;
       await this._loadSubjectFolderSets(this.activeSectionId, this.activeSubSectionId);
+      this._renderSectionTabs();
       this._renderSubSectionFolders();
       this._renderTestsGrid(true);
       if (this.currentView === "myAnalytics") {
@@ -1444,10 +1594,26 @@ class TestProApp {
       el.classList.toggle("view-active", active);
     });
 
-    this.dom.navbar.hidden = viewName === "exam" || viewName === "analytics";
+    this.dom.navbar.hidden =
+      viewName === "exam" ||
+      viewName === "analytics" ||
+      (viewName === "dashboard" && this._isUnlocked());
     if (viewName !== "analytics") {
       this._setAnDrawerOpen?.(false);
+    }
+    if (viewName !== "dashboard") {
+      this._setDashDrawerOpen?.(false);
     } else {
+      document.querySelectorAll("[data-dash-nav]").forEach((b) =>
+        b.classList.toggle("active", b.dataset.dashNav === "dashboard")
+      );
+      if (this.dom.dashNotifyBadge) {
+        const attCount = authService.getAttempts().length;
+        this.dom.dashNotifyBadge.textContent = String(attCount);
+        this.dom.dashNotifyBadge.hidden = attCount <= 0;
+      }
+    }
+    if (viewName === "analytics") {
       document.querySelectorAll("[data-an-nav]").forEach((b) =>
         b.classList.toggle("active", b.dataset.anNav === "analytics")
       );
@@ -1534,6 +1700,13 @@ class TestProApp {
       this.dom.anProfileBtn.setAttribute("aria-expanded", String(anOpen));
       this.dom.anProfileBtn.classList.toggle("is-open", anOpen);
     }
+
+    const dashOpen = this.profileMenuOpen === "dashboard";
+    if (this.dom.dashProfileMenu) this.dom.dashProfileMenu.hidden = !dashOpen;
+    if (this.dom.dashProfileBtn) {
+      this.dom.dashProfileBtn.setAttribute("aria-expanded", String(dashOpen));
+      this.dom.dashProfileBtn.classList.toggle("is-open", dashOpen);
+    }
   }
 
   _applyCandidateProfile(profile) {
@@ -1544,6 +1717,10 @@ class TestProApp {
       if (this.dom.navbarProfileWrap) this.dom.navbarProfileWrap.hidden = true;
       if (this.dom.anProfileName) this.dom.anProfileName.textContent = "Candidate";
       if (this.dom.anProfileAvatar) this.dom.anProfileAvatar.textContent = "TP";
+      if (this.dom.dashProfileName) this.dom.dashProfileName.textContent = "Candidate";
+      if (this.dom.dashProfileAvatar) this.dom.dashProfileAvatar.textContent = "TP";
+      if (this.dom.dashSideUserName) this.dom.dashSideUserName.textContent = "Candidate";
+      if (this.dom.dashSideAvatar) this.dom.dashSideAvatar.textContent = "TP";
       this._syncExamCandidateBadge();
       this._renderAuthSlot(authService.getAuthState());
       return;
@@ -1577,6 +1754,18 @@ class TestProApp {
     if (this.dom.anProfileName) {
       this.dom.anProfileName.textContent = sanitizePublicName(this.currentProfile.fullName);
     }
+    if (this.dom.dashProfileAvatar) {
+      this._renderAvatarInto(this.dom.dashProfileAvatar, this.currentProfile);
+    }
+    if (this.dom.dashProfileName) {
+      this.dom.dashProfileName.textContent = sanitizePublicName(this.currentProfile.fullName);
+    }
+    if (this.dom.dashSideAvatar) {
+      this._renderAvatarInto(this.dom.dashSideAvatar, this.currentProfile);
+    }
+    if (this.dom.dashSideUserName) {
+      this.dom.dashSideUserName.textContent = sanitizePublicName(this.currentProfile.fullName);
+    }
 
     this._syncExamCandidateBadge();
     this._syncLandingGate();
@@ -1595,6 +1784,10 @@ class TestProApp {
     const authState = authService.getAuthState();
     const isUnlocked = Boolean(authState.isLoggedIn && this.currentProfile);
     this.landingGate.setGateUnlocked(isUnlocked);
+    this.dom.navbar.hidden =
+      this.currentView === "exam" ||
+      this.currentView === "analytics" ||
+      (this.currentView === "dashboard" && isUnlocked);
     this._syncOfflineScreenState(isAppOnline());
   }
 
@@ -1608,28 +1801,53 @@ class TestProApp {
 
   _renderSectionTabs() {
     const sections = CONFIG.sections || [];
+    if (!this.dom.categoryTabs) return;
     this.dom.categoryTabs.dataset.activeSection = this.activeSectionId;
-    this.dom.categoryTabs.innerHTML = `<span class="tab-indicator" aria-hidden="true"></span>`;
+    this.dom.categoryTabs.innerHTML = "";
+
+    const tagPresets = {
+      ssc: ["CGL", "CHSL", "MTS", "CPO", "GD", "Steno", "JE"],
+      railway: ["RRB NTPC", "Group D", "ALP", "JE", "RPF"]
+    };
 
     sections.forEach((sec) => {
       const isActive = sec.id === this.activeSectionId;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `cat-tab${isActive ? " active" : ""}`;
-      btn.dataset.sectionId = sec.id;
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", String(isActive));
-      btn.innerHTML = `<span class="cat-tab-icon">${sec.logoSvg}</span><span></span>`;
-      btn.querySelector("span:last-child").textContent = sec.label;
+      const secCount = this._getTestsForSection(sec.id).length;
+      const tags = tagPresets[sec.id] || String(sec.subtitle || "").split("•").map((s) => s.trim()).filter(Boolean);
+      const countText = this.testsLoaded
+        ? `${secCount} Mock ${secCount === 1 ? "Test" : "Tests"} Available`
+        : "Loading mock tests...";
 
-      btn.addEventListener("click", () => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = `exam-cat-card${isActive ? " active" : ""}`;
+      card.dataset.sectionId = sec.id;
+      card.setAttribute("role", "tab");
+      card.setAttribute("aria-selected", String(isActive));
+      card.innerHTML = `
+        <span class="exam-cat-emblem ${sec.id === "railway" ? "is-railway" : "is-ssc"}" aria-hidden="true">${sec.logoSvg}</span>
+        <span class="exam-cat-body">
+          <strong class="exam-cat-title"></strong>
+          <span class="exam-cat-tags">${tags.map((t, idx) => `<span class="exam-tag tone-${idx % 6}">${t}</span>`).join("")}</span>
+          <span class="exam-cat-foot">
+            <span class="exam-cat-count mono-num">${countText}</span>
+            <span class="exam-cat-status ${isActive ? "is-selected" : ""}">${isActive ? "Active Selected" : "Explore Tests"}</span>
+          </span>
+        </span>
+      `;
+      card.querySelector(".exam-cat-title").textContent = sec.fullTitle || `${sec.label} Exams`;
+
+      card.addEventListener("click", () => {
         this.selectSection(sec.id);
       });
 
-      this.dom.categoryTabs.appendChild(btn);
+      this.dom.categoryTabs.appendChild(card);
     });
 
-    window.requestAnimationFrame(() => this._positionSectionIndicator());
+    const activeSec = getSectionMeta(this.activeSectionId);
+    if (this.dom.dashBreadcrumbExam) {
+      this.dom.dashBreadcrumbExam.textContent = activeSec.fullTitle || `${activeSec.label} Exams`;
+    }
   }
 
   selectSection(sectionId, { historyMode = "push" } = {}) {
@@ -1639,13 +1857,7 @@ class TestProApp {
     if (!target || this.activeSectionId === target.id) return;
 
     this.activeSectionId = target.id;
-    this.dom.categoryTabs.dataset.activeSection = target.id;
-    this.dom.categoryTabs.querySelectorAll(".cat-tab").forEach((el) => {
-      const act = el.dataset.sectionId === target.id;
-      el.classList.toggle("active", act);
-      el.setAttribute("aria-selected", String(act));
-    });
-    this._positionSectionIndicator();
+    this._renderSectionTabs();
     this._renderActiveSectionBanner();
     this._renderSubSectionFolders();
     this._renderTestsGrid(true);
@@ -1833,6 +2045,23 @@ class TestProApp {
     }
   }
 
+  _folderIconForId(folderId) {
+    const key = String(folderId || "").toLowerCase();
+    const icons = {
+      polity: `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3L16 6.2H4L10 3ZM5 8V14M10 8V14M15 8V14M3.5 16H16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      history: `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 4.5H13.5C14.6 4.5 15.5 5.4 15.5 6.5V15.5H6C4.9 15.5 4 14.6 4 13.5V4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 8H12.5M7 11H11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      economics: `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 14.5L8 10.5L11 12.8L16 6.8M13 6.8H16V9.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      static: `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6.5 4H13.5V8C13.5 9.9 11.9 11.5 10 11.5C8.1 11.5 6.5 9.9 6.5 8V4Z" stroke="currentColor" stroke-width="1.5"/><path d="M10 11.5V15.5M7 15.5H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      geography: `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M3.8 10H16.2M10 3.5C11.8 5.4 12.6 7.6 12.6 10C12.6 12.4 11.8 14.6 10 16.5M10 3.5C8.2 5.4 7.4 7.6 7.4 10C7.4 12.4 8.2 14.6 10 16.5" stroke="currentColor" stroke-width="1.3"/></svg>`,
+      science: `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 3.5H12M9 3.5V7.5L5 14.8C4.6 15.5 5.1 16.3 5.9 16.3H14.1C14.9 16.3 15.4 15.5 15 14.8L11 7.5V3.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
+      "full-mock": `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8H13M7 11.2H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`
+    };
+    return (
+      icons[key] ||
+      `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2.5 5.5C2.5 4.67 3.17 4 4 4H7.6L9.2 5.6H16C16.83 5.6 17.5 6.27 17.5 7.1V14.5C17.5 15.33 16.83 16 16 16H4C3.17 16 2.5 15.33 2.5 14.5V5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`
+    );
+  }
+
   _renderSubSectionFolders() {
     const container = this.dom.subSectionFolders;
     if (!container) return;
@@ -1842,72 +2071,94 @@ class TestProApp {
     container.dataset.section = this.activeSectionId;
     container.innerHTML = "";
 
-    const folderIconSvg = `
-      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <path d="M2.5 5.5C2.5 4.67 3.17 4 4 4H7.6L9.2 5.6H16C16.83 5.6 17.5 6.27 17.5 7.1V14.5C17.5 15.33 16.83 16 16 16H4C3.17 16 2.5 15.33 2.5 14.5V5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-      </svg>
-    `;
+    const subjectRowEl = document.createElement("div");
+    subjectRowEl.className = "folder-row folder-row-subjects";
+    const subjectHeader = document.createElement("span");
+    subjectHeader.className = "folder-section-title";
+    subjectHeader.textContent = "GK / General Knowledge & Science Subjects";
+    subjectRowEl.appendChild(subjectHeader);
+
+    const subjectChips = document.createElement("div");
+    subjectChips.className = "folder-chips";
+    subjectChips.setAttribute("role", "tablist");
+
+    const formatChips = document.createElement("div");
+    formatChips.className = "folder-chips folder-format-chips";
+    formatChips.setAttribute("role", "tablist");
+
+    const toneMap = {
+      polity: "tone-indigo",
+      history: "tone-amber",
+      economics: "tone-emerald",
+      static: "tone-teal",
+      geography: "tone-sky",
+      science: "tone-violet",
+      "current-affairs": "tone-rose",
+      "sectional-test": "tone-format-blue",
+      "full-mock": "tone-format-indigo"
+    };
 
     rows.forEach((row) => {
-      const rowEl = document.createElement("div");
-      rowEl.className = "folder-row";
-      rowEl.dataset.group = row.group || "gk";
-
-      if (row.rowLabel) {
-        const labelEl = document.createElement("span");
-        labelEl.className = "folder-row-label";
-        labelEl.textContent = row.rowLabel;
-        rowEl.appendChild(labelEl);
-      }
-
-      const listEl = document.createElement("div");
-      listEl.className = "folder-chips";
-      listEl.setAttribute("role", "tablist");
+      const grp = String(row.group || "gk").toLowerCase();
+      const targetChips = grp === "sectional" || grp === "full-mock" ? formatChips : subjectChips;
 
       (row.folders || []).forEach((folder) => {
         const count = sectionTests.filter(
           (t) => String(t.subSection || "sectional-test").trim().toLowerCase() === folder.id.toLowerCase()
         ).length;
         const isActive = folder.id === this.activeSubSectionId;
+        const toneCls = toneMap[folder.id.toLowerCase()] || "tone-indigo";
 
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `folder-chip${isActive ? " active" : ""}`;
+        btn.className = `folder-chip ${toneCls}${isActive ? " active" : ""}`;
         btn.dataset.subSectionId = folder.id;
         btn.setAttribute("role", "tab");
         btn.setAttribute("aria-selected", String(isActive));
-        btn.innerHTML = `${folderIconSvg}<span class="folder-chip-title"></span><span class="folder-chip-count mono-num">${count}</span>`;
+        btn.innerHTML = `${this._folderIconForId(folder.id)}<span class="folder-chip-title"></span><span class="folder-chip-count mono-num">${count}</span>`;
         btn.querySelector(".folder-chip-title").textContent = folder.label;
 
         btn.addEventListener("click", () => {
           this.selectSubSection(folder.id);
         });
-        listEl.appendChild(btn);
+        targetChips.appendChild(btn);
       });
-
-      rowEl.appendChild(listEl);
-      container.appendChild(rowEl);
     });
+
+    if (subjectChips.childElementCount > 0) {
+      subjectRowEl.appendChild(subjectChips);
+      container.appendChild(subjectRowEl);
+    }
+    if (formatChips.childElementCount > 0) {
+      const formatRowEl = document.createElement("div");
+      formatRowEl.className = "folder-row folder-row-formats";
+      formatRowEl.appendChild(formatChips);
+      container.appendChild(formatRowEl);
+    }
   }
 
   _renderActiveSectionBanner() {
     const sec = getSectionMeta(this.activeSectionId);
+    if (this.dom.dashBreadcrumbExam) {
+      this.dom.dashBreadcrumbExam.textContent = sec.fullTitle || `${sec.label} Exams`;
+    }
     if (this.dom.activeSectionBanner) {
       this.dom.activeSectionBanner.dataset.section = sec.id;
     }
-    this.dom.activeSectionLogo.innerHTML = sec.logoSvg;
-    this.dom.activeSectionLogo.classList.toggle("is-railway", sec.id === "railway");
-    this.dom.activeSectionTitle.textContent = sec.fullTitle || sec.label;
-    this.dom.activeSectionSubtitle.textContent = sec.subtitle || "";
+    if (this.dom.activeSectionLogo) {
+      this.dom.activeSectionLogo.innerHTML = sec.logoSvg;
+      this.dom.activeSectionLogo.classList.toggle("is-railway", sec.id === "railway");
+    }
+    if (this.dom.activeSectionTitle) {
+      this.dom.activeSectionTitle.textContent = sec.fullTitle || sec.label;
+    }
+    if (this.dom.activeSectionSubtitle) {
+      this.dom.activeSectionSubtitle.textContent = sec.subtitle || "";
+    }
   }
 
   _positionSectionIndicator() {
-    const container = this.dom.categoryTabs;
-    const indicator = container?.querySelector(".tab-indicator");
-    const activeBtn = container?.querySelector(".cat-tab.active");
-    if (!indicator || !activeBtn) return;
-    indicator.style.width = `${activeBtn.offsetWidth}px`;
-    indicator.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+    // Rich card-based exam selector uses card borders instead of sliding underline
   }
 
   _animateCountUp(el, fromVal, toVal, suffix = "") {
@@ -1937,20 +2188,40 @@ class TestProApp {
 
   _renderTestsGrid(animateCards = false) {
     if (!this.testsLoaded) return;
-    const filtered = this._getTestsForFolder(this.activeSectionId, this.activeSubSectionId);
+    const queryNorm = String(this.dashSearchQuery || "").trim().toLowerCase();
+    const basePool = queryNorm
+      ? this._getTestsForSection(this.activeSectionId)
+      : this._getTestsForFolder(this.activeSectionId, this.activeSubSectionId);
+    const filtered = queryNorm
+      ? basePool.filter((t) => {
+          const hay = `${t.title} ${t.subject || ""} ${t.subSection || ""} ${t.category || ""}`.toLowerCase();
+          return hay.includes(queryNorm);
+        })
+      : basePool;
 
     const activeMeta = getSectionMeta(this.activeSectionId);
     const activeSubMeta = this._findSubSectionMeta(this.activeSectionId, this.activeSubSectionId);
-    this.dom.testsCountLabel.textContent = `${filtered.length} ${activeMeta.label} • ${activeSubMeta.label} ${filtered.length === 1 ? "Test" : "Tests"}`;
+    if (this.dom.testsCountLabel) {
+      this.dom.testsCountLabel.textContent = queryNorm
+        ? `${filtered.length} matching ${activeMeta.label} ${filtered.length === 1 ? "Test" : "Tests"}`
+        : `${filtered.length} ${activeMeta.label} • ${activeSubMeta.label} ${filtered.length === 1 ? "Test" : "Tests"}`;
+    }
     this.dom.testsGrid.innerHTML = "";
 
     if (!filtered.length) {
-      this.dom.testsGrid.innerHTML = `
-        <div class="surface-card folder-empty-state" style="padding:32px; grid-column:1/-1; text-align:center;">
-          <strong>No mock tests in "${activeMeta.label} — ${activeSubMeta.label}" yet.</strong>
-          <p class="muted-text" style="margin-top:6px;">This folder is ready and currently empty. Add test sets with <code>"section": "${activeMeta.id}"</code>, <code>"group": "${activeSubMeta.group}"</code>, and <code>"subSection": "${activeSubMeta.id}"</code> inside <code>data/tests.json</code> to show them here.</p>
-        </div>
-      `;
+      this.dom.testsGrid.innerHTML = queryNorm
+        ? `
+          <div class="surface-card folder-empty-state" style="padding:28px; grid-column:1/-1; text-align:center;">
+            <strong>No mock tests match "${queryNorm}".</strong>
+            <p class="muted-text" style="margin-top:6px;">Try another keyword or clear your search filter.</p>
+          </div>
+        `
+        : `
+          <div class="surface-card folder-empty-state" style="padding:32px; grid-column:1/-1; text-align:center;">
+            <strong>No mock tests in "${activeMeta.label} — ${activeSubMeta.label}" yet.</strong>
+            <p class="muted-text" style="margin-top:6px;">This folder is ready and currently empty. Select another subject filter above or add test sets to show them here.</p>
+          </div>
+        `;
       return;
     }
 
@@ -1961,57 +2232,52 @@ class TestProApp {
       const bestAttempt = authService.getBestAttempt(test.id);
       const activeDraft = this.examEngine?.loadDraft?.(test.id);
       const section = getSectionMeta(test.section || test.category);
+      const subMeta = this._findSubSectionMeta(section.id, test.subSection || "sectional-test");
+      const subLabel = String(test.subject || subMeta?.label || "Mock Test").trim();
 
       const card = document.createElement("article");
       card.className = `test-card${animateCards ? " animate-enter" : ""}`;
       card.dataset.cat = section.id;
       card.style.setProperty("--stagger", String(idx));
 
-      const badgeClass = section.id === "railway" ? "badge-railway" : "badge-soft";
       const primaryBtnClass = section.id === "railway" ? "btn-railway" : "btn-primary";
       const latestMetrics = latestAttempt ? calculateAttemptMetrics(latestAttempt, test) : null;
       const bestMetrics = bestAttempt ? calculateAttemptMetrics(bestAttempt, test) : null;
-      const scoreBadge = activeDraft
-        ? `<span class="badge badge-amber mono-num">In Progress • Q${(activeDraft.currentQuestionIndex || 0) + 1}</span>`
-        : latestMetrics
-          ? `<span class="badge badge-emerald mono-num">Last: ${formatMarks(latestMetrics.score)}/${formatMarks(latestMetrics.maxScore)}</span>`
-          : `<span class="badge badge-neutral">New</span>`;
+
+      let statusPillHtml = `<span class="badge badge-sky">Free Test</span><span class="badge badge-amber">Unattempted</span>`;
+      let statusMetaHtml = `<span>All tests free &amp; unlocked &bull; 9 Languages</span>`;
+      if (activeDraft) {
+        statusPillHtml = `<span class="badge badge-amber mono-num">In Progress &bull; Q${(activeDraft.currentQuestionIndex || 0) + 1}</span><span class="badge badge-sky">Free Test</span>`;
+        statusMetaHtml = `<span>Saved progress ready to resume</span>`;
+      } else if (latestMetrics) {
+        statusPillHtml = `<span class="badge badge-emerald">&#10003; Completed</span>`;
+        statusMetaHtml = `<span class="mono-num">Score: <strong>${formatMarks(latestMetrics.score)} / ${formatMarks(latestMetrics.maxScore)}</strong> &bull; ${formatMarks(latestMetrics.accuracy)}% Accuracy</span>`;
+      }
 
       const scoreRatio = bestMetrics ? bestMetrics.scorePercent : 0;
-
       const progressMarkup = bestMetrics
         ? `
-          <div class="card-score-progress">
-            <div class="card-score-meta">
-              <span>Best Score</span>
-              <span class="mono-num">${formatMarks(bestMetrics.score)}/${formatMarks(bestMetrics.maxScore)} (${scoreRatio}%)</span>
-            </div>
-            <div class="card-progress-track">
-              <div class="card-progress-fill" style="width:${scoreRatio}%"></div>
-            </div>
+          <div class="card-progress-track" aria-hidden="true">
+            <div class="card-progress-fill" style="width:${scoreRatio}%"></div>
           </div>
         `
         : "";
 
       card.innerHTML = `
-        <div>
-          <div class="test-card-top">
-            <span class="badge ${badgeClass} cat-badge-with-icon">${section.logoSvg}<span></span></span>
-            ${scoreBadge}
+        <div class="test-card-main">
+          <div class="test-card-head">
+            <h3 class="test-title"></h3>
+            <p class="test-meta-sub mono-num">${subLabel} &bull; ${qCount} Qs &bull; ${rules.durationMinutes} Mins &bull; 9 Langs</p>
           </div>
-          <h3 class="test-title"></h3>
+          <div class="test-card-status-row">
+            <div class="test-card-badges">${statusPillHtml}</div>
+            <div class="test-card-score-sub">${statusMetaHtml}</div>
+          </div>
+          ${progressMarkup}
         </div>
-        <div class="test-specs">
-          <div class="spec-row"><span>Questions</span><strong>${qCount}</strong></div>
-          <div class="spec-row"><span>Duration</span><strong>${rules.durationMinutes} min</strong></div>
-          <div class="spec-row"><span>Languages</span><strong>9</strong></div>
-          <div class="spec-row"><span>Mode</span><strong>CBT Mock</strong></div>
-        </div>
-        ${progressMarkup}
         <div class="test-card-actions"></div>
       `;
 
-      card.querySelector(".cat-badge-with-icon span").textContent = section.label;
       card.querySelector(".test-title").textContent = test.title;
       const actions = card.querySelector(".test-card-actions");
 
@@ -2040,9 +2306,15 @@ class TestProApp {
         });
         actions.append(instrBtn, resumeBtn);
       } else if (latestAttempt) {
+        const analysisBtn = document.createElement("button");
+        analysisBtn.type = "button";
+        analysisBtn.className = "btn btn-outline";
+        analysisBtn.textContent = "View Analysis";
+        analysisBtn.addEventListener("click", () => this.examEngine.showAnalytics(latestAttempt, test));
+
         const reattemptBtn = document.createElement("button");
         reattemptBtn.type = "button";
-        reattemptBtn.className = "btn btn-outline";
+        reattemptBtn.className = `btn ${primaryBtnClass}`;
         reattemptBtn.dataset.requiresOnline = "true";
         reattemptBtn.textContent = "Re-attempt";
         reattemptBtn.addEventListener("click", async () => {
@@ -2051,19 +2323,13 @@ class TestProApp {
           this.examEngine.openInstructions(test);
         });
 
-        const analysisBtn = document.createElement("button");
-        analysisBtn.type = "button";
-        analysisBtn.className = `btn ${primaryBtnClass}`;
-        analysisBtn.textContent = "Analysis";
-        analysisBtn.addEventListener("click", () => this.examEngine.showAnalytics(latestAttempt, test));
-
-        actions.append(reattemptBtn, analysisBtn);
+        actions.append(analysisBtn, reattemptBtn);
       } else {
         const startBtn = document.createElement("button");
         startBtn.type = "button";
         startBtn.className = `btn ${primaryBtnClass}`;
         startBtn.dataset.requiresOnline = "true";
-        startBtn.textContent = "Start Test";
+        startBtn.textContent = idx % 2 === 1 ? "Attempt Now" : "Start Test";
         startBtn.addEventListener("click", async () => {
           const ok = await requireOnlineForTest("start this test", { onNotify: (m) => this.showToast(m) });
           if (!ok) return;
