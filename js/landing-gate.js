@@ -54,7 +54,10 @@ export function initLandingGate({ onAfterUnlock } = {}) {
   };
 
   // Match frame-0 state immediately without showing a blocking "Restoring your session..." card
-  if (document.documentElement.classList.contains("tp-resuming-exam")) {
+  if (
+    document.documentElement.classList.contains("tp-resuming-exam") ||
+    document.documentElement.classList.contains("tp-offline-screen")
+  ) {
     if (landingSection) landingSection.hidden = true;
     if (heroBand) heroBand.hidden = true;
     if (testsSection) testsSection.hidden = true;
