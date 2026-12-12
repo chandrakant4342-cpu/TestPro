@@ -532,6 +532,7 @@ export class ExamEngine {
     this.activeAnalyticsTest = null;
     this.solutionFilter = "all";
     this.analyticsLang = CONFIG.features.defaultLanguage || "en";
+    this.sscZoom = 1;
     this._questionRenderToken = 0;
     this._questionTranslateAbort = null;
     this._solutionsRenderToken = 0;
@@ -578,6 +579,17 @@ export class ExamEngine {
       mobilePaletteToggleText: document.getElementById("mobilePaletteToggleText"),
       mobilePaletteBadge: document.getElementById("mobilePaletteBadge"),
       examSubmitBtn: document.getElementById("examSubmitBtn"),
+      sscFooterSubmitBtn: document.getElementById("sscFooterSubmitBtn"),
+      sscCenterTestTitle: document.getElementById("sscCenterTestTitle"),
+      sscCenterCandidateName: document.getElementById("sscCenterCandidateName"),
+      sscZoomOutBtn: document.getElementById("sscZoomOutBtn"),
+      sscZoomInBtn: document.getElementById("sscZoomInBtn"),
+      sscHeaderAvatar: document.getElementById("sscHeaderAvatar"),
+      sscPartBadge: document.getElementById("sscPartBadge"),
+      sscPartSectionName: document.getElementById("sscPartSectionName"),
+      sscSymbolsBtn: document.getElementById("sscSymbolsBtn"),
+      sscInstructionsBtn: document.getElementById("sscInstructionsBtn"),
+      sscSummaryBtn: document.getElementById("sscSummaryBtn"),
       railSectionBar: document.getElementById("railSectionBar"),
       railActiveSectionTab: document.getElementById("railActiveSectionTab"),
       examQCounter: document.getElementById("examQCounter"),
@@ -585,6 +597,7 @@ export class ExamEngine {
       railMarkPos: document.getElementById("railMarkPos"),
       railMarkNeg: document.getElementById("railMarkNeg"),
       railQuestionTime: document.getElementById("railQuestionTime"),
+      railLangLabel: document.getElementById("railLangLabel"),
       railLangSelect: document.getElementById("railLangSelect"),
       railReportBtn: document.getElementById("railReportBtn"),
       examBookmarkBtn: document.getElementById("examBookmarkBtn"),
@@ -605,6 +618,7 @@ export class ExamEngine {
       railPaletteAvatar: document.getElementById("railPaletteAvatar"),
       railPaletteName: document.getElementById("railPaletteName"),
       paletteSummary: document.getElementById("paletteSummary"),
+      sscAnalysisBody: document.getElementById("sscAnalysisBody"),
       railPaletteSectionName: document.getElementById("railPaletteSectionName"),
       paletteGrid: document.getElementById("paletteGrid"),
       railQuestionPaperBtn: document.getElementById("railQuestionPaperBtn"),
@@ -726,6 +740,11 @@ export class ExamEngine {
 
     this.dom.railQuestionPaperBtn?.addEventListener("click", () => this._openRailwayQuestionPaperModal());
     this.dom.railInstructionsBtn?.addEventListener("click", () => this._openRailwayInstructionsModal());
+    this.dom.sscInstructionsBtn?.addEventListener("click", () => this._openRailwayInstructionsModal());
+    this.dom.sscSymbolsBtn?.addEventListener("click", () => this._openSscSymbolsModal());
+    this.dom.sscSummaryBtn?.addEventListener("click", () => this._openSscSummaryModal());
+    this.dom.sscZoomOutBtn?.addEventListener("click", () => this._adjustSscZoom(-0.1));
+    this.dom.sscZoomInBtn?.addEventListener("click", () => this._adjustSscZoom(0.1));
     this.dom.railReportBtn?.addEventListener("click", () => this._openRailwayReportModal());
 
     this.dom.examBookmarkBtn.addEventListener("click", async () => {
@@ -759,6 +778,7 @@ export class ExamEngine {
     };
     this.dom.examSubmitBtn.addEventListener("click", openSubmit);
     this.dom.drawerSubmitBtn.addEventListener("click", openSubmit);
+    this.dom.sscFooterSubmitBtn?.addEventListener("click", openSubmit);
     this.dom.cancelSubmitBtn.addEventListener("click", () => {
       if (this.onOverlayChange?.("submit", false)) return;
       this.dom.submitModal.hidden = true;
@@ -1081,16 +1101,91 @@ export class ExamEngine {
     return raw === "railway";
   }
 
+  _applySscZoom() {
+    const clamped = Math.max(0.85, Math.min(1.35, Number(this.sscZoom) || 1));
+    this.sscZoom = Number(clamped.toFixed(2));
+    if (this.dom.viewExam) {
+      this.dom.viewExam.style.setProperty("--ssc-zoom-scale", String(this.sscZoom));
+    }
+    if (this.dom.sscZoomOutBtn) {
+      this.dom.sscZoomOutBtn.disabled = this.sscZoom <= 0.85;
+    }
+    if (this.dom.sscZoomInBtn) {
+      this.dom.sscZoomInBtn.disabled = this.sscZoom >= 1.35;
+    }
+  }
+
+  _adjustSscZoom(delta) {
+    this.sscZoom = (Number(this.sscZoom) || 1) + delta;
+    this._applySscZoom();
+  }
+
+  _openSscSymbolsModal() {
+    if (!this.onOpenInfoModal) return;
+    this.onOpenInfoModal(
+      "Question Palette Symbols",
+      `<div class="palette-legend-grid" style="margin-top:4px;">
+        <div class="legend-item"><span class="pal-swatch pal-answered">1</span><span><strong>Answered</strong> — Response recorded and will be evaluated.</span></div>
+        <div class="legend-item"><span class="pal-swatch pal-not-answered">2</span><span><strong>Not Answered</strong> — Visited without saving an option.</span></div>
+        <div class="legend-item"><span class="pal-swatch pal-marked">3</span><span><strong>Mark for Review</strong> — Flagged for revisit without saving an answer.</span></div>
+        <div class="legend-item"><span class="pal-swatch pal-answered-marked">4</span><span><strong>Answered &amp; Marked</strong> — Saved and flagged for review.</span></div>
+        <div class="legend-item"><span class="pal-swatch pal-not-visited">5</span><span><strong>Not Visited</strong> — Question has not been opened yet.</span></div>
+      </div>`
+    );
+  }
+
+  _openSscSummaryModal() {
+    if (!this.session || !this.onOpenInfoModal) return;
+    const counts = this._getPaletteCounts();
+    const secName = String(this.session.test.subject || this.session.test.folder || "PART-A").trim();
+    const total = this.session.test.questions.length;
+    this.onOpenInfoModal(
+      `${this.session.test.title} — Overall Test Summary`,
+      `<div class="ssc-summary-modal">
+        <p class="muted-text" style="margin:0 0 12px;">Candidate: <strong>${authService.getPublicDisplayName()}</strong> &bull; Total Questions: <strong class="mono-num">${total}</strong></p>
+        <table class="ssc-analysis-table is-modal">
+          <thead>
+            <tr>
+              <th>Section</th>
+              <th>Answered</th>
+              <th>Not Answered</th>
+              <th>Marked</th>
+              <th>Not Visited</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>${secName}</strong></td>
+              <td class="mono-num">${counts.answered + counts["answered-marked"]}</td>
+              <td class="mono-num">${counts["not-answered"]}</td>
+              <td class="mono-num">${counts.marked + counts["answered-marked"]}</td>
+              <td class="mono-num">${counts["not-visited"]}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+          <button type="button" data-ssc-summary-qp="true" class="btn btn-outline btn-sm">View Full Question Paper</button>
+        </div>
+      </div>`
+    );
+    document.querySelector('[data-ssc-summary-qp="true"]')?.addEventListener("click", () => {
+      this._openRailwayQuestionPaperModal();
+    });
+  }
+
   _applyCbtLayoutMode(test) {
     const isRailway = this._isRailwayTest(test);
+    const isSsc = !isRailway && Boolean(test);
     if (this.dom.viewExam) {
-      this.dom.viewExam.dataset.cbtMode = isRailway ? "railway" : "standard";
+      this.dom.viewExam.dataset.cbtMode = isRailway ? "railway" : isSsc ? "ssc" : "standard";
     }
     document.body.classList.toggle("is-railway-cbt", isRailway);
+    document.body.classList.toggle("is-ssc-cbt", isSsc);
 
-    if (isRailway && test) {
+    if (test) {
       const rules = getTestRules(test);
       const sectionLabel = String(test.subject || test.folder || test.title || "Test").trim();
+      const userName = authService.getPublicDisplayName();
       if (this.dom.railActiveSectionTab) {
         this.dom.railActiveSectionTab.textContent = sectionLabel;
       }
@@ -1103,18 +1198,40 @@ export class ExamEngine {
       if (this.dom.railMarkNeg) {
         this.dom.railMarkNeg.textContent = `-${formatMarks(rules.negativeMarks)}`;
       }
+      if (this.dom.railLangLabel) {
+        this.dom.railLangLabel.textContent = isSsc ? "Select Language" : "View in";
+      }
       if (this.dom.railLangSelect) {
         this.dom.railLangSelect.disabled = !CONFIG.features.enableBilingual;
       }
-      const userName = authService.getPublicDisplayName();
+      if (this.dom.markReviewNextBtn) {
+        this.dom.markReviewNextBtn.textContent = isSsc ? "Mark for Review" : "Mark for Review & Next";
+      }
+      if (this.dom.sscCenterTestTitle) {
+        this.dom.sscCenterTestTitle.textContent = test.title || "SSC Mock Test";
+      }
+      if (this.dom.sscCenterCandidateName) {
+        this.dom.sscCenterCandidateName.textContent = userName;
+      }
+      if (this.dom.sscPartBadge) {
+        this.dom.sscPartBadge.textContent = test.part || "PART-A";
+      }
+      if (this.dom.sscPartSectionName) {
+        this.dom.sscPartSectionName.textContent = sectionLabel;
+      }
       if (this.dom.railPaletteName && (!this.dom.railPaletteName.textContent || this.dom.railPaletteName.textContent === "Candidate")) {
         this.dom.railPaletteName.textContent = userName;
       }
       if (this.dom.railPaletteAvatar && !this.dom.railPaletteAvatar.querySelector("img") && !this.dom.railPaletteAvatar.textContent.trim()) {
         this.dom.railPaletteAvatar.textContent = userName.slice(0, 2).toUpperCase();
       }
+      if (this.dom.sscHeaderAvatar && !this.dom.sscHeaderAvatar.querySelector("img") && !this.dom.sscHeaderAvatar.textContent.trim()) {
+        this.dom.sscHeaderAvatar.textContent = userName.slice(0, 2).toUpperCase();
+      }
+      this.sscZoom = 1;
+      this._applySscZoom();
     }
-    return isRailway;
+    return { isRailway, isSsc };
   }
 
   _openRailwayQuestionPaperModal() {
@@ -1208,11 +1325,12 @@ export class ExamEngine {
     this._stopTimer();
     const rules = getTestRules(test);
     const totalSeconds = rules.durationMinutes * 60;
-    const isRailway = this._applyCbtLayoutMode(test);
+    const { isRailway, isSsc } = this._applyCbtLayoutMode(test);
 
     this.session = {
       ownerId: this._draftOwnerId(),
       isRailway,
+      isSsc,
       test,
       rules,
       lang: CONFIG.features.enableBilingual ? normalizeLanguageCode(lang) : "en",
@@ -1239,7 +1357,10 @@ export class ExamEngine {
     this.dom.examBookmarkBtn.hidden = !CONFIG.features.enableBookmarks;
 
     const savedHidden = this._readInlinePalettePref();
-    this.dom.examWorkspace?.classList.toggle("is-palette-collapsed", Boolean(isRailway && this._isInlinePaletteViewport() && savedHidden));
+    this.dom.examWorkspace?.classList.toggle(
+      "is-palette-collapsed",
+      Boolean((isRailway || isSsc) && this._isInlinePaletteViewport() && savedHidden)
+    );
     this.dom.questionPaletteDrawer?.classList.remove("open");
     this.dom.paletteBackdrop?.classList.remove("open");
     this._setPausedState(false);
@@ -1297,10 +1418,11 @@ export class ExamEngine {
     }
 
     const savedLang = normalizeLanguageCode(draft.selectedLang || CONFIG.features.defaultLanguage || "en");
-    const isRailway = this._applyCbtLayoutMode(test);
+    const { isRailway, isSsc } = this._applyCbtLayoutMode(test);
     this.session = {
       ownerId: draft.uid || this._draftOwnerId(),
       isRailway,
+      isSsc,
       test,
       rules,
       lang: CONFIG.features.enableBilingual ? savedLang : "en",
@@ -1322,7 +1444,10 @@ export class ExamEngine {
     this.dom.examBookmarkBtn.hidden = !CONFIG.features.enableBookmarks;
 
     const savedHidden = this._readInlinePalettePref();
-    this.dom.examWorkspace?.classList.toggle("is-palette-collapsed", Boolean(isRailway && this._isInlinePaletteViewport() && savedHidden));
+    this.dom.examWorkspace?.classList.toggle(
+      "is-palette-collapsed",
+      Boolean((isRailway || isSsc) && this._isInlinePaletteViewport() && savedHidden)
+    );
     this.dom.questionPaletteDrawer?.classList.remove("open");
     this.dom.paletteBackdrop?.classList.remove("open");
     this._setPausedState(isPaused);
@@ -1354,15 +1479,16 @@ export class ExamEngine {
     this._stopTimer();
     this.pendingAutoSubmit = false;
     this.session = null;
-    document.body.classList.remove("is-railway-cbt");
+    document.body.classList.remove("is-railway-cbt", "is-ssc-cbt");
     if (this.dom.viewExam) {
       delete this.dom.viewExam.dataset.cbtMode;
+      this.dom.viewExam.style.removeProperty("--ssc-zoom-scale");
     }
     this._setPausedState(false);
     this.dom.submitModal.hidden = true;
     this._togglePaletteDrawer(false, { syncHistory: false, persistPref: false });
     this.dom.examWorkspace?.classList.remove("is-palette-collapsed");
-    document.body.classList.remove("is-railway-cbt");
+    document.body.classList.remove("is-railway-cbt", "is-ssc-cbt");
   }
 
   _stopTimer() {
@@ -1482,7 +1608,7 @@ export class ExamEngine {
     const question = test.questions[currentIndex];
     const qState = states[currentIndex];
 
-    this.dom.examQCounter.textContent = this.session.isRailway
+    this.dom.examQCounter.textContent = (this.session.isRailway || this.session.isSsc)
       ? `Question No. ${currentIndex + 1} of ${test.questions.length}`
       : `Question ${currentIndex + 1} of ${test.questions.length}`;
     this.dom.examQMarks.hidden = true;
@@ -1643,7 +1769,7 @@ export class ExamEngine {
     if (!this.session) return;
     const counts = this._getPaletteCounts();
 
-    if (this.session.isRailway) {
+    if (this.session.isRailway || this.session.isSsc) {
       this.dom.paletteSummary.innerHTML = `
         <div class="pal-stat-chip">
           <span class="pal-chip-label"><span class="pal-swatch pal-answered">${counts.answered}</span><span>Answered</span></span>
@@ -1667,6 +1793,21 @@ export class ExamEngine {
         <div class="pal-stat-chip"><span>Not Answered</span><strong class="mono-num">${counts["not-answered"]}</strong></div>
         <div class="pal-stat-chip"><span>Marked</span><strong class="mono-num">${counts.marked + counts["answered-marked"]}</strong></div>
         <div class="pal-stat-chip"><span>Not Visited</span><strong class="mono-num">${counts["not-visited"]}</strong></div>
+      `;
+    }
+
+    if (this.dom.sscAnalysisBody && this.session.isSsc) {
+      const secName = String(this.session.test.part || this.session.test.subject || this.session.test.folder || "PART-A").trim();
+      const reviewTotal = counts.marked + counts["answered-marked"];
+      const ansTotal = counts.answered + counts["answered-marked"];
+      this.dom.sscAnalysisBody.innerHTML = `
+        <tr>
+          <td title="${secName}"><strong>${secName}</strong></td>
+          <td class="mono-num ssc-td-ans">${ansTotal}</td>
+          <td class="mono-num ssc-td-na">${counts["not-answered"]}</td>
+          <td class="mono-num ssc-td-rev">${reviewTotal}</td>
+          <td class="mono-num ssc-td-nv">${counts["not-visited"]}</td>
+        </tr>
       `;
     }
 
@@ -1760,7 +1901,7 @@ export class ExamEngine {
 
   _isInlinePaletteViewport() {
     return Boolean(
-      this.session?.isRailway &&
+      (this.session?.isRailway || this.session?.isSsc) &&
         typeof window !== "undefined" &&
         window.innerWidth >= 768
     );
@@ -1901,9 +2042,10 @@ export class ExamEngine {
     const completedTest = test;
     this._clearDraft(completedTest.id);
     this.session = null;
-    document.body.classList.remove("is-railway-cbt");
+    document.body.classList.remove("is-railway-cbt", "is-ssc-cbt");
     if (this.dom.viewExam) {
       delete this.dom.viewExam.dataset.cbtMode;
+      this.dom.viewExam.style.removeProperty("--ssc-zoom-scale");
     }
     this.analyticsLang = lang;
     if (this.onAttemptSaved) this.onAttemptSaved(attemptRecord);
