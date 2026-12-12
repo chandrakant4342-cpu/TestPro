@@ -256,11 +256,151 @@ export function getTestRules(test) {
   };
 }
 
+export function getSupportedLanguages() {
+  return Array.isArray(CONFIG.languages) && CONFIG.languages.length
+    ? CONFIG.languages
+    : [
+        { code: "en", label: "English", nativeLabel: "English", shortLabel: "EN" },
+        { code: "hi", label: "Hindi", nativeLabel: "हिन्दी", shortLabel: "HI" },
+        { code: "mr", label: "Marathi", nativeLabel: "मराठी", shortLabel: "MR" },
+        { code: "gu", label: "Gujarati", nativeLabel: "ગુજરાતી", shortLabel: "GU" },
+        { code: "bn", label: "Bengali", nativeLabel: "বাংলা", shortLabel: "BN" },
+        { code: "ta", label: "Tamil", nativeLabel: "தமிழ்", shortLabel: "TA" },
+        { code: "te", label: "Telugu", nativeLabel: "తెలుగు", shortLabel: "TE" },
+        { code: "kn", label: "Kannada", nativeLabel: "ಕನ್ನಡ", shortLabel: "KN" },
+        { code: "pa", label: "Punjabi", nativeLabel: "ਪੰਜਾਬੀ", shortLabel: "PA" }
+      ];
+}
+
+export function normalizeLanguageCode(rawCode) {
+  const clean = String(rawCode || "").trim().toLowerCase();
+  const base = clean.split(/[-_]/)[0];
+  const list = getSupportedLanguages();
+  const match = list.find((l) => l.code === clean || (base && l.code === base));
+  return match ? match.code : "en";
+}
+
+export function getLanguageMeta(rawCode) {
+  const code = normalizeLanguageCode(rawCode);
+  return getSupportedLanguages().find((l) => l.code === code) || getSupportedLanguages()[0];
+}
+
+export function populateLanguageSelect(selectEl, { selectedCode = "en", compact = false } = {}) {
+  if (!selectEl) return;
+  const normalized = normalizeLanguageCode(selectedCode);
+  const langs = getSupportedLanguages();
+  selectEl.innerHTML = "";
+  langs.forEach((l) => {
+    const opt = document.createElement("option");
+    opt.value = l.code;
+    if (compact) {
+      opt.textContent = l.code === "en" ? "EN — English" : `${l.shortLabel} — ${l.nativeLabel}`;
+    } else {
+      opt.textContent =
+        l.code === "en" ? `${l.nativeLabel} (${l.shortLabel})` : `${l.nativeLabel} — ${l.label} (${l.shortLabel})`;
+    }
+    selectEl.appendChild(opt);
+  });
+  selectEl.value = normalized;
+}
+
+function readRawTranslationForLang(question, code) {
+  if (!question || !code) return null;
+  const flatPrompt = question[`question_${code}`];
+  const flatOpts = question[`options_${code}`];
+  const flatExp = question[`explanation_${code}`];
+
+  const nestedBlock = question[code] && typeof question[code] === "object" ? question[code] : null;
+  const transBlock =
+    question.translations && typeof question.translations === "object" && question.translations[code]
+      ? question.translations[code]
+      : null;
+
+  const prompt = String(
+    flatPrompt ??
+      nestedBlock?.prompt ??
+      nestedBlock?.question ??
+      transBlock?.prompt ??
+      transBlock?.question ??
+      ""
+  ).trim();
+
+  const rawOpts = Array.isArray(flatOpts)
+    ? flatOpts
+    : Array.isArray(nestedBlock?.options)
+      ? nestedBlock.options
+      : Array.isArray(transBlock?.options)
+        ? transBlock.options
+        : [];
+  const options = rawOpts.map((o) => String(o ?? "")).filter((o) => o.trim().length > 0);
+
+  const expObj = question.explanation && typeof question.explanation === "object" ? question.explanation : null;
+  const explanation = String(
+    flatExp ??
+      expObj?.[code] ??
+      nestedBlock?.explanation ??
+      transBlock?.explanation ??
+      ""
+  ).trim();
+
+  if (!prompt && options.length === 0) {
+    return null;
+  }
+
+  return {
+    prompt,
+    options: rawOpts.map((o) => String(o ?? "")),
+    explanation
+  };
+}
+
+export function getLocalizedQuestionData(question, requestedLang = "en") {
+  const reqCode = CONFIG.features.enableBilingual ? normalizeLanguageCode(requestedLang) : "en";
+  const allCodes = getSupportedLanguages().map((l) => l.code);
+  const searchOrder = [reqCode, "en", "hi", ...allCodes.filter((c) => c !== reqCode && c !== "en" && c !== "hi")];
+
+  let chosenCode = reqCode;
+  let chosenEntry = null;
+  for (const code of searchOrder) {
+    const entry = readRawTranslationForLang(question, code);
+    if (entry && (entry.prompt || entry.options.length > 0)) {
+      chosenCode = code;
+      chosenEntry = entry;
+      break;
+    }
+  }
+
+  if (!chosenEntry) {
+    return {
+      prompt: "",
+      options: [],
+      explanation: "",
+      requestedLang: reqCode,
+      actualLang: "en",
+      usedFallback: reqCode !== "en"
+    };
+  }
+
+  const enEntry = readRawTranslationForLang(question, "en");
+  const hiEntry = readRawTranslationForLang(question, "hi");
+  const fallbackEntry = enEntry || hiEntry || chosenEntry;
+
+  return {
+    prompt: chosenEntry.prompt || fallbackEntry.prompt || "",
+    options: chosenEntry.options.length ? chosenEntry.options : fallbackEntry.options || [],
+    explanation: chosenEntry.explanation || fallbackEntry.explanation || "",
+    requestedLang: reqCode,
+    actualLang: chosenCode,
+    usedFallback: chosenCode !== reqCode
+  };
+}
+
 export function getLocalizedText(question, fieldBase, lang) {
-  const useHi = CONFIG.features.enableBilingual && lang === "hi";
-  const primary = question[`${fieldBase}_${useHi ? "hi" : "en"}`];
-  const fallback = question[`${fieldBase}_en`];
-  return primary ?? fallback;
+  const resolved = getLocalizedQuestionData(question, lang);
+  if (fieldBase === "question" || fieldBase === "prompt") return resolved.prompt;
+  if (fieldBase === "options") return resolved.options;
+  if (fieldBase === "explanation") return resolved.explanation;
+  return "";
 }
 
 const PURE_QUANT_RE = /^[\s\d.,+\-−×÷*/%=<>≤≥≈≠±√∑πθΔ^()[\]{}°₹$€£¥:?/|²³⁴⁵⁶⁷⁸⁹⁰]+$/;
@@ -363,6 +503,7 @@ export class ExamEngine {
       instrSpecs: document.getElementById("instrSpecs"),
       instrRulesList: document.getElementById("instrRulesList"),
       instrLangBlock: document.getElementById("instrLangBlock"),
+      instrLangSelect: document.getElementById("instrLangSelect"),
       instrReadyCheck: document.getElementById("instrReadyCheck"),
       startFreshExamBtn: document.getElementById("startFreshExamBtn"),
       startExamBtn: document.getElementById("startExamBtn"),
@@ -371,7 +512,7 @@ export class ExamEngine {
       viewExam: document.getElementById("viewExam"),
       examBrandBadge: document.getElementById("examBrandBadge"),
       examTestTitle: document.getElementById("examTestTitle"),
-      examLangToggle: document.getElementById("examLangToggle"),
+      examLangSelect: document.getElementById("examLangSelect"),
       examTimerBox: document.getElementById("examTimerBox"),
       examTimerText: document.getElementById("examTimerText"),
       railTimerWrap: document.getElementById("railTimerWrap"),
@@ -400,6 +541,7 @@ export class ExamEngine {
       railReportBtn: document.getElementById("railReportBtn"),
       examBookmarkBtn: document.getElementById("examBookmarkBtn"),
       examQuestionStage: document.getElementById("examQuestionStage"),
+      examLangFallbackNote: document.getElementById("examLangFallbackNote"),
       examQuestionStem: document.getElementById("examQuestionStem"),
       examOptionsList: document.getElementById("examOptionsList"),
       clearResponseBtn: document.getElementById("clearResponseBtn"),
@@ -431,7 +573,7 @@ export class ExamEngine {
       analyticsBackBtn: document.getElementById("analyticsBackBtn"),
       analyticsTestTitle: document.getElementById("analyticsTestTitle"),
       analyticsTimestamp: document.getElementById("analyticsTimestamp"),
-      analyticsLangToggle: document.getElementById("analyticsLangToggle"),
+      analyticsLangSelect: document.getElementById("analyticsLangSelect"),
       reattemptBtn: document.getElementById("reattemptBtn"),
       guestSyncBanner: document.getElementById("guestSyncBanner"),
       analyticsGoogleBtn: document.getElementById("analyticsGoogleBtn"),
@@ -454,15 +596,17 @@ export class ExamEngine {
   }
 
   _bindEvents() {
+    populateLanguageSelect(this.dom.instrLangSelect, { selectedCode: this.selectedLang, compact: false });
+    populateLanguageSelect(this.dom.examLangSelect, { selectedCode: this.selectedLang, compact: true });
+    populateLanguageSelect(this.dom.railLangSelect, { selectedCode: this.selectedLang, compact: false });
+    populateLanguageSelect(this.dom.analyticsLangSelect, { selectedCode: this.analyticsLang, compact: true });
+
     this.dom.instrBackBtn.addEventListener("click", () =>
       this.onNavigateView("dashboard", { preferHistoryBack: true })
     );
 
-    document.querySelectorAll("[data-instr-lang]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        this.selectedLang = btn.dataset.instrLang;
-        this._syncInstructionLangButtons();
-      });
+    this.dom.instrLangSelect?.addEventListener("change", (e) => {
+      this.selectedLang = normalizeLanguageCode(e.target.value);
     });
 
     this.dom.instrReadyCheck.addEventListener("change", () => {
@@ -497,18 +641,19 @@ export class ExamEngine {
     this.dom.examPauseBtn.addEventListener("click", () => this._togglePause());
     this.dom.resumeFromOverlayBtn.addEventListener("click", () => this._togglePause(false));
 
-    this.dom.examLangToggle.addEventListener("click", () => {
+    const handleExamLangChange = (nextVal) => {
       if (!this.session || this.session.isPaused || !CONFIG.features.enableBilingual) return;
-      this.session.lang = this.session.lang === "en" ? "hi" : "en";
+      this.session.lang = normalizeLanguageCode(nextVal);
       this._renderExamQuestion(false);
       this._persistDraft();
+    };
+
+    this.dom.examLangSelect?.addEventListener("change", (e) => {
+      handleExamLangChange(e.target.value);
     });
 
     this.dom.railLangSelect?.addEventListener("change", (e) => {
-      if (!this.session || this.session.isPaused || !CONFIG.features.enableBilingual) return;
-      this.session.lang = e.target.value === "hi" ? "hi" : "en";
-      this._renderExamQuestion(false);
-      this._persistDraft();
+      handleExamLangChange(e.target.value);
     });
 
     this.dom.examFullscreenBtn?.addEventListener("click", async () => {
@@ -561,9 +706,7 @@ export class ExamEngine {
     // Submit confirmation
     const openSubmit = () => {
       const wasDrawerOpen = this.dom.questionPaletteDrawer.classList.contains("open");
-      this._togglePaletteDrawer(false, { syncHistory: false });
-    this.dom.examWorkspace?.classList.remove("is-palette-collapsed");
-    document.body.classList.remove("is-railway-cbt");
+      this._togglePaletteDrawer(false, { syncHistory: false, persistPref: false });
       this._openSubmitModal({ replaceOverlay: wasDrawerOpen });
     };
     this.dom.examSubmitBtn.addEventListener("click", openSubmit);
@@ -596,9 +739,9 @@ export class ExamEngine {
       if (!ok) return;
       this.openInstructions(this.activeAnalyticsTest);
     });
-    this.dom.analyticsLangToggle.addEventListener("click", () => {
+    this.dom.analyticsLangSelect?.addEventListener("change", (e) => {
       if (!CONFIG.features.enableBilingual) return;
-      this.analyticsLang = this.analyticsLang === "en" ? "hi" : "en";
+      this.analyticsLang = normalizeLanguageCode(e.target.value);
       this._renderSolutions();
     });
     this.dom.analyticsGoogleBtn.addEventListener("click", () => {
@@ -612,7 +755,7 @@ export class ExamEngine {
   openInstructions(test, { historyMode = "push" } = {}) {
     this.pendingTest = test;
     const existingDraft = this.loadDraft(test.id);
-    this.selectedLang = existingDraft?.selectedLang || CONFIG.features.defaultLanguage || "en";
+    this.selectedLang = normalizeLanguageCode(existingDraft?.selectedLang || CONFIG.features.defaultLanguage || "en");
     const rules = getTestRules(test);
     const totalMarks = Number((test.questions.length * rules.positiveMarks).toFixed(2));
 
@@ -623,13 +766,13 @@ export class ExamEngine {
     this.dom.instrSpecs.innerHTML = `
       <div class="instr-spec-box"><span>Questions</span><strong>${test.questions.length}</strong></div>
       <div class="instr-spec-box"><span>Duration</span><strong>${rules.durationMinutes} min</strong></div>
-      <div class="instr-spec-box"><span>Languages</span><strong>EN / HI</strong></div>
+      <div class="instr-spec-box"><span>Languages</span><strong>9 Languages</strong></div>
       <div class="instr-spec-box"><span>Mode</span><strong>CBT Mock</strong></div>
     `;
 
     this.dom.instrRulesList.innerHTML = `
       <li>Select one option per question and click <strong>Save &amp; Next</strong> to record your response.</li>
-      <li>You can switch between <strong>English</strong> and <strong>Hindi</strong> anytime or pause/resume the exam from the header.</li>
+      <li>Switch anytime between <strong>English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Kannada, and Punjabi</strong> (regional sets fall back safely to English/Hindi when unavailable).</li>
       <li>The countdown timer runs continuously and automatically submits your test when it reaches <strong>00:00</strong>.</li>
       <li>Use <strong>Mark for Review &amp; Next</strong> to flag questions you want to revisit before final submission.</li>
     `;
@@ -652,11 +795,9 @@ export class ExamEngine {
   }
 
   _syncInstructionLangButtons() {
-    document.querySelectorAll("[data-instr-lang]").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.instrLang === this.selectedLang);
-    });
-    const segGroup = this.dom.instrLangBlock?.querySelector(".segmented-control");
-    syncSegmentedSlider(segGroup);
+    if (this.dom.instrLangSelect) {
+      this.dom.instrLangSelect.value = normalizeLanguageCode(this.selectedLang);
+    }
   }
 
   /* -----------------------------------------------------------------------
@@ -926,13 +1067,12 @@ export class ExamEngine {
 
   _openRailwayQuestionPaperModal() {
     if (!this.session || !this.onOpenInfoModal) return;
-    this._togglePaletteDrawer(false, { syncHistory: false });
-    this.dom.examWorkspace?.classList.remove("is-palette-collapsed");
-    document.body.classList.remove("is-railway-cbt");
+    this._togglePaletteDrawer(false, { syncHistory: false, persistPref: false });
     const lang = CONFIG.features.enableBilingual ? this.session.lang : "en";
     const itemsHtml = this.session.test.questions
       .map((q, idx) => {
-        const promptText = getLocalizedText(q, "question", lang) || "";
+        const loc = getLocalizedQuestionData(q, lang);
+        const promptText = loc.prompt || "";
         const st = this.session.states[idx];
         const statusLabel = st?.selectedIndex !== null && st?.selectedIndex !== undefined ? "Answered" : st?.marked ? "Marked" : "Unattempted";
         const safePrompt = String(promptText).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -945,7 +1085,7 @@ export class ExamEngine {
                 <button type="button" class="btn btn-soft btn-sm" data-qp-jump="${idx}">Go to Q${idx + 1}</button>
               </div>
             </div>
-            <p class="cbt-qp-stem">${safePrompt}</p>
+            <p class="cbt-qp-stem" lang="${loc.actualLang}">${safePrompt}</p>
           </div>
         `;
       })
@@ -969,9 +1109,7 @@ export class ExamEngine {
 
   _openRailwayInstructionsModal() {
     if (!this.session || !this.onOpenInfoModal) return;
-    this._togglePaletteDrawer(false, { syncHistory: false });
-    this.dom.examWorkspace?.classList.remove("is-palette-collapsed");
-    document.body.classList.remove("is-railway-cbt");
+    this._togglePaletteDrawer(false, { syncHistory: false, persistPref: false });
     const { test, rules } = this.session;
     this.onOpenInfoModal(
       `${test.title} — Instructions`,
@@ -1025,7 +1163,7 @@ export class ExamEngine {
       isRailway,
       test,
       rules,
-      lang: CONFIG.features.enableBilingual ? lang : "en",
+      lang: CONFIG.features.enableBilingual ? normalizeLanguageCode(lang) : "en",
       currentIndex: 0,
       totalSeconds,
       remainingSeconds: totalSeconds,
@@ -1043,7 +1181,9 @@ export class ExamEngine {
     this._tickSaveCounter = 0;
     this.dom.examBrandBadge.textContent = CONFIG.branding.appName;
     this.dom.examTestTitle.textContent = test.title;
-    this.dom.examLangToggle.hidden = !CONFIG.features.enableBilingual;
+    if (this.dom.examLangSelect) {
+      this.dom.examLangSelect.hidden = !CONFIG.features.enableBilingual;
+    }
     this.dom.examBookmarkBtn.hidden = !CONFIG.features.enableBookmarks;
 
     const savedHidden = this._readInlinePalettePref();
@@ -1104,7 +1244,7 @@ export class ExamEngine {
       }
     }
 
-    const savedLang = draft.selectedLang === "hi" ? "hi" : "en";
+    const savedLang = normalizeLanguageCode(draft.selectedLang || CONFIG.features.defaultLanguage || "en");
     const isRailway = this._applyCbtLayoutMode(test);
     this.session = {
       ownerId: draft.uid || this._draftOwnerId(),
@@ -1124,7 +1264,9 @@ export class ExamEngine {
     this._tickSaveCounter = 0;
     this.dom.examBrandBadge.textContent = CONFIG.branding.appName;
     this.dom.examTestTitle.textContent = test.title;
-    this.dom.examLangToggle.hidden = !CONFIG.features.enableBilingual;
+    if (this.dom.examLangSelect) {
+      this.dom.examLangSelect.hidden = !CONFIG.features.enableBilingual;
+    }
     this.dom.examBookmarkBtn.hidden = !CONFIG.features.enableBookmarks;
 
     const savedHidden = this._readInlinePalettePref();
@@ -1294,20 +1436,35 @@ export class ExamEngine {
     this.dom.examQMarks.hidden = true;
     this.dom.examQMarks.textContent = "";
 
-    this.dom.examLangToggle.querySelectorAll("[data-lang-chip]").forEach((el) => {
-      el.classList.toggle("active", el.dataset.langChip === lang);
-    });
+    const activeLang = CONFIG.features.enableBilingual ? normalizeLanguageCode(lang) : "en";
+    if (this.dom.examLangSelect) {
+      this.dom.examLangSelect.value = activeLang;
+    }
     if (this.dom.railLangSelect) {
-      this.dom.railLangSelect.value = lang === "hi" ? "hi" : "en";
+      this.dom.railLangSelect.value = activeLang;
     }
     this._updateQuestionTimerDisplay();
 
     this._syncBookmarkButton(test.id, question.id);
 
-    const activeLang = CONFIG.features.enableBilingual ? lang : "en";
-    this.dom.examQuestionStem.setAttribute("lang", activeLang);
-    renderMathAwareText(this.dom.examQuestionStem, getLocalizedText(question, "question", activeLang));
-    const options = getLocalizedText(question, "options", activeLang);
+    const loc = getLocalizedQuestionData(question, activeLang);
+    const renderLang = loc.actualLang;
+
+    if (this.dom.examLangFallbackNote) {
+      if (loc.usedFallback) {
+        const reqMeta = getLanguageMeta(loc.requestedLang);
+        const actMeta = getLanguageMeta(loc.actualLang);
+        this.dom.examLangFallbackNote.textContent = `${reqMeta.label} (${reqMeta.nativeLabel}) translation isn't added to this question yet — showing ${actMeta.label}.`;
+        this.dom.examLangFallbackNote.hidden = false;
+      } else {
+        this.dom.examLangFallbackNote.hidden = true;
+        this.dom.examLangFallbackNote.textContent = "";
+      }
+    }
+
+    this.dom.examQuestionStem.setAttribute("lang", renderLang);
+    renderMathAwareText(this.dom.examQuestionStem, loc.prompt);
+    const options = loc.options || [];
 
     this.dom.examOptionsList.innerHTML = "";
     options.forEach((optText, idx) => {
@@ -1321,7 +1478,7 @@ export class ExamEngine {
         <span class="option-text"></span>
       `;
       const optLabel = btn.querySelector(".option-text");
-      optLabel.setAttribute("lang", activeLang);
+      optLabel.setAttribute("lang", renderLang);
       renderMathAwareText(optLabel, optText);
       btn.addEventListener("click", () => {
         if (this.session?.isPaused) return;
@@ -1663,7 +1820,10 @@ export class ExamEngine {
         ? dt.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
         : "Just now";
       this.dom.analyticsTimestamp.textContent = `Completed ${dateStr} • Time taken: ${formatTimeMMSS(attempt.timeTakenSeconds)}`;
-      this.dom.analyticsLangToggle.hidden = !CONFIG.features.enableBilingual;
+      if (this.dom.analyticsLangSelect) {
+        this.dom.analyticsLangSelect.hidden = !CONFIG.features.enableBilingual;
+        this.dom.analyticsLangSelect.value = normalizeLanguageCode(this.analyticsLang);
+      }
 
       const authState = authService.getAuthState();
       this.dom.guestSyncBanner.hidden = !CONFIG.features.enableGoogleLogin || authState.isLoggedIn;
@@ -1791,9 +1951,10 @@ export class ExamEngine {
     const test = this.activeAnalyticsTest;
     if (!attempt || !test) return;
 
-    this.dom.analyticsLangToggle.querySelectorAll("[data-analytics-lang]").forEach((el) => {
-      el.classList.toggle("active", el.dataset.analyticsLang === this.analyticsLang);
-    });
+    this.analyticsLang = normalizeLanguageCode(this.analyticsLang);
+    if (this.dom.analyticsLangSelect) {
+      this.dom.analyticsLangSelect.value = this.analyticsLang;
+    }
 
     const safeResponses = Array.isArray(attempt.responses) ? attempt.responses : [];
     const safeQuestions = Array.isArray(test.questions) ? test.questions : [];
@@ -1867,9 +2028,13 @@ export class ExamEngine {
         unattempted: `<span class="badge badge-neutral">Unattempted</span>`
       };
 
-      const stemText = getLocalizedText(question, "question", this.analyticsLang);
-      const options = getLocalizedText(question, "options", this.analyticsLang);
-      const explanation = getLocalizedText(question, "explanation", this.analyticsLang);
+      const loc = getLocalizedQuestionData(question, this.analyticsLang);
+      const stemText = loc.prompt;
+      const options = loc.options;
+      const explanation = loc.explanation;
+      const fallbackBadgeHtml = loc.usedFallback
+        ? `<span class="cbt-sol-fallback-note">Showing ${getLanguageMeta(loc.actualLang).label} (${getLanguageMeta(loc.requestedLang).label} unavailable)</span>`
+        : "";
 
       card.innerHTML = `
         <div class="solution-card-head">
@@ -1877,6 +2042,7 @@ export class ExamEngine {
             <strong class="mono-num">Q${index}</strong>
             ${badgeMap[response.outcome]}
             <span class="marks-pill mono-num">Time: ${response.timeSpentSeconds || 0}s</span>
+            ${fallbackBadgeHtml}
           </div>
           <button type="button" class="bookmark-btn" aria-pressed="${bookmarked}" ${CONFIG.features.enableBookmarks ? "" : "hidden"}>
             <svg viewBox="0 0 20 20" fill="none" class="icon-18" aria-hidden="true">
@@ -1894,11 +2060,11 @@ export class ExamEngine {
       `;
 
       const solStem = card.querySelector(".question-stem");
-      solStem.setAttribute("lang", this.analyticsLang);
+      solStem.setAttribute("lang", loc.actualLang);
       renderMathAwareText(solStem, stemText);
 
       const solExp = card.querySelector(".explanation-text");
-      solExp.setAttribute("lang", this.analyticsLang);
+      solExp.setAttribute("lang", loc.actualLang);
       renderMathAwareText(solExp, explanation);
 
       const optGrid = card.querySelector(".solution-options");
@@ -1912,7 +2078,7 @@ export class ExamEngine {
           <span class="sol-opt-label"></span>
         `;
         const optSpan = div.querySelector(".sol-opt-label");
-        optSpan.setAttribute("lang", this.analyticsLang);
+        optSpan.setAttribute("lang", loc.actualLang);
         renderMathAwareText(optSpan, optText);
         optGrid.appendChild(div);
       });
