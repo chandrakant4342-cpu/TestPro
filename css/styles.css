@@ -2625,16 +2625,71 @@ body.is-railway-cbt .option-letter {
 body.is-railway-cbt .cbt-palette-user {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
-  padding: 12px 16px;
+  padding: 12px 14px;
   background: var(--sky-soft);
   border-bottom: 1px solid var(--border);
+}
+
+.cbt-palette-user-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
 }
 
 .cbt-palette-user-name {
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  max-width: 145px;
+}
+
+.cbt-palette-toggle-btn {
+  gap: 7px;
+  border-color: var(--sky-border);
+  background: var(--sky-soft);
+  color: var(--sky-text);
+  font-weight: 700;
+}
+.cbt-palette-toggle-btn.is-palette-open {
+  background: #0284C7;
+  border-color: #0284C7;
+  color: #FFFFFF;
+}
+[data-theme="dark"] .cbt-palette-toggle-btn.is-palette-open {
+  background: #38BDF8;
+  border-color: #38BDF8;
+  color: #081226;
+}
+.cbt-pal-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(15, 23, 42, 0.08);
+  color: inherit;
+}
+.cbt-palette-toggle-btn.is-palette-open .cbt-pal-badge {
+  background: rgba(255, 255, 255, 0.22);
+}
+.cbt-hide-pal-btn {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 0.78rem;
+}
+
+body.is-railway-cbt .exam-candidate-wrap {
+  display: none !important;
 }
 
 body.is-railway-cbt .palette-header {
@@ -3473,26 +3528,62 @@ body.is-offline [data-requires-online="true"] {
   .palette-pane.open { transform: translateX(0); }
 
   body.is-railway-cbt .palette-header {
-    display: flex;
+    display: none;
   }
   body.is-railway-cbt .exam-header {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     height: auto;
     min-height: 58px;
     padding: max(8px, env(safe-area-inset-top, 8px)) 16px 8px;
-    gap: 8px;
+    gap: 8px 12px;
   }
   body.is-railway-cbt .cbt-centered-brand {
-    order: -1;
-    flex: 0 0 auto;
-    padding: 2px 4px;
+    justify-self: center;
+    padding: 2px 6px;
   }
   body.is-railway-cbt .exam-header-left {
-    flex: 1 1 180px;
+    justify-self: start;
+    min-width: 0;
+  }
+  body.is-railway-cbt .exam-header-right {
+    justify-self: end;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
   }
   body.is-railway-cbt .cbt-fullscreen-btn {
     display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  body.is-railway-cbt .exam-workspace {
+    grid-template-columns: minmax(0, 1fr) 276px;
+  }
+  body.is-railway-cbt .exam-workspace.is-tablet-palette-hidden {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.is-railway-cbt .exam-workspace.is-tablet-palette-hidden .palette-pane {
+    display: none;
+  }
+  body.is-railway-cbt .palette-backdrop {
+    display: none !important;
+  }
+  body.is-railway-cbt .palette-pane {
+    position: static;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    width: auto;
+    z-index: auto;
+    padding-top: 0;
+    transform: none;
+    box-shadow: none;
+  }
+  body.is-railway-cbt .question-stage {
+    max-width: 100%;
+    padding: 22px 24px;
   }
 }
 
@@ -3502,24 +3593,24 @@ body.is-offline [data-requires-online="true"] {
     padding: 26px 22px;
   }
   .brand-subtext-pill { display: none; }
-  body.exam-candidate-visible .exam-header {
+  body.exam-candidate-visible:not(.is-railway-cbt) .exam-header {
     padding-right: max(14px, env(safe-area-inset-right, 14px));
   }
-  .exam-header {
+  body:not(.is-railway-cbt) .exam-header {
     height: auto;
     min-height: 58px;
     padding: max(8px, env(safe-area-inset-top, 8px)) 16px 8px;
     gap: 8px;
     flex-wrap: wrap;
   }
-  .exam-header-left {
+  body:not(.is-railway-cbt) .exam-header-left {
     flex: 1 1 100%;
     min-width: 0;
   }
-  body.exam-candidate-visible .exam-header-left {
+  body.exam-candidate-visible:not(.is-railway-cbt) .exam-header-left {
     padding-right: 170px;
   }
-  .exam-header-right {
+  body:not(.is-railway-cbt) .exam-header-right {
     flex: 1 1 100%;
     width: 100%;
     display: flex;
@@ -3551,6 +3642,29 @@ body.is-offline [data-requires-online="true"] {
   }
   .exam-candidate-badge .chip-name {
     max-width: 86px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  body.is-railway-cbt .exam-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  body.is-railway-cbt .cbt-centered-brand {
+    order: -2;
+    flex: 1 1 100%;
+    justify-content: center;
+    padding: 0 0 4px;
+    border-bottom: 1px solid var(--border);
+  }
+  body.is-railway-cbt .exam-header-left {
+    order: -1;
+    flex: 1 1 100%;
+  }
+  body.is-railway-cbt .exam-header-right {
+    flex: 1 1 100%;
+    justify-content: flex-start;
   }
 }
 
@@ -3646,9 +3760,10 @@ body.is-offline [data-requires-online="true"] {
   body.is-railway-cbt .cbt-question-tools { width: 100%; gap: 8px 10px; }
   body.is-railway-cbt .cbt-lang-select { min-height: 44px; }
   body.is-railway-cbt .cbt-report-btn { min-height: 44px; }
+  body.is-railway-cbt .cbt-hide-pal-btn { min-height: 44px; padding: 0 12px; font-size: 0.82rem; }
   body.is-railway-cbt .cbt-timer-wrap { padding: 4px 8px; gap: 6px; min-height: 44px; }
   body.is-railway-cbt .cbt-hms-box { min-width: 24px; height: 24px; font-size: 0.78rem; }
-  body.exam-candidate-visible .exam-header-left { padding-right: 144px; }
+  body.exam-candidate-visible:not(.is-railway-cbt) .exam-header-left { padding-right: 144px; }
   .exam-candidate-wrap { max-width: min(136px, calc(100vw - 24px)); }
   .exam-title { font-size: 0.94rem; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .exam-header-right { gap: 6px; overflow: visible; flex-wrap: wrap; }
