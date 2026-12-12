@@ -485,71 +485,152 @@ class TestProApp {
       }
     });
 
-    await Promise.all([authService.init(), this._loadTests()]);
-    this.profileAuth = await initGoogleAuthWithProfile({
-      onProfileReady: (
-        profile,
-        { wasEditingOverlay = false, keepModalOpen = false, silent = false, isInitialLoad = false, isBackgroundSync = false } = {}
-      ) => {
-        const wasUnlocked = this._isUnlocked();
-        const prevSection = this.activeSectionId;
-        this._applyCandidateProfile(profile);
-        const initialHash = this._parseHash(window.location.hash);
-        const hasExplicitHashSection = initialHash?.view === "dashboard" && Boolean(initialHash?.section);
-        if (profile?.targetExam && !isBackgroundSync && (wasEditingOverlay || (isInitialLoad && !hasExplicitHashSection) || (!silent && !hasExplicitHashSection))) {
-          this.selectSection(profile.targetExam, { historyMode: "none" });
-        }
-        if (wasEditingOverlay) {
-          if (profile?.targetExam && profile.targetExam !== prevSection && window.history.state?.overlay === "profile") {
+    const initialResume = this.examEngine?.peekInitialResumeDraft?.(window.location.hash) || null;
+    if (initialResume) {
+      document.documentElement.classList.add("tp-resuming-exam");
+    }
+
+    const authInitPromise = authService.init();
+
+    const attachProfileAuth = async () => {
+      this.profileAuth = await initGoogleAuthWithProfile({
+        onProfileReady: (
+          profile,
+          { wasEditingOverlay = false, keepModalOpen = false, silent = false, isInitialLoad = false, isBackgroundSync = false } = {}
+        ) => {
+          const wasUnlocked = this._isUnlocked();
+          const prevSection = this.activeSectionId;
+          this._applyCandidateProfile(profile);
+          const initialHash = this._parseHash(window.location.hash);
+          const hasExplicitHashSection = initialHash?.view === "dashboard" && Boolean(initialHash?.section);
+          if (
+            profile?.targetExam &&
+            !isBackgroundSync &&
+            this.currentView !== "exam" &&
+            (wasEditingOverlay || (isInitialLoad && !hasExplicitHashSection) || (!silent && !hasExplicitHashSection))
+          ) {
+            this.selectSection(profile.targetExam, { historyMode: "none" });
+          }
+          if (wasEditingOverlay) {
+            if (profile?.targetExam && profile.targetExam !== prevSection && window.history.state?.overlay === "profile") {
+              this._syncHistory(
+                {
+                  view: this.currentView,
+                  section: this.activeSectionId,
+                  subSection: this.activeSubSectionId,
+                  overlay: keepModalOpen ? "profile" : null
+                },
+                "replace"
+              );
+            } else if (!keepModalOpen && window.history.state?.overlay === "profile" && (window.history.state?.seq ?? 0) > 0) {
+              window.history.back();
+            }
+          } else if (!wasUnlocked && this._historyReady && this.currentView === "dashboard") {
             this._syncHistory(
-              {
-                view: this.currentView,
-                section: this.activeSectionId,
-                subSection: this.activeSubSectionId,
-                overlay: keepModalOpen ? "profile" : null
-              },
+              { view: "dashboard", section: this.activeSectionId, subSection: this.activeSubSectionId, overlay: null },
               "replace"
             );
-          } else if (!keepModalOpen && window.history.state?.overlay === "profile" && (window.history.state?.seq ?? 0) > 0) {
-            window.history.back();
           }
-        } else if (!wasUnlocked && this._historyReady) {
-          this._syncHistory(
-            { view: "dashboard", section: this.activeSectionId, subSection: this.activeSubSectionId, overlay: null },
-            "replace"
+          if (profile?.fullName && !silent && !isBackgroundSync && this.currentView !== "exam") {
+            const meta = getSectionMeta(profile.targetExam || this.activeSectionId);
+            this.showToast(`Welcome, ${profile.fullName}! ${meta.label} section selected.`);
+          }
+        },
+        onAuthUserChanged: (user, profile) => {
+          this._applyCandidateProfile(profile);
+          if (!user && !profile) {
+            const authConfigured = Boolean(authService.getAuthState().isConfigured);
+            if (this.currentView === "exam" && !authConfigured) {
+              return;
+            }
+            this.examEngine?.abortSession();
+            this.dom.infoModal.hidden = true;
+            if (this.currentView !== "dashboard") {
+              this.navigateView("dashboard", { historyMode: "none" });
+            }
+            if (this._historyReady) {
+              this._syncHistory({ view: "landing", overlay: null }, "replace");
+            }
+          }
+        },
+        onNotify: (msg) => this.showToast(msg),
+        onOverlayChange: (name, isOpen, opts) => this._handleOverlayHistory(name, isOpen, opts),
+        onUnconfigured: () => {
+          this.openInfoModal(
+            "Google Sign-In Setup Required",
+            `<p>Add your Firebase project credentials inside <code>js/config.js</code> under <code>firebase</code> to enable Google Sign-In and Firestore profile sync.</p>`
           );
         }
-        if (profile?.fullName && !silent && !isBackgroundSync) {
-          const meta = getSectionMeta(profile.targetExam || this.activeSectionId);
-          this.showToast(`Welcome, ${profile.fullName}! ${meta.label} section selected.`);
+      });
+      this._initialAuthResolved = true;
+      this._renderAuthSlot(authService.getAuthState());
+      this._syncLandingGate();
+      this._refreshDashboardData();
+    };
+
+    if (initialResume?.testId && initialResume?.draft) {
+      await this._loadTests();
+      const targetTest = await this._resolveTestForResume(initialResume.testId, {
+        section: initialResume.draft.section,
+        subSection: initialResume.draft.subSection
+      });
+
+      if (targetTest) {
+        if (initialResume.draft.section && initialResume.draft.section !== this.activeSectionId) {
+          this.selectSection(initialResume.draft.section, { historyMode: "none" });
         }
-      },
-      onAuthUserChanged: (user, profile) => {
-        this._applyCandidateProfile(profile);
-        if (!user && !profile) {
-          this.examEngine?.abortSession();
-          this.dom.infoModal.hidden = true;
-          if (this.currentView !== "dashboard") {
-            this.navigateView("dashboard", { historyMode: "none" });
-          }
-          if (this._historyReady) {
-            this._syncHistory({ view: "landing", overlay: null }, "replace");
-          }
+        if (initialResume.draft.subSection && initialResume.draft.subSection !== this.activeSubSectionId) {
+          this.selectSubSection(initialResume.draft.subSection, { historyMode: "none" });
         }
-      },
-      onNotify: (msg) => this.showToast(msg),
-      onOverlayChange: (name, isOpen, opts) => this._handleOverlayHistory(name, isOpen, opts),
-      onUnconfigured: () => {
-        this.openInfoModal(
-          "Google Sign-In Setup Required",
-          `<p>Add your Firebase project credentials inside <code>js/config.js</code> under <code>firebase</code> to enable Google Sign-In and Firestore profile sync.</p>`
-        );
+
+        const hasAppHistory = Boolean(window.history.state?.tpRoute);
+        const examHistoryMode = hasAppHistory ? "replace" : "push";
+        this._historyReady = true;
+        if (!hasAppHistory) {
+          window.history.replaceState(
+            this._buildRouteState({
+              view: "dashboard",
+              section: this.activeSectionId,
+              subSection: this.activeSubSectionId,
+              testId: null,
+              overlay: null,
+              seq: 0
+            }),
+            "",
+            this._buildHash({
+              view: "dashboard",
+              section: this.activeSectionId,
+              subSection: this.activeSubSectionId
+            })
+          );
+        }
+
+        this._isRestoringFromHistory = true;
+        try {
+          this.examEngine.resumeExamFromDraft(targetTest, initialResume.draft, { historyMode: "none" });
+        } finally {
+          this._isRestoringFromHistory = false;
+        }
+        this._syncHistory({ view: "exam", testId: targetTest.id, overlay: null }, examHistoryMode);
+
+        // Non-blocking auth & profile sync while exam is already active on exact question
+        authInitPromise
+          .then(() => attachProfileAuth())
+          .catch((err) => {
+            console.warn("[TestPro] Background auth hydration warning:", err?.message || err);
+          });
+        return;
       }
-    });
-    this._initialAuthResolved = true;
-    this._renderAuthSlot(authService.getAuthState());
-    this._syncLandingGate();
+
+      document.documentElement.classList.remove("tp-resuming-exam");
+    } else {
+      await Promise.all([authInitPromise, this._loadTests()]);
+    }
+
+    await authInitPromise;
+    await attachProfileAuth();
     await this._initRouteHistory();
+    this._syncLandingGate();
     this._refreshDashboardData();
   }
 
