@@ -10,5 +10,9 @@
     "unattempted": 0
   },
   "defaultDurationMinutes": 20,
+  "setFiles": [
+    "./data/railway/science/railway-science-set-1.json",
+    "./data/railway/science/railway-science-set-2.json"
+  ],
   "sets": []
 }
