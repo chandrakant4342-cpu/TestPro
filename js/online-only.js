@@ -68,6 +68,11 @@ export async function checkLiveConnectivity() {
   }
 }
 
+export function reportOffline() {
+  syncOfflineUI(false);
+  notifyListeners(false);
+}
+
 export async function requireOnlineForTest(actionLabel = "continue", { onNotify } = {}) {
   const online = await checkLiveConnectivity();
   notifyListeners(online);
@@ -116,7 +121,7 @@ export function initOnlineOnlyEnforcement({ onStatusChange, onNotify } = {}) {
       const ok = await checkLiveConnectivity();
       notifyListeners(ok);
       retryBtn.disabled = false;
-      retryBtn.textContent = "Retry Connection";
+      retryBtn.textContent = "Retry";
       if (onNotify) {
         onNotify(ok ? "Connection restored!" : "Still offline. Please check your internet.");
       }
