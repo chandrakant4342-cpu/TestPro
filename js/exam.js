@@ -328,12 +328,13 @@ export function syncSegmentedSlider(container) {
 }
 
 export class ExamEngine {
-  constructor({ onNavigateView, onAttemptSaved, onNotify, onRequestGoogleLogin, onOverlayChange }) {
+  constructor({ onNavigateView, onAttemptSaved, onNotify, onRequestGoogleLogin, onOverlayChange, onOpenInfoModal }) {
     this.onNavigateView = onNavigateView;
     this.onAttemptSaved = onAttemptSaved;
     this.onNotify = onNotify;
     this.onRequestGoogleLogin = onRequestGoogleLogin;
     this.onOverlayChange = onOverlayChange;
+    this.onOpenInfoModal = onOpenInfoModal;
 
     this.pendingTest = null;
     this.selectedLang = CONFIG.features.defaultLanguage || "en";
@@ -366,11 +367,18 @@ export class ExamEngine {
       startExamBtn: document.getElementById("startExamBtn"),
 
       // Exam
+      viewExam: document.getElementById("viewExam"),
       examBrandBadge: document.getElementById("examBrandBadge"),
       examTestTitle: document.getElementById("examTestTitle"),
       examLangToggle: document.getElementById("examLangToggle"),
       examTimerBox: document.getElementById("examTimerBox"),
       examTimerText: document.getElementById("examTimerText"),
+      railTimerWrap: document.getElementById("railTimerWrap"),
+      railTimerH: document.getElementById("railTimerH"),
+      railTimerM: document.getElementById("railTimerM"),
+      railTimerS: document.getElementById("railTimerS"),
+      examFullscreenBtn: document.getElementById("examFullscreenBtn"),
+      examFullscreenText: document.getElementById("examFullscreenText"),
       examPauseBtn: document.getElementById("examPauseBtn"),
       examPauseText: document.getElementById("examPauseText"),
       examWorkspace: document.getElementById("examWorkspace"),
@@ -378,8 +386,15 @@ export class ExamEngine {
       resumeFromOverlayBtn: document.getElementById("resumeFromOverlayBtn"),
       mobilePaletteToggle: document.getElementById("mobilePaletteToggle"),
       examSubmitBtn: document.getElementById("examSubmitBtn"),
+      railSectionBar: document.getElementById("railSectionBar"),
+      railActiveSectionTab: document.getElementById("railActiveSectionTab"),
       examQCounter: document.getElementById("examQCounter"),
       examQMarks: document.getElementById("examQMarks"),
+      railMarkPos: document.getElementById("railMarkPos"),
+      railMarkNeg: document.getElementById("railMarkNeg"),
+      railQuestionTime: document.getElementById("railQuestionTime"),
+      railLangSelect: document.getElementById("railLangSelect"),
+      railReportBtn: document.getElementById("railReportBtn"),
       examBookmarkBtn: document.getElementById("examBookmarkBtn"),
       examQuestionStage: document.getElementById("examQuestionStage"),
       examQuestionStem: document.getElementById("examQuestionStem"),
@@ -393,8 +408,13 @@ export class ExamEngine {
       paletteBackdrop: document.getElementById("paletteBackdrop"),
       questionPaletteDrawer: document.getElementById("questionPaletteDrawer"),
       closePaletteBtn: document.getElementById("closePaletteBtn"),
+      railPaletteAvatar: document.getElementById("railPaletteAvatar"),
+      railPaletteName: document.getElementById("railPaletteName"),
       paletteSummary: document.getElementById("paletteSummary"),
+      railPaletteSectionName: document.getElementById("railPaletteSectionName"),
       paletteGrid: document.getElementById("paletteGrid"),
+      railQuestionPaperBtn: document.getElementById("railQuestionPaperBtn"),
+      railInstructionsBtn: document.getElementById("railInstructionsBtn"),
       drawerSubmitBtn: document.getElementById("drawerSubmitBtn"),
 
       // Submit modal
@@ -479,6 +499,35 @@ export class ExamEngine {
       this._renderExamQuestion(false);
       this._persistDraft();
     });
+
+    this.dom.railLangSelect?.addEventListener("change", (e) => {
+      if (!this.session || this.session.isPaused || !CONFIG.features.enableBilingual) return;
+      this.session.lang = e.target.value === "hi" ? "hi" : "en";
+      this._renderExamQuestion(false);
+      this._persistDraft();
+    });
+
+    this.dom.examFullscreenBtn?.addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen?.();
+        } else {
+          await document.exitFullscreen?.();
+        }
+      } catch {
+        this.onNotify?.("Full Screen is not supported in this browser mode.");
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      if (this.dom.examFullscreenText) {
+        this.dom.examFullscreenText.textContent = document.fullscreenElement ? "Exit Full Screen" : "Full Screen";
+      }
+    });
+
+    this.dom.railQuestionPaperBtn?.addEventListener("click", () => this._openRailwayQuestionPaperModal());
+    this.dom.railInstructionsBtn?.addEventListener("click", () => this._openRailwayInstructionsModal());
+    this.dom.railReportBtn?.addEventListener("click", () => this._openRailwayReportModal());
 
     this.dom.examBookmarkBtn.addEventListener("click", async () => {
       if (!this.session || this.session.isPaused) return;
@@ -821,6 +870,130 @@ export class ExamEngine {
     }
   }
 
+  _isRailwayTest(test) {
+    const raw = String(test?.section || test?.exam || test?.category || "").trim().toLowerCase();
+    return raw === "railway";
+  }
+
+  _applyCbtLayoutMode(test) {
+    const isRailway = this._isRailwayTest(test);
+    if (this.dom.viewExam) {
+      this.dom.viewExam.dataset.cbtMode = isRailway ? "railway" : "standard";
+    }
+    document.body.classList.toggle("is-railway-cbt", isRailway);
+
+    if (isRailway && test) {
+      const rules = getTestRules(test);
+      const sectionLabel = String(test.subject || test.folder || test.title || "Test").trim();
+      if (this.dom.railActiveSectionTab) {
+        this.dom.railActiveSectionTab.textContent = sectionLabel;
+      }
+      if (this.dom.railPaletteSectionName) {
+        this.dom.railPaletteSectionName.textContent = sectionLabel;
+      }
+      if (this.dom.railMarkPos) {
+        this.dom.railMarkPos.textContent = `+${formatMarks(rules.positiveMarks)}`;
+      }
+      if (this.dom.railMarkNeg) {
+        this.dom.railMarkNeg.textContent = `-${formatMarks(rules.negativeMarks)}`;
+      }
+      if (this.dom.railLangSelect) {
+        this.dom.railLangSelect.disabled = !CONFIG.features.enableBilingual;
+      }
+      const userName = authService.getPublicDisplayName();
+      if (this.dom.railPaletteName && (!this.dom.railPaletteName.textContent || this.dom.railPaletteName.textContent === "Candidate")) {
+        this.dom.railPaletteName.textContent = userName;
+      }
+      if (this.dom.railPaletteAvatar && !this.dom.railPaletteAvatar.querySelector("img") && !this.dom.railPaletteAvatar.textContent.trim()) {
+        this.dom.railPaletteAvatar.textContent = userName.slice(0, 2).toUpperCase();
+      }
+    }
+    return isRailway;
+  }
+
+  _openRailwayQuestionPaperModal() {
+    if (!this.session || !this.onOpenInfoModal) return;
+    this._togglePaletteDrawer(false, { syncHistory: false });
+    const lang = CONFIG.features.enableBilingual ? this.session.lang : "en";
+    const itemsHtml = this.session.test.questions
+      .map((q, idx) => {
+        const promptText = getLocalizedText(q, "question", lang) || "";
+        const st = this.session.states[idx];
+        const statusLabel = st?.selectedIndex !== null && st?.selectedIndex !== undefined ? "Answered" : st?.marked ? "Marked" : "Unattempted";
+        const safePrompt = String(promptText).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return `
+          <div class="cbt-qp-item">
+            <div class="cbt-qp-head">
+              <strong>Question No. ${idx + 1}</strong>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="badge badge-neutral">${statusLabel}</span>
+                <button type="button" class="btn btn-soft btn-sm" data-qp-jump="${idx}">Go to Q${idx + 1}</button>
+              </div>
+            </div>
+            <p class="cbt-qp-stem">${safePrompt}</p>
+          </div>
+        `;
+      })
+      .join("");
+    this.onOpenInfoModal(
+      `${this.session.test.title} — Question Paper`,
+      `<div class="cbt-qp-list">${itemsHtml}</div>`
+    );
+    document.querySelectorAll("[data-qp-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.qpJump);
+        const modal = document.getElementById("infoModal");
+        if (modal) modal.hidden = true;
+        this.onOverlayChange?.("info", false);
+        if (!this.session?.isPaused) {
+          this._jumpToQuestion(idx);
+        }
+      });
+    });
+  }
+
+  _openRailwayInstructionsModal() {
+    if (!this.session || !this.onOpenInfoModal) return;
+    this._togglePaletteDrawer(false, { syncHistory: false });
+    const { test, rules } = this.session;
+    this.onOpenInfoModal(
+      `${test.title} — Instructions`,
+      `<ul class="rules-list">
+        <li>Total Questions: <strong>${test.questions.length}</strong> &bull; Duration: <strong>${rules.durationMinutes} minutes</strong>.</li>
+        <li>Marking Scheme: <strong>+${formatMarks(rules.positiveMarks)}</strong> for each correct answer and <strong>-${formatMarks(rules.negativeMarks)}</strong> for each wrong answer.</li>
+        <li>Use <strong>Save &amp; Next</strong> to save your answer and advance to the next question.</li>
+        <li>Use <strong>Mark for Review &amp; Next</strong> to flag questions you wish to revisit before submitting.</li>
+        <li>Click <strong>Clear Response</strong> to remove the selected option for the current question.</li>
+      </ul>`
+    );
+  }
+
+  _openRailwayReportModal() {
+    if (!this.session || !this.onOpenInfoModal) return;
+    const qNum = this.session.currentIndex + 1;
+    this.onOpenInfoModal(
+      `Report Question No. ${qNum}`,
+      `<div class="cbt-report-form">
+        <p class="muted-text" style="margin-bottom:10px;">Select the issue with Question No. ${qNum}:</p>
+        <select id="cbtReportReason" class="cbt-report-select">
+          <option value="Wrong / Ambiguous Answer">Wrong / Ambiguous Answer</option>
+          <option value="Translation / Hindi Typing Issue">Translation / Hindi Typing Issue</option>
+          <option value="Incomplete Question or Missing Data">Incomplete Question or Missing Data</option>
+          <option value="Formatting / Display Issue">Formatting / Display Issue</option>
+        </select>
+        <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+          <button type="button" data-cbt-submit-report="true" class="btn btn-primary btn-sm">Submit Report</button>
+        </div>
+      </div>`
+    );
+    document.querySelector('[data-cbt-submit-report="true"]')?.addEventListener("click", () => {
+      const modal = document.getElementById("infoModal");
+      if (modal) modal.hidden = true;
+      this.onOverlayChange?.("info", false);
+      this.onNotify?.(`Thank you! Report noted for Question No. ${qNum}.`);
+    });
+  }
+
   /* -----------------------------------------------------------------------
    * Module C: Exam Simulation Interface
    * --------------------------------------------------------------------- */
@@ -828,9 +1001,11 @@ export class ExamEngine {
     this._stopTimer();
     const rules = getTestRules(test);
     const totalSeconds = rules.durationMinutes * 60;
+    const isRailway = this._applyCbtLayoutMode(test);
 
     this.session = {
       ownerId: this._draftOwnerId(),
+      isRailway,
       test,
       rules,
       lang: CONFIG.features.enableBilingual ? lang : "en",
@@ -908,8 +1083,10 @@ export class ExamEngine {
     }
 
     const savedLang = draft.selectedLang === "hi" ? "hi" : "en";
+    const isRailway = this._applyCbtLayoutMode(test);
     this.session = {
       ownerId: draft.uid || this._draftOwnerId(),
+      isRailway,
       test,
       rules,
       lang: CONFIG.features.enableBilingual ? savedLang : "en",
@@ -956,6 +1133,10 @@ export class ExamEngine {
     this._stopTimer();
     this.pendingAutoSubmit = false;
     this.session = null;
+    document.body.classList.remove("is-railway-cbt");
+    if (this.dom.viewExam) {
+      delete this.dom.viewExam.dataset.cbtMode;
+    }
     this._setPausedState(false);
     this.dom.submitModal.hidden = true;
     this._togglePaletteDrawer(false, { syncHistory: false });
@@ -992,6 +1173,7 @@ export class ExamEngine {
     this.dom.examPauseBtn.title = paused ? "Resume Exam" : "Pause Exam";
     this.dom.examPauseText.textContent = paused ? "Resume" : "Pause";
     this.dom.examTimerBox.classList.toggle("is-paused", paused);
+    this.dom.railTimerWrap?.classList.toggle("is-paused", paused);
     this.dom.examWorkspace.classList.toggle("is-paused", paused);
     this.dom.examPauseOverlay.hidden = !paused;
     this.dom.mobilePaletteToggle.disabled = paused;
@@ -1013,12 +1195,33 @@ export class ExamEngine {
     }
   }
 
+  _updateQuestionTimerDisplay() {
+    if (!this.session || !this.dom.railQuestionTime) return;
+    const st = this.session.states[this.session.currentIndex];
+    const baseSec = Number(st?.timeSpentSeconds || 0);
+    const liveDelta = this.session.isPaused
+      ? 0
+      : Math.max(0, Math.floor((Date.now() - Number(this.session.lastTickAt || Date.now())) / 1000));
+    this.dom.railQuestionTime.textContent = formatTimeMMSS(baseSec + liveDelta);
+  }
+
   _updateTimerDisplay() {
     if (!this.session) return;
-    const rem = this.session.remainingSeconds;
+    const rem = Math.max(0, Number(this.session.remainingSeconds || 0));
     this.dom.examTimerText.textContent = formatTimeMMSS(rem);
+
+    const hours = Math.floor(rem / 3600);
+    const mins = Math.floor((rem % 3600) / 60);
+    const secs = rem % 60;
+    if (this.dom.railTimerH) this.dom.railTimerH.textContent = String(hours).padStart(2, "0");
+    if (this.dom.railTimerM) this.dom.railTimerM.textContent = String(mins).padStart(2, "0");
+    if (this.dom.railTimerS) this.dom.railTimerS.textContent = String(secs).padStart(2, "0");
+
     const warnThreshold = CONFIG.markingDefaults.timerWarningSeconds ?? 60;
-    this.dom.examTimerBox.classList.toggle("timer-danger", rem > 0 && rem < warnThreshold);
+    const isDanger = rem > 0 && rem < warnThreshold;
+    this.dom.examTimerBox.classList.toggle("timer-danger", isDanger);
+    this.dom.railTimerWrap?.classList.toggle("timer-danger", isDanger);
+    this._updateQuestionTimerDisplay();
   }
 
   _recordElapsedForCurrent() {
@@ -1056,13 +1259,19 @@ export class ExamEngine {
     const question = test.questions[currentIndex];
     const qState = states[currentIndex];
 
-    this.dom.examQCounter.textContent = `Question ${currentIndex + 1} of ${test.questions.length}`;
+    this.dom.examQCounter.textContent = this.session.isRailway
+      ? `Question No. ${currentIndex + 1} of ${test.questions.length}`
+      : `Question ${currentIndex + 1} of ${test.questions.length}`;
     this.dom.examQMarks.hidden = true;
     this.dom.examQMarks.textContent = "";
 
     this.dom.examLangToggle.querySelectorAll("[data-lang-chip]").forEach((el) => {
       el.classList.toggle("active", el.dataset.langChip === lang);
     });
+    if (this.dom.railLangSelect) {
+      this.dom.railLangSelect.value = lang === "hi" ? "hi" : "en";
+    }
+    this._updateQuestionTimerDisplay();
 
     this._syncBookmarkButton(test.id, question.id);
 
@@ -1127,12 +1336,32 @@ export class ExamEngine {
     if (!this.session) return;
     const counts = this._getPaletteCounts();
 
-    this.dom.paletteSummary.innerHTML = `
-      <div class="pal-stat-chip"><span>Answered</span><strong class="mono-num">${counts.answered}</strong></div>
-      <div class="pal-stat-chip"><span>Not Answered</span><strong class="mono-num">${counts["not-answered"]}</strong></div>
-      <div class="pal-stat-chip"><span>Marked</span><strong class="mono-num">${counts.marked + counts["answered-marked"]}</strong></div>
-      <div class="pal-stat-chip"><span>Not Visited</span><strong class="mono-num">${counts["not-visited"]}</strong></div>
-    `;
+    if (this.session.isRailway) {
+      this.dom.paletteSummary.innerHTML = `
+        <div class="pal-stat-chip">
+          <span class="pal-chip-label"><span class="pal-swatch pal-answered">${counts.answered}</span><span>Answered</span></span>
+        </div>
+        <div class="pal-stat-chip">
+          <span class="pal-chip-label"><span class="pal-swatch pal-marked">${counts.marked}</span><span>Marked</span></span>
+        </div>
+        <div class="pal-stat-chip">
+          <span class="pal-chip-label"><span class="pal-swatch pal-not-visited">${counts["not-visited"]}</span><span>Not Visited</span></span>
+        </div>
+        <div class="pal-stat-chip is-wide">
+          <span class="pal-chip-label"><span class="pal-swatch pal-answered-marked">${counts["answered-marked"]}</span><span>Marked and answered</span></span>
+        </div>
+        <div class="pal-stat-chip is-wide">
+          <span class="pal-chip-label"><span class="pal-swatch pal-not-answered">${counts["not-answered"]}</span><span>Not Answered</span></span>
+        </div>
+      `;
+    } else {
+      this.dom.paletteSummary.innerHTML = `
+        <div class="pal-stat-chip"><span>Answered</span><strong class="mono-num">${counts.answered}</strong></div>
+        <div class="pal-stat-chip"><span>Not Answered</span><strong class="mono-num">${counts["not-answered"]}</strong></div>
+        <div class="pal-stat-chip"><span>Marked</span><strong class="mono-num">${counts.marked + counts["answered-marked"]}</strong></div>
+        <div class="pal-stat-chip"><span>Not Visited</span><strong class="mono-num">${counts["not-visited"]}</strong></div>
+      `;
+    }
 
     this.dom.paletteGrid.innerHTML = "";
     this.session.states.forEach((st, idx) => {
@@ -1290,6 +1519,10 @@ export class ExamEngine {
     const completedTest = test;
     this._clearDraft(completedTest.id);
     this.session = null;
+    document.body.classList.remove("is-railway-cbt");
+    if (this.dom.viewExam) {
+      delete this.dom.viewExam.dataset.cbtMode;
+    }
     this.analyticsLang = lang;
     if (this.onAttemptSaved) this.onAttemptSaved(attemptRecord);
     if (autoSubmitted) this.onNotify("Time is up! Test auto-submitted.");
