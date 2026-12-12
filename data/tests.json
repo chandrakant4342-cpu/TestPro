@@ -5028,6 +5028,519 @@
           "explanation_hi": "निषेचन के बाद अंडाशय तेजी से बढ़कर पकता है और फल बनाता है, जबकि बीजांड बीज में विकसित होते हैं।"
         }
       ]
+    },
+    {
+      "id": "ssc-polity-salient-features-of-the-constitution",
+      "section": "ssc",
+      "title": "Salient Features of the Constitution",
+      "category": "SSC",
+      "group": "gk",
+      "subSection": "polity",
+      "durationMinutes": 20,
+      "positiveMarks": 2,
+      "negativeMarks": 0.5,
+      "questions": [
+        {
+          "id": 1,
+          "question_en": "Consider the following statements regarding the synthesis of Parliamentary Sovereignty and Judicial Supremacy in India:\n1. The Indian Constitution follows the British principle of absolute Parliamentary Sovereignty where Parliament can pass any law without judicial review.\n2. The scope of judicial review power of the Supreme Court of India is narrower than that of the US Supreme Court because the Indian Constitution provides for 'procedure established by law' rather than 'due process of law'.\nWhich of the statements given above is/are correct?",
+          "question_hi": "भारत में संसदीय संप्रभुता और न्यायिक सर्वोच्चता के समन्वय के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. भारतीय संविधान पूर्ण संसदीय संप्रभुता के ब्रिटिश सिद्धांत का अनुसरण करता है जहाँ संसद न्यायिक समीक्षा के बिना कोई भी कानून पारित कर सकती है।\n2. भारत के सर्वोच्च न्यायालय की न्यायिक समीक्षा की शक्ति का दायरा अमेरिकी सर्वोच्च न्यायालय की तुलना में संकीर्ण है क्योंकि भारतीय संविधान 'विधि की सम्यक प्रक्रिया' (due process of law) के बजाय 'विधि द्वारा स्थापित प्रक्रिया' (procedure established by law) का प्रावधान करता है।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Statement 1 is incorrect: Indian Parliament is NOT sovereign like the British Parliament; its laws are subject to judicial review. Statement 2 is correct: Article 21 originally uses 'procedure established by law' (Japanese model), making Indian judicial review narrower than the American 'due process of law' doctrine (though Maneka Gandhi case 1978 expanded it).",
+          "explanation_hi": "कथन 1 गलत है: भारतीय संसद ब्रिटिश संसद की तरह संप्रभु नहीं है; इसके कानून न्यायिक समीक्षा के अधीन हैं। कथन 2 सही है: अनुच्छेद 21 मूलतः 'विधि द्वारा स्थापित प्रक्रिया' (जापानी मॉडल) का उपयोग करता है, जिससे भारतीय न्यायिक समीक्षा अमेरिकी 'विधि की सम्यक प्रक्रिया' की तुलना में संकीर्ण है।"
+        },
+        {
+          "id": 2,
+          "question_en": "With reference to the borrowed features of the Indian Constitution, consider the following pairs:\n1. Method of election of the President — Irish Constitution\n2. Vesting of residuary powers in the Centre — Australian Constitution\n3. Procedure for amendment of the Constitution — South African Constitution\n4. Suspension of Fundamental Rights during Emergency — Weimar Constitution of Germany\nHow many of the pairs given above are correctly matched?",
+          "question_hi": "भारतीय संविधान की उधार ली गई विशेषताओं के संदर्भ में निम्नलिखित युग्मों पर विचार कीजिए:\n1. राष्ट्रपति के निर्वाचन की पद्धति — आयरिश संविधान\n2. अवशिष्ट शक्तियों का केंद्र में निहित होना — ऑस्ट्रेलियाई संविधान\n3. संविधान में संशोधन की प्रक्रिया — दक्षिण अफ्रीकी संविधान\n4. आपातकाल के दौरान मौलिक अधिकारों का स्थगन — जर्मनी का वाइमर संविधान\nउपर्युक्त युग्मों में से कितने सही सुमेलित हैं?",
+          "options_en": [
+            "Only one",
+            "Only two",
+            "Only three",
+            "All four"
+          ],
+          "options_hi": [
+            "केवल एक",
+            "केवल दो",
+            "केवल तीन",
+            "सभी चार"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Pairs 1, 3, and 4 are correctly matched. Pair 2 is incorrect because vesting of residuary powers in the Centre is borrowed from the Canadian Constitution (not Australian).",
+          "explanation_hi": "युग्म 1, 3 और 4 सही सुमेलित हैं। युग्म 2 गलत है क्योंकि अवशिष्ट शक्तियों का केंद्र में निहित होना कनाडा के संविधान से लिया गया है (ऑस्ट्रेलियाई संविधान से नहीं)।"
+        },
+        {
+          "id": 3,
+          "question_en": "Consider the following features of the Indian Constitution:\n1. Single Constitution for both the Union and the States\n2. Appointment of State Governors by the Centre\n3. Division of powers between the Centre and the States\n4. All-India Services\nWhich of the above are unitary (non-federal) features of the Indian Constitution?",
+          "question_hi": "भारतीय संविधान की निम्नलिखित विशेषताओं पर विचार कीजिए:\n1. संघ और राज्यों दोनों के लिए एकल संविधान\n2. केंद्र द्वारा राज्यों के राज्यपालों की नियुक्ति\n3. केंद्र और राज्यों के बीच शक्तियों का विभाजन\n4. अखिल भारतीय सेवाएं\nउपर्युक्त में से कौन-सी भारतीय संविधान की एकात्मक (गैर-संघीय) विशेषताएं हैं?",
+          "options_en": [
+            "1 and 2 only",
+            "1, 2 and 4 only",
+            "2, 3 and 4 only",
+            "1, 2, 3 and 4"
+          ],
+          "options_hi": [
+            "केवल 1 और 2",
+            "केवल 1, 2 और 4",
+            "केवल 2, 3 और 4",
+            "1, 2, 3 और 4"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Division of powers between the Centre and the States (3) is a classic federal feature. Single Constitution (1), Governor appointed by Centre (2), and All-India Services (4) are unitary features.",
+          "explanation_hi": "केंद्र और राज्यों के बीच शक्तियों का विभाजन (3) एक संघीय विशेषता है। एकल संविधान (1), केंद्र द्वारा राज्यपाल की नियुक्ति (2) और अखिल भारतीय सेवाएं (4) एकात्मक विशेषताएं हैं।"
+        },
+        {
+          "id": 4,
+          "question_en": "Consider the following statements regarding the rigidity and flexibility of the Indian Constitution:\n1. Amendments made under Article 368 require either a special majority of Parliament or a special majority of Parliament plus ratification by half of the state legislatures.\n2. Amendments passed by a simple majority of Parliament are not deemed to be amendments under Article 368.\n3. Both the Parliament and State Legislatures can initiate a bill for the amendment of the Constitution.\nWhich of the statements given above are correct?",
+          "question_hi": "भारतीय संविधान की कठोरता और लचीलेपन के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. अनुच्छेद 368 के तहत किए गए संशोधनों के लिए या तो संसद के विशेष बहुमत या संसद के विशेष बहुमत के साथ आधे राज्य विधानमंडलों के अनुसमर्थन की आवश्यकता होती है।\n2. संसद के साधारण बहुमत से पारित संशोधनों को अनुच्छेद 368 के तहत संशोधन नहीं माना जाता है।\n3. संसद और राज्य विधानमंडल दोनों संविधान संशोधन के लिए विधेयक आरंभ कर सकते हैं।\nउपर्युक्त कथनों में से कौन-से सही हैं?",
+          "options_en": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "options_hi": [
+            "केवल 1 और 2",
+            "केवल 2 और 3",
+            "केवल 1 और 3",
+            "1, 2 और 3"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Statements 1 and 2 are correct. Statement 3 is incorrect: Unlike the USA, State Legislatures in India cannot initiate any bill or proposal for amending the Constitution.",
+          "explanation_hi": "कथन 1 और 2 सही हैं। कथन 3 गलत है: अमेरिका के विपरीत, भारत में राज्य विधानमंडल संविधान संशोधन के लिए कोई विधेयक या प्रस्ताव आरंभ नहीं कर सकते।"
+        },
+        {
+          "id": 5,
+          "question_en": "Consider the following statements about the secular character of the Indian State:\n1. The term 'Secular' was added to the Preamble by the 44th Constitutional Amendment Act, 1978.\n2. The Western concept of secularism connotes a complete separation between religion and the state, whereas the Indian concept embodies positive secularism giving equal respect to all religions.\n3. The Constitution abolished the old system of communal representation and introduced temporary reservation of seats for Scheduled Castes and Scheduled Tribes.\nWhich of the statements given above is/are correct?",
+          "question_hi": "भारतीय राज्य के पंथनिरपेक्ष स्वरूप के बारे में निम्नलिखित कथनों पर विचार कीजिए:\n1. 'पंथनिरपेक्ष' (Secular) शब्द को 44वें संविधान संशोधन अधिनियम, 1978 द्वारा प्रस्तावना में जोड़ा गया था।\n2. पंथनिरपेक्षता की पश्चिमी अवधारणा धर्म और राज्य के बीच पूर्ण अलगाव को दर्शाती है, जबकि भारतीय अवधारणा सभी धर्मों को समान सम्मान देने वाली सकारात्मक पंथनिरपेक्षता का प्रतीक है।\n3. संविधान ने सांप्रदायिक प्रतिनिधित्व की पुरानी प्रणाली को समाप्त कर दिया और अनुसूचित जातियों तथा अनुसूचित जनजातियों के लिए सीटों के अस्थायी आरक्षण की शुरुआत की।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+          "options_en": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "3 only",
+            "1, 2 and 3"
+          ],
+          "options_hi": [
+            "केवल 1 और 2",
+            "केवल 2 और 3",
+            "केवल 3",
+            "1, 2 और 3"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Statement 1 is incorrect: 'Secular' was added by the 42nd Constitutional Amendment Act, 1976 (not 44th). Statements 2 and 3 are correct.",
+          "explanation_hi": "कथन 1 गलत है: 'पंथनिरपेक्ष' शब्द 42वें संविधान संशोधन अधिनियम, 1976 द्वारा जोड़ा गया था (44वें द्वारा नहीं)। कथन 2 और 3 सही हैं।"
+        },
+        {
+          "id": 6,
+          "question_en": "Which of the following statements correctly distinguishes the Indian Parliamentary System from the British Parliamentary System?\n1. India has a republican system with an elected head of state, whereas Britain has a monarchical system with a hereditary head of state.\n2. In Britain, the Prime Minister must be a member of the Lower House (House of Commons), whereas in India, the Prime Minister may be a member of either House of Parliament.\n3. In Britain, ministers have legal responsibility and countersign official acts of the Head of State, whereas in India, there is no system of legal responsibility of a minister.\nSelect the correct answer using the code given below:",
+          "question_hi": "निम्नलिखित में से कौन-से कथन भारतीय संसदीय प्रणाली को ब्रिटिश संसदीय प्रणाली से सही रूप से अलग करते हैं?\n1. भारत में निर्वाचित राष्ट्राध्यक्ष के साथ गणतांत्रिक प्रणाली है, जबकि ब्रिटेन में वंशानुगत राष्ट्राध्यक्ष के साथ राजशाही प्रणाली है।\n2. ब्रिटेन में प्रधानमंत्री को निचले सदन (हाउस ऑफ कॉमन्स) का सदस्य होना अनिवार्य है, जबकि भारत में प्रधानमंत्री संसद के किसी भी सदन का सदस्य हो सकता है।\n3. ब्रिटेन में मंत्रियों की विधिक जिम्मेदारी होती है और वे राष्ट्राध्यक्ष के आधिकारिक कृत्यों पर प्रतिहस्ताक्षर करते हैं, जबकि भारत में मंत्री की विधिक जिम्मेदारी की कोई प्रणाली नहीं है।\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
+          "options_en": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "options_hi": [
+            "केवल 1 और 2",
+            "केवल 2 और 3",
+            "केवल 1 और 3",
+            "1, 2 और 3"
+          ],
+          "correctIndex": 3,
+          "explanation_en": "All three points are exact distinctions noted by constitutional experts between the Indian and British parliamentary models.",
+          "explanation_hi": "तीनों बिंदु संवैधानिक विशेषज्ञों द्वारा भारतीय और ब्रिटिश संसदीय मॉडलों के बीच बताए गए सटीक अंतर हैं।"
+        },
+        {
+          "id": 7,
+          "question_en": "Consider the following statements regarding the integrated and independent judiciary in India:\n1. Unlike the USA where federal laws are enforced by the federal judiciary and state laws by the state judiciary, India has a single integrated system of courts enforcing both Central and State laws.\n2. The expenses of the Supreme Court are charged on the Consolidated Fund of India, while those of a High Court are charged on the Consolidated Fund of the respective State, except pensions of High Court judges which are charged on the Consolidated Fund of India.\nWhich of the statements given above is/are correct?",
+          "question_hi": "भारत में एकीकृत और स्वतंत्र न्यायपालिका के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. अमेरिका के विपरीत जहाँ संघीय कानून संघीय न्यायपालिका द्वारा और राज्य कानून राज्य न्यायपालिका द्वारा लागू किए जाते हैं, भारत में केंद्र और राज्य दोनों कानूनों को लागू करने के लिए न्यायालयों की एकल एकीकृत प्रणाली है।\n2. सर्वोच्च न्यायालय के व्यय भारत की संचित निधि पर भारित होते हैं, जबकि उच्च न्यायालय के व्यय संबंधित राज्य की संचित निधि पर भारित होते हैं, सिवाय उच्च न्यायालय के न्यायाधीशों की पेंशन के जो भारत की संचित निधि पर भारित होती है।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. High Court judges' salaries/allowances are charged on the State Consolidated Fund, but their pensions are charged on the Consolidated Fund of India (Article 112(3)(d)).",
+          "explanation_hi": "दोनों कथन सही हैं। उच्च न्यायालय के न्यायाधीशों के वेतन/भत्ते राज्य की संचित निधि पर भारित होते हैं, लेकिन उनकी पेंशन भारत की संचित निधि पर भारित होती है (अनुच्छेद 112(3)(d))।"
+        },
+        {
+          "id": 8,
+          "question_en": "Consider the following statements regarding the Schedules of the Indian Constitution:\n1. The Ninth Schedule was added by the First Constitutional Amendment Act, 1951 to protect land reform laws from judicial review.\n2. In the I.R. Coelho case (2007), the Supreme Court ruled that laws placed in the Ninth Schedule after April 24, 1973 are open to judicial review if they violate the Basic Structure of the Constitution.\n3. The Tenth Schedule relating to anti-defection was added by the 52nd Amendment Act, 1985 and was further modified by the 91st Amendment Act, 2003.\nWhich of the statements given above are correct?",
+          "question_hi": "भारतीय संविधान की अनुसूचियों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. नौवीं अनुसूची को भूमि सुधार कानूनों को न्यायिक समीक्षा से बचाने के लिए पहले संविधान संशोधन अधिनियम, 1951 द्वारा जोड़ा गया था।\n2. आई.आर. कोएल्हो वाद (2007) में सर्वोच्च न्यायालय ने निर्णय दिया कि 24 अप्रैल, 1973 के बाद नौवीं अनुसूची में डाले गए कानून न्यायिक समीक्षा के अधीन हैं यदि वे संविधान की मूल संरचना का उल्लंघन करते हैं।\n3. दलबदल विरोधी कानून से संबंधित दसवीं अनुसूची को 52वें संशोधन अधिनियम, 1985 द्वारा जोड़ा गया था और 91वें संशोधन अधिनियम, 2003 द्वारा इसमें और संशोधन किया गया।\nउपर्युक्त कथनों में से कौन-से सही हैं?",
+          "options_en": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "options_hi": [
+            "केवल 1 और 2",
+            "केवल 2 और 3",
+            "केवल 1 और 3",
+            "1, 2 और 3"
+          ],
+          "correctIndex": 3,
+          "explanation_en": "All three statements are accurate: 1st Amendment (1951) added 9th Schedule; I.R. Coelho (2007) set April 24, 1973 (Kesavananda Bharati date) as the cutoff; 91st Amendment (2003) deleted the one-third split exemption from the 10th Schedule.",
+          "explanation_hi": "तीनों कथन सही हैं: पहला संशोधन (1951) 9वीं अनुसूची लाया; आई.आर. कोएल्हो (2007) ने 24 अप्रैल 1973 की सीमा तय की; 91वें संशोधन (2003) ने 10वीं अनुसूची से एक-तिहाई विभाजन के अपवाद को समाप्त किया।"
+        },
+        {
+          "id": 9,
+          "question_en": "Who among the following described the Indian Constitution as 'quasi-federal'?",
+          "question_hi": "निम्नलिखित में से किसने भारतीय संविधान को 'अर्ध-संघीय' (quasi-federal) कहा था?",
+          "options_en": [
+            "Granville Austin",
+            "K.C. Wheare",
+            "Ivor Jennings",
+            "Morris Jones"
+          ],
+          "options_hi": [
+            "ग्रेनविल ऑस्टिन",
+            "के.सी. व्हीयर",
+            "आइवर जेनिंग्स",
+            "मॉरिस जोन्स"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "K.C. Wheare described India as 'quasi-federal'. Granville Austin called it 'cooperative federalism', Morris Jones called it 'bargaining federalism', and Ivor Jennings called it 'federation with a strong centralising tendency'.",
+          "explanation_hi": "के.सी. व्हीयर ने भारत को 'अर्ध-संघीय' कहा। ग्रेनविल ऑस्टिन ने इसे 'सहकारी संघवाद', मॉरिस जोन्स ने 'सौदेबाजी वाला संघवाद' और आइवर जेनिंग्स ने 'मजबूत केंद्रीकरण प्रवृत्ति वाला संघ' कहा।"
+        },
+        {
+          "id": 10,
+          "question_en": "Consider the following statements regarding Fundamental Rights and Directive Principles of State Policy (DPSP):\n1. Fundamental Rights are negative in character as they prohibit the State from doing certain things, whereas DPSPs are positive in character as they require the State to do certain things.\n2. Fundamental Rights promote the ideal of social and economic democracy, whereas DPSPs promote the ideal of political democracy.\n3. In the Minerva Mills case (1980), the Supreme Court held that the Indian Constitution is founded on the bedrock of the balance between Fundamental Rights and Directive Principles.\nWhich of the statements given above are correct?",
+          "question_hi": "मौलिक अधिकारों और राज्य के नीति निदेशक तत्वों (DPSP) के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. मौलिक अधिकार नकारात्मक प्रकृति के होते हैं क्योंकि वे राज्य को कुछ कार्य करने से रोकते हैं, जबकि नीति निदेशक तत्व सकारात्मक प्रकृति के होते हैं क्योंकि वे राज्य से कुछ कार्य करने की अपेक्षा रखते हैं।\n2. मौलिक अधिकार सामाजिक और आर्थिक लोकतंत्र के आदर्श को बढ़ावा देते हैं, जबकि नीति निदेशक तत्व राजनीतिक लोकतंत्र के आदर्श को बढ़ावा देते हैं।\n3. मिनर्वा मिल्स वाद (1980) में सर्वोच्च न्यायालय ने कहा कि भारतीय संविधान मौलिक अधिकारों और नीति निदेशक तत्वों के बीच संतुलन की आधारशिला पर टिका है।\nउपर्युक्त कथनों में से कौन-से सही हैं?",
+          "options_en": [
+            "1 and 2 only",
+            "1 and 3 only",
+            "2 and 3 only",
+            "1, 2 and 3"
+          ],
+          "options_hi": [
+            "केवल 1 और 2",
+            "केवल 1 और 3",
+            "केवल 2 और 3",
+            "1, 2 और 3"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Statement 2 is reversed: Fundamental Rights establish political democracy, while DPSPs aim at establishing social and economic democracy (a Welfare State). Statements 1 and 3 are correct.",
+          "explanation_hi": "कथन 2 उल्टा दिया गया है: मौलिक अधिकार राजनीतिक लोकतंत्र की स्थापना करते हैं, जबकि नीति निदेशक तत्व सामाजिक और आर्थिक लोकतंत्र (कल्याणकारी राज्य) की स्थापना करते हैं। कथन 1 और 3 सही हैं।"
+        },
+        {
+          "id": 11,
+          "question_en": "Consider the following statements regarding the Amendment to the voting age in India:\n1. The 61st Constitutional Amendment Act, 1988 reduced the voting age from 21 years to 18 years for elections to the Lok Sabha and State Legislative Assemblies.\n2. It amended Article 326 of the Constitution and came into force in March 1989.\nWhich of the statements given above is/are correct?",
+          "question_hi": "भारत में मतदान की आयु में संशोधन के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. 61वें संविधान संशोधन अधिनियम, 1988 ने लोकसभा और राज्य विधानसभाओं के चुनावों के लिए मतदान की आयु 21 वर्ष से घटाकर 18 वर्ष कर दी।\n2. इसने संविधान के अनुच्छेद 326 में संशोधन किया और यह मार्च 1989 में लागू हुआ।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. The 61st Amendment Act, 1988 amended Article 326 and became effective on March 28, 1989.",
+          "explanation_hi": "दोनों कथन सही हैं। 61वें संशोधन अधिनियम, 1988 ने अनुच्छेद 326 में संशोधन किया और यह 28 मार्च, 1989 से प्रभावी हुआ।"
+        },
+        {
+          "id": 12,
+          "question_en": "Consider the following pairs of Constitutional Parts and their subject matter:\n1. Part IX-A — The Municipalities\n2. Part IX-B — The Co-operative Societies\n3. Part XIV-A — Tribunals\n4. Part XV — Official Language\nHow many of the pairs given above are correctly matched?",
+          "question_hi": "संविधान के भागों और उनके विषय-वस्तु के निम्नलिखित युग्मों पर विचार कीजिए:\n1. भाग IX-A — नगरपालिकाएं\n2. भाग IX-B — सहकारी समितियां\n3. भाग XIV-A — अधिकरण (Tribunals)\n4. भाग XV — राजभाषा\nउपर्युक्त युग्मों में से कितने सही सुमेलित हैं?",
+          "options_en": [
+            "Only one",
+            "Only two",
+            "Only three",
+            "All four"
+          ],
+          "options_hi": [
+            "केवल एक",
+            "केवल दो",
+            "केवल तीन",
+            "सभी चार"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Pairs 1 (74th Amendment), 2 (97th Amendment), and 3 (42nd Amendment) are correctly matched. Pair 4 is incorrect: Part XV deals with Elections, whereas Official Language is in Part XVII.",
+          "explanation_hi": "युग्म 1 (74वां संशोधन), 2 (97वां संशोधन) और 3 (42वां संशोधन) सही सुमेलित हैं। युग्म 4 गलत है: भाग XV निर्वाचन से संबंधित है, जबकि राजभाषा भाग XVII में है।"
+        },
+        {
+          "id": 13,
+          "question_en": "Consider the following statements regarding the Emergency Provisions in the Indian Constitution:\n1. During a National Emergency (Article 352), the federal structure converts into a unitary one without requiring any formal amendment of the Constitution.\n2. Every proclamation of National Emergency must be approved by both Houses of Parliament within one month by a special majority.\n3. Financial Emergency under Article 360 has been proclaimed in India only once during the 1991 balance of payments crisis.\nWhich of the statements given above are correct?",
+          "question_hi": "भारतीय संविधान में आपातकालीन प्रावधानों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. राष्ट्रीय आपातकाल (अनुच्छेद 352) के दौरान, संविधान में किसी औपचारिक संशोधन की आवश्यकता के बिना संघीय ढांचा एकात्मक ढांचे में परिवर्तित हो जाता है।\n2. राष्ट्रीय आपातकाल की प्रत्येक उद्घोषणा को संसद के दोनों सदनों द्वारा एक माह के भीतर विशेष बहुमत से अनुमोदित किया जाना आवश्यक है।\n3. अनुच्छेद 360 के तहत वित्तीय आपातकाल भारत में केवल एक बार 1991 के भुगतान संतुलन संकट के दौरान घोषित किया गया है।\nउपर्युक्त कथनों में से कौन-से सही हैं?",
+          "options_en": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "options_hi": [
+            "केवल 1 और 2",
+            "केवल 2 और 3",
+            "केवल 1 और 3",
+            "1, 2 और 3"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Statements 1 and 2 are correct. Statement 3 is incorrect: Financial Emergency under Article 360 has NEVER been proclaimed in India so far.",
+          "explanation_hi": "कथन 1 और 2 सही हैं। कथन 3 गलत है: अनुच्छेद 360 के तहत वित्तीय आपातकाल भारत में अब तक कभी भी घोषित नहीं किया गया है।"
+        },
+        {
+          "id": 14,
+          "question_en": "Which of the following features of the Indian Constitution were borrowed from the Government of India Act, 1935?\n1. Federal Scheme\n2. Office of Governor\n3. Public Service Commissions\n4. Emergency Provisions\n5. Concurrent List\nSelect the correct answer using the code given below:",
+          "question_hi": "भारतीय संविधान की निम्नलिखित में से कौन-सी विशेषताएं भारत शासन अधिनियम, 1935 से ली गई थीं?\n1. संघीय तंत्र\n2. राज्यपाल का कार्यालय\n3. लोक सेवा आयोग\n4. आपातकालीन उपबंध\n5. समवर्ती सूची\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
+          "options_en": [
+            "1, 2 and 3 only",
+            "1, 2, 3 and 4 only",
+            "2, 4 and 5 only",
+            "1, 2, 3, 4 and 5"
+          ],
+          "options_hi": [
+            "केवल 1, 2 और 3",
+            "केवल 1, 2, 3 और 4",
+            "केवल 2, 4 और 5",
+            "1, 2, 3, 4 और 5"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Federal Scheme, Office of Governor, Judiciary, Public Service Commissions, Emergency Provisions, and Administrative details are from the GoI Act, 1935. Concurrent List (5) is borrowed from the Australian Constitution.",
+          "explanation_hi": "संघीय तंत्र, राज्यपाल का कार्यालय, न्यायपालिका, लोक सेवा आयोग, आपातकालीन उपबंध और प्रशासनिक विवरण भारत शासन अधिनियम 1935 से लिए गए हैं। समवर्ती सूची (5) ऑस्ट्रेलियाई संविधान से ली गई है।"
+        },
+        {
+          "id": 15,
+          "question_en": "Consider the following statements regarding Fundamental Duties in the Indian Constitution:\n1. They were incorporated in Part IV-A by the 42nd Constitutional Amendment Act, 1976 on the recommendation of the Swaran Singh Committee.\n2. The Swaran Singh Committee had recommended the inclusion of 10 Fundamental Duties, all of which were accepted, including the duty to pay taxes.\n3. Like Directive Principles of State Policy, Fundamental Duties are non-justiciable in nature.\nWhich of the statements given above are correct?",
+          "question_hi": "भारतीय संविधान में मौलिक कर्तव्यों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. इन्हें स्वर्ण सिंह समिति की सिफारिश पर 42वें संविधान संशोधन अधिनियम, 1976 द्वारा भाग IV-A में शामिल किया गया था।\n2. स्वर्ण सिंह समिति ने 10 मौलिक कर्तव्यों को शामिल करने की सिफारिश की थी, जिनमें से सभी को स्वीकार कर लिया गया था, जिसमें करों का भुगतान करने का कर्तव्य भी शामिल था।\n3. राज्य के नीति निदेशक तत्वों की तरह, मौलिक कर्तव्य भी प्रकृति में गैर-न्यायोचित (non-justiciable) हैं।\nउपर्युक्त कथनों में से कौन-से सही हैं?",
+          "options_en": [
+            "1 and 2 only",
+            "1 and 3 only",
+            "2 and 3 only",
+            "1, 2 and 3"
+          ],
+          "options_hi": [
+            "केवल 1 और 2",
+            "केवल 1 और 3",
+            "केवल 2 और 3",
+            "1, 2 और 3"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "Statement 2 is incorrect: Swaran Singh Committee suggested 8 duties, and its recommendations on penalty for non-compliance and duty to pay taxes were NOT accepted by the Congress Party.",
+          "explanation_hi": "कथन 2 गलत है: स्वर्ण सिंह समिति ने 8 कर्तव्यों का सुझाव दिया था, तथा अनुपालन न करने पर दंड और कर चुकाने के कर्तव्य संबंधी उसकी सिफारिशों को स्वीकार नहीं किया गया था।"
+        },
+        {
+          "id": 16,
+          "question_en": "Consider the following statements about Single Citizenship in India:\n1. Though the Indian Constitution is federal and envisages a dual polity, it provides for only a single citizenship, i.e., Indian citizenship.\n2. Unlike the USA where each person is a citizen of both the USA and the particular state to which they belong, citizens in India owe allegiance only to the Union.\n3. There are no exceptions to the rule of single citizenship in matters of residence-based employment or special provisions for certain states in the Constitution.\nWhich of the statements given above are correct?",
+          "question_hi": "भारत में एकल नागरिकता के बारे में निम्नलिखित कथनों पर विचार कीजिए:\n1. यद्यपि भारतीय संविधान संघीय है और दोहरी राजव्यवस्था की परिकल्पना करता है, फिर भी यह केवल एकल नागरिकता अर्थात् भारतीय नागरिकता का प्रावधान करता है।\n2. अमेरिका के विपरीत जहाँ प्रत्येक व्यक्ति अमेरिका और उस विशेष राज्य दोनों का नागरिक होता है जिससे वह संबंधित है, भारत में नागरिक केवल संघ के प्रति निष्ठा रखते हैं।\n3. संविधान में निवास-आधारित रोजगार या कुछ राज्यों के लिए विशेष प्रावधानों के मामलों में एकल नागरिकता के नियम का कोई अपवाद नहीं है।\nउपर्युक्त कथनों में से कौन-से सही हैं?",
+          "options_en": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "options_hi": [
+            "केवल 1 और 2",
+            "केवल 2 और 3",
+            "केवल 1 और 3",
+            "1, 2 और 3"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Statement 3 is incorrect: Exceptions exist under Article 16(3) (Parliament can prescribe residence for certain public employments), Article 15, Article 19 (protection of Scheduled Tribes), and Articles 371 to 371-J.",
+          "explanation_hi": "कथन 3 गलत है: अनुच्छेद 16(3) (संसद कुछ लोक नियोजन के लिए निवास की शर्त रख सकती है), अनुच्छेद 15, अनुच्छेद 19 (अनुसूचित जनजातियों के हितों की रक्षा) और अनुच्छेद 371 से 371-J के तहत अपवाद मौजूद हैं।"
+        },
+        {
+          "id": 17,
+          "question_en": "Which of the following bodies are Constitutional Bodies established directly by the Indian Constitution?\n1. National Commission for Backward Classes (NCBC)\n2. Central Vigilance Commission (CVC)\n3. Goods and Services Tax (GST) Council\n4. National Human Rights Commission (NHRC)\n5. Special Officer for Linguistic Minorities\nSelect the correct answer using the code given below:",
+          "question_hi": "निम्नलिखित में से कौन-से निकाय सीधे भारतीय संविधान द्वारा स्थापित संवैधानिक निकाय हैं?\n1. राष्ट्रीय पिछड़ा वर्ग आयोग (NCBC)\n2. केंद्रीय सतर्कता आयोग (CVC)\n3. वस्तु एवं सेवा कर (GST) परिषद\n4. राष्ट्रीय मानवाधिकार आयोग (NHRC)\n5. भाषाई अल्पसंख्यकों के लिए विशेष अधिकारी\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
+          "options_en": [
+            "1, 3 and 5 only",
+            "1, 2, 3 and 5 only",
+            "3, 4 and 5 only",
+            "1, 2, 3, 4 and 5"
+          ],
+          "options_hi": [
+            "केवल 1, 3 और 5",
+            "केवल 1, 2, 3 और 5",
+            "केवल 3, 4 और 5",
+            "1, 2, 3, 4 और 5"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "NCBC (Article 338-B via 102nd Amendment), GST Council (Article 279-A via 101st Amendment), and Special Officer for Linguistic Minorities (Article 350-B via 7th Amendment) are constitutional bodies. CVC and NHRC are statutory bodies.",
+          "explanation_hi": "NCBC (102वें संशोधन द्वारा अनुच्छेद 338-B), GST परिषद (101वें संशोधन द्वारा अनुच्छेद 279-A) और भाषाई अल्पसंख्यकों के लिए विशेष अधिकारी (7वें संशोधन द्वारा अनुच्छेद 350-B) संवैधानिक निकाय हैं। CVC और NHRC सांविधिक (statutory) निकाय हैं।"
+        },
+        {
+          "id": 18,
+          "question_en": "Consider the following statements regarding the Three-Tier Government feature of the Indian Constitution:\n1. Originally, the Indian Constitution provided for a dual polity (Centre and States) and did not contain detailed provisions for local self-government except Article 40 in DPSP.\n2. The 73rd and 74th Constitutional Amendment Acts of 1992 added Part IX and Part IX-A respectively, making India unique in having a three-tier constitutional federal structure.\nWhich of the statements given above is/are correct?",
+          "question_hi": "भारतीय संविधान की त्रि-स्तरीय सरकार (Three-Tier Government) विशेषता के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. मूल रूप से भारतीय संविधान में दोहरी राजव्यवस्था (केंद्र और राज्य) का प्रावधान था और नीति निदेशक तत्वों में अनुच्छेद 40 को छोड़कर स्थानीय स्वशासन के लिए विस्तृत प्रावधान नहीं थे।\n2. 1992 के 73वें और 74वें संविधान संशोधन अधिनियमों ने क्रमशः भाग IX और भाग IX-A जोड़े, जिससे भारत त्रि-स्तरीय संवैधानिक संघीय ढांचे वाला एक अनूठा देश बन गया।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+          "options_en": [
+            "1 only",
+            "2 only",
+            "Both 1 and 2",
+            "Neither 1 nor 2"
+          ],
+          "options_hi": [
+            "केवल 1",
+            "केवल 2",
+            "1 और 2 दोनों",
+            "न तो 1 और न ही 2"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Both statements are correct. No other constitution in the world originally had a three-tier federal structure until the 73rd and 74th Amendments constitutionalized Panchayats and Municipalities in India.",
+          "explanation_hi": "दोनों कथन सही हैं। 73वें और 74वें संशोधनों द्वारा भारत में पंचायतों और नगरपालिकाओं को संवैधानिक दर्जा दिए जाने से पहले दुनिया के किसी अन्य संविधान में त्रि-स्तरीय संघीय ढांचा नहीं था।"
+        },
+        {
+          "id": 19,
+          "question_en": "Consider the following pairs of Schedules and their provisions:\n1. Fourth Schedule — Allocation of seats in the Rajya Sabha to the states and union territories\n2. Sixth Schedule — Provisions relating to administration of Scheduled Areas and Scheduled Tribes in all states except Assam, Meghalaya, Tripura and Mizoram\n3. Eighth Schedule — Languages recognized by the Constitution\n4. Twelfth Schedule — Powers, authority and responsibilities of Municipalities\nHow many of the pairs given above are correctly matched?",
+          "question_hi": "अनुसूचियों और उनके प्रावधानों के निम्नलिखित युग्मों पर विचार कीजिए:\n1. चौथी अनुसूची — राज्यों और केंद्र शासित प्रदेशों को राज्यसभा में सीटों का आवंटन\n2. छठी अनुसूची — असम, मेघालय, त्रिपुरा और मिजोरम को छोड़कर सभी राज्यों में अनुसूचित क्षेत्रों और जनजातियों के प्रशासन से संबंधित प्रावधान\n3. आठवीं अनुसूची — संविधान द्वारा मान्यता प्राप्त भाषाएं\n4. बारहवीं अनुसूची — नगरपालिकाओं की शक्तियां, प्राधिकार और उत्तरदायित्व\nउपर्युक्त युग्मों में से कितने सही सुमेलित हैं?",
+          "options_en": [
+            "Only one",
+            "Only two",
+            "Only three",
+            "All four"
+          ],
+          "options_hi": [
+            "केवल एक",
+            "केवल दो",
+            "केवल तीन",
+            "सभी चार"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Pairs 1, 3, and 4 are correct. Pair 2 is incorrect because the Sixth Schedule specifically applies to tribal areas in Assam, Meghalaya, Tripura, and Mizoram (while Fifth Schedule covers the remaining states).",
+          "explanation_hi": "युग्म 1, 3 और 4 सही हैं। युग्म 2 गलत है क्योंकि छठी अनुसूची विशेष रूप से असम, मेघालय, त्रिपुरा और मिजोरम के जनजातीय क्षेत्रों पर लागू होती है (जबकि पांचवीं अनुसूची शेष राज्यों को कवर करती है)।"
+        },
+        {
+          "id": 20,
+          "question_en": "Why is the Indian Constitution considered the 'lengthiest written constitution' in the world? Which of the following factors contributed to its elephantine size?\n1. Geographical factors, i.e., vastness of the country and its diversity\n2. Historical factors, e.g., influence of the Government of India Act, 1935 which was itself bulky\n3. Single Constitution for both the Centre and the States\n4. Dominance of legal luminaries in the Constituent Assembly\nSelect the correct answer using the code given below:",
+          "question_hi": "भारतीय संविधान को विश्व का 'सबसे लंबा लिखित संविधान' क्यों माना जाता है? निम्नलिखित में से किन कारकों ने इसके विशाल आकार में योगदान दिया?\n1. भौगोलिक कारक, अर्थात् देश की विशालता और इसकी विविधता\n2. ऐतिहासिक कारक, जैसे भारत शासन अधिनियम, 1935 का प्रभाव जो स्वयं बहुत विस्तृत था\n3. केंद्र और राज्यों दोनों के लिए एकल संविधान\n4. संविधान सभा में कानून विशेषज्ञों का प्रभुत्व\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:",
+          "options_en": [
+            "1, 2 and 3 only",
+            "2, 3 and 4 only",
+            "1 and 4 only",
+            "1, 2, 3 and 4"
+          ],
+          "options_hi": [
+            "केवल 1, 2 और 3",
+            "केवल 2, 3 और 4",
+            "केवल 1 और 4",
+            "1, 2, 3 और 4"
+          ],
+          "correctIndex": 3,
+          "explanation_en": "All four factors are standard constitutional reasons explaining why the Indian Constitution is the lengthiest written constitution.",
+          "explanation_hi": "सभी चारों कारक वे मानक संवैधानिक कारण हैं जो बताते हैं कि भारतीय संविधान सबसे लंबा लिखित संविधान क्यों है।"
+        },
+        {
+          "id": 21,
+          "question_en": "Consider the following statements regarding the expression 'Union of States' in Article 1 of the Indian Constitution:\n1. Dr. B.R. Ambedkar clarified that 'Union of States' was preferred over 'Federation of States' because the Indian Federation is not the result of an agreement among the states like the American Federation.\n2. States in India have no right to secede from the Federation, making the Union indestructible.\n3. The term 'Union of India' is wider than the term 'Territory of India' because the former includes Union Territories and acquired territories as well.\nWhich of the statements given above are correct?",
+          "question_hi": "भारतीय संविधान के अनुच्छेद 1 में प्रयुक्त 'राज्यों का संघ' (Union of States) अभिव्यक्ति के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. डॉ. बी.आर. अम्बेडकर ने स्पष्ट किया कि 'राज्यों के महासंघ' (Federation of States) के बजाय 'राज्यों का संघ' को प्राथमिकता दी गई क्योंकि भारतीय संघ अमेरिकी संघ की तरह राज्यों के बीच किसी समझौते का परिणाम नहीं है।\n2. भारत में राज्यों को संघ से अलग होने का कोई अधिकार नहीं है, जिससे संघ अविनाशी बन जाता है।\n3. 'भारत का संघ' (Union of India) शब्द 'भारत का राज्यक्षेत्र' (Territory of India) शब्द से व्यापक है क्योंकि पहले वाले में केंद्र शासित प्रदेश और अर्जित क्षेत्र भी शामिल हैं।\nउपर्युक्त कथनों में से कौन-से सही हैं?",
+          "options_en": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "options_hi": [
+            "केवल 1 और 2",
+            "केवल 2 और 3",
+            "केवल 1 और 3",
+            "1, 2 और 3"
+          ],
+          "correctIndex": 0,
+          "explanation_en": "Statement 3 is reversed: 'Territory of India' is a wider expression than 'Union of India' because 'Union of India' includes only States, whereas 'Territory of India' includes States, UTs, and territories that may be acquired by the Government of India. Statements 1 and 2 are correct.",
+          "explanation_hi": "कथन 3 उल्टा दिया गया है: 'भारत का राज्यक्षेत्र' अभिव्यक्ति 'भारत के संघ' से व्यापक है क्योंकि 'भारत के संघ' में केवल राज्य शामिल हैं, जबकि 'भारत के राज्यक्षेत्र' में राज्य, केंद्र शासित प्रदेश और अर्जित किए जा सकने वाले क्षेत्र भी शामिल हैं। कथन 1 और 2 सही हैं।"
+        },
+        {
+          "id": 22,
+          "question_en": "Consider the following pairs of borrowed provisions and their source countries:\n1. Joint sitting of the two Houses of Parliament — Australia\n2. Rule of Law and Bicameralism — United Kingdom\n3. Ideals of Liberty, Equality and Fraternity in the Preamble — France\n4. Procedure established by Law — Canada\nHow many of the pairs given above are correctly matched?",
+          "question_hi": "उधार लिए गए प्रावधानों और उनके स्रोत देशों के निम्नलिखित युग्मों पर विचार कीजिए:\n1. संसद के दोनों सदनों की संयुक्त बैठक — ऑस्ट्रेलिया\n2. विधि का शासन और द्विसदनीयता — यूनाइटेड किंगडम\n3. प्रस्तावना में स्वतंत्रता, समानता और बंधुत्व के आदर्श — फ्रांस\n4. विधि द्वारा स्थापित प्रक्रिया — कनाडा\nउपर्युक्त युग्मों में से कितने सही सुमेलित हैं?",
+          "options_en": [
+            "Only one",
+            "Only two",
+            "Only three",
+            "All four"
+          ],
+          "options_hi": [
+            "केवल एक",
+            "केवल दो",
+            "केवल तीन",
+            "सभी चार"
+          ],
+          "correctIndex": 2,
+          "explanation_en": "Pairs 1, 2, and 3 are correctly matched. Pair 4 is incorrect because 'Procedure established by Law' is borrowed from Japan (not Canada).",
+          "explanation_hi": "युग्म 1, 2 और 3 सही सुमेलित हैं। युग्म 4 गलत है क्योंकि 'विधि द्वारा स्थापित प्रक्रिया' जापान के संविधान से ली गई है (कनाडा से नहीं)।"
+        },
+        {
+          "id": 23,
+          "question_en": "Which of the following Constitutional Amendment Acts is famously referred to as the 'Mini-Constitution' due to the extensive and sweeping changes it introduced to various parts of the Constitution?",
+          "question_hi": "संविधान के विभिन्न भागों में व्यापक और दूरगामी परिवर्तनों के कारण निम्नलिखित में से किस संविधान संशोधन अधिनियम को प्रसिद्ध रूप से 'लघु-संविधान' (Mini-Constitution) कहा जाता है?",
+          "options_en": [
+            "24th Amendment Act, 1971",
+            "42nd Amendment Act, 1976",
+            "44th Amendment Act, 1978",
+            "86th Amendment Act, 2002"
+          ],
+          "options_hi": [
+            "24वां संशोधन अधिनियम, 1971",
+            "42वां संशोधन अधिनियम, 1976",
+            "44वां संशोधन अधिनियम, 1978",
+            "86वां संशोधन अधिनियम, 2002"
+          ],
+          "correctIndex": 1,
+          "explanation_en": "The 42nd Constitutional Amendment Act, 1976 (enacted during the Internal Emergency on Swaran Singh Committee recommendations) is known as the 'Mini-Constitution'.",
+          "explanation_hi": "42वें संविधान संशोधन अधिनियम, 1976 (आंतरिक आपातकाल के दौरान स्वर्ण सिंह समिति की सिफारिशों पर अधिनियमित) को 'लघु-संविधान' कहा जाता है।"
+        },
+        {
+          "id": 24,
+          "question_en": "Consider the following statements regarding Co-operative Societies as a salient feature of the Indian Constitution:\n1. The 97th Constitutional Amendment Act, 2011 made the right to form co-operative societies a Fundamental Right under Article 19(1)(c).\n2. It inserted a new Directive Principle of State Policy (Article 43-B) regarding promotion of co-operative societies.\n3. It added a new Part IX-B to the Constitution titled 'The Co-operative Societies' (Articles 243-ZH to 243-ZT).\nWhich of the statements given above are correct?",
+          "question_hi": "भारतीय संविधान की एक प्रमुख विशेषता के रूप में सहकारी समितियों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. 97वें संविधान संशोधन अधिनियम, 2011 ने सहकारी समितियां बनाने के अधिकार को अनुच्छेद 19(1)(c) के तहत मौलिक अधिकार बना दिया।\n2. इसने सहकारी समितियों को बढ़ावा देने के संबंध में एक नया राज्य का नीति निदेशक तत्व (अनुच्छेद 43-B) जोड़ा।\n3. इसने संविधान में 'सहकारी समितियां' शीर्षक से एक नया भाग IX-B (अनुच्छेद 243-ZH से 243-ZT) जोड़ा।\nउपर्युक्त कथनों में से कौन-से सही हैं?",
+          "options_en": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "options_hi": [
+            "केवल 1 और 2",
+            "केवल 2 और 3",
+            "केवल 1 और 3",
+            "1, 2 और 3"
+          ],
+          "correctIndex": 3,
+          "explanation_en": "All three statements accurately describe the three major constitutional changes brought about by the 97th Constitutional Amendment Act, 2011.",
+          "explanation_hi": "तीनों कथन 97वें संविधान संशोधन अधिनियम, 2011 द्वारा लाए गए तीन प्रमुख संवैधानिक परिवर्तनों का सटीक वर्णन करते हैं।"
+        },
+        {
+          "id": 25,
+          "question_en": "Consider the following statements regarding the criticism of the Indian Constitution:\n1. Critics called it a 'Carbon Copy of the 1935 Act' because nearly 250 provisions of the 1935 Act were included in the Constitution either verbatim or with minor changes.\n2. Sir Ivor Jennings criticized the Constitution for being too long and complicated, calling it a 'Lawyer's Paradise'.\n3. K. Hanumanthaiah remarked, 'We wanted the music of Veena or Sitar, but here we have the music of an English band.'\nWhich of the statements given above are correct?",
+          "question_hi": "भारतीय संविधान की आलोचना के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. आलोचकों ने इसे '1935 के अधिनियम की कार्बन कॉपी' कहा क्योंकि 1935 के अधिनियम के लगभग 250 प्रावधानों को संविधान में या तो शब्दशः या मामूली बदलाव के साथ शामिल किया गया था।\n2. सर आइवर जेनिंग्स ने संविधान के अत्यधिक लंबे और जटिल होने की आलोचना करते हुए इसे 'वकीलों का स्वर्ग' (Lawyer's Paradise) कहा।\n3. के. हनुमंतैया ने टिप्पणी की थी, 'हम वीणा या सितार का संगीत चाहते थे, लेकिन यहाँ हमारे पास एक इंग्लिश बैंड का संगीत है।'\nउपर्युक्त कथनों में से कौन-से सही हैं?",
+          "options_en": [
+            "1 and 2 only",
+            "2 and 3 only",
+            "1 and 3 only",
+            "1, 2 and 3"
+          ],
+          "options_hi": [
+            "केवल 1 और 2",
+            "केवल 2 और 3",
+            "केवल 1 और 3",
+            "1, 2 और 3"
+          ],
+          "correctIndex": 3,
+          "explanation_en": "All three statements are historically accurate criticisms recorded in the Constituent Assembly debates and constitutional commentary.",
+          "explanation_hi": "तीनों कथन संविधान सभा की बहसों और संवैधानिक टिप्पणियों में दर्ज ऐतिहासिक रूप से सटीक आलोचनाएं हैं।"
+        }
+      ]
     }
   ]
 }
