@@ -69,6 +69,75 @@ export function calculateAttemptMetrics(attempt, test) {
   };
 }
 
+export function calculateSectionBreakdown(attempt, test) {
+  const safeQuestions = Array.isArray(test?.questions) ? test.questions : [];
+  if (!safeQuestions.length) return [];
+
+  const formatFallbackLabel = (raw) => {
+    const clean = String(raw || "").trim();
+    if (!clean) return "General";
+    const map = {
+      "sectional-test": "Sectional Test",
+      "full-mock": "Full Mock",
+      "current-affairs": "Current Affairs",
+      "static": "Static GK",
+      "polity": "Polity",
+      "history": "History",
+      "economics": "Economics",
+      "geography": "Geography",
+      "science": "Science"
+    };
+    return map[clean.toLowerCase()] || clean;
+  };
+
+  const fallbackSection = formatFallbackLabel(test.subject || test.subSection || test.folder || test.title);
+  const respList = Array.isArray(attempt?.responses) ? attempt.responses : [];
+  const respByQId = new Map(respList.map((r) => [String(r.questionId), r]));
+
+  const buckets = new Map();
+  safeQuestions.forEach((q, idx) => {
+    const label = String(q.section || q.subject || q.topic || "").trim() || fallbackSection;
+    if (!buckets.has(label)) {
+      buckets.set(label, { label, total: 0, correct: 0, incorrect: 0, attempted: 0, timeSpentSeconds: 0 });
+    }
+    const b = buckets.get(label);
+    b.total += 1;
+    const resp = respByQId.get(String(q.id)) || respList[idx];
+    if (resp) {
+      b.timeSpentSeconds += Math.max(0, Number(resp.timeSpentSeconds || 0));
+      const sel = resp.selectedIndex;
+      if (sel !== null && sel !== undefined) {
+        b.attempted += 1;
+        if (Number(sel) === Number(q.correctIndex)) {
+          b.correct += 1;
+        } else {
+          b.incorrect += 1;
+        }
+      }
+    }
+  });
+
+  if (buckets.size === 1 && !respList.length && attempt) {
+    const single = Array.from(buckets.values())[0];
+    single.correct = Math.max(0, Number(attempt.correct) || 0);
+    single.incorrect = Math.max(0, Number(attempt.incorrect) || 0);
+    single.attempted = single.correct + single.incorrect;
+    single.timeSpentSeconds = Math.max(0, Number(attempt.timeTakenSeconds) || 0);
+  }
+
+  const palette = ["blue", "amber", "teal", "indigo", "violet", "emerald"];
+  return Array.from(buckets.values()).map((b, idx) => {
+    const accuracy = b.attempted > 0 ? Number(((b.correct / b.attempted) * 100).toFixed(1)) : 0;
+    const scoreRatio = b.total > 0 ? Math.max(0, Math.min(100, Math.round((b.correct / b.total) * 100))) : 0;
+    return {
+      ...b,
+      accuracy,
+      scoreRatio,
+      tone: palette[idx % palette.length]
+    };
+  });
+}
+
 export function computeLeaderboard(attempt, test, remoteSummary = null, { includeCurrentUser = true } = {}) {
   const authState = authService.getAuthState();
   const currentUid = authState.user?.uid || "current-user";
@@ -165,29 +234,81 @@ export function computeLeaderboard(attempt, test, remoteSummary = null, { includ
   };
 }
 
+function getRankMedalSvg(rank) {
+  if (rank > 3) return "";
+  const colors = {
+    1: { rim: "#F59E0B", ribbon: "#EF4444" },
+    2: { rim: "#94A3B8", ribbon: "#3B82F6" },
+    3: { rim: "#D97706", ribbon: "#10B981" }
+  };
+  const c = colors[rank] || colors[1];
+  return `<svg class="lb-medal-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+    <path d="M7 2.5L9.2 7.5H5.5L4 2.5H7ZM13 2.5L10.8 7.5H14.5L16 2.5H13Z" fill="${c.ribbon}" />
+    <circle cx="10" cy="12" r="5.2" fill="${c.rim}" stroke="#FFFFFF" stroke-width="1.2" />
+  </svg>`;
+}
+
 function createLeaderboardRowEl(entry, maxScore) {
   const row = document.createElement("div");
   row.className = `lb-row${entry.isUser ? " is-user" : ""}`;
-  const rankClass = entry.rank <= 3 ? ` rank-${entry.rank}` : "";
-  const youTag = entry.isUser ? `<span class="badge badge-blue">You</span>` : "";
+  const rankNum = Number(entry.rank || 0);
+  const rankClass = rankNum > 0 && rankNum <= 3 ? ` rank-${rankNum}` : "";
+  const medalHtml = getRankMedalSvg(rankNum);
+  const cleanName = sanitizePublicName(entry.name);
+  const initials = cleanName
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p[0] || "")
+    .join("")
+    .toUpperCase() || "C";
+  const avatarTone = (cleanName.charCodeAt(0) || 65) % 5;
+  const youSuffix = entry.isUser ? " (You)" : "";
+  const youTag = entry.isUser ? `<span class="lb-you-pill">YOU</span>` : "";
   const attCount = Number(entry.attempts ?? 1);
   const attLabel = `${attCount} ${attCount === 1 ? "attempt" : "attempts"}`;
+  const accVal = Math.max(0, Math.min(100, Number(entry.accuracy ?? 0)));
+  const accTone = accVal >= 70 ? "good" : accVal >= 45 ? "mid" : "low";
 
   row.innerHTML = `
-    <span class="lb-rank-badge${rankClass}">#${entry.rank}</span>
+    <div class="lb-rank-cell">
+      ${medalHtml}
+      <span class="lb-rank-badge${rankClass}">#${rankNum}</span>
+    </div>
     <div class="lb-user-cell">
+      <span class="lb-avatar tone-${avatarTone}" aria-hidden="true">${initials}</span>
       <span class="lb-user-name"></span>
       ${youTag}
     </div>
-    <span class="lb-meta mono-num">${attLabel} • ${entry.accuracy}% acc • ${formatTimeMMSS(entry.timeTakenSeconds)}</span>
+    <span class="lb-attempts-cell mono-num">${attLabel}</span>
+    <div class="lb-acc-cell">
+      <span class="mono-num">${formatMarks(accVal)}%</span>
+      <span class="lb-acc-track" aria-hidden="true"><span class="lb-acc-fill tone-${accTone}" style="width:${accVal}%"></span></span>
+    </div>
+    <span class="lb-time-cell mono-num">${formatTimeMMSS(entry.timeTakenSeconds)}</span>
     <strong class="lb-score">${formatMarks(entry.score)} / ${formatMarks(maxScore)}</strong>
   `;
-  row.querySelector(".lb-user-name").textContent = sanitizePublicName(entry.name);
+  row.querySelector(".lb-user-name").textContent = `${cleanName}${youSuffix}`;
   return row;
 }
 
-export function renderLeaderboardRows(container, lb, maxScore) {
+export function renderLeaderboardRows(container, lb, maxScore, searchQuery = "") {
   container.innerHTML = "";
+  const queryNorm = String(searchQuery || "").trim().toLowerCase();
+
+  const appendTableHeader = (targetEl) => {
+    const head = document.createElement("div");
+    head.className = "lb-table-head";
+    head.setAttribute("aria-hidden", "true");
+    head.innerHTML = `
+      <span>Rank</span>
+      <span>Candidate</span>
+      <span>Attempts</span>
+      <span>Accuracy</span>
+      <span>Time Taken</span>
+      <span class="lb-th-score">Score</span>
+    `;
+    targetEl.appendChild(head);
+  };
 
   if (lb?.isBelowTop50 && lb?.userRow) {
     const yourCard = document.createElement("div");
@@ -196,7 +317,7 @@ export function renderLeaderboardRows(container, lb, maxScore) {
     yourCard.innerHTML = `
       <div class="lb-your-rank-head">
         <span class="lb-your-rank-label">Your Rank</span>
-        <span class="lb-your-rank-meta mono-num">#${lb.rank} of ${lb.totalParticipants}${pctText ? ` • ${pctText}` : ""}</span>
+        <span class="lb-your-rank-meta mono-num">#${lb.rank} of ${lb.totalParticipants}${pctText ? ` &bull; ${pctText}` : ""}</span>
       </div>
     `;
     yourCard.appendChild(createLeaderboardRowEl(lb.userRow, maxScore));
@@ -210,14 +331,21 @@ export function renderLeaderboardRows(container, lb, maxScore) {
     }
   }
 
-  if (!lb?.displayRows?.length) {
+  const rowsToRender = (lb?.displayRows || []).slice(0, 50).filter((entry) => {
+    if (!queryNorm) return true;
+    const nameStr = sanitizePublicName(entry.name).toLowerCase();
+    return nameStr.includes(queryNorm) || `#${entry.rank}`.includes(queryNorm);
+  });
+
+  if (!rowsToRender.length) {
     if (!lb?.isBelowTop50) {
-      container.innerHTML = `<p class="muted-text" style="padding:10px 4px;">No real attempt records found yet.</p>`;
+      container.innerHTML = `<p class="muted-text" style="padding:12px 4px;">${queryNorm ? "No leaderboard entries match your search." : "No real attempt records found yet."}</p>`;
     }
     return;
   }
 
-  lb.displayRows.slice(0, 50).forEach((entry) => {
+  appendTableHeader(container);
+  rowsToRender.forEach((entry) => {
     container.appendChild(createLeaderboardRowEl(entry, maxScore));
   });
 }
@@ -531,7 +659,9 @@ export class ExamEngine {
     this.activeAnalyticsAttempt = null;
     this.activeAnalyticsTest = null;
     this.solutionFilter = "all";
-    this.analyticsLang = CONFIG.features.defaultLanguage || "en";
+    this.analyticsLang = "en";
+    this.analyticsSearchQuery = "";
+    this._latestAnalyticsLb = null;
     this.sscZoom = 1;
     this._questionRenderToken = 0;
     this._questionTranslateAbort = null;
@@ -641,9 +771,14 @@ export class ExamEngine {
 
       // Analytics
       analyticsBackBtn: document.getElementById("analyticsBackBtn"),
+      anBreadTestsBtn: document.getElementById("anBreadTestsBtn"),
+      anBreadcrumbTestTitle: document.getElementById("anBreadcrumbTestTitle"),
+      anExamSubtitle: document.getElementById("anExamSubtitle"),
       analyticsTestTitle: document.getElementById("analyticsTestTitle"),
       analyticsTimestamp: document.getElementById("analyticsTimestamp"),
-      analyticsLangSelect: document.getElementById("analyticsLangSelect"),
+      anSearchInput: document.getElementById("anSearchInput"),
+      anViewSolutionsBtn: document.getElementById("anViewSolutionsBtn"),
+      anExportReportBtn: document.getElementById("anExportReportBtn"),
       reattemptBtn: document.getElementById("reattemptBtn"),
       guestSyncBanner: document.getElementById("guestSyncBanner"),
       analyticsGoogleBtn: document.getElementById("analyticsGoogleBtn"),
@@ -654,12 +789,16 @@ export class ExamEngine {
       accuracyRingFill: document.getElementById("accuracyRingFill"),
       ringAccuracyValue: document.getElementById("ringAccuracyValue"),
       ringAccuracySub: document.getElementById("ringAccuracySub"),
+      anScoreAttemptNote: document.getElementById("anScoreAttemptNote"),
       stackedProgressBar: document.getElementById("stackedProgressBar"),
+      anStackedLegend: document.getElementById("anStackedLegend"),
       breakdownStats: document.getElementById("breakdownStats"),
+      anSectionBreakdownList: document.getElementById("anSectionBreakdownList"),
       analyticsRankPill: document.getElementById("analyticsRankPill"),
       leaderboardSubtitle: document.getElementById("leaderboardSubtitle"),
       leaderboardCohortBadge: document.getElementById("leaderboardCohortBadge"),
       analyticsLeaderboardList: document.getElementById("analyticsLeaderboardList"),
+      analyticsSolutionsSection: document.getElementById("analyticsSolutionsSection"),
       solutionFilters: document.getElementById("solutionFilters"),
       solutionsList: document.getElementById("solutionsList")
     };
@@ -669,7 +808,6 @@ export class ExamEngine {
     populateLanguageSelect(this.dom.instrLangSelect, { selectedCode: this.selectedLang, compact: false });
     populateLanguageSelect(this.dom.examLangSelect, { selectedCode: this.selectedLang, compact: true });
     populateLanguageSelect(this.dom.railLangSelect, { selectedCode: this.selectedLang, compact: false });
-    populateLanguageSelect(this.dom.analyticsLangSelect, { selectedCode: this.analyticsLang, compact: true });
 
     this.dom.instrBackBtn.addEventListener("click", () =>
       this.onNavigateView("dashboard", { preferHistoryBack: true })
@@ -809,9 +947,25 @@ export class ExamEngine {
     });
 
     // Analytics actions
-    this.dom.analyticsBackBtn.addEventListener("click", () => {
+    this.dom.analyticsBackBtn?.addEventListener("click", () => {
       this._solutionsTranslateAbort?.abort();
       this.onNavigateView("dashboard");
+    });
+    this.dom.anBreadTestsBtn?.addEventListener("click", () => {
+      this._solutionsTranslateAbort?.abort();
+      this.onNavigateView("dashboard");
+    });
+    this.dom.anViewSolutionsBtn?.addEventListener("click", () => {
+      this.dom.analyticsSolutionsSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    this.dom.anExportReportBtn?.addEventListener("click", () => this._exportAnalyticsReport());
+    this.dom.anSearchInput?.addEventListener("input", (e) => {
+      this.analyticsSearchQuery = String(e.target.value || "").trim().toLowerCase();
+      if (this._latestAnalyticsLb && this.dom.analyticsLeaderboardList && this.activeAnalyticsTest) {
+        const calc = calculateAttemptMetrics(this.activeAnalyticsAttempt, this.activeAnalyticsTest);
+        renderLeaderboardRows(this.dom.analyticsLeaderboardList, this._latestAnalyticsLb, calc.maxScore, this.analyticsSearchQuery);
+      }
+      this._renderSolutions();
     });
     this.dom.reattemptBtn.addEventListener("click", async () => {
       if (!this.activeAnalyticsTest) return;
@@ -819,11 +973,6 @@ export class ExamEngine {
       if (!ok) return;
       this._solutionsTranslateAbort?.abort();
       this.openInstructions(this.activeAnalyticsTest);
-    });
-    this.dom.analyticsLangSelect?.addEventListener("change", (e) => {
-      if (!CONFIG.features.enableBilingual) return;
-      this.analyticsLang = normalizeLanguageCode(e.target.value);
-      this._renderSolutions();
     });
     this.dom.analyticsGoogleBtn.addEventListener("click", () => {
       if (this.onRequestGoogleLogin) this.onRequestGoogleLogin();
@@ -2109,6 +2258,101 @@ export class ExamEngine {
   /* -----------------------------------------------------------------------
    * Module D: Post-Test Analytics & Solution Review
    * --------------------------------------------------------------------- */
+  _metricIconSvg(kind) {
+    const map = {
+      score: `<svg viewBox="0 0 18 18" fill="none" class="m-tile-ico" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 9.2L8.2 10.9L11.8 7.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      rank: `<svg viewBox="0 0 18 18" fill="none" class="m-tile-ico" aria-hidden="true"><path d="M5.5 3.5H12.5V7.5C12.5 9.4 10.9 11 9 11C7.1 11 5.5 9.4 5.5 7.5V3.5Z" stroke="currentColor" stroke-width="1.5"/><path d="M9 11V14.5M6.5 14.5H11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      percentile: `<svg viewBox="0 0 18 18" fill="none" class="m-tile-ico" aria-hidden="true"><path d="M3.5 12.5L7.2 8.8L10.2 11.4L14.5 6.2M11.5 6.2H14.5V9.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      accuracy: `<svg viewBox="0 0 18 18" fill="none" class="m-tile-ico" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r="2.2" stroke="currentColor" stroke-width="1.5"/></svg>`,
+      attempts: `<svg viewBox="0 0 18 18" fill="none" class="m-tile-ico" aria-hidden="true"><rect x="3.5" y="3.5" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 9L8.2 10.7L11.7 7.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      correct: `<svg viewBox="0 0 18 18" fill="none" class="m-tile-ico" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M6.4 9.1L8.1 10.8L11.6 7.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      incorrect: `<svg viewBox="0 0 18 18" fill="none" class="m-tile-ico" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M6.8 6.8L11.2 11.2M11.2 6.8L6.8 11.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      unattempted: `<svg viewBox="0 0 18 18" fill="none" class="m-tile-ico" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M9 5.8V9.2L11.4 10.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`
+    };
+    return map[kind] || "";
+  }
+
+  _renderSectionBreakdown(attempt, test) {
+    if (!this.dom.anSectionBreakdownList) return;
+    const rows = calculateSectionBreakdown(attempt, test);
+    if (!rows.length) {
+      this.dom.anSectionBreakdownList.innerHTML = `<p class="muted-text">No section breakdown available.</p>`;
+      return;
+    }
+
+    this.dom.anSectionBreakdownList.innerHTML = "";
+    rows.forEach((sec) => {
+      const item = document.createElement("div");
+      item.className = "an-section-item";
+      item.innerHTML = `
+        <div class="an-section-row-top">
+          <strong class="an-section-name"></strong>
+          <div class="an-section-stats mono-num">
+            <span>${formatMarks(sec.accuracy)}%</span>
+            <span class="an-dot">&bull;</span>
+            <strong>${sec.correct} / ${sec.total}</strong>
+          </div>
+        </div>
+        <div class="an-section-bar-row">
+          <div class="an-section-track" role="progressbar" aria-valuenow="${Math.round(sec.accuracy)}" aria-valuemin="0" aria-valuemax="100">
+            <span class="an-section-fill tone-${sec.tone}" style="width:${Math.max(4, Math.min(100, sec.accuracy))}%"></span>
+          </div>
+          <span class="an-section-time mono-num">${formatTimeMMSS(sec.timeSpentSeconds)}</span>
+        </div>
+      `;
+      item.querySelector(".an-section-name").textContent = sec.label;
+      this.dom.anSectionBreakdownList.appendChild(item);
+    });
+  }
+
+  _exportAnalyticsReport() {
+    const attempt = this.activeAnalyticsAttempt;
+    const test = this.activeAnalyticsTest;
+    if (!attempt || !test) return;
+
+    const calc = calculateAttemptMetrics(attempt, test);
+    const sections = calculateSectionBreakdown(attempt, test);
+    const lb = this._latestAnalyticsLb;
+    const dt = attempt.submittedAt ? new Date(attempt.submittedAt).toLocaleString() : new Date().toLocaleString();
+    const lines = [
+      `${CONFIG.branding.appName || "TestPro"} — Performance Report`,
+      `Test: ${test.title || attempt.testTitle || "Mock Test"}`,
+      `Section: ${getSectionMeta(test.section || test.category).label}`,
+      `Completed: ${dt}`,
+      `Time Taken: ${formatTimeMMSS(attempt.timeTakenSeconds)}`,
+      `Attempt ID: #${String(attempt.attemptId || "").slice(-8).toUpperCase() || "N/A"}`,
+      "",
+      "--- Overall Summary ---",
+      `Score: ${formatMarks(calc.score)} / ${formatMarks(calc.maxScore)} (${calc.scorePercent}%)`,
+      `Accuracy: ${formatMarks(calc.accuracy)}%`,
+      `Rank: ${lb?.rank ? `#${lb.rank} / ${lb.totalParticipants}` : "#1"}`,
+      `Percentile: ${lb?.percentile !== null && lb?.percentile !== undefined ? `${lb.percentile}%` : "100%"}`,
+      `Attempted: ${calc.totalAttempts} / ${calc.totalQuestions}`,
+      `Correct: ${calc.correct} | Incorrect: ${calc.incorrect} | Not Attempted: ${calc.notAttempted}`,
+      "",
+      "--- Section-wise Breakdown ---",
+      ...sections.map(
+        (s) => `${s.label}: ${formatMarks(s.accuracy)}% accuracy (${s.correct}/${s.total} correct) | Time: ${formatTimeMMSS(s.timeSpentSeconds)}`
+      )
+    ];
+
+    try {
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${normalizeTestKey(test.id || test.title)}_report.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      this.onNotify?.("Performance report exported.");
+    } catch (err) {
+      console.warn("[TestPro Analytics] Report export skipped:", err?.message || err);
+      this.onNotify?.("Could not export report on this browser.");
+    }
+  }
+
   showAnalytics(attempt, test, { historyMode = "push" } = {}) {
     if (!attempt || !test) {
       if (this.onNotify) this.onNotify("No analytics data available for this test yet.");
@@ -2119,9 +2363,14 @@ export class ExamEngine {
     this.activeAnalyticsAttempt = attempt;
     this.activeAnalyticsTest = test;
     this.solutionFilter = "all";
-    this.analyticsLang = attempt.language || CONFIG.features.defaultLanguage || "en";
+    this.analyticsLang = "en";
+    this.analyticsSearchQuery = "";
+    if (this.dom.anSearchInput) this.dom.anSearchInput.value = "";
 
     const calc = calculateAttemptMetrics(attempt, test);
+    const rules = getTestRules(test);
+    const totalDurationSec = Number(rules.durationMinutes || 60) * 60;
+    const secMeta = getSectionMeta(test.section || test.category);
     const safeScore = calc.score;
     const safeMaxScore = calc.maxScore;
     const safeAccuracy = calc.accuracy;
@@ -2131,16 +2380,21 @@ export class ExamEngine {
     const safeTotalQ = Math.max(1, calc.totalQuestions);
 
     try {
-      this.dom.analyticsTestTitle.textContent = test.title || attempt.testTitle || "Mock Test";
+      const testTitle = test.title || attempt.testTitle || "Mock Test";
+      if (this.dom.anBreadcrumbTestTitle) {
+        this.dom.anBreadcrumbTestTitle.textContent = testTitle;
+      }
+      if (this.dom.anExamSubtitle) {
+        const subName = String(test.subject || test.subSection || "Mock Test").trim();
+        this.dom.anExamSubtitle.textContent = `${secMeta.label} • ${subName} • Mock Test`;
+      }
+      this.dom.analyticsTestTitle.textContent = testTitle;
       const dt = attempt.submittedAt ? new Date(attempt.submittedAt) : null;
       const dateStr = dt && !Number.isNaN(dt.getTime())
         ? dt.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
         : "Just now";
-      this.dom.analyticsTimestamp.textContent = `Completed ${dateStr} • Time taken: ${formatTimeMMSS(attempt.timeTakenSeconds)}`;
-      if (this.dom.analyticsLangSelect) {
-        this.dom.analyticsLangSelect.hidden = !CONFIG.features.enableBilingual;
-        this.dom.analyticsLangSelect.value = normalizeLanguageCode(this.analyticsLang);
-      }
+      const shortAttemptId = String(attempt.attemptId || "TP01").slice(-8).toUpperCase();
+      this.dom.analyticsTimestamp.textContent = `Completed ${dateStr} • Time taken: ${formatTimeMMSS(attempt.timeTakenSeconds)} / ${formatTimeMMSS(totalDurationSec)} • Attempt ID: #${shortAttemptId}`;
 
       const authState = authService.getAuthState();
       this.dom.guestSyncBanner.hidden = !CONFIG.features.enableGoogleLogin || authState.isLoggedIn;
@@ -2154,7 +2408,10 @@ export class ExamEngine {
       this.dom.ringScorePercent.textContent = `${calc.scorePercent}% of max marks`;
 
       this.dom.ringAccuracyValue.textContent = `${formatMarks(safeAccuracy)}%`;
-      this.dom.ringAccuracySub.textContent = `${safeCorrect} right of ${calc.totalAttempts} attempted`;
+      this.dom.ringAccuracySub.textContent = `${safeCorrect} Correct • ${safeIncorrect} Incorrect`;
+      if (this.dom.anScoreAttemptNote) {
+        this.dom.anScoreAttemptNote.textContent = `${calc.totalAttempts} total attempts out of ${calc.totalQuestions} questions`;
+      }
 
       this.dom.scoreRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
       this.dom.accuracyRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
@@ -2179,24 +2436,34 @@ export class ExamEngine {
         <div class="stacked-seg seg-incorrect" style="width:${pctIncorrect}%" title="Incorrect: ${safeIncorrect}"></div>
         <div class="stacked-seg seg-unattempted" style="width:${pctUnattempted}%" title="Unattempted: ${safeUnattempted}"></div>
       `;
+      if (this.dom.anStackedLegend) {
+        this.dom.anStackedLegend.innerHTML = `
+          <span class="an-leg-item"><i class="an-leg-dot seg-correct"></i>Correct (${safeCorrect})</span>
+          <span class="an-leg-item"><i class="an-leg-dot seg-incorrect"></i>Incorrect (${safeIncorrect})</span>
+          <span class="an-leg-item"><i class="an-leg-dot seg-unattempted"></i>Unattempted (${safeUnattempted})</span>
+        `;
+      }
+
+      this._renderSectionBreakdown(attempt, test);
 
       this._applyLeaderboardUI = (lb) => {
+        this._latestAnalyticsLb = lb;
         const pLabel = lb.totalParticipants === 1 ? "1 Participant" : `${lb.totalParticipants} Participants`;
         const topScope = lb.totalParticipants > 50 ? " • Showing Top 50" : "";
         this.dom.analyticsRankPill.textContent = `Rank #${lb.rank} • ${lb.percentile}%ile`;
         this.dom.breakdownStats.innerHTML = `
-          <div class="metric-box tone-blue"><span>Score</span><strong>${formatMarks(safeScore)} / ${formatMarks(safeMaxScore)}</strong></div>
-          <div class="metric-box tone-amber"><span>Rank</span><strong>#${lb.rank} / ${lb.totalParticipants}</strong></div>
-          <div class="metric-box tone-violet"><span>Percentile</span><strong>${lb.percentile}%</strong></div>
-          <div class="metric-box tone-emerald"><span>Accuracy</span><strong>${formatMarks(safeAccuracy)}%</strong></div>
-          <div class="metric-box tone-sky"><span>Total Attempts</span><strong>${attemptedCount} / ${calc.totalQuestions}</strong></div>
-          <div class="metric-box tone-emerald"><span>Total Correct</span><strong>${safeCorrect}</strong></div>
-          <div class="metric-box tone-rose"><span>Total Incorrect</span><strong>${safeIncorrect}</strong></div>
-          <div class="metric-box tone-neutral"><span>Not Attempted</span><strong>${safeUnattempted}</strong></div>
+          <div class="metric-box tone-blue"><span>${this._metricIconSvg("score")}Score</span><strong>${formatMarks(safeScore)} / ${formatMarks(safeMaxScore)}</strong></div>
+          <div class="metric-box tone-amber"><span>${this._metricIconSvg("rank")}Rank</span><strong>#${lb.rank} / ${lb.totalParticipants}</strong></div>
+          <div class="metric-box tone-violet"><span>${this._metricIconSvg("percentile")}Percentile</span><strong>${lb.percentile}%</strong></div>
+          <div class="metric-box tone-emerald"><span>${this._metricIconSvg("accuracy")}Accuracy</span><strong>${formatMarks(safeAccuracy)}%</strong></div>
+          <div class="metric-box tone-sky"><span>${this._metricIconSvg("attempts")}Total Attempts</span><strong>${attemptedCount} / ${calc.totalQuestions}</strong></div>
+          <div class="metric-box tone-emerald"><span>${this._metricIconSvg("correct")}Total Correct</span><strong>${safeCorrect}</strong></div>
+          <div class="metric-box tone-rose"><span>${this._metricIconSvg("incorrect")}Total Incorrect</span><strong>${safeIncorrect}</strong></div>
+          <div class="metric-box tone-neutral"><span>${this._metricIconSvg("unattempted")}Not Attempted</span><strong>${safeUnattempted}</strong></div>
         `;
-        this.dom.leaderboardSubtitle.textContent = `${test.title} • ${pLabel}${topScope}`;
+        this.dom.leaderboardSubtitle.textContent = `${testTitle} • ${pLabel}${topScope}`;
         this.dom.leaderboardCohortBadge.textContent = `Your Rank: #${lb.rank} (${lb.percentile}%ile)`;
-        renderLeaderboardRows(this.dom.analyticsLeaderboardList, lb, safeMaxScore);
+        renderLeaderboardRows(this.dom.analyticsLeaderboardList, lb, safeMaxScore, this.analyticsSearchQuery);
       };
 
       this._applyLeaderboardUI(computeLeaderboard(attempt, test));
@@ -2268,10 +2535,8 @@ export class ExamEngine {
     const test = this.activeAnalyticsTest;
     if (!attempt || !test) return;
 
-    this.analyticsLang = normalizeLanguageCode(this.analyticsLang);
-    if (this.dom.analyticsLangSelect) {
-      this.dom.analyticsLangSelect.value = this.analyticsLang;
-    }
+    this.analyticsLang = "en";
+    const searchNorm = String(this.analyticsSearchQuery || "").trim().toLowerCase();
 
     const safeResponses = Array.isArray(attempt.responses) ? attempt.responses : [];
     const safeQuestions = Array.isArray(test.questions) ? test.questions : [];
@@ -2320,9 +2585,16 @@ export class ExamEngine {
     });
 
     const filtered = items.filter((item) => {
-      if (this.solutionFilter === "all") return true;
-      if (this.solutionFilter === "bookmarked") return item.bookmarked;
-      return item.response.outcome === this.solutionFilter;
+      if (this.solutionFilter === "bookmarked" && !item.bookmarked) return false;
+      if (this.solutionFilter !== "all" && this.solutionFilter !== "bookmarked" && item.response.outcome !== this.solutionFilter) {
+        return false;
+      }
+      if (searchNorm) {
+        const loc = getLocalizedQuestionData(item.question, "en", { testId: test.id });
+        const hay = `${item.index} q${item.index} ${loc.prompt} ${(loc.options || []).join(" ")} ${loc.explanation}`.toLowerCase();
+        if (!hay.includes(searchNorm)) return false;
+      }
+      return true;
     });
 
     this.dom.solutionsList.innerHTML = "";
