@@ -2348,6 +2348,418 @@ body.is-no-internet-screen .view:not(#viewExam) {
 .mobile-only { display: none; }
 .palette-backdrop { display: none; }
 
+/* Railway CBT Layout (Scoped Strictly to body.is-railway-cbt) */
+.cbt-centered-brand,
+.cbt-timer-wrap,
+.cbt-fullscreen-btn,
+.cbt-section-bar,
+.cbt-question-tools,
+.cbt-palette-user,
+.cbt-palette-section-head,
+.cbt-palette-actions {
+  display: none;
+}
+
+body.is-railway-cbt .exam-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+body.is-railway-cbt .exam-header-left {
+  justify-self: start;
+  max-width: 100%;
+}
+
+body.is-railway-cbt #examBrandBadge,
+body.is-railway-cbt #examTimerBox,
+body.is-railway-cbt #examLangToggle,
+body.is-railway-cbt #examSubmitBtn {
+  display: none !important;
+}
+
+body.is-railway-cbt .cbt-centered-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  justify-self: center;
+  padding: 4px 12px;
+  border-radius: 10px;
+}
+
+.cbt-brand-icon {
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+.cbt-brand-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.cbt-brand-text {
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+body.is-railway-cbt .exam-header-right {
+  justify-self: end;
+  gap: 8px;
+}
+
+body.is-railway-cbt .cbt-timer-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: var(--well);
+  border: 1px solid var(--border);
+}
+
+.cbt-timer-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.cbt-hms-boxes {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.cbt-hms-box {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: var(--text-primary);
+  color: var(--surface);
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cbt-hms-colon {
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.cbt-timer-wrap.timer-danger {
+  background: var(--rose-soft);
+  border-color: var(--rose-border);
+}
+.cbt-timer-wrap.timer-danger .cbt-hms-box {
+  background: var(--rose);
+  color: #FFFFFF;
+}
+.cbt-timer-wrap.is-paused {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+}
+.cbt-timer-wrap.is-paused .cbt-hms-box {
+  background: var(--amber);
+  color: #111827;
+}
+
+body.is-railway-cbt .cbt-fullscreen-btn {
+  display: inline-flex;
+  min-height: 36px;
+  height: 36px;
+  padding: 0 11px;
+  font-size: 0.8rem;
+}
+
+body.is-railway-cbt .cbt-section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 24px;
+  background: var(--well);
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+}
+
+.cbt-section-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.cbt-sections-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.cbt-section-divider {
+  color: var(--border-strong);
+}
+
+.cbt-section-tab {
+  min-height: 32px;
+  padding: 4px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--sky-border);
+  background: var(--sky-soft);
+  color: var(--sky-text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cbt-section-tab.active {
+  background: #0284C7;
+  border-color: #0284C7;
+  color: #FFFFFF;
+}
+[data-theme="dark"] .cbt-section-tab.active {
+  background: #38BDF8;
+  border-color: #38BDF8;
+  color: #081226;
+}
+
+.q-meta-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+body.is-railway-cbt .cbt-question-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cbt-tool-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cbt-tool-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.cbt-mark-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.cbt-mark-pill.pos {
+  background: var(--emerald-soft);
+  color: var(--emerald-text);
+  border: 1px solid var(--emerald-border);
+}
+.cbt-mark-pill.neg {
+  background: var(--rose-soft);
+  color: var(--rose-text);
+  border: 1px solid var(--rose-border);
+}
+
+.cbt-q-time {
+  font-size: 0.84rem;
+  color: var(--text-primary);
+}
+
+.cbt-lang-select {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cbt-report-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cbt-report-btn:hover {
+  border-color: var(--rose-border);
+  color: var(--rose-text);
+  background: var(--rose-soft);
+}
+
+body.is-railway-cbt .option-letter {
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 0.8rem;
+}
+
+body.is-railway-cbt .cbt-palette-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--sky-soft);
+  border-bottom: 1px solid var(--border);
+}
+
+.cbt-palette-user-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+body.is-railway-cbt .palette-header {
+  display: none;
+}
+
+body.is-railway-cbt .palette-summary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 6px;
+  padding: 12px 14px;
+}
+
+body.is-railway-cbt .pal-stat-chip {
+  background: transparent;
+  padding: 2px 0;
+  justify-content: flex-start;
+}
+body.is-railway-cbt .pal-stat-chip.is-wide {
+  grid-column: span 3;
+}
+@media (min-width: 1024px) {
+  body.is-railway-cbt .pal-stat-chip.is-wide {
+    grid-column: auto;
+  }
+  body.is-railway-cbt .palette-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pal-chip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  line-height: 1.25;
+}
+.pal-chip-label .pal-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+}
+
+body.is-railway-cbt .cbt-palette-section-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  background: var(--sky-soft);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--sky-text);
+}
+
+body.is-railway-cbt .palette-legend-compact {
+  display: none;
+}
+
+body.is-railway-cbt .palette-footer {
+  display: flex !important;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--well);
+}
+
+body.is-railway-cbt .cbt-palette-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+body.is-railway-cbt .exam-footer-left #markReviewNextBtn {
+  order: 1;
+}
+body.is-railway-cbt .exam-footer-left #clearResponseBtn {
+  order: 2;
+}
+
+.cbt-qp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 55dvh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.cbt-qp-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--well);
+}
+.cbt-qp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.cbt-qp-stem {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+.cbt-report-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+@media (min-width: 1024px) {
+  body.is-railway-cbt .exam-candidate-wrap {
+    display: none !important;
+  }
+}
+
 /* Post-Test Analytics & 8 Color-Coded Metric Cards */
 .analytics-wrap { padding: 24px 20px 56px; display: flex; flex-direction: column; gap: 20px; }
 .analytics-topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -3059,6 +3471,29 @@ body.is-offline [data-requires-online="true"] {
     box-shadow: -10px 0 32px rgba(0, 0, 0, 0.22);
   }
   .palette-pane.open { transform: translateX(0); }
+
+  body.is-railway-cbt .palette-header {
+    display: flex;
+  }
+  body.is-railway-cbt .exam-header {
+    display: flex;
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 58px;
+    padding: max(8px, env(safe-area-inset-top, 8px)) 16px 8px;
+    gap: 8px;
+  }
+  body.is-railway-cbt .cbt-centered-brand {
+    order: -1;
+    flex: 0 0 auto;
+    padding: 2px 4px;
+  }
+  body.is-railway-cbt .exam-header-left {
+    flex: 1 1 180px;
+  }
+  body.is-railway-cbt .cbt-fullscreen-btn {
+    display: none;
+  }
 }
 
 @media (max-width: 860px) {
@@ -3207,6 +3642,12 @@ body.is-offline [data-requires-online="true"] {
   .brand-subtext, .profile-name, .exam-brand-chip, .corner-profile-chip .chip-meta { display: none; }
 
   .exam-header { height: auto; min-height: 54px; padding: max(8px, env(safe-area-inset-top, 8px)) 12px 8px; gap: 8px; flex-wrap: wrap; }
+  body.is-railway-cbt .cbt-section-bar { padding: 8px 14px; }
+  body.is-railway-cbt .cbt-question-tools { width: 100%; gap: 8px 10px; }
+  body.is-railway-cbt .cbt-lang-select { min-height: 44px; }
+  body.is-railway-cbt .cbt-report-btn { min-height: 44px; }
+  body.is-railway-cbt .cbt-timer-wrap { padding: 4px 8px; gap: 6px; min-height: 44px; }
+  body.is-railway-cbt .cbt-hms-box { min-width: 24px; height: 24px; font-size: 0.78rem; }
   body.exam-candidate-visible .exam-header-left { padding-right: 144px; }
   .exam-candidate-wrap { max-width: min(136px, calc(100vw - 24px)); }
   .exam-title { font-size: 0.94rem; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
