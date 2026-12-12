@@ -153,6 +153,13 @@ export const CONFIG = {
       folders: [
         { id: "sectional-test", label: "Sectional Test", group: "sectional" }
       ]
+    },
+    {
+      rowLabel: null,
+      group: "full-mock",
+      folders: [
+        { id: "full-mock", label: "FULL MOCK", group: "full-mock" }
+      ]
     }
   ],
 
@@ -207,7 +214,8 @@ export const CONFIG = {
         maths: "./data/ssc/maths/index.json",
         reasoning: "./data/ssc/reasoning/index.json",
         english: "./data/ssc/english/index.json",
-        "sectional-test": "./data/ssc/sectional/index.json"
+        "sectional-test": "./data/ssc/sectional/index.json",
+        "full-mock": "./data/ssc/full-mock/index.json"
       },
       railway: {
         science: "./data/railway/science/index.json",
@@ -221,7 +229,8 @@ export const CONFIG = {
         "current-affairs": "./data/railway/current-affairs/index.json",
         maths: "./data/railway/maths/index.json",
         reasoning: "./data/railway/reasoning/index.json",
-        "sectional-test": "./data/railway/sectional/index.json"
+        "sectional-test": "./data/railway/sectional/index.json",
+        "full-mock": "./data/railway/full-mock/index.json"
       }
     }
   },
