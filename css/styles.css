@@ -4424,7 +4424,7 @@ body.is-ssc-cbt .cbt-palette-actions {
 
 .scorecard-grid {
   display: grid;
-  grid-template-columns: 0.95fr 1.38fr 0.95fr;
+  grid-template-columns: 0.9fr 1.5fr 0.9fr;
   gap: 16px;
   align-items: stretch;
 }
@@ -4531,19 +4531,54 @@ body.is-ssc-cbt .cbt-palette-actions {
   background: var(--well);
   border: 1px solid var(--border);
   border-radius: 11px;
-  padding: 9px 10px;
+  padding: 9px 8px;
   min-width: 0;
 }
 .metric-box span {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   color: var(--text-muted);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+.notif-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 55dvh;
+  overflow-y: auto;
+}
+.notif-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--well);
+}
+.notif-copy {
+  min-width: 0;
+}
+.notif-copy strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+.notif-copy .muted-text {
+  margin-top: 2px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+.notif-empty {
+  padding: 16px 8px;
+  text-align: center;
 }
 .m-tile-ico {
   width: 13px;
