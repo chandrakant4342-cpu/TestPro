@@ -60,7 +60,7 @@ export function calculateAttemptMetrics(attempt, test) {
   };
 }
 
-export function computeLeaderboard(attempt, test, realEntries = null, { includeCurrentUser = true } = {}) {
+export function computeLeaderboard(attempt, test, remoteSummary = null, { includeCurrentUser = true } = {}) {
   const authState = authService.getAuthState();
   const currentUid = authState.user?.uid || "current-user";
   const profileName = authService._profileFullName ? sanitizePublicName(authService._profileFullName) : "";
@@ -71,119 +71,145 @@ export function computeLeaderboard(attempt, test, realEntries = null, { includeC
     ? authService.getAttempts().filter((a) => a.testId === testId).length || 1
     : 1;
 
-  const byUid = new Map();
-  if (Array.isArray(realEntries)) {
-    realEntries.forEach((entry) => {
-      const numScore = Number(entry?.score);
-      if (!entry || !Number.isFinite(numScore)) return;
-      const key = entry.uid || entry.name;
-      if (!key) return;
-      const prev = byUid.get(key);
-      const isBetter =
-        !prev ||
-        numScore > prev.score ||
-        (numScore === prev.score && (entry.attempts ?? 1) < (prev.attempts ?? 1));
-      if (isBetter) {
-        byUid.set(key, {
-          uid: key,
-          name: sanitizePublicName(entry.name),
-          score: numScore,
-          accuracy: Number(entry.accuracy ?? 0),
-          timeTakenSeconds: Number(entry.timeTakenSeconds ?? 0),
-          attempts: Number(entry.attempts ?? 1),
-          isUser: key === currentUid || Boolean(entry.isUser)
-        });
-      }
-    });
+  if (remoteSummary && Array.isArray(remoteSummary.topEntries)) {
+    const topEntries = remoteSummary.topEntries.slice(0, 50).map((entry, idx) => ({
+      uid: entry.uid,
+      name: entry.isUser ? userName : sanitizePublicName(entry.name),
+      score: Number(entry.score ?? 0),
+      accuracy: Number(entry.accuracy ?? 0),
+      timeTakenSeconds: Number(entry.timeTakenSeconds ?? 0),
+      attempts: Number(entry.attempts ?? 1),
+      rank: Number(entry.rank ?? idx + 1),
+      isUser: Boolean(entry.isUser || entry.uid === currentUid)
+    }));
+
+    const userInTop = topEntries.find((e) => e.isUser) || null;
+    const isBelowTop50 = Boolean(remoteSummary.isBelowTop50 && remoteSummary.currentUserEntry);
+    const userRow = isBelowTop50
+      ? {
+          ...remoteSummary.currentUserEntry,
+          name: userName,
+          isUser: true
+        }
+      : userInTop || remoteSummary.currentUserEntry || null;
+
+    if (!topEntries.length && includeCurrentUser && metrics) {
+      const selfRow = {
+        uid: currentUid,
+        name: userName,
+        score: metrics.score,
+        accuracy: metrics.accuracy,
+        timeTakenSeconds: attempt?.timeTakenSeconds ?? 0,
+        attempts: userAttemptsForTest,
+        rank: 1,
+        isUser: true
+      };
+      return {
+        rank: 1,
+        totalParticipants: 1,
+        percentile: 100,
+        userRow: selfRow,
+        isBelowTop50: false,
+        displayRows: [selfRow]
+      };
+    }
+
+    return {
+      rank: remoteSummary.rank ?? userRow?.rank ?? null,
+      totalParticipants: Number(remoteSummary.totalParticipants ?? topEntries.length),
+      percentile: remoteSummary.percentile ?? (userRow ? 100 : null),
+      userRow,
+      isBelowTop50,
+      displayRows: topEntries
+    };
   }
 
-  // Ensure current user's real calculated attempt is represented accurately without fake competitors
-  if (includeCurrentUser && metrics) {
-    const existingSelf = byUid.get(currentUid);
-    byUid.set(currentUid, {
-      uid: currentUid,
-      name: profileName || sanitizePublicName(existingSelf?.name) || userName,
-      score: metrics.score,
-      accuracy: metrics.accuracy,
-      timeTakenSeconds: attempt?.timeTakenSeconds ?? 0,
-      attempts: Math.max(userAttemptsForTest, Number(existingSelf?.attempts ?? 1)),
-      isUser: true
-    });
-  }
-
-  const entries = Array.from(byUid.values());
-  if (!entries.length) {
+  if (!includeCurrentUser || !metrics) {
     return {
       rank: null,
       totalParticipants: 0,
-      percentile: 0,
+      percentile: null,
       userRow: null,
+      isBelowTop50: false,
       displayRows: []
     };
   }
 
-  entries.sort(
-    (a, b) =>
-      (b.score - a.score) ||
-      ((a.attempts ?? 1) - (b.attempts ?? 1)) ||
-      ((a.timeTakenSeconds ?? 0) - (b.timeTakenSeconds ?? 0))
-  );
-
-  const ranked = entries.map((entry, idx) => ({ ...entry, rank: idx + 1 }));
-  const userRow = ranked.find((r) => r.isUser) || null;
-  const totalParticipants = ranked.length;
-  const percentile = userRow
-    ? (totalParticipants > 1
-        ? Number((((totalParticipants - userRow.rank) / (totalParticipants - 1)) * 100).toFixed(1))
-        : 100)
-    : null;
-
-  const topEntries = ranked.slice(0, 25);
-  const displayRows = userRow && userRow.rank > 25 ? [...topEntries, userRow] : topEntries;
+  const selfRow = {
+    uid: currentUid,
+    name: userName,
+    score: metrics.score,
+    accuracy: metrics.accuracy,
+    timeTakenSeconds: attempt?.timeTakenSeconds ?? 0,
+    attempts: userAttemptsForTest,
+    rank: 1,
+    isUser: true
+  };
 
   return {
-    rank: userRow?.rank ?? null,
-    totalParticipants,
-    percentile,
-    userRow,
-    displayRows
+    rank: 1,
+    totalParticipants: 1,
+    percentile: 100,
+    userRow: selfRow,
+    isBelowTop50: false,
+    displayRows: [selfRow]
   };
+}
+
+function createLeaderboardRowEl(entry, maxScore) {
+  const row = document.createElement("div");
+  row.className = `lb-row${entry.isUser ? " is-user" : ""}`;
+  const rankClass = entry.rank <= 3 ? ` rank-${entry.rank}` : "";
+  const youTag = entry.isUser ? `<span class="badge badge-blue">You</span>` : "";
+  const attCount = Number(entry.attempts ?? 1);
+  const attLabel = `${attCount} ${attCount === 1 ? "attempt" : "attempts"}`;
+
+  row.innerHTML = `
+    <span class="lb-rank-badge${rankClass}">#${entry.rank}</span>
+    <div class="lb-user-cell">
+      <span class="lb-user-name"></span>
+      ${youTag}
+    </div>
+    <span class="lb-meta mono-num">${attLabel} • ${entry.accuracy}% acc • ${formatTimeMMSS(entry.timeTakenSeconds)}</span>
+    <strong class="lb-score">${formatMarks(entry.score)} / ${formatMarks(maxScore)}</strong>
+  `;
+  row.querySelector(".lb-user-name").textContent = sanitizePublicName(entry.name);
+  return row;
 }
 
 export function renderLeaderboardRows(container, lb, maxScore) {
   container.innerHTML = "";
+
+  if (lb?.isBelowTop50 && lb?.userRow) {
+    const yourCard = document.createElement("div");
+    yourCard.className = "lb-your-rank-box";
+    const pctText = lb.percentile !== null && lb.percentile !== undefined ? `${lb.percentile}%ile` : "";
+    yourCard.innerHTML = `
+      <div class="lb-your-rank-head">
+        <span class="lb-your-rank-label">Your Rank</span>
+        <span class="lb-your-rank-meta mono-num">#${lb.rank} of ${lb.totalParticipants}${pctText ? ` • ${pctText}` : ""}</span>
+      </div>
+    `;
+    yourCard.appendChild(createLeaderboardRowEl(lb.userRow, maxScore));
+    container.appendChild(yourCard);
+
+    if (lb.displayRows?.length) {
+      const topLabel = document.createElement("div");
+      topLabel.className = "lb-top-divider";
+      topLabel.textContent = "Top 50 Leaderboard";
+      container.appendChild(topLabel);
+    }
+  }
+
   if (!lb?.displayRows?.length) {
-    container.innerHTML = `<p class="muted-text" style="padding:10px 4px;">No real attempt records found yet.</p>`;
+    if (!lb?.isBelowTop50) {
+      container.innerHTML = `<p class="muted-text" style="padding:10px 4px;">No real attempt records found yet.</p>`;
+    }
     return;
   }
-  lb.displayRows.forEach((entry, idx) => {
-    const row = document.createElement("div");
-    row.className = `lb-row${entry.isUser ? " is-user" : ""}`;
-    const rankClass = entry.rank <= 3 ? ` rank-${entry.rank}` : "";
-    const youTag = entry.isUser ? `<span class="badge badge-blue">You</span>` : "";
-    const attCount = Number(entry.attempts ?? 1);
-    const attLabel = `${attCount} ${attCount === 1 ? "attempt" : "attempts"}`;
 
-    row.innerHTML = `
-      <span class="lb-rank-badge${rankClass}">#${entry.rank}</span>
-      <div class="lb-user-cell">
-        <span class="lb-user-name"></span>
-        ${youTag}
-      </div>
-      <span class="lb-meta mono-num">${attLabel} • ${entry.accuracy}% acc • ${formatTimeMMSS(entry.timeTakenSeconds)}</span>
-      <strong class="lb-score">${formatMarks(entry.score)} / ${formatMarks(maxScore)}</strong>
-    `;
-    row.querySelector(".lb-user-name").textContent = entry.name;
-
-    if (idx === 10 && entry.rank > 11) {
-      const gap = document.createElement("div");
-      gap.className = "muted-text";
-      gap.style.cssText = "text-align:center; font-size:0.78rem; padding:2px 0;";
-      gap.textContent = "•••";
-      container.appendChild(gap);
-    }
-
-    container.appendChild(row);
+  lb.displayRows.slice(0, 50).forEach((entry) => {
+    container.appendChild(createLeaderboardRowEl(entry, maxScore));
   });
 }
 
@@ -982,6 +1008,7 @@ export class ExamEngine {
 
       this._applyLeaderboardUI = (lb) => {
         const pLabel = lb.totalParticipants === 1 ? "1 Participant" : `${lb.totalParticipants} Participants`;
+        const topScope = lb.totalParticipants > 50 ? " • Showing Top 50" : "";
         this.dom.analyticsRankPill.textContent = `Rank #${lb.rank} • ${lb.percentile}%ile`;
         this.dom.breakdownStats.innerHTML = `
           <div class="metric-box tone-blue"><span>Score</span><strong>${formatMarks(safeScore)} / ${formatMarks(safeMaxScore)}</strong></div>
@@ -993,23 +1020,30 @@ export class ExamEngine {
           <div class="metric-box tone-rose"><span>Total Incorrect</span><strong>${safeIncorrect}</strong></div>
           <div class="metric-box tone-neutral"><span>Not Attempted</span><strong>${safeUnattempted}</strong></div>
         `;
-        this.dom.leaderboardSubtitle.textContent = `${test.title} • ${pLabel}`;
+        this.dom.leaderboardSubtitle.textContent = `${test.title} • ${pLabel}${topScope}`;
         this.dom.leaderboardCohortBadge.textContent = `Your Rank: #${lb.rank} (${lb.percentile}%ile)`;
         renderLeaderboardRows(this.dom.analyticsLeaderboardList, lb, safeMaxScore);
       };
 
       this._applyLeaderboardUI(computeLeaderboard(attempt, test));
 
+      const userAttemptsForTest = authService.getAttempts().filter((a) => a.testId === test.id).length || 1;
       this._analyticsLoadToken = (this._analyticsLoadToken || 0) + 1;
       const loadToken = this._analyticsLoadToken;
       authService
-        .fetchRealLeaderboardEntries(test.id)
-        .then((realEntries) => {
-          if (loadToken !== this._analyticsLoadToken || this.activeAnalyticsAttempt !== attempt) return;
-          this._applyLeaderboardUI(computeLeaderboard(attempt, test, realEntries));
+        .fetchLeaderboardSummary(test.id, {
+          currentUserScore: safeScore,
+          currentUserAccuracy: safeAccuracy,
+          currentUserAttempts: userAttemptsForTest,
+          currentUserTime: attempt.timeTakenSeconds ?? 0,
+          includeCurrentUser: true
+        })
+        .then((remoteSummary) => {
+          if (!remoteSummary || loadToken !== this._analyticsLoadToken || this.activeAnalyticsAttempt !== attempt) return;
+          this._applyLeaderboardUI(computeLeaderboard(attempt, test, remoteSummary, { includeCurrentUser: true }));
         })
         .catch((err) => {
-          console.warn("[TestPro Analytics] Real leaderboard refresh skipped:", err?.message || err);
+          console.warn("[TestPro Analytics] Leaderboard summary skipped:", err?.message || err);
         });
 
       this._renderSolutions();
@@ -1030,13 +1064,21 @@ export class ExamEngine {
     if (!this.activeAnalyticsAttempt || !this.activeAnalyticsTest || !this._applyLeaderboardUI) return;
     const attempt = this.activeAnalyticsAttempt;
     const test = this.activeAnalyticsTest;
+    const calc = calculateAttemptMetrics(attempt, test);
+    const userAttemptsForTest = authService.getAttempts().filter((a) => a.testId === test.id).length || 1;
     this._analyticsLoadToken = (this._analyticsLoadToken || 0) + 1;
     const loadToken = this._analyticsLoadToken;
     authService
-      .fetchRealLeaderboardEntries(test.id)
-      .then((realEntries) => {
-        if (loadToken !== this._analyticsLoadToken || this.activeAnalyticsAttempt !== attempt) return;
-        this._applyLeaderboardUI(computeLeaderboard(attempt, test, realEntries));
+      .fetchLeaderboardSummary(test.id, {
+        currentUserScore: calc.score,
+        currentUserAccuracy: calc.accuracy,
+        currentUserAttempts: userAttemptsForTest,
+        currentUserTime: attempt.timeTakenSeconds ?? 0,
+        includeCurrentUser: true
+      })
+      .then((remoteSummary) => {
+        if (!remoteSummary || loadToken !== this._analyticsLoadToken || this.activeAnalyticsAttempt !== attempt) return;
+        this._applyLeaderboardUI(computeLeaderboard(attempt, test, remoteSummary, { includeCurrentUser: true }));
       })
       .catch(() => {});
   }
