@@ -132,6 +132,7 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
 
     return {
       id: q.id ?? idx + 1,
+      section: String(q.section || q.subject || q.topic || "").trim(),
       question_en: String(qEn),
       question_hi: String(qHi),
       options_en: optsEn.map((o) => String(o)),
@@ -254,6 +255,25 @@ class TestProApp {
       myHubTabsWrap: document.querySelector(".my-hub-tabs"),
       myHubContent: document.getElementById("myHubContent"),
 
+      anSidebar: document.getElementById("anSidebar"),
+      anSidebarBackdrop: document.getElementById("anSidebarBackdrop"),
+      anSidebarToggleBtn: document.getElementById("anSidebarToggleBtn"),
+      anBrandBtn: document.getElementById("anBrandBtn"),
+      anSettingsBtn: document.getElementById("anSettingsBtn"),
+      anHelpBtn: document.getElementById("anHelpBtn"),
+      anCollapseSidebarBtn: document.getElementById("anCollapseSidebarBtn"),
+      analyticsThemeToggleBtn: document.getElementById("analyticsThemeToggleBtn"),
+      anNotifyBtn: document.getElementById("anNotifyBtn"),
+      anNotifyBadge: document.getElementById("anNotifyBadge"),
+      anProfileWrap: document.getElementById("anProfileWrap"),
+      anProfileBtn: document.getElementById("anProfileBtn"),
+      anProfileAvatar: document.getElementById("anProfileAvatar"),
+      anProfileName: document.getElementById("anProfileName"),
+      anProfileMenu: document.getElementById("anProfileMenu"),
+      anMenuProfileBtn: document.getElementById("anMenuProfileBtn"),
+      anMenuLogoutBtn: document.getElementById("anMenuLogoutBtn"),
+      anSearchInput: document.getElementById("anSearchInput"),
+
       infoModal: document.getElementById("infoModal"),
       infoModalTitle: document.getElementById("infoModalTitle"),
       infoModalBody: document.getElementById("infoModalBody"),
@@ -320,7 +340,7 @@ class TestProApp {
       themeMeta.setAttribute("content", this.currentTheme === "dark" ? palette.background : palette.primary);
     }
 
-    [this.dom?.themeToggleBtn, this.dom?.examThemeToggleBtn].forEach((btn) => {
+    [this.dom?.themeToggleBtn, this.dom?.examThemeToggleBtn, this.dom?.analyticsThemeToggleBtn].forEach((btn) => {
       if (btn) {
         btn.setAttribute("aria-pressed", String(this.currentTheme === "dark"));
         btn.title = this.currentTheme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
@@ -373,19 +393,115 @@ class TestProApp {
       this._setProfileMenuOpen(this.profileMenuOpen === "exam" ? null : "exam");
     });
 
+    this.dom.anProfileBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      this._setProfileMenuOpen(this.profileMenuOpen === "analytics" ? null : "analytics");
+    });
+
     const handleOpenUpdateProfile = () => {
       this._setProfileMenuOpen(null);
       this.profileAuth?.openProfileModal();
     };
     this.dom.menuUpdateProfileBtn?.addEventListener("click", handleOpenUpdateProfile);
     this.dom.examMenuUpdateProfileBtn?.addEventListener("click", handleOpenUpdateProfile);
+    this.dom.anMenuProfileBtn?.addEventListener("click", handleOpenUpdateProfile);
 
     this.dom.logoutBtn?.addEventListener("click", () => {
       this._setProfileMenuOpen(null);
     });
-    this.dom.examMenuLogoutBtn?.addEventListener("click", async () => {
+    const handleDropdownLogout = async () => {
       this._setProfileMenuOpen(null);
       await this.profileAuth?.logout?.();
+    };
+    this.dom.examMenuLogoutBtn?.addEventListener("click", handleDropdownLogout);
+    this.dom.anMenuLogoutBtn?.addEventListener("click", handleDropdownLogout);
+
+    // Performance Analytics Sidebar, Drawer & Topbar Controls
+    const setAnDrawerOpen = (open) => {
+      if (this.dom.anSidebar) this.dom.anSidebar.classList.toggle("open", Boolean(open));
+      if (this.dom.anSidebarBackdrop) this.dom.anSidebarBackdrop.classList.toggle("open", Boolean(open));
+      if (this.dom.anSidebarToggleBtn) {
+        this.dom.anSidebarToggleBtn.setAttribute("aria-expanded", String(Boolean(open)));
+      }
+    };
+    this._setAnDrawerOpen = setAnDrawerOpen;
+
+    try {
+      if (localStorage.getItem("testpro_an_sidebar_collapsed") === "1") {
+        this.dom.views.analytics?.classList.add("is-sidebar-collapsed");
+      }
+    } catch {
+      // Ignore storage restrictions
+    }
+
+    this.dom.anSidebarToggleBtn?.addEventListener("click", () => {
+      const next = !this.dom.anSidebar?.classList.contains("open");
+      setAnDrawerOpen(next);
+    });
+    this.dom.anSidebarBackdrop?.addEventListener("click", () => setAnDrawerOpen(false));
+    this.dom.anCollapseSidebarBtn?.addEventListener("click", () => {
+      const collapsed = this.dom.views.analytics?.classList.toggle("is-sidebar-collapsed");
+      try {
+        localStorage.setItem("testpro_an_sidebar_collapsed", collapsed ? "1" : "0");
+      } catch {
+        // Ignore storage restrictions
+      }
+    });
+    this.dom.anBrandBtn?.addEventListener("click", () => {
+      setAnDrawerOpen(false);
+      this.navigateView("dashboard");
+    });
+    this.dom.anSettingsBtn?.addEventListener("click", () => {
+      setAnDrawerOpen(false);
+      this.profileAuth?.openProfileModal?.();
+    });
+    this.dom.anHelpBtn?.addEventListener("click", () => {
+      setAnDrawerOpen(false);
+      this.openInfoModal(
+        "Help & Support",
+        `<p>Need help with a mock test or scorecard?</p>
+         <ul class="rules-list" style="margin-top:8px;">
+           <li>Scores reflect live exam rules: <strong>+2 / -0.5</strong> for SSC and <strong>+1 / -0.33</strong> for Railway sets.</li>
+           <li>Public leaderboards display the Top 50 ranks alongside your own rank &amp; percentile.</li>
+           <li>Reach us on Telegram at <strong>https://t.me/testproyourexampartner</strong> for test updates.</li>
+         </ul>`
+      );
+    });
+    this.dom.anNotifyBtn?.addEventListener("click", () => {
+      const attempts = authService.getAttempts();
+      const recent = attempts.slice(0, 4);
+      const html = recent.length
+        ? `<ul class="rules-list">${recent
+            .map((a) => `<li><strong>${a.testTitle || a.testId}</strong> — Score ${formatMarks(a.score)}/${formatMarks(a.maxScore)} (${formatMarks(a.accuracy)}% accuracy)</li>`)
+            .join("")}</ul>`
+        : `<p>No recent test notifications yet. Complete a mock test to track score updates here.</p>`;
+      this.openInfoModal("Notifications & Activity", html);
+    });
+
+    document.querySelectorAll("[data-an-nav]").forEach((navBtn) => {
+      navBtn.addEventListener("click", () => {
+        const key = navBtn.dataset.anNav;
+        document.querySelectorAll("[data-an-nav]").forEach((b) =>
+          b.classList.toggle("active", b.dataset.anNav === key)
+        );
+        setAnDrawerOpen(false);
+        if (key === "dashboard") {
+          this.navigateView("dashboard");
+        } else if (key === "tests" || key === "qbank") {
+          this.navigateView("dashboard");
+          window.requestAnimationFrame(() => {
+            document.querySelector(".catalog-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        } else if (key === "leaderboard") {
+          document.getElementById("analyticsLeaderboardCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (key === "analytics") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else if (key === "solutions") {
+          document.getElementById("analyticsSolutionsSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (key === "bookmarks") {
+          this.openMyAnalytics("bookmarks");
+        }
+      });
     });
 
     document.querySelectorAll("[data-nav-action]").forEach((btn) => {
@@ -407,7 +523,15 @@ class TestProApp {
         }
         if (action === "tests") this.navigateView("dashboard");
         else if (action === "leaderboard") this.openMyAnalytics("leaderboard");
-        else if (action === "analytics") this.openMyAnalytics("history");
+        else if (action === "analytics") {
+          const latestAttempt = authService.getAttempts()[0];
+          const matchedTest = latestAttempt ? this.tests.find((t) => t.id === latestAttempt.testId) : null;
+          if (latestAttempt && matchedTest) {
+            this.examEngine.showAnalytics(latestAttempt, matchedTest);
+          } else {
+            this.openMyAnalytics("history");
+          }
+        }
       });
     });
     this.dom.myAnalyticsBackBtn.addEventListener("click", () =>
@@ -434,6 +558,7 @@ class TestProApp {
 
     this.dom.themeToggleBtn.addEventListener("click", () => this._toggleTheme());
     this.dom.examThemeToggleBtn.addEventListener("click", () => this._toggleTheme());
+    this.dom.analyticsThemeToggleBtn?.addEventListener("click", () => this._toggleTheme());
 
     if (window.matchMedia) {
       window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
@@ -467,18 +592,27 @@ class TestProApp {
       if (
         this.profileMenuOpen &&
         !this.dom.navbarProfileWrap?.contains(e.target) &&
-        !this.dom.examCandidateBadge?.contains(e.target)
+        !this.dom.examCandidateBadge?.contains(e.target) &&
+        !this.dom.anProfileWrap?.contains(e.target)
       ) {
         this._setProfileMenuOpen(null);
       }
     });
 
     document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" && this.currentView === "analytics") {
+        e.preventDefault();
+        this.dom.anSearchInput?.focus();
+      }
+      if (e.key === "Escape" && this.dom.anSidebar?.classList.contains("open")) {
+        this._setAnDrawerOpen?.(false);
+      }
       if (e.key === "Escape" && this.profileMenuOpen) {
         const prev = this.profileMenuOpen;
         this._setProfileMenuOpen(null);
         if (prev === "navbar") this.dom.navbarProfileChip?.focus();
         else if (prev === "exam") this.dom.examCandidateBadgeBtn?.focus();
+        else if (prev === "analytics") this.dom.anProfileBtn?.focus();
       }
     });
 
@@ -1310,7 +1444,19 @@ class TestProApp {
       el.classList.toggle("view-active", active);
     });
 
-    this.dom.navbar.hidden = viewName === "exam";
+    this.dom.navbar.hidden = viewName === "exam" || viewName === "analytics";
+    if (viewName !== "analytics") {
+      this._setAnDrawerOpen?.(false);
+    } else {
+      document.querySelectorAll("[data-an-nav]").forEach((b) =>
+        b.classList.toggle("active", b.dataset.anNav === "analytics")
+      );
+      if (this.dom.anNotifyBadge) {
+        const attCount = authService.getAttempts().length;
+        this.dom.anNotifyBadge.textContent = String(attCount);
+        this.dom.anNotifyBadge.hidden = attCount <= 0;
+      }
+    }
     this._syncExamCandidateBadge();
     this._syncOfflineScreenState(isAppOnline());
     if (viewName === "dashboard") {
@@ -1381,6 +1527,13 @@ class TestProApp {
       this.dom.examCandidateBadgeBtn.setAttribute("aria-expanded", String(examOpen));
       this.dom.examCandidateBadgeBtn.classList.toggle("is-open", examOpen);
     }
+
+    const anOpen = this.profileMenuOpen === "analytics";
+    if (this.dom.anProfileMenu) this.dom.anProfileMenu.hidden = !anOpen;
+    if (this.dom.anProfileBtn) {
+      this.dom.anProfileBtn.setAttribute("aria-expanded", String(anOpen));
+      this.dom.anProfileBtn.classList.toggle("is-open", anOpen);
+    }
   }
 
   _applyCandidateProfile(profile) {
@@ -1389,6 +1542,8 @@ class TestProApp {
 
     if (!this.currentProfile) {
       if (this.dom.navbarProfileWrap) this.dom.navbarProfileWrap.hidden = true;
+      if (this.dom.anProfileName) this.dom.anProfileName.textContent = "Candidate";
+      if (this.dom.anProfileAvatar) this.dom.anProfileAvatar.textContent = "TP";
       this._syncExamCandidateBadge();
       this._renderAuthSlot(authService.getAuthState());
       return;
@@ -1415,6 +1570,12 @@ class TestProApp {
     }
     if (this.dom.sscHeaderAvatar) {
       this._renderAvatarInto(this.dom.sscHeaderAvatar, this.currentProfile);
+    }
+    if (this.dom.anProfileAvatar) {
+      this._renderAvatarInto(this.dom.anProfileAvatar, this.currentProfile);
+    }
+    if (this.dom.anProfileName) {
+      this.dom.anProfileName.textContent = sanitizePublicName(this.currentProfile.fullName);
     }
 
     this._syncExamCandidateBadge();
