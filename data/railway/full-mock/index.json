@@ -1,0 +1,17 @@
+{
+  "exam": "Railway",
+  "section": "railway",
+  "group": "full-mock",
+  "subSection": "full-mock",
+  "subject": "FULL MOCK",
+  "marking": {
+    "correct": 1,
+    "wrong": -0.33,
+    "unattempted": 0
+  },
+  "defaultDurationMinutes": 90,
+  "sets": [],
+  "setFiles": [
+    "./data/railway/full-mock/railway-ntpc-cbt-1.json"
+  ]
+}
