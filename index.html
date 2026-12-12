@@ -748,14 +748,45 @@
 
       <div id="examWorkspace" class="exam-workspace">
         <div id="examPauseOverlay" class="exam-pause-overlay" hidden>
-          <div class="surface-card pause-overlay-card" role="status" aria-live="polite">
-            <span class="badge badge-amber">Exam Paused</span>
-            <h3>Timer &amp; Questions Paused</h3>
-            <p class="muted-text">The countdown is frozen and the question area is hidden. Click Resume whenever you are
-              ready to continue.</p>
-            <button type="button" id="resumeFromOverlayBtn" class="btn btn-primary">
-              Resume Exam
-            </button>
+          <div class="surface-card pause-overlay-card" role="dialog" aria-modal="true"
+            aria-labelledby="pauseOverlayTitle" aria-live="polite">
+            <div class="pause-card-head">
+              <span class="pause-icon-ring" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" class="icon-22">
+                  <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" />
+                  <path d="M9.75 8.8V15.2M14.25 8.8V15.2" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" />
+                </svg>
+              </span>
+              <span class="badge badge-amber">Exam Paused</span>
+              <h3 id="pauseOverlayTitle">Timer &amp; Questions Paused</h3>
+              <p class="muted-text pause-overlay-sub">The countdown is frozen and questions are hidden. Your draft
+                progress is saved.</p>
+            </div>
+
+            <div class="pause-stats-grid" aria-label="Test Progress Summary">
+              <div class="pause-stat-box is-attempted">
+                <span class="pause-stat-label">Attempted</span>
+                <strong id="pauseAttemptedCount" class="pause-stat-value mono-num">0</strong>
+              </div>
+              <div class="pause-stat-box is-unattempted">
+                <span class="pause-stat-label">Unattempted</span>
+                <strong id="pauseUnattemptedCount" class="pause-stat-value mono-num">0</strong>
+              </div>
+              <div class="pause-stat-box is-total">
+                <span class="pause-stat-label">Total Questions</span>
+                <strong id="pauseTotalCount" class="pause-stat-value mono-num">0</strong>
+              </div>
+            </div>
+
+            <div class="pause-actions-row">
+              <button type="button" id="backToTestFromPauseBtn" class="btn btn-outline pause-action-btn">
+                Back to Test
+              </button>
+              <button type="button" id="resumeFromOverlayBtn" class="btn btn-primary pause-action-btn">
+                Resume Exam
+              </button>
+            </div>
           </div>
         </div>
         <!-- Question Canvas -->
