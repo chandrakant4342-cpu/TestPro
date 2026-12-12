@@ -1395,14 +1395,41 @@ class TestProApp {
       });
 
       rankElsByTest.forEach((items, testId) => {
+        const bestForTest = authService.getBestAttempt(testId) || items[0]?.attempt;
+        const testObj = items[0]?.test;
+        const bestCalc = bestForTest ? calculateAttemptMetrics(bestForTest, testObj) : null;
         authService
-          .fetchRealLeaderboardEntries(testId)
-          .then((realEntries) => {
-            if (renderToken !== this._hubRenderToken) return;
+          .fetchLeaderboardSummary(testId, {
+            currentUserScore: bestCalc?.score ?? null,
+            currentUserAccuracy: bestCalc?.accuracy ?? null,
+            currentUserAttempts: items.length,
+            currentUserTime: bestForTest?.timeTakenSeconds ?? 0,
+            includeCurrentUser: true
+          })
+          .then((remoteSummary) => {
+            if (!remoteSummary || renderToken !== this._hubRenderToken) return;
             items.forEach(({ attempt, test, el }) => {
               if (!el) return;
-              const realLb = computeLeaderboard(attempt, test, realEntries);
-              el.textContent = `#${realLb.rank}`;
+              const calc = calculateAttemptMetrics(attempt, test);
+              if (bestCalc && Math.abs(calc.score - bestCalc.score) < 1e-6) {
+                const realLb = computeLeaderboard(attempt, test, remoteSummary, { includeCurrentUser: true });
+                if (realLb.rank != null) el.textContent = `#${realLb.rank}`;
+                return;
+              }
+              authService
+                .fetchLeaderboardSummary(testId, {
+                  currentUserScore: calc.score,
+                  currentUserAccuracy: calc.accuracy,
+                  currentUserAttempts: items.length,
+                  currentUserTime: attempt.timeTakenSeconds ?? 0,
+                  includeCurrentUser: true
+                })
+                .then((rowSummary) => {
+                  if (!rowSummary || renderToken !== this._hubRenderToken) return;
+                  const realLb = computeLeaderboard(attempt, test, rowSummary, { includeCurrentUser: true });
+                  if (realLb.rank != null) el.textContent = `#${realLb.rank}`;
+                })
+                .catch(() => {});
             });
           })
           .catch(() => {});
@@ -1414,13 +1441,15 @@ class TestProApp {
       const attempts = authService.getAttempts();
       const seenTests = new Set();
 
-      const appendLeaderboardCard = ({ test, bestAttempt, initialRealEntries = null }) => {
+      const appendLeaderboardCard = ({ test, bestAttempt, initialRemoteSummary = null }) => {
         const section = getSectionMeta(bestAttempt?.section || bestAttempt?.category || test?.section || test?.category);
         const rules = test ? getTestRules(test) : CONFIG.markingDefaults;
         const maxScore = bestAttempt
           ? calculateAttemptMetrics(bestAttempt, test).maxScore
           : Number((((test?.questions?.length || 0) * Number(rules.positiveMarks ?? 2))).toFixed(2));
         const bestMetrics = bestAttempt ? calculateAttemptMetrics(bestAttempt, test) : null;
+        const tid = bestAttempt?.testId || test?.id;
+        const userAttemptsCount = tid ? attempts.filter((a) => a.testId === tid).length || 1 : 1;
 
         const card = document.createElement("section");
         card.className = "surface-card leaderboard-card";
@@ -1442,38 +1471,42 @@ class TestProApp {
 
         const updateCard = (lb) => {
           const pText = lb.totalParticipants === 1 ? "1 Participant" : `${lb.totalParticipants} Participants`;
+          const topScope = lb.totalParticipants > 50 ? " • Showing Top 50" : "";
           if (bestMetrics && lb.rank != null) {
-            subEl.textContent = `${pText} • Best Score: ${formatMarks(bestMetrics.score)} / ${formatMarks(maxScore)}`;
+            subEl.textContent = `${pText}${topScope} • Best Score: ${formatMarks(bestMetrics.score)} / ${formatMarks(maxScore)}`;
             pillEl.textContent = `Rank #${lb.rank} • ${lb.percentile}%ile`;
           } else {
-            subEl.textContent = `${pText} • Not attempted yet`;
+            subEl.textContent = `${pText}${topScope} • Not attempted yet`;
             pillEl.textContent = `${pText}`;
           }
           renderLeaderboardRows(listEl, lb, maxScore);
         };
 
         updateCard(
-          computeLeaderboard(bestAttempt, test, initialRealEntries, {
+          computeLeaderboard(bestAttempt, test, initialRemoteSummary, {
             includeCurrentUser: Boolean(bestAttempt)
           })
         );
         container.appendChild(card);
 
-        if (!initialRealEntries) {
-          const tid = bestAttempt?.testId || test?.id;
-          if (tid) {
-            authService
-              .fetchRealLeaderboardEntries(tid)
-              .then((realEntries) => {
-                if (renderToken !== this._hubRenderToken) return;
-                updateCard(
-                  computeLeaderboard(bestAttempt, test, realEntries, {
-                    includeCurrentUser: Boolean(bestAttempt)
-                  })
-                );
-              })
-              .catch(() => {});
-          }
+        if (!initialRemoteSummary && tid) {
+          authService
+            .fetchLeaderboardSummary(tid, {
+              currentUserScore: bestMetrics?.score ?? null,
+              currentUserAccuracy: bestMetrics?.accuracy ?? null,
+              currentUserAttempts: userAttemptsCount,
+              currentUserTime: bestAttempt?.timeTakenSeconds ?? 0,
+              includeCurrentUser: Boolean(bestAttempt)
+            })
+            .then((remoteSummary) => {
+              if (!remoteSummary || renderToken !== this._hubRenderToken) return;
+              updateCard(
+                computeLeaderboard(bestAttempt, test, remoteSummary, {
+                  includeCurrentUser: Boolean(bestAttempt)
+                })
+              );
+            })
+            .catch(() => {});
         }
       };
 
@@ -1498,15 +1531,15 @@ class TestProApp {
           placeholder.style.cssText = "padding:28px; text-align:center;";
           placeholder.innerHTML = `
             <strong>Loading live rankings...</strong>
-            <p class="muted-text" style="margin-top:6px;">Fetching real participant scorecards from Firestore.</p>
+            <p class="muted-text" style="margin-top:6px;">Fetching Top 50 participant scorecards.</p>
           `;
           container.appendChild(placeholder);
         }
 
         Promise.allSettled(
           unattemptedTests.map(async (test) => {
-            const entries = await authService.fetchRealLeaderboardEntries(test.id);
-            return { test, entries };
+            const summary = await authService.fetchLeaderboardSummary(test.id, { includeCurrentUser: false });
+            return { test, summary };
           })
         )
           .then((results) => {
@@ -1515,10 +1548,10 @@ class TestProApp {
             let added = 0;
             results.forEach((res) => {
               if (res.status !== "fulfilled") return;
-              const { test, entries } = res.value;
-              if (Array.isArray(entries) && entries.length > 0) {
+              const { test, summary } = res.value;
+              if (summary && Array.isArray(summary.topEntries) && summary.topEntries.length > 0) {
                 added += 1;
-                appendLeaderboardCard({ test, bestAttempt: null, initialRealEntries: entries });
+                appendLeaderboardCard({ test, bestAttempt: null, initialRemoteSummary: summary });
               }
             });
             if (!seenTests.size && added === 0) {
