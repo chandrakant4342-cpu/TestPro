@@ -1149,6 +1149,68 @@ body.exam-candidate-visible .exam-header {
 .tests-count-label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
 
 /* Auth-Gated Modern Landing Page & Motion-Graphics Animations */
+.auth-pending-shell {
+  padding: 56px 0;
+}
+
+.auth-pending-card {
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 28px 24px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.auth-pending-spinner {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid rgba(2, 132, 199, 0.18);
+  border-top-color: #0EA5E9;
+  animation: authSpin 0.8s linear infinite;
+}
+
+[data-theme="dark"] .auth-pending-spinner {
+  border-color: rgba(56, 189, 248, 0.2);
+  border-top-color: #38BDF8;
+}
+
+.auth-pending-text {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+@keyframes authSpin {
+  to { transform: rotate(360deg); }
+}
+
+.exam-resume-pending {
+  display: none;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+html.tp-resuming-exam #appNavbar,
+html.tp-resuming-exam #viewDashboard,
+html.tp-resuming-exam #offlineBlockBanner {
+  display: none !important;
+}
+
+html.tp-resuming-exam .exam-resume-pending {
+  display: flex;
+}
+
 .landing-hero-wrap {
   position: relative;
   padding: 28px 0 48px;
