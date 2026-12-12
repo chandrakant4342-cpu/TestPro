@@ -12,7 +12,8 @@
   "defaultDurationMinutes": 30,
   "setFiles": [
     "./data/railway/sectional/railway-set-1.json",
-    "./data/railway/sectional/railway-set-2.json"
+    "./data/railway/sectional/railway-set-2.json",
+     "./data/railway/sectional/railway-set-3.json"
   ],
   "sets": []
 }
