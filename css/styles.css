@@ -2460,7 +2460,7 @@ body.is-railway-cbt .exam-header-left {
 
 body.is-railway-cbt #examBrandBadge,
 body.is-railway-cbt #examTimerBox,
-body.is-railway-cbt #examLangToggle,
+body.is-railway-cbt #examLangSelect,
 body.is-railway-cbt #examSubmitBtn {
   display: none !important;
 }
@@ -2708,6 +2708,12 @@ body.is-railway-cbt .cbt-question-tools {
   color: var(--text-primary);
 }
 
+.cbt-lang-group {
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: nowrap;
+}
+
 .cbt-lang-select {
   height: 32px;
   padding: 0 10px;
@@ -2719,10 +2725,11 @@ body.is-railway-cbt .cbt-question-tools {
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  max-width: 175px;
+  max-width: 185px;
+  text-overflow: ellipsis;
 }
 .cbt-lang-select-lg {
-  height: 40px;
+  height: 44px;
   min-width: 190px;
   max-width: 240px;
   padding: 0 12px;
@@ -3855,6 +3862,20 @@ body.is-offline [data-requires-online="true"] {
   }
 }
 
+@media (max-width: 1023.98px) {
+  .nav-lang-select,
+  .lang-select-pill,
+  body.is-railway-cbt .cbt-lang-select,
+  .cbt-lang-select-lg {
+    min-height: 44px;
+    height: 44px;
+    font-size: 0.85rem;
+  }
+  .nav-lang-select { max-width: 175px; }
+  .lang-select-pill { max-width: 170px; }
+  body.is-railway-cbt .cbt-lang-select { max-width: min(190px, 100%); }
+}
+
 @media (max-width: 860px) {
   .landing-hero-card {
     grid-template-columns: 1fr;
@@ -4068,7 +4089,9 @@ body.is-offline [data-requires-online="true"] {
   body.is-railway-cbt .exam-title { font-size: 0.88rem; -webkit-line-clamp: 1; }
   .exam-header-right { gap: 6px; overflow: visible; flex-wrap: wrap; }
   .lang-pill, .lang-select-pill, .timer-pill, .pause-pill, #mobilePaletteToggle, #examSubmitBtn { min-height: 44px; padding: 0 11px; font-size: 0.82rem; }
-  .lang-select-pill { max-width: 146px; }
+  .lang-select-pill { max-width: min(156px, calc(100vw - 32px)); }
+  body.is-railway-cbt .cbt-lang-group { flex: 1 1 auto; min-width: 0; max-width: 100%; }
+  body.is-railway-cbt .cbt-lang-select { min-width: 0; flex: 1 1 auto; max-width: min(185px, 100%); }
   .cbt-lang-select-lg { width: 100%; max-width: 100%; min-height: 44px; }
   #examThemeToggleBtn { width: 44px; height: 44px; }
 
