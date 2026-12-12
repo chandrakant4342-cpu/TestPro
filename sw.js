@@ -1,4 +1,4 @@
-const CACHE_NAME = "testpro-pwa-v10";
+const CACHE_NAME = "testpro-pwa-v12";
 const APP_SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -17,7 +17,7 @@ const APP_SHELL_ASSETS = [
 ];
 
 function isTestsRequest(url) {
-  return url.pathname.endsWith("/data/tests.json");
+  return url.origin === self.location.origin && /\/data\/.+\.json$/i.test(url.pathname);
 }
 
 function isAuthOrFirebaseRequest(url) {
