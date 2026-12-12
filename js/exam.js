@@ -8,6 +8,11 @@
 import { CONFIG } from "./config.js";
 import { authService, normalizeTestKey, sanitizePublicName } from "./auth.js";
 import { isAppOnline, requireOnlineForTest } from "./online-only.js";
+import {
+  getCachedTranslation,
+  isAutoTranslatableLang,
+  translateQuestionRuntime
+} from "./translator.js";
 
 const OPTION_LETTERS = ["A", "B", "C", "D"];
 const RING_CIRCUMFERENCE = 2 * Math.PI * 50; // r=50 -> 314.159
@@ -354,12 +359,53 @@ function readRawTranslationForLang(question, code) {
   };
 }
 
-export function getLocalizedQuestionData(question, requestedLang = "en") {
+export function getLocalizedQuestionData(question, requestedLang = "en", { testId = "" } = {}) {
   const reqCode = CONFIG.features.enableBilingual ? normalizeLanguageCode(requestedLang) : "en";
   const allCodes = getSupportedLanguages().map((l) => l.code);
-  const searchOrder = [reqCode, "en", "hi", ...allCodes.filter((c) => c !== reqCode && c !== "en" && c !== "hi")];
+  const directEntry = readRawTranslationForLang(question, reqCode);
+  if (directEntry && (directEntry.prompt || directEntry.options.length > 0)) {
+    const enEntry = readRawTranslationForLang(question, "en");
+    const hiEntry = readRawTranslationForLang(question, "hi");
+    const fallbackEntry = enEntry || hiEntry || directEntry;
+    return {
+      prompt: directEntry.prompt || fallbackEntry.prompt || "",
+      options: directEntry.options.length ? directEntry.options : fallbackEntry.options || [],
+      explanation: directEntry.explanation || fallbackEntry.explanation || "",
+      requestedLang: reqCode,
+      actualLang: reqCode,
+      usedFallback: false,
+      needsTranslation: false
+    };
+  }
 
-  let chosenCode = reqCode;
+  const enEntry = readRawTranslationForLang(question, "en");
+  const hiEntry = readRawTranslationForLang(question, "hi");
+  const fallbackEntry = enEntry || hiEntry;
+  const fallbackCode = enEntry ? "en" : hiEntry ? "hi" : "en";
+
+  if (testId && question?.id && isAutoTranslatableLang(reqCode)) {
+    const cached = getCachedTranslation({
+      testId,
+      questionId: question.id,
+      targetLang: reqCode,
+      expectedOptionCount: fallbackEntry?.options?.length ?? null
+    });
+    if (cached) {
+      return {
+        prompt: cached.prompt || fallbackEntry?.prompt || "",
+        options: cached.options?.length ? cached.options : fallbackEntry?.options || [],
+        explanation: cached.explanation || fallbackEntry?.explanation || "",
+        requestedLang: reqCode,
+        actualLang: reqCode,
+        usedFallback: false,
+        needsTranslation: false,
+        fromCache: true
+      };
+    }
+  }
+
+  const searchOrder = [reqCode, "en", "hi", ...allCodes.filter((c) => c !== reqCode && c !== "en" && c !== "hi")];
+  let chosenCode = fallbackCode;
   let chosenEntry = null;
   for (const code of searchOrder) {
     const entry = readRawTranslationForLang(question, code);
@@ -377,26 +423,24 @@ export function getLocalizedQuestionData(question, requestedLang = "en") {
       explanation: "",
       requestedLang: reqCode,
       actualLang: "en",
-      usedFallback: reqCode !== "en"
+      usedFallback: reqCode !== "en",
+      needsTranslation: false
     };
   }
 
-  const enEntry = readRawTranslationForLang(question, "en");
-  const hiEntry = readRawTranslationForLang(question, "hi");
-  const fallbackEntry = enEntry || hiEntry || chosenEntry;
-
   return {
-    prompt: chosenEntry.prompt || fallbackEntry.prompt || "",
-    options: chosenEntry.options.length ? chosenEntry.options : fallbackEntry.options || [],
-    explanation: chosenEntry.explanation || fallbackEntry.explanation || "",
+    prompt: chosenEntry.prompt || fallbackEntry?.prompt || "",
+    options: chosenEntry.options.length ? chosenEntry.options : fallbackEntry?.options || [],
+    explanation: chosenEntry.explanation || fallbackEntry?.explanation || "",
     requestedLang: reqCode,
     actualLang: chosenCode,
-    usedFallback: chosenCode !== reqCode
+    usedFallback: chosenCode !== reqCode,
+    needsTranslation: chosenCode !== reqCode && isAutoTranslatableLang(reqCode)
   };
 }
 
-export function getLocalizedText(question, fieldBase, lang) {
-  const resolved = getLocalizedQuestionData(question, lang);
+export function getLocalizedText(question, fieldBase, lang, opts = {}) {
+  const resolved = getLocalizedQuestionData(question, lang, opts);
   if (fieldBase === "question" || fieldBase === "prompt") return resolved.prompt;
   if (fieldBase === "options") return resolved.options;
   if (fieldBase === "explanation") return resolved.explanation;
@@ -488,6 +532,10 @@ export class ExamEngine {
     this.activeAnalyticsTest = null;
     this.solutionFilter = "all";
     this.analyticsLang = CONFIG.features.defaultLanguage || "en";
+    this._questionRenderToken = 0;
+    this._questionTranslateAbort = null;
+    this._solutionsRenderToken = 0;
+    this._solutionsTranslateAbort = null;
 
     this._cacheDom();
     this._bindEvents();
@@ -732,11 +780,15 @@ export class ExamEngine {
     });
 
     // Analytics actions
-    this.dom.analyticsBackBtn.addEventListener("click", () => this.onNavigateView("dashboard"));
+    this.dom.analyticsBackBtn.addEventListener("click", () => {
+      this._solutionsTranslateAbort?.abort();
+      this.onNavigateView("dashboard");
+    });
     this.dom.reattemptBtn.addEventListener("click", async () => {
       if (!this.activeAnalyticsTest) return;
       const ok = await requireOnlineForTest("re-attempt this test", { onNotify: this.onNotify });
       if (!ok) return;
+      this._solutionsTranslateAbort?.abort();
       this.openInstructions(this.activeAnalyticsTest);
     });
     this.dom.analyticsLangSelect?.addEventListener("change", (e) => {
@@ -1071,7 +1123,7 @@ export class ExamEngine {
     const lang = CONFIG.features.enableBilingual ? this.session.lang : "en";
     const itemsHtml = this.session.test.questions
       .map((q, idx) => {
-        const loc = getLocalizedQuestionData(q, lang);
+        const loc = getLocalizedQuestionData(q, lang, { testId: this.session.test.id });
         const promptText = loc.prompt || "";
         const st = this.session.states[idx];
         const statusLabel = st?.selectedIndex !== null && st?.selectedIndex !== undefined ? "Answered" : st?.marked ? "Marked" : "Unattempted";
@@ -1447,16 +1499,29 @@ export class ExamEngine {
 
     this._syncBookmarkButton(test.id, question.id);
 
-    const loc = getLocalizedQuestionData(question, activeLang);
+    const loc = getLocalizedQuestionData(question, activeLang, { testId: test.id });
     const renderLang = loc.actualLang;
 
+    this._questionTranslateAbort?.abort();
+    this._questionTranslateAbort = null;
+    this._questionRenderToken = (this._questionRenderToken || 0) + 1;
+    const renderToken = this._questionRenderToken;
+
+    this.dom.examQuestionStem.classList.toggle("is-translating", Boolean(loc.needsTranslation));
     if (this.dom.examLangFallbackNote) {
-      if (loc.usedFallback) {
+      if (loc.needsTranslation) {
+        const reqMeta = getLanguageMeta(loc.requestedLang);
+        this.dom.examLangFallbackNote.classList.add("is-translating");
+        this.dom.examLangFallbackNote.innerHTML = `<span class="tr-spinner" aria-hidden="true"></span><span>Translating to ${reqMeta.nativeLabel} (${reqMeta.label})...</span>`;
+        this.dom.examLangFallbackNote.hidden = false;
+      } else if (loc.usedFallback) {
         const reqMeta = getLanguageMeta(loc.requestedLang);
         const actMeta = getLanguageMeta(loc.actualLang);
+        this.dom.examLangFallbackNote.classList.remove("is-translating");
         this.dom.examLangFallbackNote.textContent = `${reqMeta.label} (${reqMeta.nativeLabel}) translation isn't added to this question yet — showing ${actMeta.label}.`;
         this.dom.examLangFallbackNote.hidden = false;
       } else {
+        this.dom.examLangFallbackNote.classList.remove("is-translating");
         this.dom.examLangFallbackNote.hidden = true;
         this.dom.examLangFallbackNote.textContent = "";
       }
@@ -1490,6 +1555,62 @@ export class ExamEngine {
       });
       this.dom.examOptionsList.appendChild(btn);
     });
+
+    if (loc.needsTranslation) {
+      const abortCtrl = new AbortController();
+      this._questionTranslateAbort = abortCtrl;
+      translateQuestionRuntime({
+        testId: test.id,
+        question,
+        targetLang: activeLang,
+        signal: abortCtrl.signal
+      }).then((res) => {
+        if (
+          renderToken !== this._questionRenderToken ||
+          !this.session ||
+          this.session.test.id !== test.id ||
+          this.session.currentIndex !== currentIndex ||
+          this.session.lang !== activeLang
+        ) {
+          return;
+        }
+        this.dom.examQuestionStem.classList.remove("is-translating");
+
+        if (res?.ok && res.prompt && Array.isArray(res.options)) {
+          this.dom.examQuestionStem.setAttribute("lang", activeLang);
+          renderMathAwareText(this.dom.examQuestionStem, res.prompt);
+          const optLabels = this.dom.examOptionsList.querySelectorAll(".option-text");
+          optLabels.forEach((lbl, idx) => {
+            if (res.options[idx] !== undefined) {
+              lbl.setAttribute("lang", activeLang);
+              renderMathAwareText(lbl, res.options[idx]);
+            }
+          });
+          if (this.dom.examLangFallbackNote) {
+            this.dom.examLangFallbackNote.classList.remove("is-translating");
+            this.dom.examLangFallbackNote.hidden = true;
+            this.dom.examLangFallbackNote.textContent = "";
+          }
+          return;
+        }
+
+        if (res?.reason === "aborted") return;
+
+        if (this.dom.examLangFallbackNote) {
+          const reqMeta = getLanguageMeta(activeLang);
+          const actMeta = getLanguageMeta(renderLang);
+          this.dom.examLangFallbackNote.classList.remove("is-translating");
+          if (res?.reason === "rate-limited") {
+            this.dom.examLangFallbackNote.textContent = `${reqMeta.label} (${reqMeta.nativeLabel}) translation is temporarily rate-limited — showing ${actMeta.label}.`;
+          } else if (res?.reason === "offline") {
+            this.dom.examLangFallbackNote.textContent = `Offline: ${reqMeta.label} translation requires internet — showing ${actMeta.label}.`;
+          } else {
+            this.dom.examLangFallbackNote.textContent = `${reqMeta.label} (${reqMeta.nativeLabel}) translation unavailable right now — showing ${actMeta.label}.`;
+          }
+          this.dom.examLangFallbackNote.hidden = false;
+        }
+      });
+    }
 
     this.dom.prevQuestionBtn.disabled = currentIndex === 0;
     const isLast = currentIndex === test.questions.length - 1;
@@ -1719,6 +1840,8 @@ export class ExamEngine {
 
   async finishExam(autoSubmitted = false) {
     if (!this.session) return;
+    this._questionTranslateAbort?.abort();
+    this._questionTranslateAbort = null;
     this._stopTimer();
     this._recordElapsedForCurrent();
 
@@ -2018,6 +2141,14 @@ export class ExamEngine {
       return;
     }
 
+    this._solutionsTranslateAbort?.abort();
+    this._solutionsTranslateAbort = null;
+    this._solutionsRenderToken = (this._solutionsRenderToken || 0) + 1;
+    const solToken = this._solutionsRenderToken;
+    const solLang = this.analyticsLang;
+
+    const pendingTranslations = [];
+
     filtered.forEach(({ index, question, response, bookmarked }) => {
       const card = document.createElement("article");
       card.className = "surface-card solution-card";
@@ -2028,13 +2159,15 @@ export class ExamEngine {
         unattempted: `<span class="badge badge-neutral">Unattempted</span>`
       };
 
-      const loc = getLocalizedQuestionData(question, this.analyticsLang);
+      const loc = getLocalizedQuestionData(question, solLang, { testId: test.id });
       const stemText = loc.prompt;
       const options = loc.options;
       const explanation = loc.explanation;
-      const fallbackBadgeHtml = loc.usedFallback
-        ? `<span class="cbt-sol-fallback-note">Showing ${getLanguageMeta(loc.actualLang).label} (${getLanguageMeta(loc.requestedLang).label} unavailable)</span>`
-        : "";
+      const fallbackBadgeHtml = loc.needsTranslation
+        ? `<span class="cbt-sol-fallback-note is-translating"><span class="tr-spinner" aria-hidden="true"></span>Translating...</span>`
+        : loc.usedFallback
+          ? `<span class="cbt-sol-fallback-note">Showing ${getLanguageMeta(loc.actualLang).label} (${getLanguageMeta(loc.requestedLang).label} unavailable)</span>`
+          : "";
 
       card.innerHTML = `
         <div class="solution-card-head">
@@ -2090,6 +2223,67 @@ export class ExamEngine {
       });
 
       this.dom.solutionsList.appendChild(card);
+
+      if (loc.needsTranslation) {
+        pendingTranslations.push({ card, question, actualLang: loc.actualLang });
+      }
     });
+
+    if (pendingTranslations.length) {
+      const solAbort = new AbortController();
+      this._solutionsTranslateAbort = solAbort;
+      (async () => {
+        for (const item of pendingTranslations) {
+          if (solAbort.signal.aborted || solToken !== this._solutionsRenderToken || this.analyticsLang !== solLang) {
+            break;
+          }
+          const res = await translateQuestionRuntime({
+            testId: test.id,
+            question: item.question,
+            targetLang: solLang,
+            signal: solAbort.signal
+          });
+          if (solAbort.signal.aborted || solToken !== this._solutionsRenderToken || this.analyticsLang !== solLang) {
+            break;
+          }
+          const noteEl = item.card.querySelector(".cbt-sol-fallback-note");
+          if (res?.ok && res.prompt && Array.isArray(res.options)) {
+            const stemEl = item.card.querySelector(".question-stem");
+            if (stemEl) {
+              stemEl.setAttribute("lang", solLang);
+              renderMathAwareText(stemEl, res.prompt);
+            }
+            const optEls = item.card.querySelectorAll(".sol-opt-label");
+            optEls.forEach((lbl, optIdx) => {
+              if (res.options[optIdx] !== undefined) {
+                lbl.setAttribute("lang", solLang);
+                renderMathAwareText(lbl, res.options[optIdx]);
+              }
+            });
+            const expEl = item.card.querySelector(".explanation-text");
+            if (expEl && res.explanation) {
+              expEl.setAttribute("lang", solLang);
+              renderMathAwareText(expEl, res.explanation);
+            }
+            noteEl?.remove();
+          } else if (noteEl) {
+            noteEl.classList.remove("is-translating");
+            noteEl.textContent = `Showing ${getLanguageMeta(item.actualLang).label} (${getLanguageMeta(solLang).label} unavailable)`;
+            if (res?.reason === "rate-limited" || res?.reason === "offline" || res?.reason === "network-or-cors") {
+              // Avoid hammering further items in the list once rate-limited/offline
+              const idx = pendingTranslations.indexOf(item);
+              for (let j = idx + 1; j < pendingTranslations.length; j += 1) {
+                const remNote = pendingTranslations[j].card.querySelector(".cbt-sol-fallback-note");
+                if (remNote) {
+                  remNote.classList.remove("is-translating");
+                  remNote.textContent = `Showing ${getLanguageMeta(pendingTranslations[j].actualLang).label} (${getLanguageMeta(solLang).label} unavailable)`;
+                }
+              }
+              break;
+            }
+          }
+        }
+      })();
+    }
   }
 }
