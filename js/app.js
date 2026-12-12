@@ -713,7 +713,7 @@ class TestProApp {
       if (cachedSnap) {
         mountResumedExam(cachedSnap, initialResume.draft);
         // Load full test catalog + Firebase Auth/Profile cleanly in background
-        this._loadTests().catch(() => {});
+        this._loadTests().catch(() => { });
         authInitPromise
           .then(() => attachProfileAuth())
           .catch((err) => {
@@ -911,7 +911,7 @@ class TestProApp {
         authService
           .init()
           .then(() => (authService.isReady ? this._attachProfileAuthFn?.() : null))
-          .catch(() => {});
+          .catch(() => { });
       }
       this._renderAuthSlot(authService.getAuthState());
       if (this._initialAuthResolved) {
@@ -1304,7 +1304,7 @@ class TestProApp {
       const test = targetState.testId ? this.tests.find((t) => t.id === targetState.testId) : null;
       const attempt =
         this.examEngine.activeAnalyticsAttempt &&
-        this.examEngine.activeAnalyticsAttempt.testId === targetState.testId
+          this.examEngine.activeAnalyticsAttempt.testId === targetState.testId
           ? this.examEngine.activeAnalyticsAttempt
           : test
             ? authService.getLatestAttempt(test.id)
@@ -1946,9 +1946,9 @@ class TestProApp {
     if (this.dom.googleLoginBtn) {
       this.dom.googleLoginBtn.hidden = Boolean(
         !this._initialAuthResolved ||
-          !isAppOnline() ||
-          authState.isLoggedIn ||
-          !CONFIG.features.enableGoogleLogin
+        !isAppOnline() ||
+        authState.isLoggedIn ||
+        !CONFIG.features.enableGoogleLogin
       );
     }
     if (this.dom.navbarProfileWrap) {
@@ -2107,10 +2107,10 @@ class TestProApp {
                   const realLb = computeLeaderboard(attempt, test, rowSummary, { includeCurrentUser: true });
                   if (realLb.rank != null) el.textContent = `#${realLb.rank}`;
                 })
-                .catch(() => {});
+                .catch(() => { });
             });
           })
-          .catch(() => {});
+          .catch(() => { });
       });
       return;
     }
@@ -2184,7 +2184,7 @@ class TestProApp {
                 })
               );
             })
-            .catch(() => {});
+            .catch(() => { });
         }
       };
 
