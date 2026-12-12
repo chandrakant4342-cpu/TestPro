@@ -1794,12 +1794,15 @@ body.is-no-internet-screen .view:not(#viewExam) {
   color: var(--text-secondary);
 }
 
-.spec-row { display: flex; justify-content: space-between; gap: 6px; }
+.spec-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+.spec-row span { white-space: nowrap; }
 .spec-row strong {
   color: var(--text-primary);
   font-family: var(--font-math);
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .card-score-progress { display: flex; flex-direction: column; gap: 6px; }
@@ -1872,6 +1875,7 @@ body.is-no-internet-screen .view:not(#viewExam) {
   font-family: var(--font-math);
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
+  white-space: nowrap;
 }
 
 .instr-block h3 { margin: 0 0 10px; font-size: 1rem; font-weight: 700; }
