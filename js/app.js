@@ -9,7 +9,14 @@ import { CONFIG } from "./config.js";
 import { authService, sanitizePublicName } from "./auth.js";
 import { initGoogleAuthWithProfile, readCachedProfileForUid } from "./profile-auth.js";
 import { initLandingGate } from "./landing-gate.js";
-import { initOnlineOnlyEnforcement, refreshOnlineButtons, requireOnlineForTest } from "./online-only.js";
+import {
+  checkLiveConnectivity,
+  initOnlineOnlyEnforcement,
+  isAppOnline,
+  refreshOnlineButtons,
+  reportOffline,
+  requireOnlineForTest
+} from "./online-only.js";
 import {
   ExamEngine,
   calculateAttemptMetrics,
@@ -199,6 +206,8 @@ class TestProApp {
       infoModalTitle: document.getElementById("infoModalTitle"),
       infoModalBody: document.getElementById("infoModalBody"),
       infoModalCloseBtn: document.getElementById("infoModalCloseBtn"),
+      noInternetScreen: document.getElementById("noInternetScreen"),
+      noInternetRetryBtn: document.getElementById("noInternetRetryBtn"),
       toastContainer: document.getElementById("toastContainer")
     };
   }
@@ -375,6 +384,20 @@ class TestProApp {
       this.dom.infoModal.hidden = true;
     });
 
+    this.dom.noInternetRetryBtn?.addEventListener("click", async () => {
+      const btn = this.dom.noInternetRetryBtn;
+      btn.disabled = true;
+      btn.textContent = "Checking...";
+      try {
+        const ok = await checkLiveConnectivity();
+        this._handleConnectivityChange(ok);
+        this.showToast(ok ? "Connection restored!" : "Still no internet. Please check your connection and retry.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Retry";
+      }
+    });
+
     this.dom.themeToggleBtn.addEventListener("click", () => this._toggleTheme());
     this.dom.examThemeToggleBtn.addEventListener("click", () => this._toggleTheme());
 
@@ -493,6 +516,12 @@ class TestProApp {
     const authInitPromise = authService.init();
 
     const attachProfileAuth = async () => {
+      if (this.profileAuth) {
+        this._initialAuthResolved = true;
+        this._renderAuthSlot(authService.getAuthState());
+        this._syncLandingGate();
+        return;
+      }
       this.profileAuth = await initGoogleAuthWithProfile({
         onProfileReady: (
           profile,
@@ -567,6 +596,7 @@ class TestProApp {
       this._syncLandingGate();
       this._refreshDashboardData();
     };
+    this._attachProfileAuthFn = attachProfileAuth;
 
     const mountResumedExam = (targetTest, resumeDraft) => {
       if (resumeDraft.section && resumeDraft.section !== this.activeSectionId) {
@@ -661,11 +691,12 @@ class TestProApp {
       }
       await this._initRouteHistory();
       this._syncLandingGate();
+      this._syncOfflineScreenState(isAppOnline());
       this._refreshDashboardData();
 
       // Hydrate Firebase Auth & cloud sync non-blockingly in the background
       authInitPromise
-        .then(() => attachProfileAuth())
+        .then(() => (authService.isReady ? attachProfileAuth() : null))
         .catch((err) => {
           console.warn("[TestPro] Background auth hydration warning:", err?.message || err);
         });
@@ -676,9 +707,10 @@ class TestProApp {
       this._initialAuthResolved = true;
       this._renderAuthSlot(preAuthState);
       this._syncLandingGate();
+      this._syncOfflineScreenState(isAppOnline());
       await this._initRouteHistory();
       Promise.all([authInitPromise, testsPromise])
-        .then(() => attachProfileAuth())
+        .then(() => (authService.isReady ? attachProfileAuth() : null))
         .catch((err) => {
           console.warn("[TestPro] Background auth hydration notice:", err?.message || err);
         });
@@ -687,9 +719,14 @@ class TestProApp {
 
     // Signed-in user with no cached profile on this device yet: resolve Firestore profile cleanly
     await Promise.all([authInitPromise, testsPromise]);
-    await attachProfileAuth();
+    if (authService.isReady) {
+      await attachProfileAuth();
+    } else {
+      this._initialAuthResolved = true;
+    }
     await this._initRouteHistory();
     this._syncLandingGate();
+    this._syncOfflineScreenState(isAppOnline());
     this._refreshDashboardData();
   }
 
@@ -780,15 +817,46 @@ class TestProApp {
           <p class="muted-text" style="margin-top:6px;">Active internet connection is required to load tests from <code>${CONFIG.data.testsUrl}</code>.</p>
         </div>
       `;
+      reportOffline();
+    }
+  }
+
+  _syncOfflineScreenState(online = isAppOnline()) {
+    const inActiveExam = this.currentView === "exam" && Boolean(this.examEngine?.session);
+    const showNoInternet = !online && !inActiveExam;
+
+    document.documentElement.classList.remove("tp-offline-screen");
+    if (this.dom.noInternetScreen) {
+      this.dom.noInternetScreen.hidden = !showNoInternet;
+    }
+    document.body.classList.toggle("is-no-internet-screen", showNoInternet);
+
+    if (showNoInternet && this.dom.infoModal && !this.dom.infoModal.hidden) {
+      this.dom.infoModal.hidden = true;
     }
   }
 
   _handleConnectivityChange(online) {
-    if (online && !this.testsLoaded) {
-      this._loadTests();
-    }
-    if (online && this.examEngine?.pendingAutoSubmit) {
-      this.examEngine.finishExam(true);
+    this._syncOfflineScreenState(online);
+    if (online) {
+      if (!this.testsLoaded) {
+        this._loadTests();
+      }
+      if (authService.isConfigured && !authService.isReady) {
+        authService
+          .init()
+          .then(() => (authService.isReady ? this._attachProfileAuthFn?.() : null))
+          .catch(() => {});
+      }
+      this._renderAuthSlot(authService.getAuthState());
+      if (this._initialAuthResolved) {
+        this._syncLandingGate();
+      }
+      if (this.examEngine?.pendingAutoSubmit) {
+        this.examEngine.finishExam(true);
+      }
+    } else {
+      this._renderAuthSlot(authService.getAuthState());
     }
   }
 
@@ -1210,6 +1278,7 @@ class TestProApp {
 
     this.dom.navbar.hidden = viewName === "exam";
     this._syncExamCandidateBadge();
+    this._syncOfflineScreenState(isAppOnline());
     if (viewName === "dashboard") {
       window.requestAnimationFrame(() => this._positionSectionIndicator());
     }
@@ -1306,13 +1375,17 @@ class TestProApp {
 
   _syncLandingGate() {
     if (!this.landingGate) return;
-    if (!this._initialAuthResolved) {
-      this.landingGate.setAuthPending?.(true);
+    if (!this._initialAuthResolved) return;
+    const inActiveExam = this.currentView === "exam" && Boolean(this.examEngine?.session);
+    if (!isAppOnline() && !inActiveExam) {
+      this.landingGate.setGateUnlocked(false);
+      this._syncOfflineScreenState(false);
       return;
     }
     const authState = authService.getAuthState();
     const isUnlocked = Boolean(authState.isLoggedIn && this.currentProfile);
     this.landingGate.setGateUnlocked(isUnlocked);
+    this._syncOfflineScreenState(isAppOnline());
   }
 
   _syncExamCandidateBadge() {
@@ -1801,7 +1874,10 @@ class TestProApp {
 
     if (this.dom.googleLoginBtn) {
       this.dom.googleLoginBtn.hidden = Boolean(
-        !this._initialAuthResolved || authState.isLoggedIn || !CONFIG.features.enableGoogleLogin
+        !this._initialAuthResolved ||
+          !isAppOnline() ||
+          authState.isLoggedIn ||
+          !CONFIG.features.enableGoogleLogin
       );
     }
     if (this.dom.navbarProfileWrap) {
