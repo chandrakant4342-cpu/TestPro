@@ -274,6 +274,8 @@ button, input {
 
 .icon-16 { width: 16px; height: 16px; flex-shrink: 0; }
 .icon-18 { width: 18px; height: 18px; flex-shrink: 0; }
+.icon-20 { width: 20px; height: 20px; flex-shrink: 0; }
+.icon-22 { width: 22px; height: 22px; flex-shrink: 0; }
 .muted-text { color: var(--text-muted); margin: 0; font-size: 0.92rem; line-height: 1.5; }
 
 /* Buttons */
@@ -2147,15 +2149,28 @@ body.is-no-internet-screen .view:not(#viewExam) {
   align-items: center;
   gap: 8px;
 }
+.pause-head-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
 .pause-icon-ring {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
   display: grid;
   place-items: center;
   background: var(--amber-soft);
-  border: 1.5px solid var(--amber-border);
+  border: 1px solid var(--amber-border);
   color: var(--amber-text);
+  flex-shrink: 0;
+}
+.pause-icon-ring svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  flex-shrink: 0;
 }
 .pause-overlay-card h3 {
   margin: 2px 0 0;
@@ -5027,8 +5042,9 @@ body.is-offline [data-requires-online="true"] {
     gap: 15px;
     border-radius: 18px;
   }
-  .pause-icon-ring { width: 42px; height: 42px; }
-  .pause-overlay-card h3 { font-size: 1.12rem; }
+  .pause-icon-ring { width: 36px; height: 36px; border-radius: 9px; }
+  .pause-icon-ring svg { width: 16px; height: 16px; }
+  .pause-overlay-card h3 { font-size: 1.1rem; }
   .pause-overlay-sub { font-size: 0.84rem; }
   .pause-stats-grid { gap: 8px; }
   .pause-stat-box { padding: 11px 6px; border-radius: 12px; }
