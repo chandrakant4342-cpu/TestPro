@@ -13,7 +13,9 @@
   "setFiles": [
     "./data/ssc/sectional/ssc-cgl-set-1.json",
     "./data/ssc/sectional/ssc-cgl-set-2.json",
-    "./data/ssc/sectional/ssc-cgl-set-3.json"
+    "./data/ssc/sectional/ssc-cgl-set-3.json",
+    "./data/ssc/sectional/ssc-cgl-set-4.json"
+    
   ],
   "sets": []
 }
