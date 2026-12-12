@@ -7,6 +7,9 @@
 
 import { CONFIG } from "./config.js";
 
+const LEADERBOARD_TOP_LIMIT = 50;
+const LEADERBOARD_CACHE_TTL_MS = 60 * 1000;
+
 const DEFAULT_STORE = () => ({
   attempts: [],
   bookmarks: [],
@@ -59,6 +62,7 @@ class AuthSyncService {
     this._authUnsub = null;
     this._syncToken = 0;
     this._profileFullName = "";
+    this._leaderboardCache = new Map();
   }
 
   async init() {
@@ -262,6 +266,7 @@ class AuthSyncService {
     });
 
     await withTimeout(Promise.allSettled(writes), 8000, "Profile save");
+    this._leaderboardCache.clear();
     return true;
   }
 
@@ -285,9 +290,9 @@ class AuthSyncService {
       uid: this.user?.uid || "",
       name,
       displayName: name,
-      score: best.score,
-      maxScore: best.maxScore,
-      accuracy: best.accuracy ?? 0,
+      score: Number(best.score ?? 0),
+      maxScore: Number(best.maxScore ?? 0),
+      accuracy: Number(best.accuracy ?? 0),
       correct: best.correct ?? 0,
       incorrect: best.incorrect ?? 0,
       unattempted: best.unattempted ?? 0,
@@ -339,6 +344,7 @@ class AuthSyncService {
 
   _handleUserChange(firebaseUser) {
     const token = ++this._syncToken;
+    this._leaderboardCache.clear();
 
     if (!firebaseUser) {
       this.user = null;
@@ -536,6 +542,7 @@ class AuthSyncService {
     ];
     this.store.updatedAt = new Date().toISOString();
     this._writeLocal(this._currentCacheKey(), this.store);
+    this._leaderboardCache.delete(normalizeTestKey(normalized.testId));
 
     if (this.user && this._db && this._fb) {
       try {
@@ -598,122 +605,267 @@ class AuthSyncService {
     return sanitizePublicName(this._profileFullName || this.user?.displayName || "Candidate");
   }
 
-  async _getDocsFresh(colRef, label) {
+  invalidateLeaderboardCache(testId = null) {
+    if (!testId) {
+      this._leaderboardCache.clear();
+      return;
+    }
+    this._leaderboardCache.delete(normalizeTestKey(testId));
+  }
+
+  async _getDocsFresh(queryOrRef, label) {
     const { getDocs, getDocsFromServer } = this._fb.fsMod;
     try {
       return typeof getDocsFromServer === "function"
-        ? await withTimeout(getDocsFromServer(colRef), 6500, label)
-        : await withTimeout(getDocs(colRef), 6500, label);
+        ? await withTimeout(getDocsFromServer(queryOrRef), 6500, label)
+        : await withTimeout(getDocs(queryOrRef), 6500, label);
     } catch (err) {
       if (err?.code === "permission-denied") throw err;
-      return await withTimeout(getDocs(colRef), 4500, `${label} fallback`);
+      return await withTimeout(getDocs(queryOrRef), 4500, `${label} fallback`);
     }
   }
 
-  async fetchRealLeaderboardEntries(testId) {
-    if (!testId || !this._db || !this._fb) return [];
-    const { collection } = this._fb.fsMod;
-    const lbCol = CONFIG.authSettings.firestoreLeaderboardCollection || "leaderboard";
-    const resultsCol = CONFIG.authSettings.firestoreTestResultsCollection || "testResults";
+  async fetchLeaderboardSummary(
+    testId,
+    {
+      currentUserScore = null,
+      currentUserAccuracy = null,
+      currentUserAttempts = null,
+      currentUserTime = null,
+      includeCurrentUser = false,
+      forceRefresh = false
+    } = {}
+  ) {
+    if (!testId || !this._db || !this._fb) return null;
+
+    const {
+      collection,
+      doc,
+      getDoc,
+      getDocFromServer,
+      getCountFromServer,
+      query,
+      orderBy,
+      limit,
+      where
+    } = this._fb.fsMod;
+
     const rankingsCol = CONFIG.authSettings.firestoreTestRankingsCollection || "testRankings";
     const normalizedKey = normalizeTestKey(testId);
-    const entriesByUid = new Map();
+    const participantsCol = collection(this._db, rankingsCol, normalizedKey, "participants");
+    const currentUid = this.user?.uid || null;
+    const now = Date.now();
 
-    const mergeEntry = (candidate) => {
-      const numScore = Number(candidate?.score);
-      if (!candidate || !Number.isFinite(numScore) || !candidate.uid) return;
-      const clean = {
-        ...candidate,
-        name: sanitizePublicName(candidate.name),
-        score: numScore
-      };
-      const prev = entriesByUid.get(clean.uid);
-      const isBetter =
-        !prev ||
-        clean.score > prev.score ||
-        (clean.score === prev.score && (clean.attempts ?? 1) < (prev.attempts ?? 1));
-      if (isBetter) entriesByUid.set(clean.uid, clean);
-    };
-
-    const [rankRes, resultRes, lbRes] = await Promise.allSettled([
-      this._getDocsFresh(collection(this._db, rankingsCol, normalizedKey, "participants"), "Test rankings"),
-      this._getDocsFresh(collection(this._db, resultsCol, testId, "entries"), "Test results"),
-      this._getDocsFresh(collection(this._db, lbCol), "Shared leaderboard")
-    ]);
-
-    if (rankRes.status === "fulfilled" && rankRes.value) {
-      rankRes.value.forEach((docSnap) => {
-        const d = docSnap.data() || {};
-        const uid = d.uid || docSnap.id;
-        mergeEntry({
-          uid,
-          name: sanitizePublicName(d.name || d.displayName),
-          score: Number(d.score),
-          maxScore: Number(d.maxScore ?? 0),
-          accuracy: Number(d.accuracy ?? 0),
-          attempts: Number(d.attempts ?? 1),
-          timeTakenSeconds: Number(d.timeTakenSeconds ?? 0),
-          isUser: uid === this.user?.uid
-        });
-      });
-    } else if (rankRes.status === "rejected") {
-      console.warn("[TestPro Leaderboard] testRankings read skipped:", rankRes.reason?.message || rankRes.reason);
+    let cached = !forceRefresh ? this._leaderboardCache.get(normalizedKey) : null;
+    if (cached && now - cached.fetchedAt >= LEADERBOARD_CACHE_TTL_MS) {
+      cached = null;
+      this._leaderboardCache.delete(normalizedKey);
     }
 
-    if (resultRes.status === "fulfilled" && resultRes.value) {
-      resultRes.value.forEach((docSnap) => {
-        const d = docSnap.data() || {};
-        const uid = d.uid || docSnap.id;
-        mergeEntry({
-          uid,
-          name: sanitizePublicName(d.name || d.displayName),
-          score: Number(d.score),
-          maxScore: Number(d.maxScore ?? 0),
-          accuracy: Number(d.accuracy ?? 0),
-          attempts: Number(d.attempts ?? 1),
-          timeTakenSeconds: Number(d.timeTakenSeconds ?? 0),
-          isUser: uid === this.user?.uid
-        });
-      });
-    }
+    if (!cached) {
+      try {
+        const topQuery = query(participantsCol, orderBy("score", "desc"), limit(LEADERBOARD_TOP_LIMIT));
+        const topSnap = await this._getDocsFresh(topQuery, "Top 50 leaderboard");
+        const topEntries = [];
 
-    if (lbRes.status === "fulfilled" && lbRes.value) {
-      lbRes.value.forEach((docSnap) => {
-        const d = docSnap.data() || {};
-        const uid = d.uid || docSnap.id;
-        const name = sanitizePublicName(d.displayName || d.name || d.fullName);
-        const testsObj = d.tests || {};
-        const directRec = testsObj[testId];
-        const matchedKey = directRec
-          ? directRec
-          : Object.values(testsObj).find((t) => t && normalizeTestKey(t.testId) === normalizedKey);
-        if (matchedKey && matchedKey.score !== undefined) {
-          mergeEntry({
+        topSnap.forEach((docSnap) => {
+          const d = docSnap.data() || {};
+          const numScore = Number(d.score);
+          if (!Number.isFinite(numScore)) return;
+          const uid = d.uid || docSnap.id;
+          topEntries.push({
             uid,
-            name,
-            score: Number(matchedKey.score),
-            maxScore: Number(matchedKey.maxScore ?? 0),
-            accuracy: Number(matchedKey.accuracy ?? 0),
-            attempts: Number(matchedKey.attempts ?? d.attempts ?? 1),
-            timeTakenSeconds: Number(matchedKey.timeTakenSeconds ?? 0),
-            isUser: uid === this.user?.uid
-          });
-        } else if (normalizeTestKey(d.testId) === normalizedKey && d.score !== undefined) {
-          mergeEntry({
-            uid,
-            name,
-            score: Number(d.score),
+            name: sanitizePublicName(d.name || d.displayName),
+            score: numScore,
             maxScore: Number(d.maxScore ?? 0),
             accuracy: Number(d.accuracy ?? 0),
             attempts: Number(d.attempts ?? 1),
-            timeTakenSeconds: Number(d.timeTakenSeconds ?? 0),
-            isUser: uid === this.user?.uid
+            timeTakenSeconds: Number(d.timeTakenSeconds ?? 0)
           });
+        });
+
+        let totalParticipants = topEntries.length;
+        if (topEntries.length >= LEADERBOARD_TOP_LIMIT && typeof getCountFromServer === "function") {
+          try {
+            const totalSnap = await withTimeout(
+              getCountFromServer(participantsCol),
+              5000,
+              "Total participants count"
+            );
+            const serverTotal = Number(totalSnap?.data?.()?.count);
+            if (Number.isFinite(serverTotal) && serverTotal >= topEntries.length) {
+              totalParticipants = serverTotal;
+            }
+          } catch (countErr) {
+            console.warn("[TestPro Leaderboard] Total participants count skipped:", countErr?.message || countErr);
+          }
         }
-      });
+
+        cached = {
+          topEntries,
+          totalParticipants,
+          fetchedAt: Date.now(),
+          userRankCache: new Map()
+        };
+        this._leaderboardCache.set(normalizedKey, cached);
+      } catch (err) {
+        console.warn("[TestPro Leaderboard] Top 50 query skipped:", err?.message || err);
+        return null;
+      }
     }
 
-    return Array.from(entriesByUid.values());
+    const topEntries = cached.topEntries.slice(0, LEADERBOARD_TOP_LIMIT).map((entry, idx) => {
+      const isUser = Boolean(currentUid && entry.uid === currentUid);
+      return {
+        ...entry,
+        name: isUser ? this.getPublicDisplayName() : sanitizePublicName(entry.name),
+        rank: idx + 1,
+        isUser
+      };
+    });
+
+    const hasOverrideScore =
+      currentUserScore !== null &&
+      currentUserScore !== undefined &&
+      Number.isFinite(Number(currentUserScore));
+    const overrideScoreNum = hasOverrideScore ? Number(currentUserScore) : null;
+
+    const topUserIdx = currentUid ? topEntries.findIndex((e) => e.uid === currentUid) : -1;
+    const baseTotal = Math.max(cached.totalParticipants, topEntries.length);
+
+    if (topUserIdx !== -1 && (!hasOverrideScore || Math.abs(overrideScoreNum - topEntries[topUserIdx].score) < 1e-6 || overrideScoreNum >= topEntries[topUserIdx].score)) {
+      const rank = topUserIdx + 1;
+      const totalParticipants = baseTotal;
+      const percentile =
+        totalParticipants > 1
+          ? Number((((totalParticipants - rank) / totalParticipants) * 100).toFixed(1))
+          : 100;
+
+      return {
+        topEntries,
+        totalParticipants,
+        rank,
+        percentile,
+        isBelowTop50: false,
+        currentUserEntry: topEntries[topUserIdx]
+      };
+    }
+
+    if (!currentUid) {
+      return {
+        topEntries,
+        totalParticipants: baseTotal,
+        rank: null,
+        percentile: null,
+        isBelowTop50: false,
+        currentUserEntry: null
+      };
+    }
+
+    const rankCacheKey = `${currentUid}:${hasOverrideScore ? overrideScoreNum : "doc"}:${includeCurrentUser ? 1 : 0}`;
+    const cachedUserRank = cached.userRankCache.get(rankCacheKey);
+    if (cachedUserRank && Date.now() - cachedUserRank.fetchedAt < LEADERBOARD_CACHE_TTL_MS) {
+      return {
+        topEntries,
+        totalParticipants: cachedUserRank.totalParticipants,
+        rank: cachedUserRank.rank,
+        percentile: cachedUserRank.percentile,
+        isBelowTop50: cachedUserRank.isBelowTop50,
+        currentUserEntry: cachedUserRank.currentUserEntry
+      };
+    }
+
+    let ownData = null;
+    try {
+      const ownRef = doc(this._db, rankingsCol, normalizedKey, "participants", currentUid);
+      const ownSnap =
+        typeof getDocFromServer === "function"
+          ? await withTimeout(getDocFromServer(ownRef), 5000, "User rank doc").catch(() =>
+              withTimeout(getDoc(ownRef), 4000, "User rank doc fallback")
+            )
+          : await withTimeout(getDoc(ownRef), 5000, "User rank doc");
+      if (ownSnap?.exists?.()) {
+        ownData = ownSnap.data() || null;
+      }
+    } catch (ownErr) {
+      console.warn("[TestPro Leaderboard] User participant doc read skipped:", ownErr?.message || ownErr);
+    }
+
+    const ownDocScore = ownData && Number.isFinite(Number(ownData.score)) ? Number(ownData.score) : null;
+    const effectiveScore = hasOverrideScore ? overrideScoreNum : ownDocScore;
+
+    if (effectiveScore === null || (!includeCurrentUser && ownDocScore === null)) {
+      return {
+        topEntries,
+        totalParticipants: baseTotal,
+        rank: null,
+        percentile: null,
+        isBelowTop50: false,
+        currentUserEntry: null
+      };
+    }
+
+    let higherCount = 0;
+    if (typeof getCountFromServer === "function") {
+      try {
+        const aheadQuery = query(participantsCol, where("score", ">", effectiveScore));
+        const aheadSnap = await withTimeout(getCountFromServer(aheadQuery), 5000, "Ahead count");
+        const countVal = Number(aheadSnap?.data?.()?.count);
+        if (Number.isFinite(countVal) && countVal >= 0) {
+          higherCount = countVal;
+        }
+      } catch (aheadErr) {
+        console.warn("[TestPro Leaderboard] Ahead count query skipped:", aheadErr?.message || aheadErr);
+        higherCount = topEntries.filter((e) => e.score > effectiveScore).length;
+      }
+    } else {
+      higherCount = topEntries.filter((e) => e.score > effectiveScore).length;
+    }
+
+    let rank = higherCount + 1;
+    if (topUserIdx === -1 && topEntries.length >= LEADERBOARD_TOP_LIMIT && rank <= LEADERBOARD_TOP_LIMIT) {
+      rank = LEADERBOARD_TOP_LIMIT + 1;
+    }
+
+    const totalParticipants = Math.max(
+      baseTotal,
+      rank,
+      topEntries.length + (topUserIdx === -1 ? 1 : 0)
+    );
+    const percentile =
+      totalParticipants > 1
+        ? Number((((totalParticipants - rank) / totalParticipants) * 100).toFixed(1))
+        : 100;
+
+    const isBelowTop50 = topUserIdx === -1 && (rank > LEADERBOARD_TOP_LIMIT || topEntries.length >= LEADERBOARD_TOP_LIMIT);
+    const currentUserEntry = {
+      uid: currentUid,
+      name: this.getPublicDisplayName(),
+      score: effectiveScore,
+      accuracy: Number(currentUserAccuracy ?? ownData?.accuracy ?? 0),
+      attempts: Number(currentUserAttempts ?? ownData?.attempts ?? 1),
+      timeTakenSeconds: Number(currentUserTime ?? ownData?.timeTakenSeconds ?? 0),
+      rank,
+      isUser: true
+    };
+
+    cached.userRankCache.set(rankCacheKey, {
+      totalParticipants,
+      rank,
+      percentile,
+      isBelowTop50,
+      currentUserEntry,
+      fetchedAt: Date.now()
+    });
+
+    return {
+      topEntries,
+      totalParticipants,
+      rank,
+      percentile,
+      isBelowTop50,
+      currentUserEntry
+    };
   }
 
   getAttempts() {
@@ -757,6 +909,7 @@ class AuthSyncService {
 
     this.store.updatedAt = new Date().toISOString();
     this._writeLocal(this._currentCacheKey(), this.store);
+    this._leaderboardCache.delete(normalizeTestKey(normalized.testId));
 
     if (this.user && this._db && this._fb) {
       try {
