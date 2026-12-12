@@ -249,7 +249,216 @@ function getRankMedalSvg(rank) {
   </svg>`;
 }
 
-function createLeaderboardRowEl(entry, maxScore) {
+export function getAnalyticsUiCopy(langCode = "en") {
+  const code = normalizeLanguageCode(langCode);
+  if (code === "hi") {
+    return {
+      isHi: true,
+      mockTest: "मॉक टेस्ट",
+      completed: "पूर्ण",
+      justNow: "अभी-अभी",
+      timeTaken: "लिया गया समय",
+      attemptId: "प्रयास आईडी",
+      viewSolutions: "समाधान देखें",
+      exportReport: "रिपोर्ट डाउनलोड",
+      reattemptTest: "पुनः प्रयास करें",
+      guestSyncTitle: "गेस्ट मोड में स्थानीय रूप से सहेजा गया।",
+      guestSyncDesc: "सभी डिवाइस पर अपना स्कोर और बुकमार्क सिंक करने के लिए Google से साइन इन करें।",
+      guestSyncBtn: "Google के साथ जारी रखें",
+      scoreAccuracyTitle: "स्कोर और सटीकता",
+      overallSummary: "समग्र प्रयास सारांश",
+      totalScore: "कुल स्कोर",
+      ofMaxMarks: (pct) => `अधिकतम अंकों का ${pct}%`,
+      accuracy: "सटीकता",
+      attemptAccuracy: "प्रयास सटीकता",
+      correctIncorrectSub: (c, w) => `${c} सही • ${w} गलत`,
+      attemptCountNote: (att, total) => `${total} प्रश्नों में से कुल ${att} प्रयास`,
+      perfRankTitle: "प्रदर्शन और रैंक सारांश",
+      rankShort: "रैंक",
+      percentileSuffix: "%इल",
+      correctWord: "सही",
+      incorrectWord: "गलत",
+      unattemptedWord: "छोड़े गए",
+      metricLabels: {
+        score: "स्कोर",
+        rank: "रैंक",
+        percentile: "पर्सेंटाइल",
+        accuracy: "सटीकता",
+        attempts: "कुल प्रयास",
+        correct: "कुल सही",
+        incorrect: "कुल गलत",
+        unattempted: "बिना प्रयास"
+      },
+      sectionPerfTitle: "विषयवार प्रदर्शन",
+      subjectBreakdown: "विषय विभाजन",
+      noSectionData: "कोई विषय विभाजन उपलब्ध नहीं है।",
+      leaderboardTitle: "मॉक टेस्ट लीडरबोर्ड",
+      participantCount: (n) => `${n} प्रतिभागी`,
+      showingTop50: " • शीर्ष 50 प्रदर्शित",
+      yourRankCohort: (rank, pct) => `आपकी रैंक: #${rank} (${pct}%इल)`,
+      lbHeaders: {
+        rank: "रैंक",
+        candidate: "अभ्यर्थी",
+        attempts: "प्रयास",
+        accuracy: "सटीकता",
+        timeTaken: "समय",
+        score: "स्कोर"
+      },
+      lbYourRank: "आपकी रैंक",
+      lbOfCount: (rank, total, pct) => `#${rank} / ${total}${pct ? ` • ${pct}` : ""}`,
+      lbTop50Divider: "शीर्ष 50 लीडरबोर्ड",
+      lbNoSearchMatch: "आपकी खोज से कोई लीडरबोर्ड प्रविष्टि मेल नहीं खाती।",
+      lbNoRecords: "अभी तक कोई वास्तविक प्रयास रिकॉर्ड नहीं मिला।",
+      youSuffix: " (आप)",
+      youPill: "आप",
+      attemptsUnit: () => "प्रयास",
+      solutionsTitle: "विस्तृत समाधान",
+      filters: {
+        all: "सभी",
+        correct: "सही",
+        incorrect: "गलत",
+        unattempted: "बिना प्रयास",
+        bookmarked: "बुकमार्क"
+      },
+      noMatchingQuestions: "इस फ़िल्टर से कोई प्रश्न मेल नहीं खाता।",
+      solBadges: {
+        correct: "सही",
+        incorrect: "गलत",
+        unattempted: "बिना प्रयास"
+      },
+      solTimePrefix: "समय:",
+      bookmark: "बुकमार्क",
+      bookmarked: "बुकमार्क किया गया",
+      explanation: "व्याख्या",
+      translating: "अनुवाद हो रहा है...",
+      showingFallback: (actLabel, reqLabel) => `${actLabel} दिखाया जा रहा है (${reqLabel} उपलब्ध नहीं)`
+    };
+  }
+
+  return {
+    isHi: false,
+    mockTest: "Mock Test",
+    completed: "Completed",
+    justNow: "Just now",
+    timeTaken: "Time taken",
+    attemptId: "Attempt ID",
+    viewSolutions: "View Solutions",
+    exportReport: "Export Report",
+    reattemptTest: "Re-attempt Test",
+    guestSyncTitle: "Saved locally in Guest Mode.",
+    guestSyncDesc: "Sign in with Google to sync your score & bookmarks across devices.",
+    guestSyncBtn: "Continue with Google",
+    scoreAccuracyTitle: "Score & Accuracy",
+    overallSummary: "Overall Attempt Summary",
+    totalScore: "Total Score",
+    ofMaxMarks: (pct) => `${pct}% of max marks`,
+    accuracy: "Accuracy",
+    attemptAccuracy: "Attempt Accuracy",
+    correctIncorrectSub: (c, w) => `${c} Correct • ${w} Incorrect`,
+    attemptCountNote: (att, total) => `${att} total attempts out of ${total} questions`,
+    perfRankTitle: "Performance & Rank Summary",
+    rankShort: "Rank",
+    percentileSuffix: "%ile",
+    correctWord: "Correct",
+    incorrectWord: "Incorrect",
+    unattemptedWord: "Unattempted",
+    metricLabels: {
+      score: "Score",
+      rank: "Rank",
+      percentile: "Percentile",
+      accuracy: "Accuracy",
+      attempts: "Total Attempts",
+      correct: "Total Correct",
+      incorrect: "Total Incorrect",
+      unattempted: "Not Attempted"
+    },
+    sectionPerfTitle: "Section-wise Performance",
+    subjectBreakdown: "Subject breakdown",
+    noSectionData: "No section breakdown available.",
+    leaderboardTitle: "Mock Test Leaderboard",
+    participantCount: (n) => (n === 1 ? "1 Participant" : `${n} Participants`),
+    showingTop50: " • Showing Top 50",
+    yourRankCohort: (rank, pct) => `Your Rank: #${rank} (${pct}%ile)`,
+    lbHeaders: {
+      rank: "Rank",
+      candidate: "Candidate",
+      attempts: "Attempts",
+      accuracy: "Accuracy",
+      timeTaken: "Time Taken",
+      score: "Score"
+    },
+    lbYourRank: "Your Rank",
+    lbOfCount: (rank, total, pct) => `#${rank} of ${total}${pct ? ` • ${pct}` : ""}`,
+    lbTop50Divider: "Top 50 Leaderboard",
+    lbNoSearchMatch: "No leaderboard entries match your search.",
+    lbNoRecords: "No real attempt records found yet.",
+    youSuffix: " (You)",
+    youPill: "YOU",
+    attemptsUnit: (n) => (n === 1 ? "attempt" : "attempts"),
+    solutionsTitle: "Detailed Solutions",
+    filters: {
+      all: "All",
+      correct: "Correct",
+      incorrect: "Incorrect",
+      unattempted: "Unattempted",
+      bookmarked: "Bookmarked"
+    },
+    noMatchingQuestions: "No questions match this filter.",
+    solBadges: {
+      correct: "Correct",
+      incorrect: "Incorrect",
+      unattempted: "Unattempted"
+    },
+    solTimePrefix: "Time:",
+    bookmark: "Bookmark",
+    bookmarked: "Bookmarked",
+    explanation: "Explanation",
+    translating: "Translating...",
+    showingFallback: (actLabel, reqLabel) => `Showing ${actLabel} (${reqLabel} unavailable)`
+  };
+}
+
+function localizeAnalyticsSubjectLabel(rawLabel, langCode = "en") {
+  const clean = String(rawLabel || "").trim();
+  const baseMap = {
+    "sectional-test": "Sectional Test",
+    "full-mock": "Full Mock",
+    "current-affairs": "Current Affairs",
+    static: "Static GK",
+    polity: "Polity",
+    history: "History",
+    economics: "Economics",
+    geography: "Geography",
+    science: "Science"
+  };
+  const enLabel = baseMap[clean.toLowerCase()] || clean || "General";
+  if (normalizeLanguageCode(langCode) !== "hi") return enLabel;
+  const hiMap = {
+    "Sectional Test": "सेक्शनल टेस्ट",
+    "Full Mock": "फुल मॉक",
+    "Current Affairs": "करंट अफेयर्स",
+    "Static GK": "स्टैटिक GK",
+    "Polity": "राजव्यवस्था (Polity)",
+    "History": "इतिहास (History)",
+    "Economics": "अर्थशास्त्र (Economics)",
+    "Geography": "भूगोल (Geography)",
+    "Science": "विज्ञान (Science)",
+    "General Awareness": "सामान्य जागरूकता (GA)",
+    "Mathematics": "गणित (Maths)",
+    "General Intelligence & Reasoning": "तर्कशक्ति (Reasoning)",
+    "Reasoning": "तर्कशक्ति (Reasoning)",
+    "Quant": "गणित (Quant)",
+    "Quantitative Aptitude": "गणित (Quant)",
+    "English": "अंग्रेज़ी (English)",
+    "Mixed GK & Current Affairs": "मिश्रित GK और करंट अफेयर्स",
+    "Mock Test": "मॉक टेस्ट",
+    "General": "सामान्य"
+  };
+  return hiMap[enLabel] || enLabel;
+}
+
+function createLeaderboardRowEl(entry, maxScore, lang = "en") {
+  const copy = getAnalyticsUiCopy(lang);
   const row = document.createElement("div");
   row.className = `lb-row${entry.isUser ? " is-user" : ""}`;
   const rankNum = Number(entry.rank || 0);
@@ -263,10 +472,10 @@ function createLeaderboardRowEl(entry, maxScore) {
     .join("")
     .toUpperCase() || "C";
   const avatarTone = (cleanName.charCodeAt(0) || 65) % 5;
-  const youSuffix = entry.isUser ? " (You)" : "";
-  const youTag = entry.isUser ? `<span class="lb-you-pill">YOU</span>` : "";
+  const youSuffix = entry.isUser ? copy.youSuffix : "";
+  const youTag = entry.isUser ? `<span class="lb-you-pill">${copy.youPill}</span>` : "";
   const attCount = Number(entry.attempts ?? 1);
-  const attLabel = `${attCount} ${attCount === 1 ? "attempt" : "attempts"}`;
+  const attLabel = `${attCount} ${copy.attemptsUnit(attCount)}`;
   const accVal = Math.max(0, Math.min(100, Number(entry.accuracy ?? 0)));
   const accTone = accVal >= 70 ? "good" : accVal >= 45 ? "mid" : "low";
 
@@ -292,7 +501,8 @@ function createLeaderboardRowEl(entry, maxScore) {
   return row;
 }
 
-export function renderLeaderboardRows(container, lb, maxScore, searchQuery = "") {
+export function renderLeaderboardRows(container, lb, maxScore, searchQuery = "", lang = "en") {
+  const copy = getAnalyticsUiCopy(lang);
   container.innerHTML = "";
   const queryNorm = String(searchQuery || "").trim().toLowerCase();
 
@@ -301,12 +511,12 @@ export function renderLeaderboardRows(container, lb, maxScore, searchQuery = "")
     head.className = "lb-table-head";
     head.setAttribute("aria-hidden", "true");
     head.innerHTML = `
-      <span>Rank</span>
-      <span>Candidate</span>
-      <span>Attempts</span>
-      <span>Accuracy</span>
-      <span>Time Taken</span>
-      <span class="lb-th-score">Score</span>
+      <span>${copy.lbHeaders.rank}</span>
+      <span>${copy.lbHeaders.candidate}</span>
+      <span>${copy.lbHeaders.attempts}</span>
+      <span>${copy.lbHeaders.accuracy}</span>
+      <span>${copy.lbHeaders.timeTaken}</span>
+      <span class="lb-th-score">${copy.lbHeaders.score}</span>
     `;
     targetEl.appendChild(head);
   };
@@ -314,20 +524,20 @@ export function renderLeaderboardRows(container, lb, maxScore, searchQuery = "")
   if (lb?.isBelowTop50 && lb?.userRow) {
     const yourCard = document.createElement("div");
     yourCard.className = "lb-your-rank-box";
-    const pctText = lb.percentile !== null && lb.percentile !== undefined ? `${lb.percentile}%ile` : "";
+    const pctText = lb.percentile !== null && lb.percentile !== undefined ? `${lb.percentile}${copy.percentileSuffix}` : "";
     yourCard.innerHTML = `
       <div class="lb-your-rank-head">
-        <span class="lb-your-rank-label">Your Rank</span>
-        <span class="lb-your-rank-meta mono-num">#${lb.rank} of ${lb.totalParticipants}${pctText ? ` &bull; ${pctText}` : ""}</span>
+        <span class="lb-your-rank-label">${copy.lbYourRank}</span>
+        <span class="lb-your-rank-meta mono-num">${copy.lbOfCount(lb.rank, lb.totalParticipants, pctText)}</span>
       </div>
     `;
-    yourCard.appendChild(createLeaderboardRowEl(lb.userRow, maxScore));
+    yourCard.appendChild(createLeaderboardRowEl(lb.userRow, maxScore, lang));
     container.appendChild(yourCard);
 
     if (lb.displayRows?.length) {
       const topLabel = document.createElement("div");
       topLabel.className = "lb-top-divider";
-      topLabel.textContent = "Top 50 Leaderboard";
+      topLabel.textContent = copy.lbTop50Divider;
       container.appendChild(topLabel);
     }
   }
@@ -340,14 +550,14 @@ export function renderLeaderboardRows(container, lb, maxScore, searchQuery = "")
 
   if (!rowsToRender.length) {
     if (!lb?.isBelowTop50) {
-      container.innerHTML = `<p class="muted-text" style="padding:12px 4px;">${queryNorm ? "No leaderboard entries match your search." : "No real attempt records found yet."}</p>`;
+      container.innerHTML = `<p class="muted-text" style="padding:12px 4px;">${queryNorm ? copy.lbNoSearchMatch : copy.lbNoRecords}</p>`;
     }
     return;
   }
 
   appendTableHeader(container);
   rowsToRender.forEach((entry) => {
-    container.appendChild(createLeaderboardRowEl(entry, maxScore));
+    container.appendChild(createLeaderboardRowEl(entry, maxScore, lang));
   });
 }
 
@@ -777,12 +987,34 @@ export class ExamEngine {
       anExamSubtitle: document.getElementById("anExamSubtitle"),
       analyticsTestTitle: document.getElementById("analyticsTestTitle"),
       analyticsTimestamp: document.getElementById("analyticsTimestamp"),
+      analyticsLangControl: document.getElementById("analyticsLangControl"),
+      anLangEnBtn: document.getElementById("anLangEnBtn"),
+      anLangHiBtn: document.getElementById("anLangHiBtn"),
+      analyticsLangSelect: document.getElementById("analyticsLangSelect"),
+      anLangMoreLabel: document.getElementById("anLangMoreLabel"),
+      anSolLangToggleBtn: document.getElementById("anSolLangToggleBtn"),
+      anSolLangLabel: document.getElementById("anSolLangLabel"),
       anSearchInput: document.getElementById("anSearchInput"),
       anViewSolutionsBtn: document.getElementById("anViewSolutionsBtn"),
+      anViewSolutionsLabel: document.getElementById("anViewSolutionsLabel"),
       anExportReportBtn: document.getElementById("anExportReportBtn"),
+      anExportReportLabel: document.getElementById("anExportReportLabel"),
       reattemptBtn: document.getElementById("reattemptBtn"),
+      anReattemptLabel: document.getElementById("anReattemptLabel"),
       guestSyncBanner: document.getElementById("guestSyncBanner"),
+      anGuestSyncTitle: document.getElementById("anGuestSyncTitle"),
+      anGuestSyncDesc: document.getElementById("anGuestSyncDesc"),
       analyticsGoogleBtn: document.getElementById("analyticsGoogleBtn"),
+      anScoreCardTitle: document.getElementById("anScoreCardTitle"),
+      anScoreCardSub: document.getElementById("anScoreCardSub"),
+      anTotalScoreCaption: document.getElementById("anTotalScoreCaption"),
+      anRingAccuracyInner: document.getElementById("anRingAccuracyInner"),
+      anAttemptAccuracyCaption: document.getElementById("anAttemptAccuracyCaption"),
+      anPerfRankTitle: document.getElementById("anPerfRankTitle"),
+      anSectionPerfTitle: document.getElementById("anSectionPerfTitle"),
+      anSectionPerfSub: document.getElementById("anSectionPerfSub"),
+      anLeaderboardTitle: document.getElementById("anLeaderboardTitle"),
+      anSolutionsTitle: document.getElementById("anSolutionsTitle"),
       scoreRingFill: document.getElementById("scoreRingFill"),
       ringScoreValue: document.getElementById("ringScoreValue"),
       ringScoreMax: document.getElementById("ringScoreMax"),
@@ -809,6 +1041,7 @@ export class ExamEngine {
     populateLanguageSelect(this.dom.instrLangSelect, { selectedCode: this.selectedLang, compact: false });
     populateLanguageSelect(this.dom.examLangSelect, { selectedCode: this.selectedLang, compact: true });
     populateLanguageSelect(this.dom.railLangSelect, { selectedCode: this.selectedLang, compact: false });
+    populateLanguageSelect(this.dom.analyticsLangSelect, { selectedCode: this.analyticsLang || "en", compact: false });
 
     this.dom.instrBackBtn.addEventListener("click", () =>
       this.onNavigateView("dashboard", { preferHistoryBack: true })
@@ -948,6 +1181,15 @@ export class ExamEngine {
     });
 
     // Analytics actions
+    this.dom.anLangEnBtn?.addEventListener("click", () => this.setAnalyticsLanguage("en"));
+    this.dom.anLangHiBtn?.addEventListener("click", () => this.setAnalyticsLanguage("hi"));
+    this.dom.analyticsLangSelect?.addEventListener("change", (e) => {
+      this.setAnalyticsLanguage(e.target.value);
+    });
+    this.dom.anSolLangToggleBtn?.addEventListener("click", () => {
+      const next = normalizeLanguageCode(this.analyticsLang) === "hi" ? "en" : "hi";
+      this.setAnalyticsLanguage(next);
+    });
     this.dom.analyticsBackBtn?.addEventListener("click", () => {
       this._solutionsTranslateAbort?.abort();
       this.onNavigateView("dashboard");
@@ -964,7 +1206,13 @@ export class ExamEngine {
       this.analyticsSearchQuery = String(e.target.value || "").trim().toLowerCase();
       if (this._latestAnalyticsLb && this.dom.analyticsLeaderboardList && this.activeAnalyticsTest) {
         const calc = calculateAttemptMetrics(this.activeAnalyticsAttempt, this.activeAnalyticsTest);
-        renderLeaderboardRows(this.dom.analyticsLeaderboardList, this._latestAnalyticsLb, calc.maxScore, this.analyticsSearchQuery);
+        renderLeaderboardRows(
+          this.dom.analyticsLeaderboardList,
+          this._latestAnalyticsLb,
+          calc.maxScore,
+          this.analyticsSearchQuery,
+          this.analyticsLang
+        );
       }
       this._renderSolutions();
     });
@@ -2275,9 +2523,11 @@ export class ExamEngine {
 
   _renderSectionBreakdown(attempt, test) {
     if (!this.dom.anSectionBreakdownList) return;
+    const lang = normalizeLanguageCode(this.analyticsLang || "en");
+    const copy = getAnalyticsUiCopy(lang);
     const rows = calculateSectionBreakdown(attempt, test);
     if (!rows.length) {
-      this.dom.anSectionBreakdownList.innerHTML = `<p class="muted-text">No section breakdown available.</p>`;
+      this.dom.anSectionBreakdownList.innerHTML = `<p class="muted-text">${copy.noSectionData}</p>`;
       return;
     }
 
@@ -2301,9 +2551,185 @@ export class ExamEngine {
           <span class="an-section-time mono-num">${formatTimeMMSS(sec.timeSpentSeconds)}</span>
         </div>
       `;
-      item.querySelector(".an-section-name").textContent = sec.label;
+      item.querySelector(".an-section-name").textContent = localizeAnalyticsSubjectLabel(sec.label, lang);
       this.dom.anSectionBreakdownList.appendChild(item);
     });
+  }
+
+  _syncAnalyticsLangControls() {
+    const lang = normalizeLanguageCode(this.analyticsLang || "en");
+    const isEn = lang === "en";
+    const isHi = lang === "hi";
+    const isRegional = !isEn && !isHi;
+
+    if (this.dom.anLangEnBtn) {
+      this.dom.anLangEnBtn.classList.toggle("active", isEn);
+      this.dom.anLangEnBtn.setAttribute("aria-pressed", String(isEn));
+    }
+    if (this.dom.anLangHiBtn) {
+      this.dom.anLangHiBtn.classList.toggle("active", isHi);
+      this.dom.anLangHiBtn.setAttribute("aria-pressed", String(isHi));
+    }
+    if (this.dom.analyticsLangSelect) {
+      this.dom.analyticsLangSelect.value = lang;
+    }
+    if (this.dom.anLangMoreLabel) {
+      const moreWrap = this.dom.anLangMoreLabel.closest(".an-lang-more-wrap");
+      moreWrap?.classList.toggle("active", isRegional);
+      this.dom.anLangMoreLabel.textContent = isRegional ? `${getLanguageMeta(lang).shortLabel} ▾` : "▾";
+    }
+    if (this.dom.anSolLangLabel) {
+      const meta = getLanguageMeta(lang);
+      const extraTag = isRegional ? `<span class="is-active">${meta.shortLabel}</span> / ` : "";
+      this.dom.anSolLangLabel.innerHTML = `${extraTag}<span class="${isEn ? "is-active" : ""}">EN</span> / <span class="${isHi ? "is-active" : ""}">हिन्दी</span>`;
+    }
+  }
+
+  _renderAnalyticsSummaryUI({ animateRings = false } = {}) {
+    const attempt = this.activeAnalyticsAttempt;
+    const test = this.activeAnalyticsTest;
+    if (!attempt || !test) return;
+
+    const lang = normalizeLanguageCode(this.analyticsLang || "en");
+    const copy = getAnalyticsUiCopy(lang);
+    const calc = calculateAttemptMetrics(attempt, test);
+    const rules = getTestRules(test);
+    const totalDurationSec = Number(rules.durationMinutes || 60) * 60;
+    const secMeta = getSectionMeta(test.section || test.category);
+    const safeScore = calc.score;
+    const safeMaxScore = calc.maxScore;
+    const safeAccuracy = calc.accuracy;
+    const safeCorrect = calc.correct;
+    const safeIncorrect = calc.incorrect;
+    const safeUnattempted = calc.notAttempted;
+    const safeTotalQ = Math.max(1, calc.totalQuestions);
+    const attemptedCount = calc.totalAttempts;
+    const testTitle = test.title || attempt.testTitle || copy.mockTest;
+
+    if (this.dom.anBreadcrumbTestTitle) {
+      this.dom.anBreadcrumbTestTitle.textContent = testTitle;
+    }
+    if (this.dom.anExamSubtitle) {
+      const rawSub = String(test.subject || test.subSection || "Mock Test").trim();
+      const subName = localizeAnalyticsSubjectLabel(rawSub, lang);
+      this.dom.anExamSubtitle.textContent = `${secMeta.label} • ${subName} • ${copy.mockTest}`;
+    }
+    this.dom.analyticsTestTitle.textContent = testTitle;
+    const dt = attempt.submittedAt ? new Date(attempt.submittedAt) : null;
+    const dateStr = dt && !Number.isNaN(dt.getTime())
+      ? dt.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
+      : copy.justNow;
+    const shortAttemptId = String(attempt.attemptId || "TP01").slice(-8).toUpperCase();
+    this.dom.analyticsTimestamp.textContent = `${copy.completed} ${dateStr} • ${copy.timeTaken}: ${formatTimeMMSS(attempt.timeTakenSeconds)} / ${formatTimeMMSS(totalDurationSec)} • ${copy.attemptId}: #${shortAttemptId}`;
+
+    if (this.dom.anViewSolutionsLabel) this.dom.anViewSolutionsLabel.textContent = copy.viewSolutions;
+    if (this.dom.anExportReportLabel) this.dom.anExportReportLabel.textContent = copy.exportReport;
+    if (this.dom.anReattemptLabel) this.dom.anReattemptLabel.textContent = copy.reattemptTest;
+    if (this.dom.anGuestSyncTitle) this.dom.anGuestSyncTitle.textContent = copy.guestSyncTitle;
+    if (this.dom.anGuestSyncDesc) this.dom.anGuestSyncDesc.textContent = copy.guestSyncDesc;
+    if (this.dom.analyticsGoogleBtn) this.dom.analyticsGoogleBtn.textContent = copy.guestSyncBtn;
+    if (this.dom.anScoreCardTitle) this.dom.anScoreCardTitle.textContent = copy.scoreAccuracyTitle;
+    if (this.dom.anScoreCardSub) this.dom.anScoreCardSub.textContent = copy.overallSummary;
+    if (this.dom.anTotalScoreCaption) this.dom.anTotalScoreCaption.textContent = copy.totalScore;
+    if (this.dom.anRingAccuracyInner) this.dom.anRingAccuracyInner.textContent = copy.accuracy;
+    if (this.dom.anAttemptAccuracyCaption) this.dom.anAttemptAccuracyCaption.textContent = copy.attemptAccuracy;
+    if (this.dom.anPerfRankTitle) this.dom.anPerfRankTitle.textContent = copy.perfRankTitle;
+    if (this.dom.anSectionPerfTitle) this.dom.anSectionPerfTitle.textContent = copy.sectionPerfTitle;
+    if (this.dom.anSectionPerfSub) this.dom.anSectionPerfSub.textContent = copy.subjectBreakdown;
+    if (this.dom.anLeaderboardTitle) this.dom.anLeaderboardTitle.textContent = copy.leaderboardTitle;
+    if (this.dom.anSolutionsTitle) this.dom.anSolutionsTitle.textContent = copy.solutionsTitle;
+
+    const authState = authService.getAuthState();
+    this.dom.guestSyncBanner.hidden = !CONFIG.features.enableGoogleLogin || authState.isLoggedIn;
+
+    // Score & Accuracy SVG Rings (metrics untouched across language switches)
+    const scoreRatio = safeMaxScore > 0 ? Math.max(0, Math.min(1, safeScore / safeMaxScore)) : 0;
+    const accRatio = Math.max(0, Math.min(1, safeAccuracy / 100));
+
+    this.dom.ringScoreValue.textContent = formatMarks(safeScore);
+    this.dom.ringScoreMax.textContent = `/ ${formatMarks(safeMaxScore)}`;
+    this.dom.ringScorePercent.textContent = copy.ofMaxMarks(calc.scorePercent);
+
+    this.dom.ringAccuracyValue.textContent = `${formatMarks(safeAccuracy)}%`;
+    this.dom.ringAccuracySub.textContent = copy.correctIncorrectSub(safeCorrect, safeIncorrect);
+    if (this.dom.anScoreAttemptNote) {
+      this.dom.anScoreAttemptNote.textContent = copy.attemptCountNote(attemptedCount, calc.totalQuestions);
+    }
+
+    if (animateRings) {
+      this.dom.scoreRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
+      this.dom.accuracyRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          if (this.dom.scoreRingFill) {
+            this.dom.scoreRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - scoreRatio));
+          }
+          if (this.dom.accuracyRingFill) {
+            this.dom.accuracyRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - accRatio));
+          }
+        });
+      });
+    } else {
+      this.dom.scoreRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - scoreRatio));
+      this.dom.accuracyRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - accRatio));
+    }
+
+    const pctCorrect = (safeCorrect / safeTotalQ) * 100;
+    const pctIncorrect = (safeIncorrect / safeTotalQ) * 100;
+    const pctUnattempted = (safeUnattempted / safeTotalQ) * 100;
+
+    this.dom.stackedProgressBar.innerHTML = `
+      <div class="stacked-seg seg-correct" style="width:${pctCorrect}%" title="${copy.correctWord}: ${safeCorrect}"></div>
+      <div class="stacked-seg seg-incorrect" style="width:${pctIncorrect}%" title="${copy.incorrectWord}: ${safeIncorrect}"></div>
+      <div class="stacked-seg seg-unattempted" style="width:${pctUnattempted}%" title="${copy.unattemptedWord}: ${safeUnattempted}"></div>
+    `;
+    if (this.dom.anStackedLegend) {
+      this.dom.anStackedLegend.innerHTML = `
+        <span class="an-leg-item"><i class="an-leg-dot seg-correct"></i>${copy.correctWord} (${safeCorrect})</span>
+        <span class="an-leg-item"><i class="an-leg-dot seg-incorrect"></i>${copy.incorrectWord} (${safeIncorrect})</span>
+        <span class="an-leg-item"><i class="an-leg-dot seg-unattempted"></i>${copy.unattemptedWord} (${safeUnattempted})</span>
+      `;
+    }
+
+    this._renderSectionBreakdown(attempt, test);
+
+    this._applyLeaderboardUI = (lb) => {
+      this._latestAnalyticsLb = lb;
+      const activeLang = normalizeLanguageCode(this.analyticsLang || "en");
+      const activeCopy = getAnalyticsUiCopy(activeLang);
+      const pLabel = activeCopy.participantCount(lb.totalParticipants);
+      const topScope = lb.totalParticipants > 50 ? activeCopy.showingTop50 : "";
+      this.dom.analyticsRankPill.textContent = `${activeCopy.rankShort} #${lb.rank} • ${lb.percentile}${activeCopy.percentileSuffix}`;
+      this.dom.breakdownStats.innerHTML = `
+        <div class="metric-box tone-blue"><span>${this._metricIconSvg("score")}${activeCopy.metricLabels.score}</span><strong>${formatMarks(safeScore)} / ${formatMarks(safeMaxScore)}</strong></div>
+        <div class="metric-box tone-amber"><span>${this._metricIconSvg("rank")}${activeCopy.metricLabels.rank}</span><strong>#${lb.rank} / ${lb.totalParticipants}</strong></div>
+        <div class="metric-box tone-violet"><span>${this._metricIconSvg("percentile")}${activeCopy.metricLabels.percentile}</span><strong>${lb.percentile}%</strong></div>
+        <div class="metric-box tone-emerald"><span>${this._metricIconSvg("accuracy")}${activeCopy.metricLabels.accuracy}</span><strong>${formatMarks(safeAccuracy)}%</strong></div>
+        <div class="metric-box tone-sky"><span>${this._metricIconSvg("attempts")}${activeCopy.metricLabels.attempts}</span><strong>${attemptedCount} / ${calc.totalQuestions}</strong></div>
+        <div class="metric-box tone-emerald"><span>${this._metricIconSvg("correct")}${activeCopy.metricLabels.correct}</span><strong>${safeCorrect}</strong></div>
+        <div class="metric-box tone-rose"><span>${this._metricIconSvg("incorrect")}${activeCopy.metricLabels.incorrect}</span><strong>${safeIncorrect}</strong></div>
+        <div class="metric-box tone-neutral"><span>${this._metricIconSvg("unattempted")}${activeCopy.metricLabels.unattempted}</span><strong>${safeUnattempted}</strong></div>
+      `;
+      this.dom.leaderboardSubtitle.textContent = `${testTitle} • ${pLabel}${topScope}`;
+      this.dom.leaderboardCohortBadge.textContent = activeCopy.yourRankCohort(lb.rank, lb.percentile);
+      renderLeaderboardRows(this.dom.analyticsLeaderboardList, lb, safeMaxScore, this.analyticsSearchQuery, activeLang);
+    };
+  }
+
+  setAnalyticsLanguage(langCode) {
+    const nextLang = normalizeLanguageCode(langCode);
+    this.analyticsLang = nextLang;
+    this._syncAnalyticsLangControls();
+    if (!this.activeAnalyticsAttempt || !this.activeAnalyticsTest) return;
+    try {
+      this._renderAnalyticsSummaryUI({ animateRings: false });
+      if (this._latestAnalyticsLb) {
+        this._applyLeaderboardUI(this._latestAnalyticsLb);
+      }
+      this._renderSolutions();
+    } catch (err) {
+      console.warn("[TestPro Analytics] Language switch error:", err?.message || err);
+    }
   }
 
   _exportAnalyticsReport() {
@@ -2376,116 +2802,15 @@ export class ExamEngine {
     this.activeAnalyticsAttempt = attempt;
     this.activeAnalyticsTest = test;
     this.solutionFilter = "all";
-    this.analyticsLang = "en";
+    this.analyticsLang = normalizeLanguageCode(attempt.language || CONFIG.features.defaultLanguage || "en");
     this.analyticsSearchQuery = "";
     if (this.dom.anSearchInput) this.dom.anSearchInput.value = "";
+    this._syncAnalyticsLangControls();
 
     const calc = calculateAttemptMetrics(attempt, test);
-    const rules = getTestRules(test);
-    const totalDurationSec = Number(rules.durationMinutes || 60) * 60;
-    const secMeta = getSectionMeta(test.section || test.category);
-    const safeScore = calc.score;
-    const safeMaxScore = calc.maxScore;
-    const safeAccuracy = calc.accuracy;
-    const safeCorrect = calc.correct;
-    const safeIncorrect = calc.incorrect;
-    const safeUnattempted = calc.notAttempted;
-    const safeTotalQ = Math.max(1, calc.totalQuestions);
 
     try {
-      const testTitle = test.title || attempt.testTitle || "Mock Test";
-      if (this.dom.anBreadcrumbTestTitle) {
-        this.dom.anBreadcrumbTestTitle.textContent = testTitle;
-      }
-      if (this.dom.anExamSubtitle) {
-        const rawSub = String(test.subject || test.subSection || "Mock Test").trim();
-        const subMap = {
-          "sectional-test": "Sectional Test",
-          "full-mock": "Full Mock",
-          "current-affairs": "Current Affairs",
-          static: "Static GK"
-        };
-        const subName = subMap[rawSub.toLowerCase()] || rawSub;
-        this.dom.anExamSubtitle.textContent = `${secMeta.label} • ${subName} • Mock Test`;
-      }
-      this.dom.analyticsTestTitle.textContent = testTitle;
-      const dt = attempt.submittedAt ? new Date(attempt.submittedAt) : null;
-      const dateStr = dt && !Number.isNaN(dt.getTime())
-        ? dt.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
-        : "Just now";
-      const shortAttemptId = String(attempt.attemptId || "TP01").slice(-8).toUpperCase();
-      this.dom.analyticsTimestamp.textContent = `Completed ${dateStr} • Time taken: ${formatTimeMMSS(attempt.timeTakenSeconds)} / ${formatTimeMMSS(totalDurationSec)} • Attempt ID: #${shortAttemptId}`;
-
-      const authState = authService.getAuthState();
-      this.dom.guestSyncBanner.hidden = !CONFIG.features.enableGoogleLogin || authState.isLoggedIn;
-
-      // Score & Accuracy SVG Rings
-      const scoreRatio = safeMaxScore > 0 ? Math.max(0, Math.min(1, safeScore / safeMaxScore)) : 0;
-      const accRatio = Math.max(0, Math.min(1, safeAccuracy / 100));
-
-      this.dom.ringScoreValue.textContent = formatMarks(safeScore);
-      this.dom.ringScoreMax.textContent = `/ ${formatMarks(safeMaxScore)}`;
-      this.dom.ringScorePercent.textContent = `${calc.scorePercent}% of max marks`;
-
-      this.dom.ringAccuracyValue.textContent = `${formatMarks(safeAccuracy)}%`;
-      this.dom.ringAccuracySub.textContent = `${safeCorrect} Correct • ${safeIncorrect} Incorrect`;
-      if (this.dom.anScoreAttemptNote) {
-        this.dom.anScoreAttemptNote.textContent = `${calc.totalAttempts} total attempts out of ${calc.totalQuestions} questions`;
-      }
-
-      this.dom.scoreRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
-      this.dom.accuracyRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
-      window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(() => {
-          if (this.dom.scoreRingFill) {
-            this.dom.scoreRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - scoreRatio));
-          }
-          if (this.dom.accuracyRingFill) {
-            this.dom.accuracyRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - accRatio));
-          }
-        });
-      });
-
-      const attemptedCount = calc.totalAttempts;
-      const pctCorrect = (safeCorrect / safeTotalQ) * 100;
-      const pctIncorrect = (safeIncorrect / safeTotalQ) * 100;
-      const pctUnattempted = (safeUnattempted / safeTotalQ) * 100;
-
-      this.dom.stackedProgressBar.innerHTML = `
-        <div class="stacked-seg seg-correct" style="width:${pctCorrect}%" title="Correct: ${safeCorrect}"></div>
-        <div class="stacked-seg seg-incorrect" style="width:${pctIncorrect}%" title="Incorrect: ${safeIncorrect}"></div>
-        <div class="stacked-seg seg-unattempted" style="width:${pctUnattempted}%" title="Unattempted: ${safeUnattempted}"></div>
-      `;
-      if (this.dom.anStackedLegend) {
-        this.dom.anStackedLegend.innerHTML = `
-          <span class="an-leg-item"><i class="an-leg-dot seg-correct"></i>Correct (${safeCorrect})</span>
-          <span class="an-leg-item"><i class="an-leg-dot seg-incorrect"></i>Incorrect (${safeIncorrect})</span>
-          <span class="an-leg-item"><i class="an-leg-dot seg-unattempted"></i>Unattempted (${safeUnattempted})</span>
-        `;
-      }
-
-      this._renderSectionBreakdown(attempt, test);
-
-      this._applyLeaderboardUI = (lb) => {
-        this._latestAnalyticsLb = lb;
-        const pLabel = lb.totalParticipants === 1 ? "1 Participant" : `${lb.totalParticipants} Participants`;
-        const topScope = lb.totalParticipants > 50 ? " • Showing Top 50" : "";
-        this.dom.analyticsRankPill.textContent = `Rank #${lb.rank} • ${lb.percentile}%ile`;
-        this.dom.breakdownStats.innerHTML = `
-          <div class="metric-box tone-blue"><span>${this._metricIconSvg("score")}Score</span><strong>${formatMarks(safeScore)} / ${formatMarks(safeMaxScore)}</strong></div>
-          <div class="metric-box tone-amber"><span>${this._metricIconSvg("rank")}Rank</span><strong>#${lb.rank} / ${lb.totalParticipants}</strong></div>
-          <div class="metric-box tone-violet"><span>${this._metricIconSvg("percentile")}Percentile</span><strong>${lb.percentile}%</strong></div>
-          <div class="metric-box tone-emerald"><span>${this._metricIconSvg("accuracy")}Accuracy</span><strong>${formatMarks(safeAccuracy)}%</strong></div>
-          <div class="metric-box tone-sky"><span>${this._metricIconSvg("attempts")}Total Attempts</span><strong>${attemptedCount} / ${calc.totalQuestions}</strong></div>
-          <div class="metric-box tone-emerald"><span>${this._metricIconSvg("correct")}Total Correct</span><strong>${safeCorrect}</strong></div>
-          <div class="metric-box tone-rose"><span>${this._metricIconSvg("incorrect")}Total Incorrect</span><strong>${safeIncorrect}</strong></div>
-          <div class="metric-box tone-neutral"><span>${this._metricIconSvg("unattempted")}Not Attempted</span><strong>${safeUnattempted}</strong></div>
-        `;
-        this.dom.leaderboardSubtitle.textContent = `${testTitle} • ${pLabel}${topScope}`;
-        this.dom.leaderboardCohortBadge.textContent = `Your Rank: #${lb.rank} (${lb.percentile}%ile)`;
-        renderLeaderboardRows(this.dom.analyticsLeaderboardList, lb, safeMaxScore, this.analyticsSearchQuery);
-      };
-
+      this._renderAnalyticsSummaryUI({ animateRings: true });
       this._applyLeaderboardUI(computeLeaderboard(attempt, test));
 
       const userAttemptsForTest = authService.getAttempts().filter((a) => a.testId === test.id).length || 1;
@@ -2493,8 +2818,8 @@ export class ExamEngine {
       const loadToken = this._analyticsLoadToken;
       authService
         .fetchLeaderboardSummary(test.id, {
-          currentUserScore: safeScore,
-          currentUserAccuracy: safeAccuracy,
+          currentUserScore: calc.score,
+          currentUserAccuracy: calc.accuracy,
           currentUserAttempts: userAttemptsForTest,
           currentUserTime: attempt.timeTakenSeconds ?? 0,
           includeCurrentUser: true
@@ -2555,7 +2880,9 @@ export class ExamEngine {
     const test = this.activeAnalyticsTest;
     if (!attempt || !test) return;
 
-    this.analyticsLang = "en";
+    const solLang = normalizeLanguageCode(this.analyticsLang || attempt.language || "en");
+    this.analyticsLang = solLang;
+    const copy = getAnalyticsUiCopy(solLang);
     const searchNorm = String(this.analyticsSearchQuery || "").trim().toLowerCase();
 
     const safeResponses = Array.isArray(attempt.responses) ? attempt.responses : [];
@@ -2584,11 +2911,11 @@ export class ExamEngine {
     };
 
     const filterDefs = [
-      { key: "all", label: "All" },
-      { key: "correct", label: "Correct" },
-      { key: "incorrect", label: "Incorrect" },
-      { key: "unattempted", label: "Unattempted" },
-      { key: "bookmarked", label: "Bookmarked" }
+      { key: "all", label: copy.filters.all },
+      { key: "correct", label: copy.filters.correct },
+      { key: "incorrect", label: copy.filters.incorrect },
+      { key: "unattempted", label: copy.filters.unattempted },
+      { key: "bookmarked", label: copy.filters.bookmarked }
     ];
 
     this.dom.solutionFilters.innerHTML = "";
@@ -2610,8 +2937,9 @@ export class ExamEngine {
         return false;
       }
       if (searchNorm) {
-        const loc = getLocalizedQuestionData(item.question, "en", { testId: test.id });
-        const hay = `${item.index} q${item.index} ${loc.prompt} ${(loc.options || []).join(" ")} ${loc.explanation}`.toLowerCase();
+        const locActive = getLocalizedQuestionData(item.question, solLang, { testId: test.id });
+        const locEn = solLang === "en" ? locActive : getLocalizedQuestionData(item.question, "en", { testId: test.id });
+        const hay = `${item.index} q${item.index} ${locActive.prompt} ${(locActive.options || []).join(" ")} ${locActive.explanation} ${locEn.prompt} ${(locEn.options || []).join(" ")} ${locEn.explanation}`.toLowerCase();
         if (!hay.includes(searchNorm)) return false;
       }
       return true;
@@ -2621,7 +2949,7 @@ export class ExamEngine {
     if (!filtered.length) {
       this.dom.solutionsList.innerHTML = `
         <div class="surface-card solution-card">
-          <p class="muted-text">No questions match this filter.</p>
+          <p class="muted-text">${copy.noMatchingQuestions}</p>
         </div>
       `;
       return;
@@ -2631,7 +2959,6 @@ export class ExamEngine {
     this._solutionsTranslateAbort = null;
     this._solutionsRenderToken = (this._solutionsRenderToken || 0) + 1;
     const solToken = this._solutionsRenderToken;
-    const solLang = this.analyticsLang;
 
     const pendingTranslations = [];
 
@@ -2640,9 +2967,9 @@ export class ExamEngine {
       card.className = "surface-card solution-card";
 
       const badgeMap = {
-        correct: `<span class="badge badge-emerald">Correct</span>`,
-        incorrect: `<span class="badge badge-rose">Incorrect</span>`,
-        unattempted: `<span class="badge badge-neutral">Unattempted</span>`
+        correct: `<span class="badge badge-emerald">${copy.solBadges.correct}</span>`,
+        incorrect: `<span class="badge badge-rose">${copy.solBadges.incorrect}</span>`,
+        unattempted: `<span class="badge badge-neutral">${copy.solBadges.unattempted}</span>`
       };
 
       const loc = getLocalizedQuestionData(question, solLang, { testId: test.id });
@@ -2650,30 +2977,30 @@ export class ExamEngine {
       const options = loc.options;
       const explanation = loc.explanation;
       const fallbackBadgeHtml = loc.needsTranslation
-        ? `<span class="cbt-sol-fallback-note is-translating"><span class="tr-spinner" aria-hidden="true"></span>Translating...</span>`
+        ? `<span class="cbt-sol-fallback-note is-translating"><span class="tr-spinner" aria-hidden="true"></span>${copy.translating}</span>`
         : loc.usedFallback
-          ? `<span class="cbt-sol-fallback-note">Showing ${getLanguageMeta(loc.actualLang).label} (${getLanguageMeta(loc.requestedLang).label} unavailable)</span>`
+          ? `<span class="cbt-sol-fallback-note">${copy.showingFallback(getLanguageMeta(loc.actualLang).label, getLanguageMeta(loc.requestedLang).label)}</span>`
           : "";
 
       card.innerHTML = `
         <div class="solution-card-head">
           <div class="q-meta-left">
             <strong class="mono-num">Q${index}</strong>
-            ${badgeMap[response.outcome]}
-            <span class="marks-pill mono-num">Time: ${response.timeSpentSeconds || 0}s</span>
+            ${badgeMap[response.outcome] || ""}
+            <span class="marks-pill mono-num">${copy.solTimePrefix} ${response.timeSpentSeconds || 0}s</span>
             ${fallbackBadgeHtml}
           </div>
           <button type="button" class="bookmark-btn" aria-pressed="${bookmarked}" ${CONFIG.features.enableBookmarks ? "" : "hidden"}>
             <svg viewBox="0 0 20 20" fill="none" class="icon-18" aria-hidden="true">
               <path d="M5.5 3.5H14.5C15.05 3.5 15.5 3.95 15.5 4.5V16.8L10 13.4L4.5 16.8V4.5C4.5 3.95 4.95 3.5 5.5 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
             </svg>
-            <span>${bookmarked ? "Bookmarked" : "Bookmark"}</span>
+            <span>${bookmarked ? copy.bookmarked : copy.bookmark}</span>
           </button>
         </div>
         <p class="question-stem" style="margin:0; font-size:1.02rem;"></p>
         <div class="solution-options"></div>
         <div class="explanation-box">
-          <strong>Explanation</strong>
+          <strong>${copy.explanation}</strong>
           <div class="explanation-text"></div>
         </div>
       `;
@@ -2754,7 +3081,7 @@ export class ExamEngine {
             noteEl?.remove();
           } else if (noteEl) {
             noteEl.classList.remove("is-translating");
-            noteEl.textContent = `Showing ${getLanguageMeta(item.actualLang).label} (${getLanguageMeta(solLang).label} unavailable)`;
+            noteEl.textContent = copy.showingFallback(getLanguageMeta(item.actualLang).label, getLanguageMeta(solLang).label);
             if (res?.reason === "rate-limited" || res?.reason === "offline" || res?.reason === "network-or-cors") {
               // Avoid hammering further items in the list once rate-limited/offline
               const idx = pendingTranslations.indexOf(item);
@@ -2762,7 +3089,10 @@ export class ExamEngine {
                 const remNote = pendingTranslations[j].card.querySelector(".cbt-sol-fallback-note");
                 if (remNote) {
                   remNote.classList.remove("is-translating");
-                  remNote.textContent = `Showing ${getLanguageMeta(pendingTranslations[j].actualLang).label} (${getLanguageMeta(solLang).label} unavailable)`;
+                  remNote.textContent = copy.showingFallback(
+                    getLanguageMeta(pendingTranslations[j].actualLang).label,
+                    getLanguageMeta(solLang).label
+                  );
                 }
               }
               break;
