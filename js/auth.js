@@ -97,6 +97,11 @@ class AuthSyncService {
         : appMod.initializeApp(fbCfg);
 
       this._auth = authMod.getAuth(app);
+      if (typeof authMod.setPersistence === "function" && authMod.browserLocalPersistence) {
+        await authMod.setPersistence(this._auth, authMod.browserLocalPersistence).catch((err) => {
+          console.warn("[TestPro Auth] Persistence setup notice:", err?.message || err);
+        });
+      }
       this._db = fsMod.getFirestore(app);
       this._provider = new authMod.GoogleAuthProvider();
       this._provider.setCustomParameters({ prompt: "select_account" });
@@ -118,7 +123,7 @@ class AuthSyncService {
             resolve();
           }
         };
-        const safetyTimer = window.setTimeout(finishInit, 4000);
+        const safetyTimer = window.setTimeout(finishInit, 6000);
 
         this._authUnsub = authMod.onAuthStateChanged(this._auth, (firebaseUser) => {
           window.clearTimeout(safetyTimer);
@@ -204,23 +209,28 @@ class AuthSyncService {
     }
   }
 
-  async getUserProfile(uid) {
-    if (!uid || !this._db || !this._fb) return null;
+  async getUserProfileWithStatus(uid) {
+    if (!uid || !this._db || !this._fb) return { ok: false, data: null };
     const { doc, getDoc, getDocFromServer } = this._fb.fsMod;
     const userRef = doc(this._db, CONFIG.authSettings.firestoreUsersCollection, uid);
     try {
       const snap = typeof getDocFromServer === "function"
         ? await withTimeout(getDocFromServer(userRef), 7000, "Profile fetch")
         : await withTimeout(getDoc(userRef), 7000, "Profile fetch");
-      return snap.exists() ? snap.data() : null;
+      return { ok: true, data: snap.exists() ? snap.data() : null };
     } catch {
       try {
         const snap = await withTimeout(getDoc(userRef), 5000, "Profile cache fetch");
-        return snap.exists() ? snap.data() : null;
+        return { ok: true, data: snap.exists() ? snap.data() : null };
       } catch {
-        return null;
+        return { ok: false, data: null };
       }
     }
+  }
+
+  async getUserProfile(uid) {
+    const res = await this.getUserProfileWithStatus(uid);
+    return res.data;
   }
 
   async saveUserProfile(uid, profileData) {
