@@ -44,7 +44,8 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
   const subSectionMap = {
     economy: "economics",
     "static-gk": "static",
-    "static gk": "static"
+    "static gk": "static",
+    "current affairs": "current-affairs"
   };
   const subSection = subSectionMap[rawSub] || rawSub;
   const group =
@@ -126,6 +127,7 @@ class TestProApp {
     this.onlineGuard = null;
     this._isRestoringFromHistory = false;
     this._historyReady = false;
+    this._initialAuthResolved = false;
     this._activeTestId = null;
 
     this._cacheDom();
@@ -347,6 +349,10 @@ class TestProApp {
       btn.addEventListener("click", () => {
         const action = btn.dataset.navAction;
         const authState = authService.getAuthState();
+        if (!authState.isReady || !this._initialAuthResolved) {
+          this.showToast("Checking your session...");
+          return;
+        }
         if (!authState.isLoggedIn) {
           this.showToast("Please sign in with Google to access your exam hub.");
           this.handleGoogleSignIn();
@@ -467,7 +473,9 @@ class TestProApp {
 
     authService.onAuthChange((authState) => {
       this._renderAuthSlot(authState);
-      this._syncLandingGate();
+      if (this._initialAuthResolved) {
+        this._syncLandingGate();
+      }
       this._refreshDashboardData();
       this.examEngine.refreshAuthBanner();
       if (this.currentView === "myAnalytics") {
@@ -479,13 +487,16 @@ class TestProApp {
 
     await Promise.all([authService.init(), this._loadTests()]);
     this.profileAuth = await initGoogleAuthWithProfile({
-      onProfileReady: (profile, { wasEditingOverlay = false, keepModalOpen = false } = {}) => {
+      onProfileReady: (
+        profile,
+        { wasEditingOverlay = false, keepModalOpen = false, silent = false, isInitialLoad = false, isBackgroundSync = false } = {}
+      ) => {
         const wasUnlocked = this._isUnlocked();
         const prevSection = this.activeSectionId;
         this._applyCandidateProfile(profile);
         const initialHash = this._parseHash(window.location.hash);
         const hasExplicitHashSection = initialHash?.view === "dashboard" && Boolean(initialHash?.section);
-        if (profile?.targetExam && (wasEditingOverlay || !hasExplicitHashSection)) {
+        if (profile?.targetExam && !isBackgroundSync && (wasEditingOverlay || (isInitialLoad && !hasExplicitHashSection) || (!silent && !hasExplicitHashSection))) {
           this.selectSection(profile.targetExam, { historyMode: "none" });
         }
         if (wasEditingOverlay) {
@@ -508,7 +519,7 @@ class TestProApp {
             "replace"
           );
         }
-        if (profile?.fullName) {
+        if (profile?.fullName && !silent && !isBackgroundSync) {
           const meta = getSectionMeta(profile.targetExam || this.activeSectionId);
           this.showToast(`Welcome, ${profile.fullName}! ${meta.label} section selected.`);
         }
@@ -535,8 +546,10 @@ class TestProApp {
         );
       }
     });
+    this._initialAuthResolved = true;
+    this._renderAuthSlot(authService.getAuthState());
     this._syncLandingGate();
-    this._initRouteHistory();
+    await this._initRouteHistory();
     this._refreshDashboardData();
   }
 
@@ -779,7 +792,29 @@ class TestProApp {
     return false;
   }
 
-  _initRouteHistory() {
+  async _resolveTestForResume(testId, hint = null) {
+    if (!testId) return null;
+    let test = this.tests.find((t) => t.id === testId);
+    if (test) return test;
+
+    if (hint?.section && hint?.subSection) {
+      await this._loadSubjectFolderSets(hint.section, hint.subSection);
+      test = this.tests.find((t) => t.id === testId);
+      if (test) return test;
+    }
+
+    const indexMap = this.subjectIndexes || {};
+    for (const [secKey, subMap] of Object.entries(indexMap)) {
+      for (const subKey of Object.keys(subMap || {})) {
+        await this._loadSubjectFolderSets(secKey, subKey);
+        test = this.tests.find((t) => t.id === testId);
+        if (test) return test;
+      }
+    }
+    return null;
+  }
+
+  async _initRouteHistory() {
     this._historyReady = true;
     const unlocked = this._isUnlocked();
     const initial = this._parseHash(window.location.hash);
@@ -787,6 +822,58 @@ class TestProApp {
     if (!unlocked) {
       this._syncHistory({ view: "landing", overlay: null }, "replace");
       return;
+    }
+
+    const activeRef = this.examEngine?.getActiveDraftRef?.() || null;
+    const resumeTargetId =
+      initial.view === "exam" && initial.testId ? initial.testId : activeRef?.testId || null;
+
+    if (resumeTargetId) {
+      const resumeDraft = this.examEngine?.loadDraft?.(resumeTargetId);
+      if (resumeDraft && resumeDraft.submitted === false) {
+        const test = await this._resolveTestForResume(resumeTargetId, {
+          section: resumeDraft.section || activeRef?.section,
+          subSection: resumeDraft.subSection || activeRef?.subSection
+        });
+        if (test) {
+          if (resumeDraft.section && resumeDraft.section !== this.activeSectionId) {
+            this.selectSection(resumeDraft.section, { historyMode: "none" });
+          }
+          if (resumeDraft.subSection && resumeDraft.subSection !== this.activeSubSectionId) {
+            this.selectSubSection(resumeDraft.subSection, { historyMode: "none" });
+          }
+
+          const hasAppHistory = Boolean(window.history.state?.tpRoute);
+          const examHistoryMode = hasAppHistory ? "replace" : "push";
+          if (!hasAppHistory) {
+            window.history.replaceState(
+              this._buildRouteState({
+                view: "dashboard",
+                section: this.activeSectionId,
+                subSection: this.activeSubSectionId,
+                testId: null,
+                overlay: null,
+                seq: 0
+              }),
+              "",
+              this._buildHash({
+                view: "dashboard",
+                section: this.activeSectionId,
+                subSection: this.activeSubSectionId
+              })
+            );
+          }
+
+          this._isRestoringFromHistory = true;
+          try {
+            this.examEngine.resumeExamFromDraft(test, resumeDraft, { historyMode: "none" });
+          } finally {
+            this._isRestoringFromHistory = false;
+          }
+          this._syncHistory({ view: "exam", testId: test.id, overlay: null }, examHistoryMode);
+          return;
+        }
+      }
     }
 
     if (initial.view === "myAnalytics") {
@@ -1076,6 +1163,10 @@ class TestProApp {
 
   _syncLandingGate() {
     if (!this.landingGate) return;
+    if (!this._initialAuthResolved) {
+      this.landingGate.setAuthPending?.(true);
+      return;
+    }
     const authState = authService.getAuthState();
     const isUnlocked = Boolean(authState.isLoggedIn && this.currentProfile);
     this.landingGate.setGateUnlocked(isUnlocked);
@@ -1442,6 +1533,7 @@ class TestProApp {
       const qCount = test.questions.length;
       const latestAttempt = authService.getLatestAttempt(test.id);
       const bestAttempt = authService.getBestAttempt(test.id);
+      const activeDraft = this.examEngine?.loadDraft?.(test.id);
       const section = getSectionMeta(test.section || test.category);
 
       const card = document.createElement("article");
@@ -1453,9 +1545,11 @@ class TestProApp {
       const primaryBtnClass = section.id === "railway" ? "btn-railway" : "btn-primary";
       const latestMetrics = latestAttempt ? calculateAttemptMetrics(latestAttempt, test) : null;
       const bestMetrics = bestAttempt ? calculateAttemptMetrics(bestAttempt, test) : null;
-      const scoreBadge = latestMetrics
-        ? `<span class="badge badge-emerald mono-num">Last: ${formatMarks(latestMetrics.score)}/${formatMarks(latestMetrics.maxScore)}</span>`
-        : `<span class="badge badge-neutral">New</span>`;
+      const scoreBadge = activeDraft
+        ? `<span class="badge badge-amber mono-num">In Progress • Q${(activeDraft.currentQuestionIndex || 0) + 1}</span>`
+        : latestMetrics
+          ? `<span class="badge badge-emerald mono-num">Last: ${formatMarks(latestMetrics.score)}/${formatMarks(latestMetrics.maxScore)}</span>`
+          : `<span class="badge badge-neutral">New</span>`;
 
       const scoreRatio = bestMetrics ? bestMetrics.scorePercent : 0;
 
@@ -1495,7 +1589,31 @@ class TestProApp {
       card.querySelector(".test-title").textContent = test.title;
       const actions = card.querySelector(".test-card-actions");
 
-      if (latestAttempt) {
+      if (activeDraft) {
+        const resumeBtn = document.createElement("button");
+        resumeBtn.type = "button";
+        resumeBtn.className = `btn ${primaryBtnClass}`;
+        resumeBtn.dataset.requiresOnline = "true";
+        resumeBtn.textContent = "Resume Test";
+        resumeBtn.addEventListener("click", async () => {
+          const ok = await requireOnlineForTest("resume this test", { onNotify: (m) => this.showToast(m) });
+          if (!ok) return;
+          const freshDraft = this.examEngine.loadDraft(test.id) || activeDraft;
+          this.examEngine.resumeExamFromDraft(test, freshDraft, { historyMode: "push" });
+        });
+
+        const instrBtn = document.createElement("button");
+        instrBtn.type = "button";
+        instrBtn.className = "btn btn-outline";
+        instrBtn.dataset.requiresOnline = "true";
+        instrBtn.textContent = "Instructions";
+        instrBtn.addEventListener("click", async () => {
+          const ok = await requireOnlineForTest("open this test", { onNotify: (m) => this.showToast(m) });
+          if (!ok) return;
+          this.examEngine.openInstructions(test);
+        });
+        actions.append(instrBtn, resumeBtn);
+      } else if (latestAttempt) {
         const reattemptBtn = document.createElement("button");
         reattemptBtn.type = "button";
         reattemptBtn.className = "btn btn-outline";
@@ -1539,7 +1657,9 @@ class TestProApp {
     this.dom.authUserContainer.innerHTML = "";
 
     if (this.dom.googleLoginBtn) {
-      this.dom.googleLoginBtn.hidden = Boolean(authState.isLoggedIn || !CONFIG.features.enableGoogleLogin);
+      this.dom.googleLoginBtn.hidden = Boolean(
+        !authState.isReady || !this._initialAuthResolved || authState.isLoggedIn || !CONFIG.features.enableGoogleLogin
+      );
     }
     if (this.dom.navbarProfileWrap) {
       if (authState.isLoggedIn && authState.user) {
