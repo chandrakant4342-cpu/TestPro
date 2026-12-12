@@ -7,7 +7,7 @@
 
 import { CONFIG } from "./config.js";
 import { authService, sanitizePublicName } from "./auth.js";
-import { initGoogleAuthWithProfile } from "./profile-auth.js";
+import { initGoogleAuthWithProfile, readCachedProfileForUid } from "./profile-auth.js";
 import { initLandingGate } from "./landing-gate.js";
 import { initOnlineOnlyEnforcement, refreshOnlineButtons, requireOnlineForTest } from "./online-only.js";
 import {
@@ -349,7 +349,7 @@ class TestProApp {
       btn.addEventListener("click", () => {
         const action = btn.dataset.navAction;
         const authState = authService.getAuthState();
-        if (!authState.isReady || !this._initialAuthResolved) {
+        if (!this._initialAuthResolved) {
           this.showToast("Checking your session...");
           return;
         }
@@ -568,7 +568,65 @@ class TestProApp {
       this._refreshDashboardData();
     };
 
+    const mountResumedExam = (targetTest, resumeDraft) => {
+      if (resumeDraft.section && resumeDraft.section !== this.activeSectionId) {
+        this.selectSection(resumeDraft.section, { historyMode: "none" });
+      }
+      if (resumeDraft.subSection && resumeDraft.subSection !== this.activeSubSectionId) {
+        this.selectSubSection(resumeDraft.subSection, { historyMode: "none" });
+      }
+
+      const hasAppHistory = Boolean(window.history.state?.tpRoute);
+      const examHistoryMode = hasAppHistory ? "replace" : "push";
+      this._historyReady = true;
+      if (!hasAppHistory) {
+        window.history.replaceState(
+          this._buildRouteState({
+            view: "dashboard",
+            section: this.activeSectionId,
+            subSection: this.activeSubSectionId,
+            testId: null,
+            overlay: null,
+            seq: 0
+          }),
+          "",
+          this._buildHash({
+            view: "dashboard",
+            section: this.activeSectionId,
+            subSection: this.activeSubSectionId
+          })
+        );
+      }
+
+      this._isRestoringFromHistory = true;
+      try {
+        this.examEngine.resumeExamFromDraft(targetTest, resumeDraft, { historyMode: "none" });
+      } finally {
+        this._isRestoringFromHistory = false;
+      }
+      this._syncHistory({ view: "exam", testId: targetTest.id, overlay: null }, examHistoryMode);
+    };
+
+    const preAuthState = authService.getAuthState();
+    const optimisticProfile = preAuthState.user?.uid ? readCachedProfileForUid(preAuthState.user.uid) : null;
+    if (optimisticProfile) {
+      this._applyCandidateProfile(optimisticProfile);
+    }
+
     if (initialResume?.testId && initialResume?.draft) {
+      const cachedSnap = this.examEngine.loadCachedTestSnapshot(initialResume.testId, initialResume.ownerId);
+      if (cachedSnap) {
+        mountResumedExam(cachedSnap, initialResume.draft);
+        // Load full test catalog + Firebase Auth/Profile cleanly in background
+        this._loadTests().catch(() => {});
+        authInitPromise
+          .then(() => attachProfileAuth())
+          .catch((err) => {
+            console.warn("[TestPro] Background auth hydration warning:", err?.message || err);
+          });
+        return;
+      }
+
       await this._loadTests();
       const targetTest = await this._resolveTestForResume(initialResume.testId, {
         section: initialResume.draft.section,
@@ -576,44 +634,7 @@ class TestProApp {
       });
 
       if (targetTest) {
-        if (initialResume.draft.section && initialResume.draft.section !== this.activeSectionId) {
-          this.selectSection(initialResume.draft.section, { historyMode: "none" });
-        }
-        if (initialResume.draft.subSection && initialResume.draft.subSection !== this.activeSubSectionId) {
-          this.selectSubSection(initialResume.draft.subSection, { historyMode: "none" });
-        }
-
-        const hasAppHistory = Boolean(window.history.state?.tpRoute);
-        const examHistoryMode = hasAppHistory ? "replace" : "push";
-        this._historyReady = true;
-        if (!hasAppHistory) {
-          window.history.replaceState(
-            this._buildRouteState({
-              view: "dashboard",
-              section: this.activeSectionId,
-              subSection: this.activeSubSectionId,
-              testId: null,
-              overlay: null,
-              seq: 0
-            }),
-            "",
-            this._buildHash({
-              view: "dashboard",
-              section: this.activeSectionId,
-              subSection: this.activeSubSectionId
-            })
-          );
-        }
-
-        this._isRestoringFromHistory = true;
-        try {
-          this.examEngine.resumeExamFromDraft(targetTest, initialResume.draft, { historyMode: "none" });
-        } finally {
-          this._isRestoringFromHistory = false;
-        }
-        this._syncHistory({ view: "exam", testId: targetTest.id, overlay: null }, examHistoryMode);
-
-        // Non-blocking auth & profile sync while exam is already active on exact question
+        mountResumedExam(targetTest, initialResume.draft);
         authInitPromise
           .then(() => attachProfileAuth())
           .catch((err) => {
@@ -623,11 +644,49 @@ class TestProApp {
       }
 
       document.documentElement.classList.remove("tp-resuming-exam");
-    } else {
-      await Promise.all([authInitPromise, this._loadTests()]);
     }
 
-    await authInitPromise;
+    const testsPromise = this._loadTests();
+
+    if (optimisticProfile) {
+      const initialHash = this._parseHash(window.location.hash);
+      const hasExplicitHashSection = initialHash?.view === "dashboard" && Boolean(initialHash?.section);
+      if (optimisticProfile.targetExam && !hasExplicitHashSection) {
+        this.selectSection(optimisticProfile.targetExam, { historyMode: "none" });
+      }
+      this._initialAuthResolved = true;
+      this._renderAuthSlot(preAuthState);
+      if (initialHash.view === "instructions" || initialHash.view === "analytics") {
+        await testsPromise;
+      }
+      await this._initRouteHistory();
+      this._syncLandingGate();
+      this._refreshDashboardData();
+
+      // Hydrate Firebase Auth & cloud sync non-blockingly in the background
+      authInitPromise
+        .then(() => attachProfileAuth())
+        .catch((err) => {
+          console.warn("[TestPro] Background auth hydration warning:", err?.message || err);
+        });
+      return;
+    }
+
+    if (!preAuthState.user) {
+      this._initialAuthResolved = true;
+      this._renderAuthSlot(preAuthState);
+      this._syncLandingGate();
+      await this._initRouteHistory();
+      Promise.all([authInitPromise, testsPromise])
+        .then(() => attachProfileAuth())
+        .catch((err) => {
+          console.warn("[TestPro] Background auth hydration notice:", err?.message || err);
+        });
+      return;
+    }
+
+    // Signed-in user with no cached profile on this device yet: resolve Firestore profile cleanly
+    await Promise.all([authInitPromise, testsPromise]);
     await attachProfileAuth();
     await this._initRouteHistory();
     this._syncLandingGate();
@@ -709,6 +768,9 @@ class TestProApp {
       await this._loadSubjectFolderSets(this.activeSectionId, this.activeSubSectionId);
       this._renderSubSectionFolders();
       this._renderTestsGrid(true);
+      if (this.currentView === "myAnalytics") {
+        this._renderMyHubContent();
+      }
     } catch (err) {
       console.error("[TestPro] Failed to load tests.json:", err);
       this.dom.testsCountLabel.textContent = "Unable to load tests";
@@ -1739,7 +1801,7 @@ class TestProApp {
 
     if (this.dom.googleLoginBtn) {
       this.dom.googleLoginBtn.hidden = Boolean(
-        !authState.isReady || !this._initialAuthResolved || authState.isLoggedIn || !CONFIG.features.enableGoogleLogin
+        !this._initialAuthResolved || authState.isLoggedIn || !CONFIG.features.enableGoogleLogin
       );
     }
     if (this.dom.navbarProfileWrap) {
