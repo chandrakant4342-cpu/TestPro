@@ -818,7 +818,7 @@ export class ExamEngine {
     this.dom.instrSpecs.innerHTML = `
       <div class="instr-spec-box"><span>Questions</span><strong>${test.questions.length}</strong></div>
       <div class="instr-spec-box"><span>Duration</span><strong>${rules.durationMinutes} min</strong></div>
-      <div class="instr-spec-box"><span>Languages</span><strong>9 Languages</strong></div>
+      <div class="instr-spec-box"><span>Languages</span><strong>9 Langs</strong></div>
       <div class="instr-spec-box"><span>Mode</span><strong>CBT Mock</strong></div>
     `;
 
