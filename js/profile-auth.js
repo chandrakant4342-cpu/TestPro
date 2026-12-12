@@ -41,7 +41,7 @@ function isProfileComplete(profile) {
 
 const PROFILE_CACHE_PREFIX = "testpro_profile_cache_v1_";
 
-function readCachedProfileForUid(uid) {
+export function readCachedProfileForUid(uid) {
   if (!uid) return null;
   try {
     const raw = localStorage.getItem(`${PROFILE_CACHE_PREFIX}${uid}`);
@@ -344,6 +344,10 @@ export async function initGoogleAuthWithProfile({
   }
 
   const handleAuthState = async (authState) => {
+    if (!authState?.isReady) {
+      return;
+    }
+
     const user = authState?.isLoggedIn ? authState.user : null;
     const nextUid = user?.uid || null;
 
@@ -378,60 +382,83 @@ export async function initGoogleAuthWithProfile({
     }
 
     const targetUid = activeUser.uid;
-    let profile = null;
-    let partialCloudProfile = null;
-    let fetchSucceeded = false;
+    const cachedProfile = readCachedProfileForUid(targetUid);
 
-    try {
-      if (typeof authService.getUserProfileWithStatus === "function") {
-        const res = await authService.getUserProfileWithStatus(targetUid);
-        if (seq !== authCheckSeq || activeUser?.uid !== targetUid) return;
-        fetchSucceeded = Boolean(res?.ok);
-        if (res?.data) {
-          const normalized = normalizeCloudProfile(res.data, activeUser);
-          partialCloudProfile = normalized;
-          if (isProfileComplete(normalized)) {
-            profile = normalized;
+    const syncFromFirestore = async ({ unlockedFromCache = false } = {}) => {
+      let profile = null;
+      let partialCloudProfile = null;
+      let fetchOk = false;
+      let serverConfirmed = false;
+
+      try {
+        if (typeof authService.getUserProfileWithStatus === "function") {
+          const res = await authService.getUserProfileWithStatus(targetUid);
+          if (seq !== authCheckSeq || activeUser?.uid !== targetUid) return;
+          fetchOk = Boolean(res?.ok);
+          serverConfirmed = Boolean(res?.ok && res?.source === "server");
+          if (res?.data) {
+            const normalized = normalizeCloudProfile(res.data, activeUser);
+            partialCloudProfile = normalized;
+            if (isProfileComplete(normalized)) {
+              profile = normalized;
+            }
+          }
+        } else {
+          const data = await authService.getUserProfile(targetUid);
+          if (seq !== authCheckSeq || activeUser?.uid !== targetUid) return;
+          fetchOk = true;
+          serverConfirmed = true;
+          if (data) {
+            const normalized = normalizeCloudProfile(data, activeUser);
+            partialCloudProfile = normalized;
+            if (isProfileComplete(normalized)) {
+              profile = normalized;
+            }
           }
         }
-      } else {
-        const data = await authService.getUserProfile(targetUid);
-        if (seq !== authCheckSeq || activeUser?.uid !== targetUid) return;
-        fetchSucceeded = true;
-        if (data) {
-          const normalized = normalizeCloudProfile(data, activeUser);
-          partialCloudProfile = normalized;
-          if (isProfileComplete(normalized)) {
-            profile = normalized;
+      } catch (err) {
+        console.warn("[TestPro Profile] Firestore profile fetch notice:", err?.message || err);
+      }
+
+      if (seq !== authCheckSeq || activeUser?.uid !== targetUid) return;
+
+      try {
+        if (isProfileComplete(profile)) {
+          const changed =
+            !unlockedFromCache ||
+            !activeProfile ||
+            activeProfile.fullName !== profile.fullName ||
+            activeProfile.state !== profile.state ||
+            activeProfile.targetExam !== profile.targetExam ||
+            activeProfile.dob !== profile.dob ||
+            activeProfile.country !== profile.country;
+
+          activeProfile = profile;
+          activeProfileComplete = true;
+          authService._profileFullName = profile.fullName || "";
+          writeCachedProfileForUid(targetUid, profile);
+          hideProfileModal();
+
+          if (!unlockedFromCache) {
+            if (onAuthUserChanged) onAuthUserChanged(activeUser, profile);
+            if (onProfileReady) onProfileReady(profile, { isInitialLoad: true });
+          } else if (changed) {
+            if (onAuthUserChanged) onAuthUserChanged(activeUser, profile);
+            if (onProfileReady) onProfileReady(profile, { silent: true, isBackgroundSync: true });
           }
+          return;
         }
-      }
-    } catch (err) {
-      console.warn("[TestPro Profile] Firestore profile fetch notice:", err?.message || err);
-    }
 
-    if (seq !== authCheckSeq || activeUser?.uid !== targetUid) return;
+        if (unlockedFromCache && !serverConfirmed) {
+          // Transient offline/timeout: keep the verified localStorage profile active
+          return;
+        }
 
-    if (!profile && !fetchSucceeded) {
-      const cached = readCachedProfileForUid(targetUid);
-      if (cached) {
-        profile = cached;
-      }
-    }
-
-    try {
-      if (isProfileComplete(profile)) {
-        activeProfile = profile;
-        activeProfileComplete = true;
-        authService._profileFullName = profile.fullName || "";
-        writeCachedProfileForUid(targetUid, profile);
-        hideProfileModal();
-        if (onAuthUserChanged) onAuthUserChanged(activeUser, profile);
-        if (onProfileReady) onProfileReady(profile);
-      } else {
         activeProfile = null;
         activeProfileComplete = false;
-        if (fetchSucceeded) clearCachedProfileForUid(targetUid);
+        if (fetchOk && serverConfirmed) {
+          clearCachedProfileForUid(targetUid);
+        }
         if (onAuthUserChanged) onAuthUserChanged(activeUser, null);
         showProfileModal(
           partialCloudProfile || {
@@ -441,10 +468,28 @@ export async function initGoogleAuthWithProfile({
           },
           "setup"
         );
+      } catch (err) {
+        console.warn("[TestPro Profile] Auth UI transition notice:", err?.message || err);
       }
-    } catch (err) {
-      console.warn("[TestPro Profile] Auth UI transition notice:", err?.message || err);
+    };
+
+    if (cachedProfile) {
+      activeProfile = cachedProfile;
+      activeProfileComplete = true;
+      authService._profileFullName = cachedProfile.fullName || "";
+      hideProfileModal();
+      try {
+        if (onAuthUserChanged) onAuthUserChanged(activeUser, cachedProfile);
+        if (onProfileReady) onProfileReady(cachedProfile, { silent: true, isInitialLoad: true });
+      } catch (err) {
+        console.warn("[TestPro Profile] Cached profile transition notice:", err?.message || err);
+      }
+      // Refresh cross-device profile in background without blocking load or flashing login
+      syncFromFirestore({ unlockedFromCache: true }).catch(() => {});
+      return;
     }
+
+    await syncFromFirestore({ unlockedFromCache: false });
   };
 
   const unsubAuth = authService.onAuthChange((authState) => {
@@ -457,14 +502,17 @@ export async function initGoogleAuthWithProfile({
   const triggerGoogleLogin = async () => {
     if (!CONFIG.features.enableGoogleLogin || isSigningIn) return;
 
-    const authState = authService.getAuthState();
-    if (!authState.isConfigured) {
-      if (onUnconfigured) onUnconfigured();
-      return;
-    }
-
     setAuthLoading(true);
     try {
+      if (typeof authService.waitUntilReady === "function") {
+        await authService.waitUntilReady();
+      }
+      const authState = authService.getAuthState();
+      if (!authState.isConfigured) {
+        if (onUnconfigured) onUnconfigured();
+        return;
+      }
+
       const res = await authService.signInWithGoogle();
       if (!res.ok) {
         if (res.reason === "firebase_unconfigured") {
