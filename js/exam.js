@@ -574,6 +574,10 @@ export class ExamEngine {
       examPauseText: document.getElementById("examPauseText"),
       examWorkspace: document.getElementById("examWorkspace"),
       examPauseOverlay: document.getElementById("examPauseOverlay"),
+      pauseAttemptedCount: document.getElementById("pauseAttemptedCount"),
+      pauseUnattemptedCount: document.getElementById("pauseUnattemptedCount"),
+      pauseTotalCount: document.getElementById("pauseTotalCount"),
+      backToTestFromPauseBtn: document.getElementById("backToTestFromPauseBtn"),
       resumeFromOverlayBtn: document.getElementById("resumeFromOverlayBtn"),
       mobilePaletteToggle: document.getElementById("mobilePaletteToggle"),
       mobilePaletteToggleText: document.getElementById("mobilePaletteToggleText"),
@@ -705,6 +709,7 @@ export class ExamEngine {
 
     // Exam controls
     this.dom.examPauseBtn.addEventListener("click", () => this._togglePause());
+    this.dom.backToTestFromPauseBtn?.addEventListener("click", () => this._exitPausedToTestHub());
     this.dom.resumeFromOverlayBtn.addEventListener("click", () => this._togglePause(false));
 
     const handleExamLangChange = (nextVal) => {
@@ -1526,7 +1531,30 @@ export class ExamEngine {
     this._persistDraft();
   }
 
+  _updatePauseSummary() {
+    if (!this.session) return;
+    const total = Array.isArray(this.session.test?.questions) ? this.session.test.questions.length : 0;
+    const counts = this._getPaletteCounts();
+    const attempted = counts.answered + counts["answered-marked"];
+    const unattempted = Math.max(0, total - attempted);
+    if (this.dom.pauseAttemptedCount) this.dom.pauseAttemptedCount.textContent = String(attempted);
+    if (this.dom.pauseUnattemptedCount) this.dom.pauseUnattemptedCount.textContent = String(unattempted);
+    if (this.dom.pauseTotalCount) this.dom.pauseTotalCount.textContent = String(total);
+  }
+
+  _exitPausedToTestHub() {
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.().catch(() => {});
+    }
+    this.abortSession({ clearActivePointer: true });
+    this.onNavigateView("dashboard", { preferHistoryBack: false });
+    this.onNotify?.("Test paused & progress saved. You can resume anytime.");
+  }
+
   _setPausedState(paused) {
+    if (paused) {
+      this._updatePauseSummary();
+    }
     this.dom.examPauseBtn.classList.toggle("is-paused", paused);
     this.dom.examPauseBtn.setAttribute("aria-pressed", String(paused));
     this.dom.examPauseBtn.title = paused ? "Resume Exam" : "Pause Exam";
