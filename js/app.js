@@ -1873,7 +1873,7 @@ class TestProApp {
         <div class="test-specs">
           <div class="spec-row"><span>Questions</span><strong>${qCount}</strong></div>
           <div class="spec-row"><span>Duration</span><strong>${rules.durationMinutes} min</strong></div>
-          <div class="spec-row"><span>Languages</span><strong>9 Languages</strong></div>
+          <div class="spec-row"><span>Languages</span><strong>9</strong></div>
           <div class="spec-row"><span>Mode</span><strong>CBT Mock</strong></div>
         </div>
         ${progressMarkup}
