@@ -6,6 +6,7 @@
  */
 
 import { CONFIG } from "./config.js";
+import { reportOffline } from "./online-only.js";
 
 const LEADERBOARD_TOP_LIMIT = 50;
 const LEADERBOARD_CACHE_TTL_MS = 60 * 1000;
@@ -61,6 +62,7 @@ class AuthSyncService {
     this._provider = null;
     this._authUnsub = null;
     this._initPromise = null;
+    this._offlineInitError = false;
     this._syncToken = 0;
     this._profileFullName = "";
     this._leaderboardCache = new Map();
@@ -141,6 +143,7 @@ class AuthSyncService {
     }
 
     try {
+      this._offlineInitError = false;
       const ver = CONFIG.firebaseSdkVersion || "10.14.1";
       const base = `https://www.gstatic.com/firebasejs/${ver}`;
       const [appMod, authMod, fsMod] = await Promise.all([
@@ -192,12 +195,13 @@ class AuthSyncService {
         });
       });
     } catch (err) {
-      console.warn("[TestPro Auth] Falling back to Guest Mode:", err?.message || err);
-      this.mode = "guest";
-      this.isConfigured = false;
-      this.user = null;
-      this.store = this._readLocal(CONFIG.authSettings.guestStorageKey);
-      this.isReady = true;
+      console.warn("[TestPro Auth] Network/Firebase init paused while offline:", err?.message || err);
+      this._offlineInitError = true;
+      this._initPromise = null;
+      this.isConfigured = true;
+      this.mode = "firebase";
+      this.isReady = false;
+      reportOffline();
       this._notify();
     }
 
@@ -234,8 +238,16 @@ class AuthSyncService {
     if (!CONFIG.features.enableGoogleLogin) {
       return { ok: false, reason: "disabled" };
     }
-    if (!this.isConfigured || !this._auth || !this._fb) {
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      reportOffline();
+      return { ok: false, reason: "offline" };
+    }
+    if (!this.isConfigured) {
       return { ok: false, reason: "firebase_unconfigured" };
+    }
+    if (this._offlineInitError || !this._auth || !this._fb) {
+      reportOffline();
+      return { ok: false, reason: "offline" };
     }
 
     try {
@@ -248,6 +260,10 @@ class AuthSyncService {
       return { ok: true, user: result.user };
     } catch (err) {
       const code = err?.code || "";
+      if (code === "auth/network-request-failed" || (typeof navigator !== "undefined" && navigator.onLine === false)) {
+        reportOffline();
+        return { ok: false, reason: "offline" };
+      }
       if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
         return { ok: false, reason: "cancelled" };
       }
