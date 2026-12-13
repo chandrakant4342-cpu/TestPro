@@ -1362,7 +1362,7 @@
                   <path d="M10 3.5V12.2M10 12.2L6.8 9M10 12.2L13.2 9M4.5 14V15.3C4.5 15.9 4.95 16.3 5.5 16.3H14.5C15.05 16.3 15.5 15.9 15.5 15.3V14"
                     stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
-                <span id="anExportReportLabel">Export Report</span>
+                <span id="anExportReportLabel">Download Scorecard PDF</span>
               </button>
               <button type="button" id="reattemptBtn" class="btn btn-primary btn-sm" data-requires-online="true">
                 <svg viewBox="0 0 20 20" fill="none" class="icon-16" aria-hidden="true">
@@ -1453,22 +1453,20 @@
             </div>
           </div>
 
-          <!-- TestPro Official Scorecard & PDF Generator -->
+          <!-- TestPro Official Scorecard & PDF Generator (Hidden Until Download) -->
           <section id="officialScorecardSection" class="official-scorecard-shell" aria-labelledby="scMainTitle">
-            <div class="sc-toolbar-row">
-              <div class="sc-mode-switch" role="group" aria-label="Scorecard Exam Structure">
-                <button type="button" id="scModeSscBtn" class="sc-mode-btn" data-sc-mode="ssc">SSC Structure</button>
-                <button type="button" id="scModeRailwayBtn" class="sc-mode-btn active" data-sc-mode="railway">Railway Structure</button>
+            <div id="scPostDownloadBar" class="sc-post-download-bar" hidden>
+              <div class="sc-post-dl-meta">
+                <span class="sc-post-dl-dot" aria-hidden="true">&#10003;</span>
+                <div>
+                  <strong>Official Scorecard PDF Ready</strong>
+                  <span id="scPostDownloadNote" class="sc-post-dl-note">Saved to your downloads folder.</span>
+                </div>
               </div>
-              <button type="button" id="scDownloadPdfBtn" class="btn btn-primary btn-sm sc-pdf-btn">
-                <svg viewBox="0 0 20 20" fill="none" class="icon-16" aria-hidden="true">
-                  <path d="M10 3.5V12.2M10 12.2L6.8 9M10 12.2L13.2 9M4.5 14V15.3C4.5 15.9 4.95 16.3 5.5 16.3H14.5C15.05 16.3 15.5 15.9 15.5 15.3V14"
-                    stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                <span>Download Scorecard PDF</span>
-              </button>
+              <button type="button" id="scTogglePreviewBtn" class="btn btn-outline btn-sm">View Downloaded Scorecard</button>
             </div>
 
+            <div id="officialScorecardPreviewWrap" class="sc-preview-wrap" hidden>
             <div class="sc-sheet">
               <!-- Centered Official TestPro Brand & Exam Header -->
               <header class="sc-top-center">
@@ -1686,6 +1684,7 @@
                 </div>
               </div>
             </details>
+            </div>
           </section>
 
           <!-- Post-Attempt 5-Star Rating & Feedback (Write-Only) -->
