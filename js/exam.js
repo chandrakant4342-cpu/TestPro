@@ -933,8 +933,9 @@ export class ExamEngine {
       solutionFilters: document.getElementById("solutionFilters"),
       solutionsList: document.getElementById("solutionsList"),
       testFeedbackCard: document.getElementById("testFeedbackCard"),
+      anFeedbackFormBody: document.getElementById("anFeedbackFormBody"),
+      anFeedbackThankYou: document.getElementById("anFeedbackThankYou"),
       anFeedbackHeading: document.getElementById("anFeedbackHeading"),
-      anFeedbackStatusBadge: document.getElementById("anFeedbackStatusBadge"),
       anFeedbackStars: document.getElementById("anFeedbackStars"),
       anFeedbackRatingLabel: document.getElementById("anFeedbackRatingLabel"),
       anFeedbackInput: document.getElementById("anFeedbackInput"),
@@ -2661,7 +2662,7 @@ export class ExamEngine {
     try {
       // Only re-render question stems, options, and explanations; keep all surrounding UI chrome in English.
       this._renderSolutions();
-      this._initAnalyticsFeedbackCard(test);
+      this._initAnalyticsFeedbackCard(test, attempt);
     } catch (err) {
       console.warn("[TestPro Analytics] Language switch error:", err?.message || err);
     }
@@ -2768,7 +2769,7 @@ export class ExamEngine {
         });
 
       this._renderSolutions();
-      this._initAnalyticsFeedbackCard(test);
+      this._initAnalyticsFeedbackCard(test, attempt);
     } catch (err) {
       console.error("[TestPro Analytics] Failed to render analytics:", err);
       if (this.dom.analyticsLeaderboardList) {
@@ -2831,55 +2832,47 @@ export class ExamEngine {
     }
   }
 
-  _applyFeedbackStateUI(entry) {
-    const hasExisting = Boolean(entry && Number(entry.rating) >= 1);
-    this._feedbackRating = hasExisting ? Math.max(1, Math.min(5, Number(entry.rating))) : 0;
+  _resetFeedbackFormUI() {
+    this._feedbackRating = 0;
     this._feedbackHoverRating = 0;
     this._renderFeedbackStars();
-
-    if (this.dom.anFeedbackInput) {
-      this.dom.anFeedbackInput.value = hasExisting ? String(entry.feedback || "") : "";
-    }
-    if (this.dom.anFeedbackStatusBadge) {
-      this.dom.anFeedbackStatusBadge.textContent = hasExisting ? "Submitted ✓" : "Not Submitted";
-      this.dom.anFeedbackStatusBadge.className = hasExisting ? "badge badge-emerald" : "badge badge-neutral";
+    if (this.dom.anFeedbackInput) this.dom.anFeedbackInput.value = "";
+    if (this.dom.anFeedbackNote) {
+      this.dom.anFeedbackNote.textContent = "Your rating helps improve upcoming SSC & Railway mock sets.";
     }
     if (this.dom.anFeedbackSubmitBtn) {
-      this.dom.anFeedbackSubmitBtn.textContent = hasExisting ? "Update Feedback" : "Submit Feedback";
-    }
-    if (this.dom.anFeedbackNote) {
-      if (hasExisting) {
-        const dt = entry.updatedAt ? new Date(entry.updatedAt) : null;
-        const when = dt && !Number.isNaN(dt.getTime())
-          ? dt.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
-          : "Recently";
-        this.dom.anFeedbackNote.textContent = `Feedback saved (${when}). You can edit and update it anytime.`;
-      } else {
-        this.dom.anFeedbackNote.textContent = "Your rating helps improve upcoming SSC & Railway mock sets.";
-      }
+      this.dom.anFeedbackSubmitBtn.disabled = false;
+      this.dom.anFeedbackSubmitBtn.textContent = "Submit Feedback";
     }
   }
 
-  _initAnalyticsFeedbackCard(test) {
+  _initAnalyticsFeedbackCard(test, attempt = null) {
     if (!this.dom.testFeedbackCard || !test) return;
-    this._applyFeedbackStateUI(null);
-    this._feedbackLoadToken = (this._feedbackLoadToken || 0) + 1;
-    const token = this._feedbackLoadToken;
+    const alreadySubmitted = authService.hasSubmittedFeedback(test.id, attempt?.attemptId);
+    if (alreadySubmitted) {
+      this.dom.testFeedbackCard.hidden = true;
+      if (this.dom.anFeedbackFormBody) this.dom.anFeedbackFormBody.hidden = true;
+      if (this.dom.anFeedbackThankYou) this.dom.anFeedbackThankYou.hidden = true;
+      this._resetFeedbackFormUI();
+      return;
+    }
 
-    authService
-      .getUserTestFeedback(test.id)
-      .then((entry) => {
-        if (token !== this._feedbackLoadToken || this.activeAnalyticsTest?.id !== test.id) return;
-        if (entry) {
-          this._applyFeedbackStateUI(entry);
-        }
-      })
-      .catch(() => { });
+    this.dom.testFeedbackCard.hidden = false;
+    if (this.dom.anFeedbackFormBody) this.dom.anFeedbackFormBody.hidden = false;
+    if (this.dom.anFeedbackThankYou) this.dom.anFeedbackThankYou.hidden = true;
+    this._resetFeedbackFormUI();
   }
 
   async _submitAnalyticsFeedback() {
     const test = this.activeAnalyticsTest;
+    const attempt = this.activeAnalyticsAttempt;
     if (!test) return;
+    if (authService.hasSubmittedFeedback(test.id, attempt?.attemptId)) {
+      if (this.dom.anFeedbackFormBody) this.dom.anFeedbackFormBody.hidden = true;
+      if (this.dom.anFeedbackThankYou) this.dom.anFeedbackThankYou.hidden = false;
+      return;
+    }
+
     const rating = Number(this._feedbackRating || 0);
     if (rating < 1 || rating > 5) {
       if (this.dom.anFeedbackNote) {
@@ -2894,42 +2887,36 @@ export class ExamEngine {
     const secMeta = getSectionMeta(test.section || test.category);
     if (btn) {
       btn.disabled = true;
-      btn.textContent = "Saving...";
+      btn.textContent = "Submitting...";
     }
 
     try {
       const res = await authService.submitTestFeedback({
         testId: test.id,
+        attemptId: attempt?.attemptId || "",
         testTitle: test.title || test.id,
         section: secMeta.id,
         rating,
         feedback: comment
       });
       if (!res?.ok) {
-        this.onNotify?.(res?.message || "Could not save feedback.");
+        this.onNotify?.(res?.message || "Could not submit feedback.");
         return;
       }
-      this._applyFeedbackStateUI(res.entry);
-      const actionMsg = res.isUpdate ? "Feedback updated!" : "Thank you! Feedback submitted.";
-      if (this.dom.anFeedbackNote) {
-        this.dom.anFeedbackNote.textContent = res.syncedToCloud
-          ? `${actionMsg} Synced to cloud.`
-          : `${actionMsg} Saved locally.`;
-      }
-      this.onNotify?.(actionMsg);
+
+      // Clear local form inputs immediately and replace form with a simple thank-you confirmation (no displayed rating/comment)
+      this._resetFeedbackFormUI();
+      if (this.dom.anFeedbackFormBody) this.dom.anFeedbackFormBody.hidden = true;
+      if (this.dom.anFeedbackThankYou) this.dom.anFeedbackThankYou.hidden = false;
+      this.onNotify?.("Thank you for your feedback!");
       this.onFeedbackSubmitted?.(res);
     } catch (err) {
       console.warn("[TestPro Feedback] Submit failed:", err?.message || err);
-      this.onNotify?.("Could not save feedback right now. Please try again.");
-      if (btn) btn.textContent = "Submit Feedback";
+      this.onNotify?.("Could not submit feedback right now. Please try again.");
     } finally {
       if (btn) {
         btn.disabled = false;
-        if (btn.textContent === "Saving...") {
-          btn.textContent = authService.getLocalFeedbackEntries().some((e) => e.testId === test.id)
-            ? "Update Feedback"
-            : "Submit Feedback";
-        }
+        btn.textContent = "Submit Feedback";
       }
     }
   }
