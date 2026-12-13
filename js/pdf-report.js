@@ -16,8 +16,90 @@ import { buildQrMatrixForUrl, getSubjectVisualMeta } from "./scorecard.js";
 const TELEGRAM_URL = "https://t.me/testproyourexampartner";
 const TELEGRAM_SHORT = "t.me/testproyourexampartner";
 const JSPDF_ESM_URL = "https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.es.min.js";
+const OFFICIAL_ICON_PNG_PATH = "./icons/icon-192.png";
+const OFFICIAL_ICON_SVG_PATH = "./icons/icon.svg";
 
 let _jsPdfPromise = null;
+let _iconDataUrlPromise = null;
+
+function loadImageAsPngDataUrl(src, size = 192) {
+  return new Promise((resolve) => {
+    if (typeof Image === "undefined" || typeof document === "undefined") {
+      resolve(null);
+      return;
+    }
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    let settled = false;
+    const finish = (val) => {
+      if (settled) return;
+      settled = true;
+      resolve(val);
+    };
+    const timer = typeof window !== "undefined" ? window.setTimeout(() => finish(null), 1800) : null;
+    img.onload = () => {
+      if (timer && typeof window !== "undefined") window.clearTimeout(timer);
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          finish(null);
+          return;
+        }
+        ctx.clearRect(0, 0, size, size);
+        ctx.drawImage(img, 0, 0, size, size);
+        finish(canvas.toDataURL("image/png"));
+      } catch {
+        finish(null);
+      }
+    };
+    img.onerror = () => {
+      if (timer && typeof window !== "undefined") window.clearTimeout(timer);
+      finish(null);
+    };
+    img.src = src;
+  });
+}
+
+async function fetchAssetAsDataUrl(src) {
+  if (typeof fetch !== "function" || typeof FileReader === "undefined") return null;
+  try {
+    const res = await fetch(src, { mode: "cors", credentials: "same-origin" });
+    if (!res.ok) return null;
+    const blob = await res.blob();
+    return await new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(typeof reader.result === "string" ? reader.result : null);
+      reader.onerror = () => resolve(null);
+      reader.readAsDataURL(blob);
+    });
+  } catch {
+    return null;
+  }
+}
+
+export async function loadOfficialTestProIconDataUrl() {
+  if (typeof window === "undefined") return null;
+  if (!_iconDataUrlPromise) {
+    _iconDataUrlPromise = (async () => {
+      const fromPngImg = await loadImageAsPngDataUrl(OFFICIAL_ICON_PNG_PATH, 192);
+      if (fromPngImg && fromPngImg.startsWith("data:image/png")) return fromPngImg;
+
+      const fetchedPng = await fetchAssetAsDataUrl(OFFICIAL_ICON_PNG_PATH);
+      if (fetchedPng && fetchedPng.startsWith("data:image/png")) return fetchedPng;
+
+      const fromSvgImg = await loadImageAsPngDataUrl(OFFICIAL_ICON_SVG_PATH, 192);
+      if (fromSvgImg && fromSvgImg.startsWith("data:image/png")) return fromSvgImg;
+
+      return null;
+    })();
+  }
+  const result = await _iconDataUrlPromise;
+  if (!result) _iconDataUrlPromise = null;
+  return result;
+}
 
 async function loadJsPdfConstructor() {
   if (typeof window === "undefined") return null;
@@ -154,6 +236,27 @@ export function buildVectorScorecardPdfBlob(rawData) {
     const [r, g, b] = hexToRgb01(hex);
     ops.push(`${r} ${g} ${b} RG`);
   };
+  const roundedRect = (x, topY, w, h, r, fillHex, strokeHex = null, lw = 0.8) => {
+    const rad = Math.min(r, w / 2, h / 2);
+    const k = 0.5522847498 * rad;
+    const yTop = H - topY;
+    const yBot = H - (topY + h);
+    if (fillHex) fillRgb(fillHex);
+    if (strokeHex) {
+      strokeRgb(strokeHex);
+      ops.push(`${lw} w`);
+    }
+    ops.push(`${(x + rad).toFixed(2)} ${yTop.toFixed(2)} m`);
+    ops.push(`${(x + w - rad).toFixed(2)} ${yTop.toFixed(2)} l`);
+    ops.push(`${(x + w - rad + k).toFixed(2)} ${yTop.toFixed(2)} ${(x + w).toFixed(2)} ${(yTop - rad + k).toFixed(2)} ${(x + w).toFixed(2)} ${(yTop - rad).toFixed(2)} c`);
+    ops.push(`${(x + w).toFixed(2)} ${(yBot + rad).toFixed(2)} l`);
+    ops.push(`${(x + w).toFixed(2)} ${(yBot + rad - k).toFixed(2)} ${(x + w - rad + k).toFixed(2)} ${yBot.toFixed(2)} ${(x + w - rad).toFixed(2)} ${yBot.toFixed(2)} c`);
+    ops.push(`${(x + rad).toFixed(2)} ${yBot.toFixed(2)} l`);
+    ops.push(`${(x + rad - k).toFixed(2)} ${yBot.toFixed(2)} ${x.toFixed(2)} ${(yBot + rad - k).toFixed(2)} ${x.toFixed(2)} ${(yBot + rad).toFixed(2)} c`);
+    ops.push(`${x.toFixed(2)} ${(yTop - rad).toFixed(2)} l`);
+    ops.push(`${x.toFixed(2)} ${(yTop - rad + k).toFixed(2)} ${(x + rad - k).toFixed(2)} ${yTop.toFixed(2)} ${(x + rad).toFixed(2)} ${yTop.toFixed(2)} c`);
+    ops.push(fillHex && strokeHex ? "B" : fillHex ? "f" : "S");
+  };
   const rect = (x, topY, w, h, fillHex, strokeHex = null, lw = 0.8) => {
     const bottomY = H - (topY + h);
     if (fillHex) fillRgb(fillHex);
@@ -196,14 +299,19 @@ export function buildVectorScorecardPdfBlob(rawData) {
   rect(0, 0, W, H, "#EDF4FD");
   rect(M - 4, 16, CW + 8, H - 32, "#F4F8FF", "#D5E4F7", 1);
 
-  // 1. Centered TestPro Logo + Title + Pills + Exam Header
-  const brandX = W / 2 - 66;
-  rect(brandX, 28, 30, 30, "#2563EB");
-  rect(brandX + 6, 35, 18, 4, "#FFFFFF");
-  rect(brandX + 13, 35, 4, 16, "#FFFFFF");
-  circle(brandX + 26, 54, 6, "#10B981", "#FFFFFF", 1);
-  textAt("Test", brandX + 38, 48, 22, true, "#0F172A");
-  textAt("Pro", brandX + 83, 48, 22, true, "#1D4ED8");
+  // 1. Centered Official TestPro Icon + Title + Pills + Exam Header
+  const brandX = W / 2 - 68;
+  roundedRect(brandX, 26, 32, 32, 7, "#0284C7");
+  roundedRect(brandX + 2.75, 28.75, 26.5, 26.5, 5.25, null, "#38BDF8", 0.55);
+  rect(brandX + 9.0, 36.38, 14.0, 3.0, "#FFFFFF");
+  rect(brandX + 14.25, 39.38, 3.5, 9.25, "#FFFFFF");
+  circle(brandX + 22.25, 47.0, 3.6, "#10B981");
+  ops.push("q 1 J 1 j 1.05 w 1 1 1 RG");
+  ops.push(`${(brandX + 20.69).toFixed(2)} ${yPdf(47.0).toFixed(2)} m`);
+  ops.push(`${(brandX + 21.75).toFixed(2)} ${yPdf(48.06).toFixed(2)} l`);
+  ops.push(`${(brandX + 23.94).toFixed(2)} ${yPdf(45.81).toFixed(2)} l S Q`);
+  textAt("Test", brandX + 40, 48, 22, true, "#0F172A");
+  textAt("Pro", brandX + 85, 48, 22, true, "#1D4ED8");
 
   textCenter("ALL INDIA MOCK TEST SERIES | CBT PORTAL", W / 2, 68, 7.5, true, "#475569");
   rect(W / 2 - 122, 76, 120, 17, "#0284C7");
@@ -413,7 +521,7 @@ export function buildVectorScorecardPdfBlob(rawData) {
   return new Blob(chunks, { type: "application/pdf" });
 }
 
-function renderWithJsPdf(jsPDFCtor, rawData) {
+function renderWithJsPdf(jsPDFCtor, rawData, iconDataUrl = null) {
   const d = normalizeReportPayload(rawData);
   const doc = new jsPDFCtor({ orientation: "portrait", unit: "pt", format: "a4" });
   const W = doc.internal.pageSize.getWidth();
@@ -432,25 +540,46 @@ function renderWithJsPdf(jsPDFCtor, rawData) {
   doc.setLineWidth(1);
   doc.roundedRect(M - 4, 16, CW + 8, H - 32, 12, 12, "FD");
 
-  // Brand Center Header
-  const brandX = W / 2 - 66;
-  setFill("#2563EB");
-  doc.roundedRect(brandX, 28, 30, 30, 7, 7, "F");
-  setFill("#FFFFFF");
-  doc.rect(brandX + 6, 35, 18, 4, "F");
-  doc.rect(brandX + 13, 35, 4, 16, "F");
-  setFill("#10B981");
-  setDraw("#FFFFFF");
-  doc.setLineWidth(1);
-  doc.circle(brandX + 26, 54, 6, "FD");
+  // Brand Center Header (Official TestPro Icon Asset with exact vector fallback)
+  const brandX = W / 2 - 68;
+  let stampedImage = false;
+  if (iconDataUrl) {
+    try {
+      doc.addImage(iconDataUrl, "PNG", brandX, 26, 32, 32, undefined, "FAST");
+      stampedImage = true;
+    } catch {
+      stampedImage = false;
+    }
+  }
+  if (!stampedImage) {
+    setFill("#0284C7");
+    doc.roundedRect(brandX, 26, 32, 32, 7, 7, "F");
+    setDraw("#38BDF8");
+    doc.setLineWidth(0.55);
+    doc.roundedRect(brandX + 2.75, 28.75, 26.5, 26.5, 5.25, 5.25, "S");
+    setFill("#FFFFFF");
+    doc.rect(brandX + 9.0, 36.38, 14.0, 3.0, "F");
+    doc.rect(brandX + 14.25, 39.38, 3.5, 9.25, "F");
+    setFill("#10B981");
+    doc.circle(brandX + 22.25, 47.0, 3.6, "F");
+    doc.setDrawColor(255, 255, 255);
+    doc.setLineWidth(1.05);
+    doc.setLineCap?.("round");
+    doc.setLineJoin?.("round");
+    doc.line(brandX + 20.69, 47.0, brandX + 21.75, 48.06);
+    doc.line(brandX + 21.75, 48.06, brandX + 23.94, 45.81);
+    doc.setLineCap?.("butt");
+    doc.setLineJoin?.("miter");
+    doc.setLineWidth(1);
+  }
 
   doc.setFont("helvetica", "bold");
   doc.setFontSize(22);
   setTxt("#0F172A");
-  doc.text("Test", brandX + 38, 48);
+  doc.text("Test", brandX + 40, 48);
   const tw = doc.getTextWidth("Test");
   setTxt("#1D4ED8");
-  doc.text("Pro", brandX + 38 + tw, 48);
+  doc.text("Pro", brandX + 40 + tw, 48);
 
   doc.setFontSize(7.5);
   setTxt("#475569");
@@ -731,10 +860,13 @@ function renderWithJsPdf(jsPDFCtor, rawData) {
 }
 
 export async function generatePerformanceReportPdfBlob(data) {
-  const jsPDFCtor = await loadJsPdfConstructor();
+  const [jsPDFCtor, iconDataUrl] = await Promise.all([
+    loadJsPdfConstructor(),
+    loadOfficialTestProIconDataUrl()
+  ]);
   if (typeof jsPDFCtor === "function") {
     try {
-      return renderWithJsPdf(jsPDFCtor, data);
+      return renderWithJsPdf(jsPDFCtor, data, iconDataUrl);
     } catch (err) {
       console.warn("[TestPro PDF] jsPDF render fallback to built-in vector PDF:", err?.message || err);
     }
