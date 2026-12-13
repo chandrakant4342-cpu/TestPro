@@ -7678,10 +7678,12 @@ body.is-ssc-cbt .option-text {
   display: inline-flex;
   filter: drop-shadow(0 4px 10px rgba(37, 99, 235, 0.28));
 }
+.sc-brand-icon img,
 .sc-brand-icon svg {
   width: 100%;
   height: 100%;
   display: block;
+  object-fit: contain;
 }
 .sc-brand-word {
   font-size: 1.95rem;
