@@ -1107,6 +1107,13 @@ class TestProApp {
       this.tests = loadedTests;
       this.testsLoaded = true;
       await this._loadSubjectFolderSets(this.activeSectionId, this.activeSubSectionId);
+      const activeTestId = this.examEngine?.session?.test?.id;
+      if (activeTestId) {
+        const freshTest = this.tests.find((t) => t.id === activeTestId);
+        if (freshTest) {
+          this.examEngine.refreshActiveTestDefinition(freshTest);
+        }
+      }
       this._renderSectionTabs();
       this._renderSubSectionFolders();
       this._renderTestsGrid(true);
