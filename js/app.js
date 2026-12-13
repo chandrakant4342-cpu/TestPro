@@ -198,13 +198,7 @@ class TestProApp {
       onNotify: (msg) => this.showToast(msg),
       onRequestGoogleLogin: () => this.handleGoogleSignIn(),
       onOverlayChange: (name, isOpen, options) => this._handleOverlayHistory(name, isOpen, options),
-      onOpenInfoModal: (title, html) => this.openInfoModal(title, html),
-      onFeedbackSubmitted: () => {
-        this._syncNotificationBadges();
-        if (this.currentView === "adminFeedback") {
-          this._renderAdminFeedbackList();
-        }
-      }
+      onOpenInfoModal: (title, html) => this.openInfoModal(title, html)
     });
   }
 
@@ -251,22 +245,12 @@ class TestProApp {
         instructions: document.getElementById("viewInstructions"),
         exam: document.getElementById("viewExam"),
         analytics: document.getElementById("viewAnalytics"),
-        myAnalytics: document.getElementById("viewMyAnalytics"),
-        adminFeedback: document.getElementById("viewAdminFeedback")
+        myAnalytics: document.getElementById("viewMyAnalytics")
       },
 
       myAnalyticsBackBtn: document.getElementById("myAnalyticsBackBtn"),
       myHubTabsWrap: document.querySelector(".my-hub-tabs"),
       myHubContent: document.getElementById("myHubContent"),
-      dashAdminFeedbackNav: document.getElementById("dashAdminFeedbackNav"),
-      anAdminFeedbackNav: document.getElementById("anAdminFeedbackNav"),
-      adminFeedbackBackBtn: document.getElementById("adminFeedbackBackBtn"),
-      adminFeedbackRefreshBtn: document.getElementById("adminFeedbackRefreshBtn"),
-      adminFeedbackStats: document.getElementById("adminFeedbackStats"),
-      adminFeedbackSearchInput: document.getElementById("adminFeedbackSearchInput"),
-      adminFeedbackRatingFilter: document.getElementById("adminFeedbackRatingFilter"),
-      adminFeedbackTestFilter: document.getElementById("adminFeedbackTestFilter"),
-      adminFeedbackList: document.getElementById("adminFeedbackList"),
 
       anSidebar: document.getElementById("anSidebar"),
       anSidebarBackdrop: document.getElementById("anSidebarBackdrop"),
@@ -552,8 +536,6 @@ class TestProApp {
           this.openMyAnalytics("leaderboard");
         } else if (key === "bookmarks") {
           this.openMyAnalytics("bookmarks");
-        } else if (key === "admin-feedback") {
-          this.openAdminFeedbackView();
         }
       });
     });
@@ -633,19 +615,9 @@ class TestProApp {
           document.getElementById("analyticsSolutionsSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
         } else if (key === "bookmarks") {
           this.openMyAnalytics("bookmarks");
-        } else if (key === "admin-feedback") {
-          this.openAdminFeedbackView();
         }
       });
     });
-
-    this.dom.adminFeedbackBackBtn?.addEventListener("click", () =>
-      this.navigateView("dashboard", { preferHistoryBack: true })
-    );
-    this.dom.adminFeedbackRefreshBtn?.addEventListener("click", () => this.openAdminFeedbackView({ historyMode: "none" }));
-    this.dom.adminFeedbackSearchInput?.addEventListener("input", () => this._renderAdminFeedbackList());
-    this.dom.adminFeedbackRatingFilter?.addEventListener("change", () => this._renderAdminFeedbackList());
-    this.dom.adminFeedbackTestFilter?.addEventListener("change", () => this._renderAdminFeedbackList());
 
     document.querySelectorAll("[data-nav-action]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -821,15 +793,12 @@ class TestProApp {
       if (this._initialAuthResolved) {
         this._syncLandingGate();
       }
-      this._syncAdminVisibility();
       this._refreshDashboardData();
       this.examEngine.refreshAuthBanner();
       if (this.currentView === "myAnalytics") {
         this._renderMyHubContent();
       } else if (this.currentView === "analytics") {
         this.examEngine.refreshLeaderboardIfActive?.();
-      } else if (this.currentView === "adminFeedback") {
-        this.openAdminFeedbackView({ historyMode: "none" });
       }
     });
 
@@ -919,7 +888,6 @@ class TestProApp {
       this._initialAuthResolved = true;
       this._renderAuthSlot(authService.getAuthState());
       this._syncLandingGate();
-      this._syncAdminVisibility();
       this._refreshDashboardData();
     };
     this._attachProfileAuthFn = attachProfileAuth;
@@ -1220,9 +1188,6 @@ class TestProApp {
     if (state.view === "myAnalytics") {
       return `#hub/${encodeURIComponent(state.hubTab || "history")}`;
     }
-    if (state.view === "adminFeedback") {
-      return "#feedback-admin";
-    }
     return `#dashboard/${sec}/${sub}`;
   }
 
@@ -1268,9 +1233,6 @@ class TestProApp {
       const allowedTabs = ["history", "leaderboard", "bookmarks"];
       const tab = allowedTabs.includes(decodedArg) ? decodedArg : "history";
       return { view: "myAnalytics", section: this.activeSectionId, testId: null, hubTab: tab, overlay: null };
-    }
-    if (seg === "feedback-admin") {
-      return { view: "adminFeedback", section: this.activeSectionId, testId: null, hubTab: "history", overlay: null };
     }
     return { view: "dashboard", section: this.activeSectionId, testId: null, hubTab: "history", overlay: null };
   }
@@ -1584,8 +1546,6 @@ class TestProApp {
       }
     } else if (view === "myAnalytics") {
       this.openMyAnalytics(targetState.hubTab || "history", { historyMode: "none" });
-    } else if (view === "adminFeedback") {
-      this.openAdminFeedbackView({ historyMode: "none" });
     }
 
     this._syncOverlayFromState(targetState?.overlay || null);
@@ -2184,7 +2144,6 @@ class TestProApp {
   _getRealNotifications() {
     const attempts = authService.getAttempts();
     const bookmarks = authService.getBookmarks();
-    const userFeedback = authService.getLocalFeedbackEntries();
     const items = [];
 
     attempts.slice(0, 6).forEach((att) => {
@@ -2205,47 +2164,6 @@ class TestProApp {
       });
     });
 
-    userFeedback.slice(0, 4).forEach((fb) => {
-      const ts = Date.parse(fb.updatedAt || fb.createdAt || "");
-      const dt = !Number.isNaN(ts)
-        ? new Date(ts).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
-        : "Saved";
-      const matchedTest = this.tests.find((t) => t.id === fb.testId) || null;
-      const matchedAttempt = matchedTest ? authService.getLatestAttempt(matchedTest.id) : null;
-      const commentSnippet = fb.feedback ? ` • "${fb.feedback.slice(0, 60)}${fb.feedback.length > 60 ? "..." : ""}"` : "";
-      items.push({
-        id: `fb_${fb.id}`,
-        kind: matchedAttempt && matchedTest ? "attempt" : "feedback",
-        timestamp: Number.isFinite(ts) ? ts : 0,
-        title: `Rated ${fb.testTitle || fb.testId} (${fb.rating} / 5 stars)`,
-        detail: `Feedback saved${commentSnippet} • ${dt}`,
-        attempt: matchedAttempt,
-        test: matchedTest
-      });
-    });
-
-    if (authService.isAdmin) {
-      const currentUid = authService.getAuthState().user?.uid || "";
-      authService
-        .getAdminFeedbackCache()
-        .filter((f) => f.userId && f.userId !== currentUid)
-        .slice(0, 6)
-        .forEach((fb) => {
-          const ts = Date.parse(fb.updatedAt || fb.createdAt || "");
-          const dt = !Number.isNaN(ts)
-            ? new Date(ts).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
-            : "Recent";
-          const snippet = fb.feedback ? ` — "${fb.feedback.slice(0, 65)}${fb.feedback.length > 65 ? "..." : ""}"` : "";
-          items.push({
-            id: `adm_fb_${fb.id}`,
-            kind: "admin-feedback",
-            timestamp: Number.isFinite(ts) ? ts : 0,
-            title: `New ${fb.rating}-star feedback from ${sanitizePublicName(fb.userName)}`,
-            detail: `${fb.testTitle || fb.testId}${snippet} • ${dt}`
-          });
-        });
-    }
-
     if (bookmarks.length > 0) {
       items.push({
         id: "bookmarks_summary",
@@ -2256,7 +2174,7 @@ class TestProApp {
       });
     }
 
-    return items.sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
+    return items;
   }
 
   _syncNotificationBadges() {
@@ -2315,7 +2233,6 @@ class TestProApp {
               <p class="muted-text"></p>
             </div>
             ${n.kind === "attempt" && n.test ? `<button type="button" class="btn btn-outline btn-sm" data-notif-open="${idx}">View</button>` : ""}
-            ${n.kind === "admin-feedback" ? `<button type="button" class="btn btn-outline btn-sm" data-notif-admin-fb="true">Open</button>` : ""}
           </div>
         `
       )
@@ -2335,187 +2252,6 @@ class TestProApp {
           this.examEngine.showAnalytics(item.attempt, item.test);
         });
       }
-      const admBtn = el.querySelector("[data-notif-admin-fb]");
-      if (admBtn) {
-        admBtn.addEventListener("click", () => {
-          this.dom.infoModal.hidden = true;
-          this.openAdminFeedbackView();
-        });
-      }
-    });
-  }
-
-  _syncAdminVisibility() {
-    authService
-      .checkIsAdmin()
-      .then((isAdmin) => {
-        if (this.dom.dashAdminFeedbackNav) this.dom.dashAdminFeedbackNav.hidden = !isAdmin;
-        if (this.dom.anAdminFeedbackNav) this.dom.anAdminFeedbackNav.hidden = !isAdmin;
-        if (isAdmin) {
-          authService
-            .fetchAllFeedbackForAdmin({ limitCount: 100 })
-            .then(() => this._syncNotificationBadges())
-            .catch(() => { });
-        }
-      })
-      .catch(() => {
-        if (this.dom.dashAdminFeedbackNav) this.dom.dashAdminFeedbackNav.hidden = true;
-        if (this.dom.anAdminFeedbackNav) this.dom.anAdminFeedbackNav.hidden = true;
-      });
-  }
-
-  async openAdminFeedbackView({ historyMode = "push" } = {}) {
-    this._closeTransientOverlays();
-    const isAdmin = await authService.checkIsAdmin(true).catch(() => false);
-    if (this.dom.dashAdminFeedbackNav) this.dom.dashAdminFeedbackNav.hidden = !isAdmin;
-    if (this.dom.anAdminFeedbackNav) this.dom.anAdminFeedbackNav.hidden = !isAdmin;
-
-    if (!isAdmin) {
-      this.showToast("Feedback & Ratings dashboard is restricted to the owner/admin account.");
-      this.navigateView("dashboard", { historyMode: "replace" });
-      return;
-    }
-
-    this.navigateView("adminFeedback", { historyMode });
-    if (this.dom.adminFeedbackList) {
-      this.dom.adminFeedbackList.innerHTML = `<div class="surface-card" style="padding:24px;"><p class="muted-text">Loading ratings and feedback...</p></div>`;
-    }
-
-    const res = await authService.fetchAllFeedbackForAdmin({ forceRefresh: true });
-    if (!res.ok && res.reason === "permission-denied") {
-      if (this.dom.adminFeedbackList) {
-        this.dom.adminFeedbackList.innerHTML = `<div class="surface-card" style="padding:24px;"><strong>Permission Denied</strong><p class="muted-text" style="margin-top:6px;">Ensure your UID is listed under <code>admins/{uid}</code> in Firestore and updated Firestore rules are deployed.</p></div>`;
-      }
-      return;
-    }
-
-    this._populateAdminTestFilter(res.items || []);
-    this._renderAdminFeedbackList(res.items || []);
-    this._syncNotificationBadges();
-  }
-
-  _populateAdminTestFilter(items = []) {
-    const sel = this.dom.adminFeedbackTestFilter;
-    if (!sel) return;
-    const prev = sel.value || "all";
-    const testsMap = new Map();
-    items.forEach((item) => {
-      if (item.testId && !testsMap.has(item.testId)) {
-        testsMap.set(item.testId, item.testTitle || item.testId);
-      }
-    });
-    sel.innerHTML = `<option value="all">All Mock Tests</option>`;
-    Array.from(testsMap.entries())
-      .sort((a, b) => a[1].localeCompare(b[1]))
-      .forEach(([tid, title]) => {
-        const opt = document.createElement("option");
-        opt.value = tid;
-        opt.textContent = title;
-        sel.appendChild(opt);
-      });
-    sel.value = testsMap.has(prev) ? prev : "all";
-  }
-
-  _renderAdminFeedbackList(sourceItems = null) {
-    const listEl = this.dom.adminFeedbackList;
-    const statsEl = this.dom.adminFeedbackStats;
-    if (!listEl) return;
-
-    const allItems = Array.isArray(sourceItems) ? sourceItems : authService.getAdminFeedbackCache();
-    const totalCount = allItems.length;
-    const avgRating = totalCount
-      ? (allItems.reduce((sum, item) => sum + Number(item.rating || 0), 0) / totalCount).toFixed(2)
-      : "0.00";
-    const fiveStarCount = allItems.filter((item) => Number(item.rating) === 5).length;
-    const uniqueTestsCount = new Set(allItems.map((item) => item.testId).filter(Boolean)).size;
-
-    if (statsEl) {
-      statsEl.innerHTML = `
-        <div class="surface-card admin-fb-kpi tone-amber">
-          <span>Average Rating</span>
-          <strong class="mono-num">${avgRating} / 5.0</strong>
-        </div>
-        <div class="surface-card admin-fb-kpi tone-blue">
-          <span>Total Feedback</span>
-          <strong class="mono-num">${totalCount}</strong>
-        </div>
-        <div class="surface-card admin-fb-kpi tone-emerald">
-          <span>5-Star Reviews</span>
-          <strong class="mono-num">${fiveStarCount}</strong>
-        </div>
-        <div class="surface-card admin-fb-kpi tone-violet">
-          <span>Tests Rated</span>
-          <strong class="mono-num">${uniqueTestsCount}</strong>
-        </div>
-      `;
-    }
-
-    const qNorm = String(this.dom.adminFeedbackSearchInput?.value || "").trim().toLowerCase();
-    const ratingFilter = String(this.dom.adminFeedbackRatingFilter?.value || "all");
-    const testFilter = String(this.dom.adminFeedbackTestFilter?.value || "all");
-
-    const filtered = allItems.filter((item) => {
-      if (ratingFilter !== "all" && Number(item.rating) !== Number(ratingFilter)) return false;
-      if (testFilter !== "all" && item.testId !== testFilter) return false;
-      if (qNorm) {
-        const hay = `${item.userName} ${item.testTitle} ${item.testId} ${item.feedback}`.toLowerCase();
-        if (!hay.includes(qNorm)) return false;
-      }
-      return true;
-    });
-
-    listEl.innerHTML = "";
-    if (!filtered.length) {
-      listEl.innerHTML = `
-        <div class="surface-card" style="padding:26px; text-align:center;">
-          <strong>${totalCount ? "No matching feedback found." : "No feedback submissions yet."}</strong>
-          <p class="muted-text" style="margin-top:6px;">Candidate ratings and comments submitted after completing mock tests will appear here.</p>
-        </div>
-      `;
-      return;
-    }
-
-    filtered.forEach((item) => {
-      const card = document.createElement("article");
-      card.className = "surface-card admin-fb-card";
-      const secMeta = getSectionMeta(item.section || "ssc");
-      const dt = item.updatedAt ? new Date(item.updatedAt) : null;
-      const when = dt && !Number.isNaN(dt.getTime())
-        ? dt.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
-        : "Recent";
-      const starNum = Math.max(1, Math.min(5, Number(item.rating) || 1));
-      const starsMarkup = Array.from({ length: 5 }, (_, i) =>
-        `<span class="admin-fb-star${i < starNum ? " is-filled" : ""}" aria-hidden="true">&#9733;</span>`
-      ).join("");
-
-      card.innerHTML = `
-        <div class="admin-fb-card-head">
-          <div class="admin-fb-card-title-group">
-            <span class="badge ${secMeta.id === "railway" ? "badge-railway" : "badge-soft"}">${secMeta.label}</span>
-            <h3 class="admin-fb-test-title"></h3>
-          </div>
-          <div class="admin-fb-stars" aria-label="${starNum} out of 5 stars">
-            ${starsMarkup}
-            <strong class="mono-num">${starNum}/5</strong>
-          </div>
-        </div>
-        <p class="admin-fb-comment"></p>
-        <div class="admin-fb-meta muted-text">
-          <strong class="admin-fb-user"></strong>
-          <span>&bull;</span>
-          <span class="mono-num">${when}</span>
-        </div>
-      `;
-      card.querySelector(".admin-fb-test-title").textContent = item.testTitle || item.testId;
-      const commentEl = card.querySelector(".admin-fb-comment");
-      if (item.feedback) {
-        commentEl.textContent = item.feedback;
-      } else {
-        commentEl.textContent = "No written comment provided.";
-        commentEl.classList.add("is-empty");
-      }
-      card.querySelector(".admin-fb-user").textContent = sanitizePublicName(item.userName);
-      listEl.appendChild(card);
     });
   }
 
