@@ -2404,7 +2404,7 @@ class TestProApp {
         startBtn.type = "button";
         startBtn.className = `btn ${primaryBtnClass}`;
         startBtn.dataset.requiresOnline = "true";
-        startBtn.textContent = idx % 2 === 1 ? "Attempt Now" : "Start Test";
+        startBtn.textContent = "Attempt Now";
         startBtn.addEventListener("click", async () => {
           const ok = await requireOnlineForTest("start this test", { onNotify: (m) => this.showToast(m) });
           if (!ok) return;
