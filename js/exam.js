@@ -738,6 +738,23 @@ function playFeedbackTone(freq = 540, durationMs = 45) {
 
 const DI_DEFAULT_COLORS = ["#2563eb", "#0ea5e9", "#10b981", "#f59e0b", "#8b5cf6", "#ef4444", "#14b8a6"];
 
+function formatVisualAmount(val, unit = "") {
+  if (val === undefined || val === null || val === "") return "";
+  if (typeof val === "string" && Number.isNaN(Number(val.replace(/,/g, "")))) return val;
+  const num = Number(typeof val === "string" ? val.replace(/,/g, "") : val);
+  if (!Number.isFinite(num)) return String(val);
+  const formatted = num.toLocaleString("en-IN");
+  const cleanUnit = String(unit || "").trim();
+  if (!cleanUnit) return formatted;
+  if (cleanUnit === "₹" || cleanUnit === "$" || cleanUnit === "€" || cleanUnit === "£") {
+    return `${cleanUnit}${formatted}`;
+  }
+  if (cleanUnit === "%") {
+    return `${formatted}%`;
+  }
+  return `${formatted} ${cleanUnit}`;
+}
+
 function buildDiTableCard(diTable, useHi) {
   const card = document.createElement("div");
   card.className = "di-card di-table-card";
@@ -816,11 +833,19 @@ function buildPieChartCard(pieChart, useHi) {
   );
   head.appendChild(titleEl);
 
-  const totalText = pieChart.totalAmount ? String(pieChart.totalAmount) : "";
+  const unitText = useHi ? (pieChart.unit_hi || pieChart.unit_en || "") : (pieChart.unit_en || pieChart.unit_hi || "");
+  const totalText = pieChart.totalAmount
+    ? String(pieChart.totalAmount)
+    : pieChart.total !== null && pieChart.total !== undefined && pieChart.total !== ""
+      ? formatVisualAmount(pieChart.total, unitText)
+      : "";
   if (totalText) {
     const badge = document.createElement("span");
     badge.className = "di-total-badge";
-    const totalLabel = useHi ? (pieChart.totalLabel_hi || pieChart.totalLabel || "") : (pieChart.totalLabel || "");
+    const fallbackTotalLabel = useHi ? "कुल" : "Total";
+    const totalLabel = useHi
+      ? (pieChart.totalLabel_hi || pieChart.totalLabel || fallbackTotalLabel)
+      : (pieChart.totalLabel || fallbackTotalLabel);
     badge.textContent = totalLabel ? `${totalLabel}: ${totalText}` : totalText;
     head.appendChild(badge);
   }
@@ -852,6 +877,13 @@ function buildPieChartCard(pieChart, useHi) {
   const sliceEls = [];
   const legendEls = [];
 
+  const formatSegAmt = (seg) => {
+    if (!seg) return "";
+    if (seg.amount !== undefined && seg.amount !== null && seg.amount !== "") return String(seg.amount);
+    if (seg.value !== undefined && seg.value !== null && seg.value !== "") return formatVisualAmount(seg.value, unitText);
+    return "";
+  };
+
   const setActiveSlice = (activeIdx) => {
     sliceEls.forEach((el, idx) => el.classList.toggle("is-active", idx === activeIdx));
     legendEls.forEach((el, idx) => el.classList.toggle("is-active", idx === activeIdx));
@@ -859,7 +891,8 @@ function buildPieChartCard(pieChart, useHi) {
     if (seg) {
       const label = useHi ? (seg.label_hi || seg.label || "") : (seg.label || seg.label_hi || "");
       const pct = Number(seg.percentage) || 0;
-      const amt = seg.amount ? ` (${seg.amount})` : "";
+      const amtStr = formatSegAmt(seg);
+      const amt = amtStr ? ` (${amtStr})` : "";
       readout.textContent = `${label}: ${pct}%${amt}`;
     }
   };
@@ -888,7 +921,8 @@ function buildPieChartCard(pieChart, useHi) {
     path.setAttribute("tabindex", "0");
 
     const segLabel = useHi ? (seg?.label_hi || seg?.label || "") : (seg?.label || seg?.label_hi || "");
-    path.setAttribute("aria-label", `${segLabel}: ${pct}%${seg?.amount ? ` (${seg.amount})` : ""}`);
+    const segAmt = formatSegAmt(seg);
+    path.setAttribute("aria-label", `${segLabel}: ${pct}%${segAmt ? ` (${segAmt})` : ""}`);
 
     const activate = () => setActiveSlice(idx);
     path.addEventListener("pointerenter", activate);
@@ -937,7 +971,8 @@ function buildPieChartCard(pieChart, useHi) {
     const metricsSpan = document.createElement("span");
     metricsSpan.className = "di-pie-legend-val";
     const pct = Number(seg?.percentage) || 0;
-    metricsSpan.textContent = seg?.amount ? `${pct}% • ${seg.amount}` : `${pct}%`;
+    const amtStr = formatSegAmt(seg);
+    metricsSpan.textContent = amtStr ? `${pct}% • ${amtStr}` : `${pct}%`;
 
     li.appendChild(swatch);
     li.appendChild(labelSpan);
@@ -961,14 +996,24 @@ function buildPieChartCard(pieChart, useHi) {
 function normalizeTableVisual(raw) {
   if (!raw || typeof raw !== "object") return null;
   const src = raw.data && typeof raw.data === "object" ? { ...raw, ...raw.data } : raw;
-  const headers = Array.isArray(src.headers) ? src.headers : [];
-  const rows = Array.isArray(src.rows) ? src.rows : [];
-  const headersHi = Array.isArray(src.headers_hi) ? src.headers_hi : [];
+  const headers = Array.isArray(src.columns_en)
+    ? src.columns_en
+    : Array.isArray(src.headers)
+      ? src.headers
+      : Array.isArray(src.columns)
+        ? src.columns
+        : [];
+  const rows = Array.isArray(src.rows_en) ? src.rows_en : Array.isArray(src.rows) ? src.rows : [];
+  const headersHi = Array.isArray(src.columns_hi)
+    ? src.columns_hi
+    : Array.isArray(src.headers_hi)
+      ? src.headers_hi
+      : [];
   const rowsHi = Array.isArray(src.rows_hi) ? src.rows_hi : [];
   if (!headers.length && !rows.length && !headersHi.length && !rowsHi.length) return null;
   return {
-    title: src.title || "",
-    title_hi: src.title_hi || "",
+    title: src.title_en ?? src.title ?? "",
+    title_hi: src.title_hi ?? "",
     headers,
     headers_hi: headersHi,
     rows,
@@ -979,25 +1024,37 @@ function normalizeTableVisual(raw) {
 function normalizePieVisual(raw) {
   if (!raw || typeof raw !== "object") return null;
   const src = raw.data && typeof raw.data === "object" && !Array.isArray(raw.data) ? { ...raw, ...raw.data } : raw;
+  const totalNum = Number(src.total);
+  const hasFiniteTotal = Number.isFinite(totalNum) && totalNum > 0;
   let segments = [];
-  const rawList = Array.isArray(src.segments)
-    ? src.segments
-    : Array.isArray(src.slices)
-      ? src.slices
+  const rawList = Array.isArray(src.slices)
+    ? src.slices
+    : Array.isArray(src.segments)
+      ? src.segments
       : Array.isArray(raw.data)
         ? raw.data
         : null;
 
   if (rawList) {
-    segments = rawList
-      .filter((item) => item && typeof item === "object")
-      .map((item, idx) => ({
-        label: item.label || item.name || item.title || `Item ${idx + 1}`,
-        label_hi: item.label_hi || item.name_hi || item.title_hi || "",
-        percentage: Number(item.percentage ?? item.percent ?? item.value ?? 0) || 0,
+    const cleanItems = rawList.filter((item) => item && typeof item === "object");
+    const inferredTotal = hasFiniteTotal
+      ? totalNum
+      : cleanItems.reduce((acc, item) => acc + Math.max(0, Number(item.value ?? 0) || 0), 0);
+    segments = cleanItems.map((item, idx) => {
+      const val = item.value;
+      let pct = Number(item.percentage ?? item.percent);
+      if (!Number.isFinite(pct) && Number.isFinite(Number(val)) && inferredTotal > 0) {
+        pct = Number(((Number(val) / inferredTotal) * 100).toFixed(1));
+      }
+      return {
+        label: item.label_en ?? item.label ?? item.name ?? item.title ?? `Item ${idx + 1}`,
+        label_hi: item.label_hi ?? item.name_hi ?? item.title_hi ?? "",
+        value: val,
+        percentage: Number.isFinite(pct) ? pct : 0,
         amount: item.amount ?? item.valueLabel ?? "",
         color: item.color || DI_DEFAULT_COLORS[idx % DI_DEFAULT_COLORS.length]
-      }));
+      };
+    });
   } else if (Array.isArray(src.labels) && (Array.isArray(src.values) || Array.isArray(src.percentages))) {
     const vals = Array.isArray(src.percentages) ? src.percentages : src.values;
     const rawSum = vals.reduce((acc, v) => acc + Math.max(0, Number(v) || 0), 0);
@@ -1008,6 +1065,7 @@ function normalizePieVisual(raw) {
       return {
         label: String(lbl ?? ""),
         label_hi: String(src.labels_hi?.[idx] ?? ""),
+        value: !Array.isArray(src.percentages) ? rawVal : undefined,
         percentage: pct,
         amount: src.amounts?.[idx] ?? "",
         color: src.colors?.[idx] || DI_DEFAULT_COLORS[idx % DI_DEFAULT_COLORS.length]
@@ -1017,11 +1075,14 @@ function normalizePieVisual(raw) {
 
   if (!segments.length) return null;
   return {
-    title: src.title || "Chart",
-    title_hi: src.title_hi || "",
-    totalLabel: src.totalLabel || "",
-    totalLabel_hi: src.totalLabel_hi || "",
-    totalAmount: src.totalAmount || "",
+    title: src.title_en ?? src.title ?? "Chart",
+    title_hi: src.title_hi ?? "",
+    unit_en: src.unit_en ?? src.unit ?? "",
+    unit_hi: src.unit_hi ?? src.unit_en ?? src.unit ?? "",
+    total: hasFiniteTotal ? totalNum : null,
+    totalLabel: src.totalLabel_en ?? src.totalLabel ?? "",
+    totalLabel_hi: src.totalLabel_hi ?? "",
+    totalAmount: src.totalAmount ?? "",
     segments
   };
 }
@@ -1029,30 +1090,37 @@ function normalizePieVisual(raw) {
 function extractQuestionVisuals(question) {
   const tables = [];
   const pies = [];
+  const seenTableSigs = new Set();
+  const seenPieSigs = new Set();
   if (!question || typeof question !== "object") return { tables, pies };
 
-  const directTable = normalizeTableVisual(question.diTable);
-  if (directTable) tables.push(directTable);
-
-  if (question.hasPieChart || question.pieChart) {
-    const directPie = normalizePieVisual(question.pieChart);
-    if (directPie) pies.push(directPie);
-  }
+  const addTable = (tbl) => {
+    if (!tbl) return;
+    const sig = JSON.stringify({ headers: tbl.headers, rows: tbl.rows });
+    if (!seenTableSigs.has(sig)) {
+      seenTableSigs.add(sig);
+      tables.push(tbl);
+    }
+  };
+  const addPie = (pie) => {
+    if (!pie) return;
+    const sig = JSON.stringify(pie.segments.map((s) => [s.label, s.percentage, s.value]));
+    if (!seenPieSigs.has(sig)) {
+      seenPieSigs.add(sig);
+      pies.push(pie);
+    }
+  };
 
   const pushGenericVisual = (v) => {
     if (!v || typeof v !== "object") return;
     const t = String(v.type || v.kind || "").trim().toLowerCase();
     if (t === "table" || t === "di_table" || t === "ditable") {
-      const tbl = normalizeTableVisual(v);
-      if (tbl) tables.push(tbl);
+      addTable(normalizeTableVisual(v));
     } else if (t === "pie_chart" || t === "piechart" || t === "pie") {
-      const pie = normalizePieVisual(v);
-      if (pie) pies.push(pie);
+      addPie(normalizePieVisual(v));
     } else if (t === "pie_and_table" || t === "combo") {
-      const pie = normalizePieVisual(v.pieChart || v);
-      const tbl = normalizeTableVisual(v.diTable || v);
-      if (pie) pies.push(pie);
-      if (tbl) tables.push(tbl);
+      addPie(normalizePieVisual(v.pieChart || v));
+      addTable(normalizeTableVisual(v.diTable || v));
     }
   };
 
@@ -1060,6 +1128,8 @@ function extractQuestionVisuals(question) {
   if (Array.isArray(question.visuals)) {
     question.visuals.forEach(pushGenericVisual);
   }
+  if (question.diTable) addTable(normalizeTableVisual(question.diTable));
+  if (question.hasPieChart || question.pieChart) addPie(normalizePieVisual(question.pieChart));
 
   return { tables, pies };
 }
