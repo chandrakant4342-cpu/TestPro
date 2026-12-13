@@ -2627,22 +2627,26 @@ class TestProApp {
           const test = this.tests.find((t) => t.id === attempt.testId);
           const section = getSectionMeta(attempt.section || attempt.category);
           const calc = calculateAttemptMetrics(attempt, test);
-          const lb = computeLeaderboard(attempt, test);
+          const firstForTest = authService.getFirstAttempt?.(attempt.testId);
+          const attemptOrd = authService.getAttemptNumber?.(attempt.testId, attempt) || 1;
+          const isFirstAttempt = firstForTest ? firstForTest.attemptId === attempt.attemptId : attemptOrd === 1;
+          const lb = isFirstAttempt ? computeLeaderboard(attempt, test) : null;
           const row = document.createElement("div");
           row.className = "surface-card history-row";
           const dt = attempt.submittedAt ? new Date(attempt.submittedAt) : null;
           const when = dt && !Number.isNaN(dt.getTime())
             ? dt.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
             : "Recent attempt";
+          const attemptTag = isFirstAttempt ? "Attempt #1 (Official Rank)" : `Attempt #${attemptOrd} (Reattempt)`;
           row.innerHTML = `
             <div>
               <span class="badge ${section.id === "railway" ? "badge-railway" : "badge-soft"} cat-badge-with-icon">${section.logoSvg}<span>${section.label}</span></span>
               <h3 style="margin:8px 0 4px; font-size:1.02rem;"></h3>
-              <p class="muted-text">${when} • Time: ${formatTimeMMSS(attempt.timeTakenSeconds)}</p>
+              <p class="muted-text">${when} • ${attemptTag} • Time: ${formatTimeMMSS(attempt.timeTakenSeconds)}</p>
             </div>
             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
               <div class="metric-box tone-blue"><span>Score</span><strong>${formatMarks(calc.score)} / ${formatMarks(calc.maxScore)}</strong></div>
-              <div class="metric-box tone-amber"><span>Rank</span><strong data-history-rank>#${lb.rank}</strong></div>
+              <div class="metric-box tone-amber"><span>${isFirstAttempt ? "Official Rank" : "Leaderboard"}</span><strong data-history-rank>${isFirstAttempt ? `#${lb.rank}` : "Reattempt"}</strong></div>
               <div class="metric-box tone-emerald"><span>Accuracy</span><strong>${formatMarks(calc.accuracy)}%</strong></div>
               <button type="button" class="btn btn-primary btn-sm" ${test ? "" : "disabled"}>View Analysis</button>
             </div>
@@ -2652,8 +2656,10 @@ class TestProApp {
           if (test) {
             viewBtn.addEventListener("click", () => this.examEngine.showAnalytics(attempt, test));
           }
-          if (!rankElsByTest.has(attempt.testId)) rankElsByTest.set(attempt.testId, []);
-          rankElsByTest.get(attempt.testId).push({ attempt, test, el: row.querySelector("[data-history-rank]") });
+          if (isFirstAttempt) {
+            if (!rankElsByTest.has(attempt.testId)) rankElsByTest.set(attempt.testId, []);
+            rankElsByTest.get(attempt.testId).push({ attempt, test, el: row.querySelector("[data-history-rank]") });
+          }
           container.appendChild(row);
         } catch (err) {
           console.warn("[TestPro History] Skipped malformed attempt row:", err?.message || err);
@@ -2661,41 +2667,23 @@ class TestProApp {
       });
 
       rankElsByTest.forEach((items, testId) => {
-        const bestForTest = authService.getBestAttempt(testId) || items[0]?.attempt;
+        const firstForTest = authService.getFirstAttempt?.(testId) || items[0]?.attempt;
         const testObj = items[0]?.test;
-        const bestCalc = bestForTest ? calculateAttemptMetrics(bestForTest, testObj) : null;
+        const firstCalc = firstForTest ? calculateAttemptMetrics(firstForTest, testObj) : null;
         authService
           .fetchLeaderboardSummary(testId, {
-            currentUserScore: bestCalc?.score ?? null,
-            currentUserAccuracy: bestCalc?.accuracy ?? null,
-            currentUserAttempts: items.length,
-            currentUserTime: bestForTest?.timeTakenSeconds ?? 0,
+            currentUserScore: firstCalc?.score ?? null,
+            currentUserAccuracy: firstCalc?.accuracy ?? null,
+            currentUserAttempts: 1,
+            currentUserTime: firstForTest?.timeTakenSeconds ?? 0,
             includeCurrentUser: true
           })
           .then((remoteSummary) => {
             if (!remoteSummary || renderToken !== this._hubRenderToken) return;
             items.forEach(({ attempt, test, el }) => {
               if (!el) return;
-              const calc = calculateAttemptMetrics(attempt, test);
-              if (bestCalc && Math.abs(calc.score - bestCalc.score) < 1e-6) {
-                const realLb = computeLeaderboard(attempt, test, remoteSummary, { includeCurrentUser: true });
-                if (realLb.rank != null) el.textContent = `#${realLb.rank}`;
-                return;
-              }
-              authService
-                .fetchLeaderboardSummary(testId, {
-                  currentUserScore: calc.score,
-                  currentUserAccuracy: calc.accuracy,
-                  currentUserAttempts: items.length,
-                  currentUserTime: attempt.timeTakenSeconds ?? 0,
-                  includeCurrentUser: true
-                })
-                .then((rowSummary) => {
-                  if (!rowSummary || renderToken !== this._hubRenderToken) return;
-                  const realLb = computeLeaderboard(attempt, test, rowSummary, { includeCurrentUser: true });
-                  if (realLb.rank != null) el.textContent = `#${realLb.rank}`;
-                })
-                .catch(() => { });
+              const realLb = computeLeaderboard(attempt, test, remoteSummary, { includeCurrentUser: true });
+              if (realLb.rank != null) el.textContent = `#${realLb.rank}`;
             });
           })
           .catch(() => { });
@@ -2707,15 +2695,14 @@ class TestProApp {
       const attempts = authService.getAttempts();
       const seenTests = new Set();
 
-      const appendLeaderboardCard = ({ test, bestAttempt, initialRemoteSummary = null }) => {
-        const section = getSectionMeta(bestAttempt?.section || bestAttempt?.category || test?.section || test?.category);
+      const appendLeaderboardCard = ({ test, firstAttempt, initialRemoteSummary = null }) => {
+        const section = getSectionMeta(firstAttempt?.section || firstAttempt?.category || test?.section || test?.category);
         const rules = test ? getTestRules(test) : CONFIG.markingDefaults;
-        const maxScore = bestAttempt
-          ? calculateAttemptMetrics(bestAttempt, test).maxScore
+        const maxScore = firstAttempt
+          ? calculateAttemptMetrics(firstAttempt, test).maxScore
           : Number((((test?.questions?.length || 0) * Number(rules.positiveMarks ?? 2))).toFixed(2));
-        const bestMetrics = bestAttempt ? calculateAttemptMetrics(bestAttempt, test) : null;
-        const tid = bestAttempt?.testId || test?.id;
-        const userAttemptsCount = tid ? attempts.filter((a) => a.testId === tid).length || 1 : 1;
+        const firstMetrics = firstAttempt ? calculateAttemptMetrics(firstAttempt, test) : null;
+        const tid = firstAttempt?.testId || test?.id;
 
         const card = document.createElement("section");
         card.className = "surface-card leaderboard-card";
@@ -2730,7 +2717,7 @@ class TestProApp {
           </div>
           <div class="leaderboard-list"></div>
         `;
-        card.querySelector("h3").textContent = bestAttempt?.testTitle || test?.title || bestAttempt?.testId || "";
+        card.querySelector("h3").textContent = firstAttempt?.testTitle || test?.title || firstAttempt?.testId || "";
         const subEl = card.querySelector("[data-lb-sub]");
         const pillEl = card.querySelector("[data-lb-pill]");
         const listEl = card.querySelector(".leaderboard-list");
@@ -2738,19 +2725,19 @@ class TestProApp {
         const updateCard = (lb) => {
           const pText = lb.totalParticipants === 1 ? "1 Participant" : `${lb.totalParticipants} Participants`;
           const topScope = lb.totalParticipants > 50 ? " • Showing Top 50" : "";
-          if (bestMetrics && lb.rank != null) {
-            subEl.textContent = `${pText}${topScope} • Best Score: ${formatMarks(bestMetrics.score)} / ${formatMarks(maxScore)}`;
+          if (firstMetrics && lb.rank != null) {
+            subEl.textContent = `${pText}${topScope} • 1st Attempt Score: ${formatMarks(firstMetrics.score)} / ${formatMarks(maxScore)}`;
             pillEl.textContent = `Rank #${lb.rank} • ${lb.percentile}%ile`;
           } else {
-            subEl.textContent = `${pText}${topScope} • Not attempted yet`;
+            subEl.textContent = `${pText}${topScope} • Not attempted yet (1st attempt only)`;
             pillEl.textContent = `${pText}`;
           }
           renderLeaderboardRows(listEl, lb, maxScore);
         };
 
         updateCard(
-          computeLeaderboard(bestAttempt, test, initialRemoteSummary, {
-            includeCurrentUser: Boolean(bestAttempt)
+          computeLeaderboard(firstAttempt, test, initialRemoteSummary, {
+            includeCurrentUser: Boolean(firstAttempt)
           })
         );
         container.appendChild(card);
@@ -2758,17 +2745,17 @@ class TestProApp {
         if (!initialRemoteSummary && tid) {
           authService
             .fetchLeaderboardSummary(tid, {
-              currentUserScore: bestMetrics?.score ?? null,
-              currentUserAccuracy: bestMetrics?.accuracy ?? null,
-              currentUserAttempts: userAttemptsCount,
-              currentUserTime: bestAttempt?.timeTakenSeconds ?? 0,
-              includeCurrentUser: Boolean(bestAttempt)
+              currentUserScore: firstMetrics?.score ?? null,
+              currentUserAccuracy: firstMetrics?.accuracy ?? null,
+              currentUserAttempts: 1,
+              currentUserTime: firstAttempt?.timeTakenSeconds ?? 0,
+              includeCurrentUser: Boolean(firstAttempt)
             })
             .then((remoteSummary) => {
               if (!remoteSummary || renderToken !== this._hubRenderToken) return;
               updateCard(
-                computeLeaderboard(bestAttempt, test, remoteSummary, {
-                  includeCurrentUser: Boolean(bestAttempt)
+                computeLeaderboard(firstAttempt, test, remoteSummary, {
+                  includeCurrentUser: Boolean(firstAttempt)
                 })
               );
             })
@@ -2781,8 +2768,8 @@ class TestProApp {
         seenTests.add(attempt.testId);
         try {
           const test = this.tests.find((t) => t.id === attempt.testId);
-          const bestAttempt = authService.getBestAttempt(attempt.testId) || attempt;
-          appendLeaderboardCard({ test, bestAttempt });
+          const firstAttempt = authService.getFirstAttempt?.(attempt.testId) || attempt;
+          appendLeaderboardCard({ test, firstAttempt });
         } catch (err) {
           console.warn("[TestPro Leaderboard] Skipped malformed test card:", err?.message || err);
         }
@@ -2817,7 +2804,7 @@ class TestProApp {
               const { test, summary } = res.value;
               if (summary && Array.isArray(summary.topEntries) && summary.topEntries.length > 0) {
                 added += 1;
-                appendLeaderboardCard({ test, bestAttempt: null, initialRemoteSummary: summary });
+                appendLeaderboardCard({ test, firstAttempt: null, initialRemoteSummary: summary });
               }
             });
             if (!seenTests.size && added === 0) {
