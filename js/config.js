@@ -248,11 +248,19 @@ export const CONFIG = {
     measurementId: "G-5YQ1PS3HPH"
   },
 
+  admin: {
+    // Add your owner/admin Firebase UID(s) or Google email(s) here (and mirror via admins/{uid} or rules in firestore.rules)
+    uids: [],
+    emails: []
+  },
+
   authSettings: {
     firestoreUsersCollection: "users",
     firestoreLeaderboardCollection: "leaderboard",
     firestoreTestResultsCollection: "testResults",
     firestoreTestRankingsCollection: "testRankings",
+    firestoreFeedbackCollection: "testFeedback",
+    firestoreAdminsCollection: "admins",
     attemptsSubcollection: "attempts",
     mergeGuestOnLogin: true,
     guestStorageKey: "testpro_guest_data_v1",
