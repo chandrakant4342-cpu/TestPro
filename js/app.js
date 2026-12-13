@@ -130,7 +130,7 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
       }
     });
 
-    return {
+    const normalizedQuestion = {
       id: q.id ?? idx + 1,
       section: String(q.section || q.subject || q.topic || "").trim(),
       question_en: String(qEn),
@@ -143,6 +143,16 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
       ...extraLangFields,
       translations
     };
+    if (q.diTable && typeof q.diTable === "object") {
+      normalizedQuestion.diTable = q.diTable;
+    }
+    if (q.hasPieChart) {
+      normalizedQuestion.hasPieChart = true;
+    }
+    if (q.pieChart && typeof q.pieChart === "object") {
+      normalizedQuestion.pieChart = q.pieChart;
+    }
+    return normalizedQuestion;
   });
 
   return {
