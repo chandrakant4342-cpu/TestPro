@@ -152,6 +152,12 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
     if (q.pieChart && typeof q.pieChart === "object") {
       normalizedQuestion.pieChart = q.pieChart;
     }
+    if (q.visual && typeof q.visual === "object") {
+      normalizedQuestion.visual = q.visual;
+    }
+    if (Array.isArray(q.visuals) && q.visuals.length > 0) {
+      normalizedQuestion.visuals = q.visuals;
+    }
     return normalizedQuestion;
   });
 
