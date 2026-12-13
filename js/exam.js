@@ -819,7 +819,17 @@ function buildDiTableCard(diTable, useHi) {
 function buildPieChartCard(pieChart, useHi) {
   const SVG_NS = "http://www.w3.org/2000/svg";
   const segments = Array.isArray(pieChart.segments) ? pieChart.segments : [];
-  const totalPct = segments.reduce((sum, s) => sum + Math.max(0, Number(s?.percentage) || 0), 0) || 100;
+  // Visual arc sizing uses explicit percentages if present, otherwise explicit numeric values (only for arc angle drawing; never displayed as computed numbers)
+  const arcWeights = segments.map((s) => {
+    if (s?.percentage !== null && s?.percentage !== undefined && s?.percentage !== "") {
+      return Math.max(0, Number(s.percentage) || 0);
+    }
+    if (s?.value !== null && s?.value !== undefined && s?.value !== "") {
+      return Math.max(0, Number(String(s.value).replace(/,/g, "")) || 0);
+    }
+    return 0;
+  });
+  const totalWeight = arcWeights.reduce((sum, w) => sum + w, 0) || 1;
 
   const card = document.createElement("div");
   card.className = "di-card di-pie-card";
@@ -884,22 +894,24 @@ function buildPieChartCard(pieChart, useHi) {
     return "";
   };
 
+  const hasPct = (seg) => seg?.percentage !== null && seg?.percentage !== undefined && seg?.percentage !== "";
+
   const setActiveSlice = (activeIdx) => {
     sliceEls.forEach((el, idx) => el.classList.toggle("is-active", idx === activeIdx));
     legendEls.forEach((el, idx) => el.classList.toggle("is-active", idx === activeIdx));
     const seg = segments[activeIdx];
     if (seg) {
       const label = useHi ? (seg.label_hi || seg.label || "") : (seg.label || seg.label_hi || "");
-      const pct = Number(seg.percentage) || 0;
+      const pctPart = hasPct(seg) ? `${seg.percentage}%` : "";
       const amtStr = formatSegAmt(seg);
-      const amt = amtStr ? ` (${amtStr})` : "";
-      readout.textContent = `${label}: ${pct}%${amt}`;
+      const metricPart = [pctPart, amtStr].filter(Boolean).join(" • ");
+      readout.textContent = metricPart ? `${label}: ${metricPart}` : label;
     }
   };
 
   segments.forEach((seg, idx) => {
-    const pct = Math.max(0, Number(seg?.percentage) || 0);
-    const sliceAngle = (pct / totalPct) * Math.PI * 2;
+    const weight = arcWeights[idx];
+    const sliceAngle = (weight / totalWeight) * Math.PI * 2;
     const endAngle = currentAngle + sliceAngle;
     const midAngle = currentAngle + sliceAngle / 2;
     const color = String(seg?.color || DI_DEFAULT_COLORS[idx % DI_DEFAULT_COLORS.length]);
@@ -912,7 +924,7 @@ function buildPieChartCard(pieChart, useHi) {
 
     const path = document.createElementNS(SVG_NS, "path");
     const d =
-      pct >= totalPct
+      weight >= totalWeight
         ? `M ${cx} ${cy - radius} A ${radius} ${radius} 0 1 1 ${cx - 0.01} ${cy - radius} Z`
         : `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${radius} ${radius} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;
     path.setAttribute("d", d);
@@ -921,8 +933,10 @@ function buildPieChartCard(pieChart, useHi) {
     path.setAttribute("tabindex", "0");
 
     const segLabel = useHi ? (seg?.label_hi || seg?.label || "") : (seg?.label || seg?.label_hi || "");
+    const segPctPart = hasPct(seg) ? `${seg.percentage}%` : "";
     const segAmt = formatSegAmt(seg);
-    path.setAttribute("aria-label", `${segLabel}: ${pct}%${segAmt ? ` (${segAmt})` : ""}`);
+    const ariaMetric = [segPctPart, segAmt].filter(Boolean).join(", ");
+    path.setAttribute("aria-label", ariaMetric ? `${segLabel}: ${ariaMetric}` : segLabel);
 
     const activate = () => setActiveSlice(idx);
     path.addEventListener("pointerenter", activate);
@@ -932,7 +946,8 @@ function buildPieChartCard(pieChart, useHi) {
     svg.appendChild(path);
     sliceEls.push(path);
 
-    if (pct >= 7) {
+    // Only draw slice percentage label when percentage is explicitly provided in JSON
+    if (hasPct(seg) && (weight / totalWeight) * 100 >= 7) {
       const labelR = radius * 0.63;
       const lx = cx + labelR * Math.cos(midAngle);
       const ly = cy + labelR * Math.sin(midAngle);
@@ -942,7 +957,7 @@ function buildPieChartCard(pieChart, useHi) {
       txt.setAttribute("text-anchor", "middle");
       txt.setAttribute("dominant-baseline", "central");
       txt.setAttribute("class", "di-pie-slice-label");
-      txt.textContent = `${pct}%`;
+      txt.textContent = `${seg.percentage}%`;
       svg.appendChild(txt);
     }
 
@@ -970,9 +985,9 @@ function buildPieChartCard(pieChart, useHi) {
 
     const metricsSpan = document.createElement("span");
     metricsSpan.className = "di-pie-legend-val";
-    const pct = Number(seg?.percentage) || 0;
+    const pctPart = hasPct(seg) ? `${seg.percentage}%` : "";
     const amtStr = formatSegAmt(seg);
-    metricsSpan.textContent = amtStr ? `${pct}% • ${amtStr}` : `${pct}%`;
+    metricsSpan.textContent = [pctPart, amtStr].filter(Boolean).join(" • ");
 
     li.appendChild(swatch);
     li.appendChild(labelSpan);
@@ -1024,8 +1039,7 @@ function normalizeTableVisual(raw) {
 function normalizePieVisual(raw) {
   if (!raw || typeof raw !== "object") return null;
   const src = raw.data && typeof raw.data === "object" && !Array.isArray(raw.data) ? { ...raw, ...raw.data } : raw;
-  const totalNum = Number(src.total);
-  const hasFiniteTotal = Number.isFinite(totalNum) && totalNum > 0;
+  const hasExplicitTotal = src.total !== undefined && src.total !== null && src.total !== "";
   let segments = [];
   const rawList = Array.isArray(src.slices)
     ? src.slices
@@ -1036,37 +1050,33 @@ function normalizePieVisual(raw) {
         : null;
 
   if (rawList) {
-    const cleanItems = rawList.filter((item) => item && typeof item === "object");
-    const inferredTotal = hasFiniteTotal
-      ? totalNum
-      : cleanItems.reduce((acc, item) => acc + Math.max(0, Number(item.value ?? 0) || 0), 0);
-    segments = cleanItems.map((item, idx) => {
-      const val = item.value;
-      let pct = Number(item.percentage ?? item.percent);
-      if (!Number.isFinite(pct) && Number.isFinite(Number(val)) && inferredTotal > 0) {
-        pct = Number(((Number(val) / inferredTotal) * 100).toFixed(1));
-      }
-      return {
-        label: item.label_en ?? item.label ?? item.name ?? item.title ?? `Item ${idx + 1}`,
-        label_hi: item.label_hi ?? item.name_hi ?? item.title_hi ?? "",
-        value: val,
-        percentage: Number.isFinite(pct) ? pct : 0,
-        amount: item.amount ?? item.valueLabel ?? "",
-        color: item.color || DI_DEFAULT_COLORS[idx % DI_DEFAULT_COLORS.length]
-      };
-    });
-  } else if (Array.isArray(src.labels) && (Array.isArray(src.values) || Array.isArray(src.percentages))) {
-    const vals = Array.isArray(src.percentages) ? src.percentages : src.values;
-    const rawSum = vals.reduce((acc, v) => acc + Math.max(0, Number(v) || 0), 0);
-    const shouldNormalizeToPct = !Array.isArray(src.percentages) && rawSum > 0 && Math.abs(rawSum - 100) > 1.5;
+    segments = rawList
+      .filter((item) => item && typeof item === "object")
+      .map((item, idx) => {
+        const rawPct = item.percentage ?? item.percent;
+        const hasPct = rawPct !== undefined && rawPct !== null && rawPct !== "" && Number.isFinite(Number(rawPct));
+        const rawVal = item.value;
+        const hasVal = rawVal !== undefined && rawVal !== null && rawVal !== "";
+        return {
+          label: item.label_en ?? item.label ?? item.name ?? item.title ?? `Item ${idx + 1}`,
+          label_hi: item.label_hi ?? item.name_hi ?? item.title_hi ?? "",
+          value: hasVal ? rawVal : null,
+          percentage: hasPct ? Number(rawPct) : null,
+          amount: item.amount ?? item.valueLabel ?? "",
+          color: item.color || DI_DEFAULT_COLORS[idx % DI_DEFAULT_COLORS.length]
+        };
+      });
+  } else if (Array.isArray(src.labels)) {
     segments = src.labels.map((lbl, idx) => {
-      const rawVal = Math.max(0, Number(vals[idx]) || 0);
-      const pct = shouldNormalizeToPct ? Number(((rawVal / rawSum) * 100).toFixed(1)) : rawVal;
+      const rawPct = Array.isArray(src.percentages) ? src.percentages[idx] : undefined;
+      const hasPct = rawPct !== undefined && rawPct !== null && rawPct !== "" && Number.isFinite(Number(rawPct));
+      const rawVal = Array.isArray(src.values) ? src.values[idx] : undefined;
+      const hasVal = rawVal !== undefined && rawVal !== null && rawVal !== "";
       return {
         label: String(lbl ?? ""),
         label_hi: String(src.labels_hi?.[idx] ?? ""),
-        value: !Array.isArray(src.percentages) ? rawVal : undefined,
-        percentage: pct,
+        value: hasVal ? rawVal : null,
+        percentage: hasPct ? Number(rawPct) : null,
         amount: src.amounts?.[idx] ?? "",
         color: src.colors?.[idx] || DI_DEFAULT_COLORS[idx % DI_DEFAULT_COLORS.length]
       };
@@ -1079,7 +1089,7 @@ function normalizePieVisual(raw) {
     title_hi: src.title_hi ?? "",
     unit_en: src.unit_en ?? src.unit ?? "",
     unit_hi: src.unit_hi ?? src.unit_en ?? src.unit ?? "",
-    total: hasFiniteTotal ? totalNum : null,
+    total: hasExplicitTotal ? src.total : null,
     totalLabel: src.totalLabel_en ?? src.totalLabel ?? "",
     totalLabel_hi: src.totalLabel_hi ?? "",
     totalAmount: src.totalAmount ?? "",
