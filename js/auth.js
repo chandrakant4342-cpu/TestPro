@@ -341,34 +341,29 @@ class AuthSyncService {
     const resultsCol = CONFIG.authSettings.firestoreTestResultsCollection || "testResults";
     const rankingsCol = CONFIG.authSettings.firestoreTestRankingsCollection || "testRankings";
     const lbRef = doc(this._db, lbCol, uid);
+    const { updateDoc } = this._fb.fsMod;
     const updatedName = this.getPublicDisplayName();
+    const nowIso = new Date().toISOString();
     const primaryWrite = setDoc(userRef, { profile: payload, ...payload }, { merge: true });
     const secondaryWrites = [
-      setDoc(
-        lbRef,
-        {
-          uid,
-          name: updatedName,
-          displayName: updatedName,
-          updatedAt: new Date().toISOString()
-        },
-        { merge: true }
-      )
+      (typeof updateDoc === "function"
+        ? updateDoc(lbRef, { name: updatedName, displayName: updatedName, updatedAt: nowIso })
+        : setDoc(lbRef, { uid, name: updatedName, displayName: updatedName, updatedAt: nowIso }, { merge: true })
+      ).catch(() => {})
     ];
 
     const seenTests = new Set(this.store.attempts.map((a) => a?.testId).filter(Boolean));
     seenTests.forEach((tid) => {
       const normalizedKey = normalizeTestKey(tid);
       const nameUpdate = {
-        uid,
-        testId: tid,
-        testKey: normalizedKey,
         name: updatedName,
         displayName: updatedName,
-        updatedAt: new Date().toISOString()
+        updatedAt: nowIso
       };
-      secondaryWrites.push(setDoc(doc(this._db, resultsCol, tid, "entries", uid), nameUpdate, { merge: true }));
-      secondaryWrites.push(setDoc(doc(this._db, rankingsCol, normalizedKey, "participants", uid), nameUpdate, { merge: true }));
+      if (typeof updateDoc === "function") {
+        secondaryWrites.push(updateDoc(doc(this._db, resultsCol, tid, "entries", uid), nameUpdate).catch(() => {}));
+        secondaryWrites.push(updateDoc(doc(this._db, rankingsCol, normalizedKey, "participants", uid), nameUpdate).catch(() => {}));
+      }
     });
 
     await withTimeout(primaryWrite, 8000, "Profile save");
@@ -377,55 +372,88 @@ class AuthSyncService {
     return true;
   }
 
+  _getMatchingAttempts(testId, attempts = this.store.attempts) {
+    if (!testId || !Array.isArray(attempts)) return [];
+    const targetKey = normalizeTestKey(testId);
+    return attempts.filter((a) => a?.testId === testId || normalizeTestKey(a?.testId) === targetKey);
+  }
+
+  _isEarlierAttempt(candidate, incumbent) {
+    if (!candidate) return false;
+    if (!incumbent) return true;
+    const candTime = Date.parse(candidate.submittedAt || "");
+    const incTime = Date.parse(incumbent.submittedAt || "");
+    const candValid = Number.isFinite(candTime);
+    const incValid = Number.isFinite(incTime);
+    if (candValid && incValid && candTime !== incTime) {
+      return candTime < incTime;
+    }
+    const candNum = Number(candidate.attemptNumber);
+    const incNum = Number(incumbent.attemptNumber);
+    if (Number.isFinite(candNum) && Number.isFinite(incNum) && candNum !== incNum) {
+      return candNum < incNum;
+    }
+    return false;
+  }
+
+  _pickFirstAttempt(testId, attempts = this.store.attempts) {
+    const matching = this._getMatchingAttempts(testId, attempts);
+    if (!matching.length) return null;
+    let first = matching[matching.length - 1];
+    for (let i = matching.length - 2; i >= 0; i -= 1) {
+      if (this._isEarlierAttempt(matching[i], first)) {
+        first = matching[i];
+      }
+    }
+    return first;
+  }
+
   _buildTestResultEntry(testId, attempts, displayNameOverride = "") {
     const targetKey = normalizeTestKey(testId);
-    const matching = attempts.filter((a) => a?.testId === testId || normalizeTestKey(a?.testId) === targetKey);
-    if (!matching.length) return null;
-    const best = matching.reduce((b, curr) => {
-      if (curr.score > b.score) return curr;
-      if (curr.score === b.score && (curr.timeTakenSeconds ?? 0) < (b.timeTakenSeconds ?? 0)) return curr;
-      return b;
-    }, matching[0]);
+    const first = this._pickFirstAttempt(testId, attempts);
+    if (!first) return null;
     const name = sanitizePublicName(displayNameOverride || this._profileFullName || this.user?.displayName);
     const totalQuestions =
-      best.totalQuestions ??
-      Math.max(0, Number(best.correct ?? 0) + Number(best.incorrect ?? 0) + Number(best.unattempted ?? 0));
+      first.totalQuestions ??
+      Math.max(0, Number(first.correct ?? 0) + Number(first.incorrect ?? 0) + Number(first.unattempted ?? 0));
     return {
       testId,
       testKey: targetKey,
-      testTitle: best.testTitle || testId,
+      testTitle: first.testTitle || testId,
       uid: this.user?.uid || "",
       name,
       displayName: name,
-      score: Number(best.score ?? 0),
-      maxScore: Number(best.maxScore ?? 0),
-      accuracy: Number(best.accuracy ?? 0),
-      correct: best.correct ?? 0,
-      incorrect: best.incorrect ?? 0,
-      unattempted: best.unattempted ?? 0,
+      attemptId: first.attemptId || "",
+      attemptNumber: 1,
+      isFirstAttempt: true,
+      score: Number(first.score ?? 0),
+      maxScore: Number(first.maxScore ?? 0),
+      accuracy: Number(first.accuracy ?? 0),
+      correct: first.correct ?? 0,
+      incorrect: first.incorrect ?? 0,
+      unattempted: first.unattempted ?? 0,
       totalQuestions,
-      attempts: matching.length,
-      timeTakenSeconds: best.timeTakenSeconds ?? 0,
-      submittedAt: best.submittedAt || new Date().toISOString(),
+      attempts: 1,
+      timeTakenSeconds: first.timeTakenSeconds ?? 0,
+      submittedAt: first.submittedAt || new Date().toISOString(),
       updatedAt: new Date().toISOString()
     };
   }
 
   _buildLeaderboardSnapshot(attempts, displayNameOverride = "") {
     const testsMap = {};
-    const countsByTest = {};
-    for (const a of attempts) {
+    for (let i = attempts.length - 1; i >= 0; i -= 1) {
+      const a = attempts[i];
       if (!a?.testId) continue;
-      countsByTest[a.testId] = (countsByTest[a.testId] || 0) + 1;
-      const prev = testsMap[a.testId];
-      const isBetter =
-        !prev ||
-        a.score > prev.score ||
-        (a.score === prev.score && (a.timeTakenSeconds ?? 0) < (prev.timeTakenSeconds ?? 0));
-      if (isBetter) {
-        testsMap[a.testId] = {
+      const key = normalizeTestKey(a.testId);
+      const prev = testsMap[key];
+      if (!prev || this._isEarlierAttempt(a, prev)) {
+        testsMap[key] = {
           testId: a.testId,
           testTitle: a.testTitle || a.testId,
+          attemptId: a.attemptId || "",
+          attemptNumber: 1,
+          attempts: 1,
           score: a.score,
           maxScore: a.maxScore,
           accuracy: a.accuracy ?? 0,
@@ -434,15 +462,12 @@ class AuthSyncService {
         };
       }
     }
-    Object.keys(testsMap).forEach((tid) => {
-      testsMap[tid].attempts = countsByTest[tid] || 1;
-    });
-    const bestList = Object.values(testsMap);
-    const aggregateScore = Number(bestList.reduce((sum, t) => sum + (Number(t.score) || 0), 0).toFixed(2));
+    const firstAttemptList = Object.values(testsMap);
+    const aggregateScore = Number(firstAttemptList.reduce((sum, t) => sum + (Number(t.score) || 0), 0).toFixed(2));
     return {
       uid: this.user?.uid || "",
       displayName: sanitizePublicName(displayNameOverride || this._profileFullName || this.user?.displayName),
-      attempts: attempts.length,
+      attempts: firstAttemptList.length,
       score: aggregateScore,
       tests: testsMap,
       updatedAt: new Date().toISOString()
@@ -590,19 +615,27 @@ class AuthSyncService {
       const lbCol = CONFIG.authSettings.firestoreLeaderboardCollection || "leaderboard";
       const resultsCol = CONFIG.authSettings.firestoreTestResultsCollection || "testResults";
       const rankingsCol = CONFIG.authSettings.firestoreTestRankingsCollection || "testRankings";
+      const { getDoc } = this._fb.fsMod;
       const lbRef = doc(this._db, lbCol, expectedUid);
       uploads.push(setDoc(lbRef, this._buildLeaderboardSnapshot(mergedAttempts, cloudName), { merge: true }));
 
       const seenTests = new Set(mergedAttempts.map((a) => a?.testId).filter(Boolean));
-      seenTests.forEach((tid) => {
+      for (const tid of seenTests) {
         const entry = this._buildTestResultEntry(tid, mergedAttempts, cloudName);
-        if (entry) {
-          uploads.push(setDoc(doc(this._db, resultsCol, tid, "entries", expectedUid), entry, { merge: true }));
-          uploads.push(
-            setDoc(doc(this._db, rankingsCol, entry.testKey, "participants", expectedUid), entry, { merge: true })
-          );
-        }
-      });
+        if (!entry) continue;
+        const resultRef = doc(this._db, resultsCol, tid, "entries", expectedUid);
+        const rankingRef = doc(this._db, rankingsCol, entry.testKey, "participants", expectedUid);
+        uploads.push(
+          getDoc(resultRef)
+            .then((snap) => (!snap?.exists?.() ? setDoc(resultRef, entry) : null))
+            .catch(() => {})
+        );
+        uploads.push(
+          getDoc(rankingRef)
+            .then((snap) => (!snap?.exists?.() ? setDoc(rankingRef, entry) : null))
+            .catch(() => {})
+        );
+      }
     }
 
     await withTimeout(Promise.allSettled(uploads), 8000, "Cloud upload");
@@ -650,10 +683,14 @@ class AuthSyncService {
   }
 
   async saveAttempt(attempt) {
+    const priorMatching = this._getMatchingAttempts(attempt?.testId, this.store.attempts);
+    const isFirstLocalAttempt = priorMatching.length === 0;
     const normalized = {
       ...attempt,
       attemptId: attempt.attemptId || `att_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
-      submittedAt: attempt.submittedAt || new Date().toISOString()
+      submittedAt: attempt.submittedAt || new Date().toISOString(),
+      attemptNumber: Number(attempt?.attemptNumber) > 0 ? Number(attempt.attemptNumber) : priorMatching.length + 1,
+      isLeaderboardEligible: isFirstLocalAttempt
     };
 
     this.store.attempts = [
@@ -670,7 +707,7 @@ class AuthSyncService {
 
     if (this.user && this._db && this._fb) {
       try {
-        const { doc, setDoc } = this._fb.fsMod;
+        const { doc, setDoc, getDoc, getDocFromServer } = this._fb.fsMod;
         const ref = doc(
           this._db,
           CONFIG.authSettings.firestoreUsersCollection,
@@ -687,7 +724,40 @@ class AuthSyncService {
         const lbRef = doc(this._db, lbCol, this.user.uid);
         const testEntryRef = doc(this._db, resultsCol, normalized.testId, "entries", this.user.uid);
         const rankingRef = doc(this._db, rankingsCol, normalizedKey, "participants", this.user.uid);
-        const testEntry = this._buildTestResultEntry(normalized.testId, this.store.attempts);
+
+        const leaderboardWrites = [];
+        if (isFirstLocalAttempt) {
+          const readExistingDoc = (docRef) =>
+            (typeof getDocFromServer === "function"
+              ? withTimeout(getDocFromServer(docRef), 5000, "Leaderboard first-attempt check").catch(() =>
+                  withTimeout(getDoc(docRef), 4000, "Leaderboard check fallback")
+                )
+              : withTimeout(getDoc(docRef), 5000, "Leaderboard first-attempt check")
+            ).catch(() => null);
+
+          const [rankingSnap, testEntrySnap] = await Promise.all([
+            readExistingDoc(rankingRef),
+            readExistingDoc(testEntryRef)
+          ]);
+
+          const alreadyOnLeaderboard = Boolean(rankingSnap?.exists?.() || testEntrySnap?.exists?.());
+          if (alreadyOnLeaderboard) {
+            normalized.isLeaderboardEligible = false;
+            if (normalized.attemptNumber === 1) normalized.attemptNumber = 2;
+            this._writeLocal(this._currentCacheKey(), this.store);
+          } else {
+            const firstEntry = this._buildTestResultEntry(normalized.testId, this.store.attempts);
+            if (firstEntry) {
+              if (!testEntrySnap?.exists?.()) {
+                leaderboardWrites.push(setDoc(testEntryRef, firstEntry));
+              }
+              if (!rankingSnap?.exists?.()) {
+                leaderboardWrites.push(setDoc(rankingRef, firstEntry));
+              }
+              leaderboardWrites.push(setDoc(lbRef, this._buildLeaderboardSnapshot(this.store.attempts), { merge: true }));
+            }
+          }
+        }
 
         await withTimeout(
           Promise.allSettled([
@@ -709,9 +779,7 @@ class AuthSyncService {
               },
               { merge: true }
             ),
-            setDoc(lbRef, this._buildLeaderboardSnapshot(this.store.attempts), { merge: true }),
-            testEntry ? setDoc(testEntryRef, testEntry, { merge: true }) : Promise.resolve(),
-            testEntry ? setDoc(rankingRef, testEntry, { merge: true }) : Promise.resolve()
+            ...leaderboardWrites
           ]),
           8000,
           "Save attempt"
@@ -861,7 +929,7 @@ class AuthSyncService {
     const topUserIdx = currentUid ? topEntries.findIndex((e) => e.uid === currentUid) : -1;
     const baseTotal = Math.max(cached.totalParticipants, topEntries.length);
 
-    if (topUserIdx !== -1 && (!hasOverrideScore || Math.abs(overrideScoreNum - topEntries[topUserIdx].score) < 1e-6 || overrideScoreNum >= topEntries[topUserIdx].score)) {
+    if (topUserIdx !== -1) {
       const rank = topUserIdx + 1;
       const totalParticipants = baseTotal;
       const percentile =
@@ -920,7 +988,7 @@ class AuthSyncService {
     }
 
     const ownDocScore = ownData && Number.isFinite(Number(ownData.score)) ? Number(ownData.score) : null;
-    const effectiveScore = hasOverrideScore ? overrideScoreNum : ownDocScore;
+    const effectiveScore = ownDocScore !== null ? ownDocScore : (hasOverrideScore ? overrideScoreNum : null);
 
     if (effectiveScore === null || (!includeCurrentUser && ownDocScore === null)) {
       return {
@@ -970,9 +1038,9 @@ class AuthSyncService {
       uid: currentUid,
       name: this.getPublicDisplayName(),
       score: effectiveScore,
-      accuracy: Number(currentUserAccuracy ?? ownData?.accuracy ?? 0),
-      attempts: Number(currentUserAttempts ?? ownData?.attempts ?? 1),
-      timeTakenSeconds: Number(currentUserTime ?? ownData?.timeTakenSeconds ?? 0),
+      accuracy: Number(ownData?.accuracy ?? currentUserAccuracy ?? 0),
+      attempts: Number(ownData?.attempts ?? 1),
+      timeTakenSeconds: Number(ownData?.timeTakenSeconds ?? currentUserTime ?? 0),
       rank,
       isUser: true
     };
@@ -1001,11 +1069,29 @@ class AuthSyncService {
   }
 
   getLatestAttempt(testId) {
-    return this.store.attempts.find((a) => a.testId === testId) || null;
+    return this._getMatchingAttempts(testId, this.store.attempts)[0] || null;
+  }
+
+  getFirstAttempt(testId) {
+    return this._pickFirstAttempt(testId, this.store.attempts);
+  }
+
+  getAttemptNumber(testId, attempt) {
+    const matching = this._getMatchingAttempts(testId, this.store.attempts);
+    if (!matching.length) return 1;
+    const ordered = [...matching].sort((a, b) => {
+      if (this._isEarlierAttempt(a, b)) return -1;
+      if (this._isEarlierAttempt(b, a)) return 1;
+      return 0;
+    });
+    const idx = attempt?.attemptId
+      ? ordered.findIndex((a) => a.attemptId === attempt.attemptId)
+      : 0;
+    return idx >= 0 ? idx + 1 : ordered.length;
   }
 
   getBestAttempt(testId) {
-    const matching = this.store.attempts.filter((a) => a.testId === testId);
+    const matching = this._getMatchingAttempts(testId, this.store.attempts);
     if (!matching.length) return null;
     return matching.reduce((best, curr) => (curr.score > best.score ? curr : best), matching[0]);
   }
@@ -1037,7 +1123,7 @@ class AuthSyncService {
 
     this.store.updatedAt = new Date().toISOString();
     this._writeLocal(this._currentCacheKey(), this.store);
-    this._leaderboardCache.delete(normalizeTestKey(normalized.testId));
+    this._leaderboardCache.delete(normalizeTestKey(testId));
 
     if (!this.isReady && this._initPromise) {
       await this._initPromise.catch(() => {});
