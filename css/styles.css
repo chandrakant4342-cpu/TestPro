@@ -7585,12 +7585,56 @@ body.is-ssc-cbt .option-text {
   flex-direction: column;
   gap: 12px;
 }
-.sc-toolbar-row {
+.sc-post-download-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid #bfdbfe;
+  background: linear-gradient(135deg, #f0f9ff 0%, #eff6ff 100%);
+  color: #0f172a;
+}
+.sc-post-dl-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.sc-post-dl-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #16a34a;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.sc-post-dl-meta strong {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.25;
+}
+.sc-post-dl-note {
+  display: block;
+  font-size: 0.78rem;
+  color: #475569;
+  overflow-wrap: anywhere;
+}
+.sc-preview-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sc-preview-wrap[hidden],
+.sc-post-download-bar[hidden] {
+  display: none !important;
 }
 .sc-sheet {
   width: 100%;
@@ -8229,31 +8273,6 @@ body.is-ssc-cbt .option-text {
   display: block;
 }
 
-.sc-mode-switch {
-  display: inline-flex;
-  background: #e2e8f0;
-  padding: 3px;
-  border-radius: 10px;
-  gap: 3px;
-}
-.sc-mode-btn {
-  border: 0;
-  background: transparent;
-  color: #475569;
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 7px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-.sc-mode-btn.active {
-  background: #ffffff;
-  color: #1d4ed8;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
-}
-
 .sc-mixer-box {
   max-width: 840px;
   width: 100%;
@@ -8349,7 +8368,7 @@ body.is-ssc-cbt .option-text {
   .sc-percentile-box { width: 100%; }
   .sc-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .sc-bench-row { grid-template-columns: 110px minmax(0, 1fr) 54px; gap: 8px; }
-  .sc-pdf-btn { width: 100%; justify-content: center; min-height: 44px; }
+  .sc-post-download-bar .btn { width: 100%; justify-content: center; min-height: 44px; }
   .sc-footer-bar { flex-direction: column; align-items: stretch; }
   .sc-verify-qr-card { justify-content: space-between; }
   .sc-verify-text { text-align: left; }
