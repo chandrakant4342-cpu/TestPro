@@ -145,10 +145,9 @@ export function computeLeaderboard(attempt, test, remoteSummary = null, { includ
   const profileName = authService._profileFullName ? sanitizePublicName(authService._profileFullName) : "";
   const userName = profileName || sanitizePublicName(authState.user?.displayName || "Candidate");
   const testId = test?.id || attempt?.testId || "";
-  const metrics = attempt ? calculateAttemptMetrics(attempt, test) : null;
-  const userAttemptsForTest = testId
-    ? authService.getAttempts().filter((a) => a.testId === testId).length || 1
-    : 1;
+  // Leaderboard is strictly determined by each user's FIRST attempt of the test
+  const officialAttempt = testId ? (authService.getFirstAttempt?.(testId) || attempt) : attempt;
+  const metrics = officialAttempt ? calculateAttemptMetrics(officialAttempt, test) : null;
 
   if (remoteSummary && Array.isArray(remoteSummary.topEntries)) {
     const topEntries = remoteSummary.topEntries.slice(0, 50).map((entry, idx) => ({
@@ -157,7 +156,7 @@ export function computeLeaderboard(attempt, test, remoteSummary = null, { includ
       score: Number(entry.score ?? 0),
       accuracy: Number(entry.accuracy ?? 0),
       timeTakenSeconds: Number(entry.timeTakenSeconds ?? 0),
-      attempts: Number(entry.attempts ?? 1),
+      attempts: 1,
       rank: Number(entry.rank ?? idx + 1),
       isUser: Boolean(entry.isUser || entry.uid === currentUid)
     }));
@@ -168,6 +167,7 @@ export function computeLeaderboard(attempt, test, remoteSummary = null, { includ
       ? {
         ...remoteSummary.currentUserEntry,
         name: userName,
+        attempts: 1,
         isUser: true
       }
       : userInTop || remoteSummary.currentUserEntry || null;
@@ -178,8 +178,8 @@ export function computeLeaderboard(attempt, test, remoteSummary = null, { includ
         name: userName,
         score: metrics.score,
         accuracy: metrics.accuracy,
-        timeTakenSeconds: attempt?.timeTakenSeconds ?? 0,
-        attempts: userAttemptsForTest,
+        timeTakenSeconds: officialAttempt?.timeTakenSeconds ?? 0,
+        attempts: 1,
         rank: 1,
         isUser: true
       };
@@ -219,8 +219,8 @@ export function computeLeaderboard(attempt, test, remoteSummary = null, { includ
     name: userName,
     score: metrics.score,
     accuracy: metrics.accuracy,
-    timeTakenSeconds: attempt?.timeTakenSeconds ?? 0,
-    attempts: userAttemptsForTest,
+    timeTakenSeconds: officialAttempt?.timeTakenSeconds ?? 0,
+    attempts: 1,
     rank: 1,
     isUser: true
   };
@@ -3094,12 +3094,22 @@ export class ExamEngine {
       this._latestAnalyticsLb = lb;
       const activeLang = normalizeLanguageCode(this.analyticsLang || "en");
       const activeCopy = getAnalyticsUiCopy(activeLang);
+      const firstAttempt = authService.getFirstAttempt?.(test.id) || attempt;
+      const isReattemptView = Boolean(
+        attempt?.attemptId && firstAttempt?.attemptId && attempt.attemptId !== firstAttempt.attemptId
+      );
+      const officialCalc = isReattemptView ? calculateAttemptMetrics(firstAttempt, test) : calc;
       const pLabel = activeCopy.participantCount(lb.totalParticipants);
       const topScope = lb.totalParticipants > 50 ? activeCopy.showingTop50 : "";
-      this.dom.analyticsRankPill.textContent = `${activeCopy.rankShort} #${lb.rank} • ${lb.percentile}${activeCopy.percentileSuffix}`;
+      const officialScopeNote = isReattemptView
+        ? ` • 1st Attempt Ranked (${formatMarks(officialCalc.score)}/${formatMarks(safeMaxScore)})`
+        : " • Ranked by 1st Attempt";
+      this.dom.analyticsRankPill.textContent = isReattemptView
+        ? `1st Att. Rank #${lb.rank} • ${lb.percentile}${activeCopy.percentileSuffix}`
+        : `${activeCopy.rankShort} #${lb.rank} • ${lb.percentile}${activeCopy.percentileSuffix}`;
       this.dom.breakdownStats.innerHTML = `
         <div class="metric-box tone-blue"><span>${this._metricIconSvg("score")}${activeCopy.metricLabels.score}</span><strong>${formatMarks(safeScore)} / ${formatMarks(safeMaxScore)}</strong></div>
-        <div class="metric-box tone-amber"><span>${this._metricIconSvg("rank")}${activeCopy.metricLabels.rank}</span><strong>#${lb.rank} / ${lb.totalParticipants}</strong></div>
+        <div class="metric-box tone-amber"><span>${this._metricIconSvg("rank")}${isReattemptView ? "1st Att. Rank" : activeCopy.metricLabels.rank}</span><strong>#${lb.rank} / ${lb.totalParticipants}</strong></div>
         <div class="metric-box tone-violet"><span>${this._metricIconSvg("percentile")}${activeCopy.metricLabels.percentile}</span><strong>${lb.percentile}%</strong></div>
         <div class="metric-box tone-emerald"><span>${this._metricIconSvg("accuracy")}${activeCopy.metricLabels.accuracy}</span><strong>${formatMarks(safeAccuracy)}%</strong></div>
         <div class="metric-box tone-sky"><span>${this._metricIconSvg("attempts")}${activeCopy.metricLabels.attempts}</span><strong>${attemptedCount} / ${calc.totalQuestions}</strong></div>
@@ -3107,8 +3117,10 @@ export class ExamEngine {
         <div class="metric-box tone-rose"><span>${this._metricIconSvg("incorrect")}${activeCopy.metricLabels.incorrect}</span><strong>${safeIncorrect}</strong></div>
         <div class="metric-box tone-neutral"><span>${this._metricIconSvg("unattempted")}${activeCopy.metricLabels.unattempted}</span><strong>${safeUnattempted}</strong></div>
       `;
-      this.dom.leaderboardSubtitle.textContent = `${testTitle} • ${pLabel}${topScope}`;
-      this.dom.leaderboardCohortBadge.textContent = activeCopy.yourRankCohort(lb.rank, lb.percentile);
+      this.dom.leaderboardSubtitle.textContent = `${testTitle} • ${pLabel}${topScope}${officialScopeNote}`;
+      this.dom.leaderboardCohortBadge.textContent = isReattemptView
+        ? `1st Attempt Rank: #${lb.rank} (${lb.percentile}%ile)`
+        : activeCopy.yourRankCohort(lb.rank, lb.percentile);
       renderLeaderboardRows(this.dom.analyticsLeaderboardList, lb, safeMaxScore, this.analyticsSearchQuery, activeLang);
     };
   }
@@ -3206,22 +3218,23 @@ export class ExamEngine {
 
     try {
       this._renderAnalyticsSummaryUI({ animateRings: true });
-      this._applyLeaderboardUI(computeLeaderboard(attempt, test));
+      const firstAttempt = authService.getFirstAttempt?.(test.id) || attempt;
+      const firstCalc = calculateAttemptMetrics(firstAttempt, test);
+      this._applyLeaderboardUI(computeLeaderboard(firstAttempt, test));
 
-      const userAttemptsForTest = authService.getAttempts().filter((a) => a.testId === test.id).length || 1;
       this._analyticsLoadToken = (this._analyticsLoadToken || 0) + 1;
       const loadToken = this._analyticsLoadToken;
       authService
         .fetchLeaderboardSummary(test.id, {
-          currentUserScore: calc.score,
-          currentUserAccuracy: calc.accuracy,
-          currentUserAttempts: userAttemptsForTest,
-          currentUserTime: attempt.timeTakenSeconds ?? 0,
+          currentUserScore: firstCalc.score,
+          currentUserAccuracy: firstCalc.accuracy,
+          currentUserAttempts: 1,
+          currentUserTime: firstAttempt.timeTakenSeconds ?? 0,
           includeCurrentUser: true
         })
         .then((remoteSummary) => {
           if (!remoteSummary || loadToken !== this._analyticsLoadToken || this.activeAnalyticsAttempt !== attempt) return;
-          this._applyLeaderboardUI(computeLeaderboard(attempt, test, remoteSummary, { includeCurrentUser: true }));
+          this._applyLeaderboardUI(computeLeaderboard(firstAttempt, test, remoteSummary, { includeCurrentUser: true }));
         })
         .catch((err) => {
           console.warn("[TestPro Analytics] Leaderboard summary skipped:", err?.message || err);
@@ -3246,21 +3259,21 @@ export class ExamEngine {
     if (!this.activeAnalyticsAttempt || !this.activeAnalyticsTest || !this._applyLeaderboardUI) return;
     const attempt = this.activeAnalyticsAttempt;
     const test = this.activeAnalyticsTest;
-    const calc = calculateAttemptMetrics(attempt, test);
-    const userAttemptsForTest = authService.getAttempts().filter((a) => a.testId === test.id).length || 1;
+    const firstAttempt = authService.getFirstAttempt?.(test.id) || attempt;
+    const firstCalc = calculateAttemptMetrics(firstAttempt, test);
     this._analyticsLoadToken = (this._analyticsLoadToken || 0) + 1;
     const loadToken = this._analyticsLoadToken;
     authService
       .fetchLeaderboardSummary(test.id, {
-        currentUserScore: calc.score,
-        currentUserAccuracy: calc.accuracy,
-        currentUserAttempts: userAttemptsForTest,
-        currentUserTime: attempt.timeTakenSeconds ?? 0,
+        currentUserScore: firstCalc.score,
+        currentUserAccuracy: firstCalc.accuracy,
+        currentUserAttempts: 1,
+        currentUserTime: firstAttempt.timeTakenSeconds ?? 0,
         includeCurrentUser: true
       })
       .then((remoteSummary) => {
         if (!remoteSummary || loadToken !== this._analyticsLoadToken || this.activeAnalyticsAttempt !== attempt) return;
-        this._applyLeaderboardUI(computeLeaderboard(attempt, test, remoteSummary, { includeCurrentUser: true }));
+        this._applyLeaderboardUI(computeLeaderboard(firstAttempt, test, remoteSummary, { includeCurrentUser: true }));
       })
       .catch(() => { });
   }
