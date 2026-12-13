@@ -512,17 +512,36 @@ export function buildOfficialScorecardModel({
   const totalParticipants = leaderboard?.totalParticipants ?? 1;
   const percentile =
     leaderboard?.percentile !== null && leaderboard?.percentile !== undefined ? leaderboard.percentile : 100;
+  const attemptRate =
+    distributed.totalQuestions > 0
+      ? Number(((distributed.attempted / distributed.totalQuestions) * 100).toFixed(1))
+      : 0;
+  const sp = Number(distributed.scorePercent || 0);
+  const statusTier =
+    sp >= 75
+      ? "EXCELLENT"
+      : sp >= 60
+        ? "VERY GOOD"
+        : distributed.status === "QUALIFIED"
+          ? "QUALIFIED"
+          : "NEEDS WORK";
+  const ratingStars = sp >= 80 ? 5 : sp >= 60 ? 4 : sp >= 40 ? 3 : sp >= 20 ? 2 : 1;
+  const insightText = `PERFORMANCE INSIGHT: ${distributed.accuracy}% ACCURACY • ${attemptRate}% ATTEMPT RATE • ${percentile}%ILE RANKING`;
 
   return {
     ...distributed,
     candidateName: String(candidateName || "Candidate").trim() || "Candidate",
-    examLabel: mode === "railway" ? "Railway RRB CBT" : "SSC CGL / CHSL CBT",
+    examLabel: mode === "railway" ? "RAILWAY RRB CBT" : "SSC CGL / CHSL CBT",
     testTitle: test?.title || attempt?.testTitle || (mode === "railway" ? "Railway Mock Test" : "SSC Mock Test"),
     attemptId: String(attempt?.attemptId || "CUSTOM").slice(-8).toUpperCase(),
     submittedAt: attempt?.submittedAt || new Date().toISOString(),
     rankNum,
     totalParticipants,
     percentile,
+    attemptRate,
+    statusTier,
+    ratingStars,
+    insightText,
     benchmarks: {
       studentScore: distributed.totalScore,
       topperScore: Number(topperScore.toFixed(2)),
@@ -532,4 +551,176 @@ export function buildOfficialScorecardModel({
     telegramUrl: TELEGRAM_COMMUNITY_URL,
     telegramShort: TELEGRAM_COMMUNITY_SHORT
   };
+}
+
+export function getSubjectVisualMeta(subjectLabel) {
+  const s = String(subjectLabel || "").toLowerCase();
+  if (s.includes("reasoning") || s.includes("intelligence")) {
+    return { kind: "reasoning", bg: "#FEF3C7", fg: "#D97706", bar: "#10B981" };
+  }
+  if (s.includes("math") || s.includes("quant")) {
+    return { kind: "math", bg: "#E0F2FE", fg: "#0284C7", bar: "#0EA5E9" };
+  }
+  if (s.includes("science") || s.includes("tech")) {
+    return { kind: "science", bg: "#EDE9FE", fg: "#6D28D9", bar: "#6366F1" };
+  }
+  if (s.includes("english")) {
+    return { kind: "english", bg: "#DBEAFE", fg: "#1D4ED8", bar: "#2563EB" };
+  }
+  return { kind: "ga", bg: "#CCFBF1", fg: "#0F766E", bar: "#14B8A6" };
+}
+
+/**
+ * Generates an ISO/IEC 18004 Byte-mode QR Code boolean matrix (ECC Level L, mask 0)
+ * for short URLs like https://t.me/testproyourexampartner (32 bytes -> Version 2: 25x25 or Version 3: 29x29).
+ */
+export function buildQrMatrixForUrl(text = TELEGRAM_COMMUNITY_URL) {
+  const bytes = Array.from(new TextEncoder().encode(String(text || TELEGRAM_COMMUNITY_URL)));
+  // Version 3-L holds up to 53 data codewords (55 total - 2 byte-mode header = 53 max bytes); RS ECC = 15 codewords
+  const size = 29;
+  const dataCodewordsCap = 55;
+  const eccLen = 15;
+  const bits = [];
+  const pushBits = (val, len) => {
+    for (let i = len - 1; i >= 0; i -= 1) bits.push((val >> i) & 1);
+  };
+  pushBits(0b0100, 4); // Byte mode
+  pushBits(Math.min(52, bytes.length), 8);
+  bytes.slice(0, 52).forEach((b) => pushBits(b, 8));
+  const maxDataBits = dataCodewordsCap * 8;
+  pushBits(0, Math.min(4, maxDataBits - bits.length));
+  while (bits.length % 8 !== 0) bits.push(0);
+  const padBytes = [0xec, 0x11];
+  let padIdx = 0;
+  while (bits.length < maxDataBits) {
+    pushBits(padBytes[padIdx % 2], 8);
+    padIdx += 1;
+  }
+
+  const dataWords = [];
+  for (let i = 0; i < dataCodewordsCap; i += 1) {
+    let w = 0;
+    for (let b = 0; b < 8; b += 1) w = (w << 1) | bits[i * 8 + b];
+    dataWords.push(w);
+  }
+
+  // GF(256) with primitive polynomial 0x11D
+  const gfExp = new Array(512);
+  const gfLog = new Array(256).fill(0);
+  let x = 1;
+  for (let i = 0; i < 255; i += 1) {
+    gfExp[i] = x;
+    gfLog[x] = i;
+    x <<= 1;
+    if (x & 0x100) x ^= 0x11d;
+  }
+  for (let i = 255; i < 512; i += 1) gfExp[i] = gfExp[i - 255];
+  const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : gfExp[gfLog[a] + gfLog[b]]);
+
+  let gen = [1];
+  for (let i = 0; i < eccLen; i += 1) {
+    const next = new Array(gen.length + 1).fill(0);
+    const root = gfExp[i];
+    for (let j = 0; j < gen.length; j += 1) {
+      next[j] ^= gen[j];
+      next[j + 1] ^= gfMul(gen[j], root);
+    }
+    gen = next;
+  }
+  const rem = [...dataWords, ...new Array(eccLen).fill(0)];
+  for (let i = 0; i < dataWords.length; i += 1) {
+    const coef = rem[i];
+    if (coef !== 0) {
+      for (let j = 0; j < gen.length; j += 1) {
+        rem[i + j] ^= gfMul(gen[j], coef);
+      }
+    }
+  }
+  const allWords = [...dataWords, ...rem.slice(dataWords.length)];
+  const streamBits = [];
+  allWords.forEach((w) => {
+    for (let b = 7; b >= 0; b -= 1) streamBits.push((w >> b) & 1);
+  });
+  for (let i = 0; i < 7; i += 1) streamBits.push(0); // Version 3 remainder bits
+
+  const mat = Array.from({ length: size }, () => new Array(size).fill(null));
+  const reserved = Array.from({ length: size }, () => new Array(size).fill(false));
+  const setFunc = (r, c, val) => {
+    if (r >= 0 && r < size && c >= 0 && c < size) {
+      mat[r][c] = Boolean(val);
+      reserved[r][c] = true;
+    }
+  };
+  const drawFinder = (r0, c0) => {
+    for (let dr = -1; dr <= 7; dr += 1) {
+      for (let dc = -1; dc <= 7; dc += 1) {
+        const rr = r0 + dr;
+        const cc = c0 + dc;
+        if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+        const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+        const onBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+        const inCore = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+        setFunc(rr, cc, inOuter && (onBorder || inCore));
+      }
+    }
+  };
+  drawFinder(0, 0);
+  drawFinder(0, size - 7);
+  drawFinder(size - 7, 0);
+
+  // Version 3 alignment pattern at (22, 22) -> 5x5 block
+  for (let dr = -2; dr <= 2; dr += 1) {
+    for (let dc = -2; dc <= 2; dc += 1) {
+      const dark = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
+      setFunc(22 + dr, 22 + dc, dark);
+    }
+  }
+
+  for (let i = 8; i < size - 8; i += 1) {
+    setFunc(6, i, i % 2 === 0);
+    setFunc(i, 6, i % 2 === 0);
+  }
+  setFunc(size - 8, 8, true); // Dark module
+
+  // Reserve format info cells
+  for (let i = 0; i <= 8; i += 1) {
+    if (!reserved[8][i]) reserved[8][i] = true;
+    if (!reserved[i][8]) reserved[i][8] = true;
+  }
+  for (let i = size - 8; i < size; i += 1) reserved[8][i] = true;
+  for (let i = size - 7; i < size; i += 1) reserved[i][8] = true;
+
+  // Zigzag placement + mask 0 ((r + c) % 2 === 0)
+  let bitIdx = 0;
+  let upward = true;
+  for (let c = size - 1; c > 0; c -= 2) {
+    if (c === 6) c -= 1;
+    for (let step = 0; step < size; step += 1) {
+      const r = upward ? size - 1 - step : step;
+      for (const cc of [c, c - 1]) {
+        if (!reserved[r][cc]) {
+          const rawBit = bitIdx < streamBits.length ? streamBits[bitIdx] : 0;
+          bitIdx += 1;
+          const masked = (r + cc) % 2 === 0 ? rawBit ^ 1 : rawBit;
+          mat[r][cc] = Boolean(masked);
+        }
+      }
+    }
+    upward = !upward;
+  }
+
+  // Format info for ECC L (01) + Mask 0 (000) -> 15-bit BCH-encoded value = 0x77C4
+  const fmt = 0x77c4;
+  for (let i = 0; i < 15; i += 1) {
+    const bit = Boolean((fmt >> (14 - i)) & 1);
+    if (i < 6) mat[8][i] = bit;
+    else if (i < 8) mat[8][i + 1] = bit;
+    else mat[8][size - 15 + i] = bit;
+
+    if (i < 8) mat[size - 1 - i][8] = bit;
+    else if (i < 9) mat[7][8] = bit;
+    else mat[14 - i][8] = bit;
+  }
+
+  return mat;
 }
