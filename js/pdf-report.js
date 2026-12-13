@@ -1,14 +1,17 @@
 /**
  * TestPro Official Scorecard PDF Generator (js/pdf-report.js)
  * ---------------------------------------------------------------------------
- * Generates a crisp multi-element A4 Official Scorecard PDF with vector shapes,
- * TestPro blue-and-green checkmark icon, AIR & Percentile badges, KPI summary,
- * SSC/Railway subject-wise breakdown table, Student vs Topper vs Average bars,
- * and clickable URI link annotations pointing to https://t.me/testproyourexampartner.
+ * Renders an A4 Official Scorecard PDF matching the TestPro light-themed
+ * ice-blue poster design: centered TestPro icon & brand, AIR circular gold
+ * seal, Percentile box, 4 KPI cards, colorful subject breakdown table,
+ * benchmark comparison bars, performance insight banner, and Telegram community
+ * footer with a real QR code and clickable URI link annotations.
  *
  * Uses client-side jsPDF via CDN ESM when online, and falls back seamlessly to
  * an in-house vector PDF 1.4 writer with genuine /Subtype /Link annotations.
  */
+
+import { buildQrMatrixForUrl, getSubjectVisualMeta } from "./scorecard.js";
 
 const TELEGRAM_URL = "https://t.me/testproyourexampartner";
 const TELEGRAM_SHORT = "t.me/testproyourexampartner";
@@ -68,20 +71,25 @@ function truncateToChars(str, maxChars) {
 function normalizeReportPayload(rawData = {}) {
   const totalScore = Number(rawData.totalScore ?? rawData.score ?? 0) || 0;
   const maxScore = Math.max(1, Number(rawData.maxScore ?? 100) || 100);
-  const rankNum = rawData.rankNum ?? String(rawData.rankText || "1").replace(/[^\d]/g, "") ?? "1";
+  const rankNum = rawData.rankNum ?? (String(rawData.rankText || "1").replace(/[^\d]/g, "") || "1");
   const totalParticipants = Number(rawData.totalParticipants ?? 1) || 1;
-  const percentile = rawData.percentile !== undefined && rawData.percentile !== null
-    ? rawData.percentile
-    : String(rawData.percentileText || "100").replace("%", "");
-  const scoreText = rawData.scoreText || `${totalScore} / ${maxScore}`;
-  const accuracyText = rawData.accuracyText || `${rawData.accuracy ?? 0}%`;
-  const timeTakenText = rawData.timeTakenText || rawData.timeText || "00:00";
+  const percentile =
+    rawData.percentile !== undefined && rawData.percentile !== null
+      ? rawData.percentile
+      : String(rawData.percentileText || "100").replace("%", "");
+  const accuracyNum = Number(rawData.accuracy ?? String(rawData.accuracyText || "0").replace("%", "")) || 0;
   const attempted = Number(rawData.attempted ?? 0);
   const totalQuestions = Math.max(1, Number(rawData.totalQuestions ?? 1));
   const correct = Number(rawData.correct ?? 0);
   const incorrect = Number(rawData.incorrect ?? 0);
   const unattempted = Number(rawData.unattempted ?? Math.max(0, totalQuestions - attempted));
-  const statusText = rawData.status || (totalScore >= (Number(rawData.cutOffScore) || 0) ? "QUALIFIED" : "BELOW CUT-OFF");
+  const attemptRate =
+    rawData.attemptRate !== undefined
+      ? Number(rawData.attemptRate)
+      : Number(((attempted / totalQuestions) * 100).toFixed(1));
+  const status = rawData.status || (totalScore >= (Number(rawData.cutOffScore) || 0) ? "QUALIFIED" : "BELOW CUT-OFF");
+  const statusTier = rawData.statusTier || status;
+  const ratingStars = Number(rawData.ratingStars ?? 4);
   const cutOffScore = rawData.cutOffScore !== undefined ? rawData.cutOffScore : Number((maxScore * 0.4).toFixed(2));
   const benchmarks = rawData.benchmarks || {
     studentScore: totalScore,
@@ -92,23 +100,33 @@ function normalizeReportPayload(rawData = {}) {
 
   return {
     filenameBase: rawData.filenameBase || "TestPro_Official_Scorecard",
-    candidateName: pdfSafeText(rawData.candidateName || "Candidate"),
-    examSubtitle: pdfSafeText(rawData.examSubtitle || rawData.examLabel || "SSC & Railway CBT Official Scorecard"),
+    candidateName: pdfSafeText(rawData.candidateName || "Candidate").toUpperCase(),
+    examLabel: pdfSafeText(rawData.examLabel || rawData.examSubtitle || "SSC & RAILWAY CBT"),
     testTitle: pdfSafeText(rawData.testTitle || "Mock Test"),
     attemptShortId: pdfSafeText(rawData.attemptShortId || rawData.attemptId || "TP01"),
-    completedText: pdfSafeText(rawData.completedText || "Recent"),
-    timeTakenText: pdfSafeText(timeTakenText),
-    scoreText: pdfSafeText(scoreText),
+    completedText: pdfSafeText(rawData.completedText || "DEC 2026"),
+    timeTakenText: pdfSafeText(rawData.timeTakenText || rawData.timeText || "00:00"),
+    totalScore,
+    maxScore,
     scorePercent: Number(rawData.scorePercent ?? Math.round((totalScore / maxScore) * 100)) || 0,
-    accuracyText: pdfSafeText(accuracyText),
-    rankBadge: `AIR #${rankNum} / ${totalParticipants}`,
+    accuracyNum,
+    accuracyText: `${accuracyNum}%`,
+    rankNum: String(rankNum),
+    totalParticipants: Number(totalParticipants).toLocaleString("en-US"),
     percentileBadge: `${percentile}%ile`,
-    attemptedText: `${attempted} / ${totalQuestions}`,
+    attempted,
+    totalQuestions,
+    attemptRate,
     correct,
     incorrect,
     unattempted,
-    statusText: pdfSafeText(statusText),
-    cutOffText: `${cutOffScore} marks`,
+    statusText: pdfSafeText(status),
+    statusTier: pdfSafeText(statusTier),
+    ratingStars: Math.max(1, Math.min(5, ratingStars)),
+    cutOffText: `${cutOffScore}`,
+    insightText: pdfSafeText(
+      rawData.insightText || `PERFORMANCE INSIGHT: ${accuracyNum}% ACCURACY | ${attemptRate}% ATTEMPT RATE | ${percentile}%ILE RANKING`
+    ),
     sections: Array.isArray(rawData.sections) ? rawData.sections.slice(0, 6) : [],
     benchmarks,
     telegramUrl: TELEGRAM_URL,
@@ -118,7 +136,6 @@ function normalizeReportPayload(rawData = {}) {
 
 /**
  * Pure PDF 1.4 Vector Content Stream Builder (zero external dependency fallback)
- * Renders crisp multi-element A4 graphics + Helvetica text + real URI /Subtype /Link annotations.
  */
 export function buildVectorScorecardPdfBlob(rawData) {
   const d = normalizeReportPayload(rawData);
@@ -146,6 +163,21 @@ export function buildVectorScorecardPdfBlob(rawData) {
     }
     ops.push(`${x.toFixed(2)} ${bottomY.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re ${fillHex && strokeHex ? "B" : fillHex ? "f" : "S"}`);
   };
+  const circle = (cx, topCy, r, fillHex, strokeHex = null, lw = 1) => {
+    const cy = H - topCy;
+    const k = 0.5522847498 * r;
+    if (fillHex) fillRgb(fillHex);
+    if (strokeHex) {
+      strokeRgb(strokeHex);
+      ops.push(`${lw} w`);
+    }
+    ops.push(`${(cx + r).toFixed(2)} ${cy.toFixed(2)} m`);
+    ops.push(`${(cx + r).toFixed(2)} ${(cy + k).toFixed(2)} ${(cx + k).toFixed(2)} ${(cy + r).toFixed(2)} ${cx.toFixed(2)} ${(cy + r).toFixed(2)} c`);
+    ops.push(`${(cx - k).toFixed(2)} ${(cy + r).toFixed(2)} ${(cx - r).toFixed(2)} ${(cy + k).toFixed(2)} ${(cx - r).toFixed(2)} ${cy.toFixed(2)} c`);
+    ops.push(`${(cx - r).toFixed(2)} ${(cy - k).toFixed(2)} ${(cx - k).toFixed(2)} ${(cy - r).toFixed(2)} ${cx.toFixed(2)} ${(cy - r).toFixed(2)} c`);
+    ops.push(`${(cx + k).toFixed(2)} ${(cy - r).toFixed(2)} ${(cx + r).toFixed(2)} ${(cy - k).toFixed(2)} ${(cx + r).toFixed(2)} ${cy.toFixed(2)} c`);
+    ops.push(fillHex && strokeHex ? "B" : fillHex ? "f" : "S");
+  };
   const textAt = (txt, x, topY, size = 10, bold = false, hex = "#0F172A") => {
     fillRgb(hex);
     ops.push("BT");
@@ -154,150 +186,191 @@ export function buildVectorScorecardPdfBlob(rawData) {
     ops.push(`(${pdfEscapeLiteral(txt)}) Tj`);
     ops.push("ET");
   };
+  const textCenter = (txt, cx, topY, size = 10, bold = false, hex = "#0F172A") => {
+    const safe = pdfSafeText(txt);
+    const estW = safe.length * size * (bold ? 0.54 : 0.49);
+    textAt(safe, cx - estW / 2, topY, size, bold, hex);
+  };
 
-  // Page soft ice-blue outer background
-  rect(0, 0, W, H, "#F4F8FF");
-  // Main crisp white sheet frame
-  rect(M - 4, 18, CW + 8, H - 36, "#FFFFFF", "#DCE6F5", 1);
+  // Light ice-blue sheet backdrop
+  rect(0, 0, W, H, "#EDF4FD");
+  rect(M - 4, 16, CW + 8, H - 32, "#F4F8FF", "#D5E4F7", 1);
 
-  // Header band
-  rect(M + 6, 28, CW - 12, 68, "#EFF6FF", "#BFDBFE", 0.9);
-  // TestPro blue icon + white T + green checkmark badge
-  rect(M + 18, 42, 40, 40, "#2563EB");
-  rect(M + 26, 51, 24, 5, "#FFFFFF");
-  rect(M + 35.5, 51, 5, 21, "#FFFFFF");
-  rect(M + 46, 68, 13, 13, "#10B981", "#FFFFFF", 1);
-  textAt("v", M + 50, 77.5, 8.5, true, "#FFFFFF");
+  // 1. Centered TestPro Logo + Title + Pills + Exam Header
+  const brandX = W / 2 - 66;
+  rect(brandX, 28, 30, 30, "#2563EB");
+  rect(brandX + 6, 35, 18, 4, "#FFFFFF");
+  rect(brandX + 13, 35, 4, 16, "#FFFFFF");
+  circle(brandX + 26, 54, 6, "#10B981", "#FFFFFF", 1);
+  textAt("Test", brandX + 38, 48, 22, true, "#0F172A");
+  textAt("Pro", brandX + 83, 48, 22, true, "#1D4ED8");
 
-  textAt("Test", M + 68, 59, 20, true, "#0F172A");
-  textAt("Pro", M + 109, 59, 20, true, "#0EA5E9");
-  textAt("SSC & Railway Official CBT Scorecard", M + 68, 76, 9, false, "#475569");
+  textCenter("ALL INDIA MOCK TEST SERIES | CBT PORTAL", W / 2, 68, 7.5, true, "#475569");
+  rect(W / 2 - 122, 76, 120, 17, "#0284C7");
+  textCenter("ALL INDIA LIVE MOCK TEST", W / 2 - 62, 87.5, 7, true, "#FFFFFF");
+  rect(W / 2 + 4, 76, 112, 17, "#0F172A", "#D97706", 1);
+  textCenter("OFFICIAL SCORECARD", W / 2 + 60, 87.5, 7, true, "#FDE68A");
 
-  // AIR & Percentile top-right badges
-  rect(W - M - 188, 39, 98, 22, "#FEF3C7", "#FCD34D", 0.8);
-  textAt(truncateToChars(d.rankBadge, 16), W - M - 180, 53.5, 8.5, true, "#92400E");
-  rect(W - M - 84, 39, 68, 22, "#EDE9FE", "#C4B5FD", 0.8);
-  textAt(truncateToChars(d.percentileBadge, 11), W - M - 76, 53.5, 8.5, true, "#5B21B6");
-  textAt(`Attempt #${truncateToChars(d.attemptShortId, 10)}`, W - M - 188, 77, 8, false, "#64748B");
+  textCenter(`EXAM: ${truncateToChars(d.testTitle, 44)}`, W / 2, 111, 13, true, "#0F172A");
+  textCenter(`${d.examLabel} | FULL LENGTH CBT`, W / 2, 125, 8.5, true, "#334155");
+  textCenter(`DATE: ${truncateToChars(d.completedText, 24)}`, W / 2, 138, 8, false, "#64748B");
 
-  // Candidate & Test Info Card
-  let cy = 108;
-  rect(M + 6, cy, CW - 12, 62, "#F8FAFC", "#E2E8F0", 0.8);
-  textAt(d.examSubtitle.toUpperCase(), M + 18, cy + 16, 8, true, "#2563EB");
-  textAt(truncateToChars(d.testTitle, 64), M + 18, cy + 34, 14, true, "#0F172A");
-  textAt(`Candidate: ${truncateToChars(d.candidateName, 36)}   |   Completed: ${truncateToChars(d.completedText, 24)}`, M + 18, cy + 51, 8.5, false, "#475569");
+  // 2. Candidate Card + Overlapping Gold Circular AIR Seal
+  let cy = 152;
+  rect(M + 6, cy, CW - 92, 64, "#FFFFFF", "#CBD5E1", 0.9);
+  circle(M + 36, cy + 32, 18, "#E2E8F0", "#93C5FD", 1.2);
+  textCenter(d.candidateName.slice(0, 2), M + 36, cy + 35, 10, true, "#1E3A8A");
+  textAt(truncateToChars(d.candidateName, 34), M + 62, cy + 23, 12, true, "#0F172A");
+  textAt(`Attempt ID: TP-${truncateToChars(d.attemptShortId, 12)}`, M + 62, cy + 37, 8, false, "#64748B");
+  textAt("Verified Student | Official Result", M + 62, cy + 51, 8, true, "#059669");
 
-  // 5 KPI Summary Cards Row
-  cy = 182;
-  const kpiGap = 7;
-  const kpiW = (CW - 12 - kpiGap * 4) / 5;
-  const kpis = [
-    { label: "TOTAL SCORE", val: d.scoreText, bg: "#EFF6FF", bd: "#BFDBFE", fg: "#1D4ED8" },
-    { label: "ACCURACY", val: d.accuracyText, bg: "#ECFDF5", bd: "#A7F3D0", fg: "#047857" },
-    { label: "TIME SPENT", val: d.timeTakenText, bg: "#F0F9FF", bd: "#BAE6FD", fg: "#0369A1" },
-    { label: "ATTEMPTED", val: d.attemptedText, bg: "#F8FAFC", bd: "#CBD5E1", fg: "#0F172A" },
-    {
-      label: "STATUS",
-      val: d.statusText,
-      bg: d.statusText === "QUALIFIED" ? "#ECFDF5" : "#FFF1F2",
-      bd: d.statusText === "QUALIFIED" ? "#A7F3D0" : "#FECDD3",
-      fg: d.statusText === "QUALIFIED" ? "#047857" : "#BE123C"
-    }
-  ];
-  kpis.forEach((k, idx) => {
-    const kx = M + 6 + idx * (kpiW + kpiGap);
-    rect(kx, cy, kpiW, 54, k.bg, k.bd, 0.8);
-    textAt(k.label, kx + 8, cy + 16, 7, true, "#64748B");
-    textAt(truncateToChars(k.val, 14), kx + 8, cy + 37, 11, true, k.fg);
-  });
+  // Circular AIR Medal on Right
+  const sealCx = W - M - 46;
+  const sealCy = cy + 32;
+  circle(sealCx, sealCy, 40, "#0F172A", "#F59E0B", 2.8);
+  textCenter("ALL INDIA RANK", sealCx, sealCy - 17, 6.2, true, "#FDE68A");
+  textCenter(`AIR ${d.rankNum}`, sealCx, sealCy + 4, 13, true, "#FFFFFF");
+  textCenter(`/ ${d.totalParticipants}`, sealCx, sealCy + 19, 7.5, true, "#CBD5E1");
 
-  // Cut-off & Attempt Counts Strip
-  cy = 246;
-  rect(M + 6, cy, CW - 12, 26, "#F8FAFC", "#E2E8F0", 0.7);
+  // 3. Hero Total Marks Card + Cyan Percentile Box
+  cy = 228;
+  rect(M + 6, cy, CW - 12, 64, "#FFFFFF", "#CBD5E1", 0.9);
+  textAt(String(d.totalScore), M + 20, cy + 33, 24, true, "#1D4ED8");
+  const scoreOffset = Math.min(115, String(d.totalScore).length * 14 + 26);
+  textAt(`/ ${d.maxScore} Total Marks`, M + scoreOffset, cy + 32, 11, true, "#475569");
   textAt(
-    `Correct: ${d.correct}   |   Incorrect: ${d.incorrect}   |   Unattempted: ${d.unattempted}   |   Target Cut-off: ${d.cutOffText}`,
-    M + 18,
-    cy + 16,
+    `CUT-OFF: ${d.cutOffText}   |   ${d.statusText}`,
+    M + 20,
+    cy + 52,
     8.5,
     true,
-    "#334155"
+    d.statusText === "QUALIFIED" ? "#059669" : "#BE123C"
   );
 
-  // Subject-wise Breakdown Table
-  cy = 284;
-  const rows = d.sections;
-  const tableH = 54 + Math.max(1, rows.length) * 28;
-  rect(M + 6, cy, CW - 12, tableH, "#FFFFFF", "#CBD5E1", 0.8);
-  rect(M + 6, cy, CW - 12, 26, "#F1F5F9", "#CBD5E1", 0.8);
-  textAt("Section-wise / Subject Performance Breakdown", M + 18, cy + 16.5, 10, true, "#0F172A");
+  rect(W - M - 146, cy + 10, 130, 44, "#0EA5E9", "#0284C7", 0.8);
+  textCenter("PERCENTILE:", W - M - 81, cy + 24, 7.5, true, "#E0F2FE");
+  textCenter(d.percentileBadge, W - M - 81, cy + 44, 15, true, "#FFFFFF");
 
-  const colsY = cy + 42;
-  textAt("SUBJECT", M + 18, colsY, 7.5, true, "#64748B");
-  textAt("TOTAL", M + 235, colsY, 7.5, true, "#64748B");
-  textAt("CORRECT", M + 280, colsY, 7.5, true, "#64748B");
-  textAt("WRONG", M + 332, colsY, 7.5, true, "#64748B");
-  textAt("SKIPPED", M + 380, colsY, 7.5, true, "#64748B");
-  textAt("ACCURACY", M + 432, colsY, 7.5, true, "#64748B");
-  textAt("SCORE", M + 490, colsY, 7.5, true, "#64748B");
-
-  if (!rows.length) {
-    textAt("No subject breakdown rows recorded.", M + 18, colsY + 24, 9, false, "#64748B");
-  } else {
-    rows.forEach((sec, idx) => {
-      const ry = colsY + 22 + idx * 28;
-      if (idx % 2 === 1) {
-        rect(M + 8, ry - 12, CW - 16, 24, "#F8FAFC");
-      }
-      textAt(truncateToChars(sec.label || sec.subject || "Subject", 36), M + 18, ry + 3, 8.5, true, "#0F172A");
-      textAt(String(sec.total ?? 0), M + 242, ry + 3, 8.5, false, "#334155");
-      textAt(String(sec.correct ?? 0), M + 292, ry + 3, 8.5, true, "#047857");
-      textAt(String(sec.incorrect ?? 0), M + 340, ry + 3, 8.5, true, "#BE123C");
-      textAt(String(sec.unattempted ?? Math.max(0, (sec.total || 0) - (sec.attempted || 0))), M + 390, ry + 3, 8.5, false, "#64748B");
-      textAt(`${sec.accuracy ?? 0}%`, M + 440, ry + 3, 8.5, true, "#1D4ED8");
-      textAt(String(sec.score !== undefined ? sec.score : sec.correct ?? 0), M + 494, ry + 3, 8.5, true, "#0F172A");
-    });
-  }
-
-  // Student vs Topper vs Average Benchmark Bars
-  cy = cy + tableH + 14;
-  rect(M + 6, cy, CW - 12, 114, "#FFFFFF", "#CBD5E1", 0.8);
-  textAt("Benchmark Comparison (Student vs. Topper vs. Average)", M + 18, cy + 20, 10, true, "#0F172A");
-  const maxBench = Math.max(1, Number(d.benchmarks?.maxScore || 100));
-  const bars = [
-    { label: "Your Score", val: Number(d.benchmarks?.studentScore ?? 0), color: "#2563EB" },
-    { label: "Topper Score", val: Number(d.benchmarks?.topperScore ?? 0), color: "#10B981" },
-    { label: "Cohort Average", val: Number(d.benchmarks?.averageScore ?? 0), color: "#F59E0B" }
+  // 4. 4 KPI Cards Row (ACCURACY, TIME SPENT, ATTEMPTED, STATUS)
+  cy = 304;
+  const kGap = 8;
+  const kW = (CW - 12 - kGap * 3) / 4;
+  const kpis = [
+    { label: "ACCURACY", val: d.accuracyText, sub: `${d.correct} Right | ${d.incorrect} Wrong`, fg: "#0F172A" },
+    { label: "TIME SPENT", val: truncateToChars(d.timeTakenText, 14), sub: "CBT Active Duration", fg: "#0F172A" },
+    { label: "ATTEMPTED", val: `${d.attempted} / ${d.totalQuestions}`, sub: `${d.attemptRate}% Attempt Rate`, fg: "#0F172A" },
+    { label: "STATUS", val: d.statusTier, sub: `${"*".repeat(d.ratingStars)} (${d.scorePercent}%)`, fg: d.statusText === "QUALIFIED" ? "#059669" : "#BE123C" }
   ];
-  bars.forEach((b, idx) => {
-    const by = cy + 38 + idx * 24;
-    textAt(b.label, M + 18, by + 10, 8.5, true, "#334155");
-    rect(M + 115, by + 1, 330, 10, "#E2E8F0");
-    const ratio = Math.max(0, Math.min(1, b.val / maxBench));
-    if (ratio > 0) {
-      rect(M + 115, by + 1, Math.max(4, 330 * ratio), 10, b.color);
-    }
-    textAt(`${b.val} / ${maxBench}`, M + 456, by + 10, 8.5, true, "#0F172A");
+  kpis.forEach((k, idx) => {
+    const kx = M + 6 + idx * (kW + kGap);
+    rect(kx, cy, kW, 60, "#FFFFFF", "#CBD5E1", 0.8);
+    textAt(k.label, kx + 10, cy + 15, 7, true, "#64748B");
+    textAt(truncateToChars(k.val, 15), kx + 10, cy + 35, 11.5, true, k.fg);
+    textAt(truncateToChars(k.sub, 23), kx + 10, cy + 51, 7, false, "#64748B");
   });
 
-  // Footer Community & Verification Bar + Clickable URI Link Annotations
-  const fy = H - 86;
-  rect(M + 6, fy, CW - 12, 54, "#EFF6FF", "#93C5FD", 0.9);
-  textAt("Official TestPro Community & Verification", M + 18, fy + 20, 9.5, true, "#0F172A");
-  textAt(`Join Telegram: ${d.telegramUrl}`, M + 18, fy + 38, 9, true, "#1D4ED8");
-  rect(W - M - 166, fy + 11, 148, 32, "#FFFFFF", "#93C5FD", 0.8);
-  textAt("VERIFIED SCORECARD", W - M - 156, fy + 25, 7.5, true, "#047857");
-  textAt(d.telegramShort, W - M - 156, fy + 37, 7.5, true, "#1D4ED8");
+  // 5. Section/Subject Breakdown Table
+  cy = 376;
+  const rows = d.sections;
+  const tblH = 38 + Math.max(1, rows.length) * 32;
+  rect(M + 6, cy, CW - 12, tblH, "#FFFFFF", "#CBD5E1", 0.9);
+  rect(M + 6, cy, CW - 12, 26, "#EFF6FF", "#DBE7F6", 0.8);
 
-  // Clickable PDF link rectangles in PDF coordinates (origin bottom-left)
-  const annot1Rect = [M + 16, H - (fy + 44), M + 295, H - (fy + 25)];
-  const annot2Rect = [W - M - 166, H - (fy + 43), W - M - 18, H - (fy + 11)];
+  const thY = cy + 16.5;
+  textAt("Section", M + 18, thY, 8, true, "#475569");
+  textAt("Correct", M + 235, thY, 8, true, "#475569");
+  textAt("Incorrect", M + 290, thY, 8, true, "#475569");
+  textAt("Unattempted", M + 345, thY, 8, true, "#475569");
+  textAt("Score / Marks", M + 412, thY, 8, true, "#475569");
+  textAt("Accuracy", M + 492, thY, 8, true, "#475569");
+
+  rows.forEach((sec, idx) => {
+    const ry = cy + 44 + idx * 32;
+    const meta = getSubjectVisualMeta(sec.label || sec.subject);
+    if (idx > 0) {
+      rect(M + 10, ry - 15, CW - 20, 0.5, "#E2E8F0");
+    }
+    rect(M + 16, ry - 8, 16, 16, meta.bg);
+    textAt(truncateToChars(sec.label || sec.subject, 30), M + 38, ry + 3, 8.5, true, "#0F172A");
+    textAt(String(sec.correct ?? 0), M + 247, ry + 3, 9, false, "#0F172A");
+    textAt(String(sec.incorrect ?? 0), M + 306, ry + 3, 9, false, "#0F172A");
+    textAt(String(sec.unattempted ?? 0), M + 368, ry + 3, 9, false, "#0F172A");
+    textAt(`${sec.score ?? 0} / ${sec.maxScore ?? 0}`, M + 418, ry + 3, 9, true, "#059669");
+
+    // Capsule Accuracy Progress Bar
+    const accVal = Math.max(0, Math.min(100, Number(sec.accuracy ?? 0)));
+    rect(M + 482, ry - 7, 54, 14, "#E2E8F0");
+    if (accVal > 0) {
+      rect(M + 482, ry - 7, Math.max(6, (54 * accVal) / 100), 14, meta.bar);
+    }
+    textCenter(`${sec.accuracy ?? 0}%`, M + 509, ry + 2.5, 7, true, accVal < 35 ? "#0F172A" : "#FFFFFF");
+  });
+
+  // 6. Benchmark Comparison Card + Performance Insight Strip
+  cy = cy + tblH + 12;
+  rect(M + 6, cy, CW - 12, 108, "#FFFFFF", "#CBD5E1", 0.9);
+  const maxBench = Math.max(1, Number(d.benchmarks?.maxScore || 1));
+  const bars = [
+    { label: truncateToChars(d.candidateName, 20), val: Number(d.benchmarks?.studentScore ?? 0), color: "#10B981" },
+    { label: "Topper (Highest)", val: Number(d.benchmarks?.topperScore ?? 0), color: "#0EA5E9" },
+    { label: "Average Score", val: Number(d.benchmarks?.averageScore ?? 0), color: "#94A3B8" }
+  ];
+  bars.forEach((b, idx) => {
+    const by = cy + 16 + idx * 21;
+    textAt(b.label, M + 18, by + 9, 8.5, true, "#334155");
+    rect(M + 135, by + 1, 340, 10, "#E2E8F0");
+    const ratio = Math.max(0, Math.min(1, b.val / maxBench));
+    if (ratio > 0) rect(M + 135, by + 1, Math.max(5, 340 * ratio), 10, b.color);
+    textAt(String(b.val), M + 488, by + 9, 8.5, true, idx === 0 ? "#059669" : "#0F172A");
+  });
+  rect(M + 7, cy + 82, CW - 14, 25, "#FEFCE8", "#E2E8F0", 0.5);
+  textCenter(truncateToChars(d.insightText, 78), W / 2, cy + 98, 7.5, true, "#334155");
+
+  // 7. Share Your Scorecard Callout
+  cy = cy + 118;
+  rect(M + 6, cy, CW - 12, 26, "#F8FAFC", "#93C5FD", 1);
+  textCenter("SHARE YOUR SCORECARD | CHALLENGE YOUR FRIENDS!", W / 2, cy + 16, 8.5, true, "#0F172A");
+
+  // 8. Footer Community Banner + Vector QR Code & Clickable URI Link Annotations
+  const fy = H - 96;
+  rect(M + 6, fy, CW - 160, 56, "#FFFFFF", "#BFDBFE", 0.9);
+  circle(M + 30, fy + 28, 13, "#229ED9");
+  textCenter("TG", M + 30, fy + 31, 7.5, true, "#FFFFFF");
+  textAt("Join Our Official Telegram Community for Mock Updates & PDF Notes:", M + 50, fy + 22, 7.5, false, "#334155");
+  textAt(d.telegramShort, M + 50, fy + 37, 10, true, "#0284C7");
+  textAt(d.telegramUrl, M + 50, fy + 48, 7, false, "#64748B");
+
+  // QR Verification Box on Bottom-Right
+  const qrBoxX = W - M - 142;
+  rect(qrBoxX, fy, 136, 56, "#FFFFFF", "#CBD5E1", 0.8);
+  textAt("Scan to Verify Rank", qrBoxX + 8, fy + 22, 7, true, "#475569");
+  textAt("& Join Telegram", qrBoxX + 8, fy + 34, 7, true, "#475569");
+  textAt("Click or Scan QR", qrBoxX + 8, fy + 46, 6.5, false, "#0284C7");
+
+  const qrMat = buildQrMatrixForUrl(TELEGRAM_URL);
+  const qrSizePt = 44;
+  const qrX0 = qrBoxX + 84;
+  const qrY0 = fy + 6;
+  const cellPt = qrSizePt / qrMat.length;
+  fillRgb("#0F172A");
+  for (let r = 0; r < qrMat.length; r += 1) {
+    for (let c = 0; c < qrMat.length; c += 1) {
+      if (qrMat[r][c]) {
+        const bx = qrX0 + c * cellPt;
+        const by = H - (qrY0 + (r + 1) * cellPt);
+        ops.push(`${bx.toFixed(2)} ${by.toFixed(2)} ${cellPt.toFixed(2)} ${cellPt.toFixed(2)} re f`);
+      }
+    }
+  }
+
+  const annot1Rect = [M + 6, H - (fy + 56), M + 6 + CW - 160, H - fy];
+  const annot2Rect = [qrBoxX, H - (fy + 56), qrBoxX + 136, H - fy];
 
   const streamContent = ops.join("\n") + "\n";
   const enc = new TextEncoder();
   const chunks = [];
   let offset = 0;
   const offsets = [0];
-
   const writeStr = (s) => {
     const b = enc.encode(s);
     chunks.push(b);
@@ -305,41 +378,25 @@ export function buildVectorScorecardPdfBlob(rawData) {
   };
 
   writeStr("%PDF-1.4\n");
-
-  // 1: Catalog
   offsets.push(offset);
   writeStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
-
-  // 2: Pages
   offsets.push(offset);
   writeStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
-
-  // 3: Page with Helvetica fonts + /Annots link annotations
   offsets.push(offset);
   writeStr(
     `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W.toFixed(2)} ${H.toFixed(2)}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Annots [7 0 R 8 0 R] /Contents 4 0 R >>\nendobj\n`
   );
-
-  // 4: Contents vector stream
   const streamLen = enc.encode(streamContent).length;
   offsets.push(offset);
   writeStr(`4 0 obj\n<< /Length ${streamLen} >>\nstream\n${streamContent}endstream\nendobj\n`);
-
-  // 5: Helvetica Regular
   offsets.push(offset);
   writeStr("5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n");
-
-  // 6: Helvetica Bold
   offsets.push(offset);
   writeStr("6 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n");
-
-  // 7: Telegram Footer Link Annotation
   offsets.push(offset);
   writeStr(
     `7 0 obj\n<< /Type /Annot /Subtype /Link /Rect [${annot1Rect.map((n) => n.toFixed(2)).join(" ")}] /Border [0 0 0] /A << /S /URI /URI (${TELEGRAM_URL}) >> >>\nendobj\n`
   );
-
-  // 8: Verification Seal Link Annotation
   offsets.push(offset);
   writeStr(
     `8 0 obj\n<< /Type /Annot /Subtype /Link /Rect [${annot2Rect.map((n) => n.toFixed(2)).join(" ")}] /Border [0 0 0] /A << /S /URI /URI (${TELEGRAM_URL}) >> >>\nendobj\n`
@@ -368,242 +425,307 @@ function renderWithJsPdf(jsPDFCtor, rawData) {
   const setDraw = (hex) => doc.setDrawColor(...hexToRgb255(hex));
   const setTxt = (hex) => doc.setTextColor(...hexToRgb255(hex));
 
-  // Soft ice-blue backdrop & crisp white card sheet
-  setFill("#F4F8FF");
+  setFill("#EDF4FD");
   doc.rect(0, 0, W, H, "F");
-  setFill("#FFFFFF");
-  setDraw("#DCE6F5");
+  setFill("#F4F8FF");
+  setDraw("#D5E4F7");
   doc.setLineWidth(1);
-  doc.roundedRect(M - 4, 18, CW + 8, H - 36, 10, 10, "FD");
+  doc.roundedRect(M - 4, 16, CW + 8, H - 32, 12, 12, "FD");
 
-  // Header band
-  setFill("#EFF6FF");
-  setDraw("#BFDBFE");
-  doc.roundedRect(M + 6, 28, CW - 12, 68, 8, 8, "FD");
-
-  // TestPro blue icon + white T + green checkmark
+  // Brand Center Header
+  const brandX = W / 2 - 66;
   setFill("#2563EB");
-  doc.roundedRect(M + 18, 42, 40, 40, 9, 9, "F");
+  doc.roundedRect(brandX, 28, 30, 30, 7, 7, "F");
   setFill("#FFFFFF");
-  doc.rect(M + 26, 51, 24, 5, "F");
-  doc.rect(M + 35.5, 51, 5, 21, "F");
+  doc.rect(brandX + 6, 35, 18, 4, "F");
+  doc.rect(brandX + 13, 35, 4, 16, "F");
   setFill("#10B981");
   setDraw("#FFFFFF");
-  doc.setLineWidth(1.2);
-  doc.circle(M + 52, 74, 7.5, "FD");
-  setDraw("#FFFFFF");
-  doc.setLineWidth(1.5);
-  doc.line(M + 48.5, 74, M + 51.2, 76.8);
-  doc.line(M + 51.2, 76.8, M + 55.8, 71.2);
+  doc.setLineWidth(1);
+  doc.circle(brandX + 26, 54, 6, "FD");
 
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(20);
+  doc.setFontSize(22);
   setTxt("#0F172A");
-  doc.text("Test", M + 68, 59);
+  doc.text("Test", brandX + 38, 48);
   const tw = doc.getTextWidth("Test");
-  setTxt("#0EA5E9");
-  doc.text("Pro", M + 68 + tw, 59);
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(9);
+  setTxt("#1D4ED8");
+  doc.text("Pro", brandX + 38 + tw, 48);
+
+  doc.setFontSize(7.5);
   setTxt("#475569");
-  doc.text("SSC & Railway Official CBT Scorecard", M + 68, 76);
+  doc.text("ALL INDIA MOCK TEST SERIES | CBT PORTAL", W / 2, 68, { align: "center" });
 
-  // AIR & Percentile Badges
-  setFill("#FEF3C7");
-  setDraw("#FCD34D");
-  doc.roundedRect(W - M - 188, 39, 98, 22, 6, 6, "FD");
-  doc.setFont("helvetica", "bold");
+  setFill("#0284C7");
+  doc.roundedRect(W / 2 - 122, 76, 120, 17, 4, 4, "F");
+  doc.setFontSize(7);
+  setTxt("#FFFFFF");
+  doc.text("ALL INDIA LIVE MOCK TEST", W / 2 - 62, 87.5, { align: "center" });
+
+  setFill("#0F172A");
+  setDraw("#D97706");
+  doc.roundedRect(W / 2 + 4, 76, 112, 17, 4, 4, "FD");
+  setTxt("#FDE68A");
+  doc.text("OFFICIAL SCORECARD", W / 2 + 60, 87.5, { align: "center" });
+
+  doc.setFontSize(13);
+  setTxt("#0F172A");
+  doc.text(`EXAM: ${truncateToChars(d.testTitle, 44)}`, W / 2, 111, { align: "center" });
   doc.setFontSize(8.5);
-  setTxt("#92400E");
-  doc.text(truncateToChars(d.rankBadge, 16), W - M - 180, 53.5);
-
-  setFill("#EDE9FE");
-  setDraw("#C4B5FD");
-  doc.roundedRect(W - M - 84, 39, 68, 22, 6, 6, "FD");
-  setTxt("#5B21B6");
-  doc.text(truncateToChars(d.percentileBadge, 11), W - M - 76, 53.5);
+  setTxt("#334155");
+  doc.text(`${d.examLabel} | FULL LENGTH CBT`, W / 2, 125, { align: "center" });
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
   setTxt("#64748B");
-  doc.text(`Attempt #${truncateToChars(d.attemptShortId, 10)}`, W - M - 188, 77);
+  doc.text(`DATE: ${truncateToChars(d.completedText, 24)}`, W / 2, 138, { align: "center" });
 
-  // Student & Test Metadata
-  let cy = 108;
-  setFill("#F8FAFC");
-  setDraw("#E2E8F0");
-  doc.roundedRect(M + 6, cy, CW - 12, 62, 8, 8, "FD");
+  // Candidate Card + Gold Seal
+  let cy = 152;
+  setFill("#FFFFFF");
+  setDraw("#CBD5E1");
+  doc.roundedRect(M + 6, cy, CW - 92, 64, 9, 9, "FD");
+  setFill("#E2E8F0");
+  setDraw("#93C5FD");
+  doc.circle(M + 36, cy + 32, 18, "FD");
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(8);
-  setTxt("#2563EB");
-  doc.text(d.examSubtitle.toUpperCase(), M + 18, cy + 16);
-  doc.setFontSize(14);
-  setTxt("#0F172A");
-  doc.text(truncateToChars(d.testTitle, 64), M + 18, cy + 34);
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(8.5);
-  setTxt("#475569");
-  doc.text(`Candidate: ${truncateToChars(d.candidateName, 36)}   |   Completed: ${truncateToChars(d.completedText, 24)}`, M + 18, cy + 51);
+  doc.setFontSize(10);
+  setTxt("#1E3A8A");
+  doc.text(d.candidateName.slice(0, 2), M + 36, cy + 35, { align: "center" });
 
-  // KPI Cards Row
-  cy = 182;
-  const kpiGap = 7;
-  const kpiW = (CW - 12 - kpiGap * 4) / 5;
+  doc.setFontSize(12);
+  setTxt("#0F172A");
+  doc.text(truncateToChars(d.candidateName, 34), M + 62, cy + 23);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8);
+  setTxt("#64748B");
+  doc.text(`Attempt ID: TP-${truncateToChars(d.attemptShortId, 12)}`, M + 62, cy + 37);
+  doc.setFont("helvetica", "bold");
+  setTxt("#059669");
+  doc.text("Verified Student | Official Result", M + 62, cy + 51);
+
+  const sealCx = W - M - 46;
+  const sealCy = cy + 32;
+  setFill("#0F172A");
+  setDraw("#F59E0B");
+  doc.setLineWidth(2.8);
+  doc.circle(sealCx, sealCy, 40, "FD");
+  doc.setLineWidth(0.9);
+  doc.setFontSize(6.2);
+  setTxt("#FDE68A");
+  doc.text("ALL INDIA RANK", sealCx, sealCy - 17, { align: "center" });
+  doc.setFontSize(13);
+  setTxt("#FFFFFF");
+  doc.text(`AIR ${d.rankNum}`, sealCx, sealCy + 4, { align: "center" });
+  doc.setFontSize(7.5);
+  setTxt("#CBD5E1");
+  doc.text(`/ ${d.totalParticipants}`, sealCx, sealCy + 19, { align: "center" });
+
+  // Hero Marks + Percentile
+  cy = 228;
+  setFill("#FFFFFF");
+  setDraw("#CBD5E1");
+  doc.roundedRect(M + 6, cy, CW - 12, 64, 9, 9, "FD");
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(24);
+  setTxt("#1D4ED8");
+  doc.text(String(d.totalScore), M + 20, cy + 33);
+  const scoreOffset = doc.getTextWidth(String(d.totalScore)) + 26;
+  doc.setFontSize(11);
+  setTxt("#475569");
+  doc.text(`/ ${d.maxScore} Total Marks`, M + scoreOffset, cy + 32);
+  doc.setFontSize(8.5);
+  setTxt(d.statusText === "QUALIFIED" ? "#059669" : "#BE123C");
+  doc.text(`CUT-OFF: ${d.cutOffText}   |   ${d.statusText}`, M + 20, cy + 52);
+
+  setFill("#0EA5E9");
+  setDraw("#0284C7");
+  doc.roundedRect(W - M - 146, cy + 10, 130, 44, 8, 8, "FD");
+  doc.setFontSize(7.5);
+  setTxt("#E0F2FE");
+  doc.text("PERCENTILE:", W - M - 81, cy + 24, { align: "center" });
+  doc.setFontSize(15);
+  setTxt("#FFFFFF");
+  doc.text(d.percentileBadge, W - M - 81, cy + 44, { align: "center" });
+
+  // 4 KPI Cards
+  cy = 304;
+  const kGap = 8;
+  const kW = (CW - 12 - kGap * 3) / 4;
   const kpis = [
-    { label: "TOTAL SCORE", val: d.scoreText, bg: "#EFF6FF", bd: "#BFDBFE", fg: "#1D4ED8" },
-    { label: "ACCURACY", val: d.accuracyText, bg: "#ECFDF5", bd: "#A7F3D0", fg: "#047857" },
-    { label: "TIME SPENT", val: d.timeTakenText, bg: "#F0F9FF", bd: "#BAE6FD", fg: "#0369A1" },
-    { label: "ATTEMPTED", val: d.attemptedText, bg: "#F8FAFC", bd: "#CBD5E1", fg: "#0F172A" },
-    {
-      label: "STATUS",
-      val: d.statusText,
-      bg: d.statusText === "QUALIFIED" ? "#ECFDF5" : "#FFF1F2",
-      bd: d.statusText === "QUALIFIED" ? "#A7F3D0" : "#FECDD3",
-      fg: d.statusText === "QUALIFIED" ? "#047857" : "#BE123C"
-    }
+    { label: "ACCURACY", val: d.accuracyText, sub: `${d.correct} Right | ${d.incorrect} Wrong`, fg: "#0F172A" },
+    { label: "TIME SPENT", val: truncateToChars(d.timeTakenText, 14), sub: "CBT Active Duration", fg: "#0F172A" },
+    { label: "ATTEMPTED", val: `${d.attempted} / ${d.totalQuestions}`, sub: `${d.attemptRate}% Attempt Rate`, fg: "#0F172A" },
+    { label: "STATUS", val: d.statusTier, sub: `${"*".repeat(d.ratingStars)} (${d.scorePercent}%)`, fg: d.statusText === "QUALIFIED" ? "#059669" : "#BE123C" }
   ];
   kpis.forEach((k, idx) => {
-    const kx = M + 6 + idx * (kpiW + kpiGap);
-    setFill(k.bg);
-    setDraw(k.bd);
-    doc.roundedRect(kx, cy, kpiW, 54, 6, 6, "FD");
+    const kx = M + 6 + idx * (kW + kGap);
+    setFill("#FFFFFF");
+    setDraw("#CBD5E1");
+    doc.roundedRect(kx, cy, kW, 60, 8, 8, "FD");
     doc.setFont("helvetica", "bold");
     doc.setFontSize(7);
     setTxt("#64748B");
-    doc.text(k.label, kx + 8, cy + 16);
-    doc.setFontSize(11);
+    doc.text(k.label, kx + 10, cy + 15);
+    doc.setFontSize(11.5);
     setTxt(k.fg);
-    doc.text(truncateToChars(k.val, 14), kx + 8, cy + 37);
+    doc.text(truncateToChars(k.val, 15), kx + 10, cy + 35);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(7);
+    setTxt("#64748B");
+    doc.text(truncateToChars(k.sub, 23), kx + 10, cy + 51);
   });
 
-  // Cut-off & Summary Row
-  cy = 246;
-  setFill("#F8FAFC");
-  setDraw("#E2E8F0");
-  doc.roundedRect(M + 6, cy, CW - 12, 26, 6, 6, "FD");
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(8.5);
-  setTxt("#334155");
-  doc.text(
-    `Correct: ${d.correct}   |   Incorrect: ${d.incorrect}   |   Unattempted: ${d.unattempted}   |   Target Cut-off: ${d.cutOffText}`,
-    M + 18,
-    cy + 16
-  );
-
-  // Subject Breakdown Table
-  cy = 284;
+  // Subject Table
+  cy = 376;
   const rows = d.sections;
-  const tableH = 54 + Math.max(1, rows.length) * 28;
+  const tblH = 38 + Math.max(1, rows.length) * 32;
   setFill("#FFFFFF");
   setDraw("#CBD5E1");
-  doc.roundedRect(M + 6, cy, CW - 12, tableH, 8, 8, "FD");
-  setFill("#F1F5F9");
-  doc.roundedRect(M + 6, cy, CW - 12, 26, 8, 8, "FD");
+  doc.roundedRect(M + 6, cy, CW - 12, tblH, 9, 9, "FD");
+  setFill("#EFF6FF");
+  setDraw("#DBE7F6");
+  doc.roundedRect(M + 6, cy, CW - 12, 26, 9, 9, "FD");
+
+  const thY = cy + 16.5;
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(10);
-  setTxt("#0F172A");
-  doc.text("Section-wise / Subject Performance Breakdown", M + 18, cy + 16.5);
+  doc.setFontSize(8);
+  setTxt("#475569");
+  doc.text("Section", M + 18, thY);
+  doc.text("Correct", M + 235, thY);
+  doc.text("Incorrect", M + 290, thY);
+  doc.text("Unattempted", M + 345, thY);
+  doc.text("Score / Marks", M + 412, thY);
+  doc.text("Accuracy", M + 492, thY);
 
-  const colsY = cy + 42;
-  doc.setFontSize(7.5);
-  setTxt("#64748B");
-  doc.text("SUBJECT", M + 18, colsY);
-  doc.text("TOTAL", M + 235, colsY);
-  doc.text("CORRECT", M + 280, colsY);
-  doc.text("WRONG", M + 332, colsY);
-  doc.text("SKIPPED", M + 380, colsY);
-  doc.text("ACCURACY", M + 432, colsY);
-  doc.text("SCORE", M + 490, colsY);
-
-  if (!rows.length) {
+  rows.forEach((sec, idx) => {
+    const ry = cy + 44 + idx * 32;
+    const meta = getSubjectVisualMeta(sec.label || sec.subject);
+    if (idx > 0) {
+      setDraw("#E2E8F0");
+      doc.line(M + 12, ry - 15, W - M - 12, ry - 15);
+    }
+    setFill(meta.bg);
+    doc.roundedRect(M + 16, ry - 8, 16, 16, 4, 4, "F");
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(8.5);
+    setTxt("#0F172A");
+    doc.text(truncateToChars(sec.label || sec.subject, 30), M + 38, ry + 3);
     doc.setFont("helvetica", "normal");
-    doc.setFontSize(9);
-    setTxt("#64748B");
-    doc.text("No subject breakdown rows recorded.", M + 18, colsY + 24);
-  } else {
-    rows.forEach((sec, idx) => {
-      const ry = colsY + 22 + idx * 28;
-      if (idx % 2 === 1) {
-        setFill("#F8FAFC");
-        doc.rect(M + 8, ry - 12, CW - 16, 24, "F");
-      }
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(8.5);
-      setTxt("#0F172A");
-      doc.text(truncateToChars(sec.label || sec.subject || "Subject", 36), M + 18, ry + 3);
-      doc.setFont("helvetica", "normal");
-      setTxt("#334155");
-      doc.text(String(sec.total ?? 0), M + 242, ry + 3);
-      doc.setFont("helvetica", "bold");
-      setTxt("#047857");
-      doc.text(String(sec.correct ?? 0), M + 292, ry + 3);
-      setTxt("#BE123C");
-      doc.text(String(sec.incorrect ?? 0), M + 340, ry + 3);
-      doc.setFont("helvetica", "normal");
-      setTxt("#64748B");
-      doc.text(String(sec.unattempted ?? Math.max(0, (sec.total || 0) - (sec.attempted || 0))), M + 390, ry + 3);
-      doc.setFont("helvetica", "bold");
-      setTxt("#1D4ED8");
-      doc.text(`${sec.accuracy ?? 0}%`, M + 440, ry + 3);
-      setTxt("#0F172A");
-      doc.text(String(sec.score !== undefined ? sec.score : sec.correct ?? 0), M + 494, ry + 3);
-    });
-  }
+    doc.text(String(sec.correct ?? 0), M + 247, ry + 3);
+    doc.text(String(sec.incorrect ?? 0), M + 306, ry + 3);
+    doc.text(String(sec.unattempted ?? 0), M + 368, ry + 3);
+    doc.setFont("helvetica", "bold");
+    setTxt("#059669");
+    doc.text(`${sec.score ?? 0} / ${sec.maxScore ?? 0}`, M + 418, ry + 3);
 
-  // Benchmark Bars
-  cy = cy + tableH + 14;
+    const accVal = Math.max(0, Math.min(100, Number(sec.accuracy ?? 0)));
+    setFill("#E2E8F0");
+    doc.roundedRect(M + 482, ry - 7, 54, 14, 6, 6, "F");
+    if (accVal > 0) {
+      setFill(meta.bar);
+      doc.roundedRect(M + 482, ry - 7, Math.max(6, (54 * accVal) / 100), 14, 6, 6, "F");
+    }
+    doc.setFontSize(7);
+    setTxt(accVal < 35 ? "#0F172A" : "#FFFFFF");
+    doc.text(`${sec.accuracy ?? 0}%`, M + 509, ry + 2.5, { align: "center" });
+  });
+
+  // Benchmark Card + Insight Strip
+  cy = cy + tblH + 12;
   setFill("#FFFFFF");
   setDraw("#CBD5E1");
-  doc.roundedRect(M + 6, cy, CW - 12, 114, 8, 8, "FD");
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(10);
-  setTxt("#0F172A");
-  doc.text("Benchmark Comparison (Student vs. Topper vs. Average)", M + 18, cy + 20);
-  const maxBench = Math.max(1, Number(d.benchmarks?.maxScore || 100));
+  doc.roundedRect(M + 6, cy, CW - 12, 108, 9, 9, "FD");
+  const maxBench = Math.max(1, Number(d.benchmarks?.maxScore || 1));
   const bars = [
-    { label: "Your Score", val: Number(d.benchmarks?.studentScore ?? 0), color: "#2563EB" },
-    { label: "Topper Score", val: Number(d.benchmarks?.topperScore ?? 0), color: "#10B981" },
-    { label: "Cohort Average", val: Number(d.benchmarks?.averageScore ?? 0), color: "#F59E0B" }
+    { label: truncateToChars(d.candidateName, 20), val: Number(d.benchmarks?.studentScore ?? 0), color: "#10B981" },
+    { label: "Topper (Highest)", val: Number(d.benchmarks?.topperScore ?? 0), color: "#0EA5E9" },
+    { label: "Average Score", val: Number(d.benchmarks?.averageScore ?? 0), color: "#94A3B8" }
   ];
   bars.forEach((b, idx) => {
-    const by = cy + 38 + idx * 24;
+    const by = cy + 16 + idx * 21;
     doc.setFont("helvetica", "bold");
     doc.setFontSize(8.5);
     setTxt("#334155");
-    doc.text(b.label, M + 18, by + 10);
+    doc.text(b.label, M + 18, by + 9);
     setFill("#E2E8F0");
-    doc.roundedRect(M + 115, by + 1, 330, 10, 4, 4, "F");
+    doc.roundedRect(M + 135, by + 1, 340, 10, 4, 4, "F");
     const ratio = Math.max(0, Math.min(1, b.val / maxBench));
     if (ratio > 0) {
       setFill(b.color);
-      doc.roundedRect(M + 115, by + 1, Math.max(4, 330 * ratio), 10, 4, 4, "F");
+      doc.roundedRect(M + 135, by + 1, Math.max(5, 340 * ratio), 10, 4, 4, "F");
     }
-    setTxt("#0F172A");
-    doc.text(`${b.val} / ${maxBench}`, M + 456, by + 10);
+    setTxt(idx === 0 ? "#059669" : "#0F172A");
+    doc.text(String(b.val), M + 488, by + 9);
   });
-
-  // Footer with Clickable Link Annotations
-  const fy = H - 86;
-  setFill("#EFF6FF");
-  setDraw("#93C5FD");
-  doc.roundedRect(M + 6, fy, CW - 12, 54, 8, 8, "FD");
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(9.5);
-  setTxt("#0F172A");
-  doc.text("Official TestPro Community & Verification", M + 18, fy + 20);
-  doc.setFontSize(9);
-  setTxt("#1D4ED8");
-  doc.text(`Join Telegram: ${d.telegramUrl}`, M + 18, fy + 38);
-  doc.link(M + 16, fy + 25, 275, 19, { url: TELEGRAM_URL });
-
-  setFill("#FFFFFF");
-  setDraw("#93C5FD");
-  doc.roundedRect(W - M - 166, fy + 11, 148, 32, 6, 6, "FD");
+  setFill("#FEFCE8");
+  setDraw("#E2E8F0");
+  doc.rect(M + 7, cy + 82, CW - 14, 25, "FD");
   doc.setFontSize(7.5);
-  setTxt("#047857");
-  doc.text("VERIFIED SCORECARD", W - M - 156, fy + 25);
-  setTxt("#1D4ED8");
-  doc.text(d.telegramShort, W - M - 156, fy + 37);
-  doc.link(W - M - 166, fy + 11, 148, 32, { url: TELEGRAM_URL });
+  setTxt("#334155");
+  doc.text(truncateToChars(d.insightText, 78), W / 2, cy + 98, { align: "center" });
+
+  // Share Callout
+  cy = cy + 118;
+  setFill("#F8FAFC");
+  setDraw("#93C5FD");
+  doc.roundedRect(M + 6, cy, CW - 12, 26, 7, 7, "FD");
+  doc.setFontSize(8.5);
+  setTxt("#0F172A");
+  doc.text("SHARE YOUR SCORECARD | CHALLENGE YOUR FRIENDS!", W / 2, cy + 16, { align: "center" });
+
+  // Footer Telegram Banner & QR Code + Clickable Link Annotations
+  const fy = H - 96;
+  setFill("#FFFFFF");
+  setDraw("#BFDBFE");
+  doc.roundedRect(M + 6, fy, CW - 160, 56, 8, 8, "FD");
+  setFill("#229ED9");
+  doc.circle(M + 30, fy + 28, 13, "F");
+  doc.setFontSize(7.5);
+  setTxt("#FFFFFF");
+  doc.text("TG", M + 30, fy + 31, { align: "center" });
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(7.5);
+  setTxt("#334155");
+  doc.text("Join Our Official Telegram Community for Mock Updates & PDF Notes:", M + 50, fy + 22);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(10);
+  setTxt("#0284C7");
+  doc.text(d.telegramShort, M + 50, fy + 37);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(7);
+  setTxt("#64748B");
+  doc.text(d.telegramUrl, M + 50, fy + 48);
+  doc.link(M + 6, fy, CW - 160, 56, { url: TELEGRAM_URL });
+
+  const qrBoxX = W - M - 142;
+  setFill("#FFFFFF");
+  setDraw("#CBD5E1");
+  doc.roundedRect(qrBoxX, fy, 136, 56, 8, 8, "FD");
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(7);
+  setTxt("#475569");
+  doc.text("Scan to Verify Rank", qrBoxX + 8, fy + 22);
+  doc.text("& Join Telegram", qrBoxX + 8, fy + 34);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(6.5);
+  setTxt("#0284C7");
+  doc.text("Click or Scan QR", qrBoxX + 8, fy + 46);
+
+  const qrMat = buildQrMatrixForUrl(TELEGRAM_URL);
+  const qrSizePt = 44;
+  const qrX0 = qrBoxX + 84;
+  const qrY0 = fy + 6;
+  const cellPt = qrSizePt / qrMat.length;
+  setFill("#0F172A");
+  for (let r = 0; r < qrMat.length; r += 1) {
+    for (let c = 0; c < qrMat.length; c += 1) {
+      if (qrMat[r][c]) {
+        doc.rect(qrX0 + c * cellPt, qrY0 + r * cellPt, cellPt, cellPt, "F");
+      }
+    }
+  }
+  doc.link(qrBoxX, fy, 136, 56, { url: TELEGRAM_URL });
 
   return doc.output("blob");
 }
