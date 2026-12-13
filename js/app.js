@@ -40,37 +40,39 @@ function deriveAutoDiVisual(promptEn = "", section = "") {
   if (!text || /data\s*sufficiency/i.test(text)) return null;
   const isDiContext =
     /data\s*(interpretation|analysis)/i.test(sec) ||
-    /\b(pie\s*chart|following\s+table|freight\s+loading\s+table|maintenance\s+budget)\b/i.test(text);
+    /\b(pie\s*chart|following\s+table)\b/i.test(text);
   if (!isDiContext) return null;
 
-  // Pattern 1: Percentage share distribution summing cleanly to 100% (pie_chart)
-  const shareItems = [];
-  const pctRe = /([A-Za-z][A-Za-z0-9\s&/-]{1,34}?)\s*(?:=|:)?\s*(\d+(?:\.\d+)?)\s*%/g;
-  let m;
-  while ((m = pctRe.exec(text)) !== null) {
-    const label = m[1].replace(/^(?:and|for|with|in)\s+/i, "").trim();
-    const pct = Number(m[2]);
-    if (label && Number.isFinite(pct) && pct > 0 && pct < 100) {
-      shareItems.push({ label_en: label, label_hi: label, percentage: pct });
-    }
-  }
-  if (shareItems.length >= 3 && shareItems.length <= 10) {
-    const sum = shareItems.reduce((a, b) => a + b.percentage, 0);
-    if (Math.abs(sum - 100) <= 0.5) {
-      const totalMatch = text.match(/₹\s*([\d,]+)/);
-      const totalNum = totalMatch ? Number(totalMatch[1].replace(/,/g, "")) : null;
-      return {
-        type: "pie_chart",
-        title_en: "Percentage Distribution",
-        title_hi: "प्रतिशत वितरण",
-        unit_en: totalNum ? "₹" : "%",
-        unit_hi: totalNum ? "₹" : "%",
-        total: totalNum,
-        slices: shareItems.map((s) => ({
-          ...s,
-          value: totalNum ? Math.round((s.percentage / 100) * totalNum) : s.percentage
-        }))
-      };
+  // Pattern 1: Explicit percentage share items in parentheses when prompt mentions pie chart (no derived values or summed totals)
+  if (/pie\s*chart/i.test(text)) {
+    const groupMatch = text.match(/\(([^()]*%[^()]*)\)/);
+    if (groupMatch) {
+      const slices = [];
+      for (const part of groupMatch[1].split(",").map((s) => s.trim()).filter(Boolean)) {
+        const m = part.match(/^([A-Za-z][A-Za-z0-9\s&/-]{1,34}?)\s*(?:=|:)?\s*(\d+(?:\.\d+)?)\s*%$/);
+        if (m) {
+          slices.push({
+            label_en: m[1].trim(),
+            label_hi: m[1].trim(),
+            percentage: Number(m[2])
+          });
+        }
+      }
+      if (slices.length >= 2) {
+        const totalMatch = text.match(/₹\s*([\d,]+)/);
+        const visual = {
+          type: "pie_chart",
+          title_en: "Distribution",
+          title_hi: "वितरण",
+          unit_en: totalMatch ? "₹" : "%",
+          unit_hi: totalMatch ? "₹" : "%"
+        };
+        if (totalMatch) {
+          visual.total = Number(totalMatch[1].replace(/,/g, ""));
+        }
+        visual.slices = slices;
+        return visual;
+      }
     }
   }
 
