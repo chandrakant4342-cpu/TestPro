@@ -12,6 +12,7 @@ import { downloadPerformanceReportPdf } from "./pdf-report.js";
 import {
   buildOfficialScorecardModel,
   buildQrMatrixForUrl,
+  buildScorecardPdfFilename,
   detectExamMode,
   distributeMixedQuestions,
   getSubjectVisualMeta
@@ -267,7 +268,7 @@ export function getAnalyticsUiCopy() {
     timeTaken: "Time taken",
     attemptId: "Attempt ID",
     viewSolutions: "View Solutions",
-    exportReport: "Export Report",
+    exportReport: "Download Scorecard PDF",
     reattemptTest: "Re-attempt Test",
     guestSyncTitle: "Saved locally in Guest Mode.",
     guestSyncDesc: "Sign in with Google to sync your score & bookmarks across devices.",
@@ -1391,18 +1392,19 @@ export class ExamEngine {
 
       // Official Scorecard & Mixed-Question Distributor
       officialScorecardSection: document.getElementById("officialScorecardSection"),
+      officialScorecardPreviewWrap: document.getElementById("officialScorecardPreviewWrap"),
+      scPostDownloadBar: document.getElementById("scPostDownloadBar"),
+      scPostDownloadNote: document.getElementById("scPostDownloadNote"),
+      scTogglePreviewBtn: document.getElementById("scTogglePreviewBtn"),
       scExamHeaderTitle: document.getElementById("scExamHeaderTitle"),
       scSubtitle: document.getElementById("scSubtitle"),
       scExamDateMeta: document.getElementById("scExamDateMeta"),
-      scModeSscBtn: document.getElementById("scModeSscBtn"),
-      scModeRailwayBtn: document.getElementById("scModeRailwayBtn"),
       scCandAvatar: document.getElementById("scCandAvatar"),
       scCandName: document.getElementById("scCandName"),
       scCandRoll: document.getElementById("scCandRoll"),
       scAirBadge: document.getElementById("scAirBadge"),
       scAirTotal: document.getElementById("scAirTotal"),
       scPercentileBadge: document.getElementById("scPercentileBadge"),
-      scDownloadPdfBtn: document.getElementById("scDownloadPdfBtn"),
       scTotalScore: document.getElementById("scTotalScore"),
       scMarksMax: document.getElementById("scMarksMax"),
       scCutoffNote: document.getElementById("scCutoffNote"),
@@ -1599,21 +1601,17 @@ export class ExamEngine {
       this.dom.analyticsSolutionsSection?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
     this.dom.anExportReportBtn?.addEventListener("click", () => this._exportAnalyticsReport());
-    this.dom.scDownloadPdfBtn?.addEventListener("click", () => this._exportAnalyticsReport());
-
-    const switchScorecardMode = (nextMode) => {
-      this._scorecardModeOverride = nextMode;
-      if (!this._scorecardMixedOverride) {
-        if (this.dom.scPosMarksInput) this.dom.scPosMarksInput.value = nextMode === "railway" ? "1" : "2";
-        if (this.dom.scNegMarksInput) this.dom.scNegMarksInput.value = nextMode === "railway" ? "0.33" : "0.5";
-      } else {
-        this._applyMixedDistributor({ notifyOnEmpty: false });
-        return;
+    this.dom.scTogglePreviewBtn?.addEventListener("click", () => {
+      this._scorecardPreviewVisible = !this._scorecardPreviewVisible;
+      if (this.dom.officialScorecardPreviewWrap) {
+        this.dom.officialScorecardPreviewWrap.hidden = !this._scorecardPreviewVisible;
       }
-      this._renderOfficialScorecard();
-    };
-    this.dom.scModeSscBtn?.addEventListener("click", () => switchScorecardMode("ssc"));
-    this.dom.scModeRailwayBtn?.addEventListener("click", () => switchScorecardMode("railway"));
+      if (this.dom.scTogglePreviewBtn) {
+        this.dom.scTogglePreviewBtn.textContent = this._scorecardPreviewVisible
+          ? "Hide Scorecard"
+          : "View Downloaded Scorecard";
+      }
+    });
 
     this.dom.scDistributeBtn?.addEventListener("click", () => this._applyMixedDistributor({ notifyOnEmpty: true }));
     const scheduleLiveDistribute = () => {
@@ -3298,8 +3296,6 @@ export class ExamEngine {
     this._activeScorecardModel = model;
 
     const isRailway = model.examMode === "railway";
-    this.dom.scModeRailwayBtn?.classList.toggle("active", isRailway);
-    this.dom.scModeSscBtn?.classList.toggle("active", !isRailway);
     if (this.dom.scStructureTag) {
       this.dom.scStructureTag.textContent = isRailway ? "Railway CBT (+1 / -0.33)" : "SSC CBT (+2 / -0.5)";
     }
@@ -3561,9 +3557,11 @@ export class ExamEngine {
       ? dt.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
       : "Recent";
 
+    const filenameBase = buildScorecardPdfFilename(model.candidateName, model.testTitle);
+
     try {
       await downloadPerformanceReportPdf({
-        filenameBase: `${normalizeTestKey(test?.id || model.testTitle)}_TestPro_Official_Scorecard`,
+        filenameBase,
         candidateName: model.candidateName,
         examSubtitle: `${model.examLabel} • Official CBT Scorecard`,
         examLabel: model.examLabel,
@@ -3597,7 +3595,18 @@ export class ExamEngine {
         benchmarks: model.benchmarks,
         sections
       });
-      this.onNotify?.("Official Scorecard PDF downloaded.");
+      if (this.dom.scPostDownloadBar) {
+        this.dom.scPostDownloadBar.hidden = false;
+      }
+      if (this.dom.scPostDownloadNote) {
+        this.dom.scPostDownloadNote.textContent = `Saved ${filenameBase}.pdf`;
+      }
+      if (this.dom.scTogglePreviewBtn) {
+        this.dom.scTogglePreviewBtn.textContent = this._scorecardPreviewVisible
+          ? "Hide Scorecard"
+          : "View Downloaded Scorecard";
+      }
+      this.onNotify?.(`Official Scorecard PDF downloaded (${filenameBase}.pdf).`);
     } catch (err) {
       console.warn("[TestPro Analytics] PDF report export failed:", err?.message || err);
       this.onNotify?.("Could not generate PDF report on this browser.");
@@ -3618,6 +3627,10 @@ export class ExamEngine {
     this.analyticsSearchQuery = "";
     this._scorecardModeOverride = detectExamMode(test);
     this._scorecardMixedOverride = null;
+    this._scorecardPreviewVisible = false;
+    if (this.dom.officialScorecardPreviewWrap) this.dom.officialScorecardPreviewWrap.hidden = true;
+    if (this.dom.scPostDownloadBar) this.dom.scPostDownloadBar.hidden = true;
+    if (this.dom.scTogglePreviewBtn) this.dom.scTogglePreviewBtn.textContent = "View Downloaded Scorecard";
     if (this.dom.scMixedInput) this.dom.scMixedInput.value = "";
     const scRules = getTestRules(test);
     if (this.dom.scPosMarksInput) this.dom.scPosMarksInput.value = String(scRules.positiveMarks ?? (this._scorecardModeOverride === "railway" ? 1 : 2));
