@@ -1453,6 +1453,167 @@
             </div>
           </div>
 
+          <!-- TestPro Official Scorecard & PDF Generator -->
+          <section id="officialScorecardSection" class="official-scorecard-card" aria-labelledby="scMainTitle">
+            <div class="sc-header-band">
+              <div class="sc-brand-block">
+                <span class="sc-brand-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="2" y="2" width="20" height="20" rx="6" fill="#2563EB" />
+                    <path d="M6.5 7.5H17.5V9.8H13.1V17.5H10.9V9.8H6.5V7.5Z" fill="#FFFFFF" />
+                    <circle cx="17.2" cy="16.4" r="3.4" fill="#10B981" stroke="#FFFFFF" stroke-width="1.2" />
+                    <path d="M15.7 16.4L16.7 17.4L18.7 15.3" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <div>
+                  <div class="sc-brand-title-row">
+                    <span class="sc-brand-word"><span class="sc-word-test">Test</span><span class="sc-word-pro">Pro</span></span>
+                    <span id="scMainTitle" class="sc-official-pill">Official Scorecard</span>
+                  </div>
+                  <p id="scSubtitle" class="sc-subtitle">SSC &amp; Railway CBT Verified Performance Statement</p>
+                </div>
+              </div>
+
+              <div class="sc-header-controls">
+                <div class="sc-mode-switch" role="group" aria-label="Scorecard Exam Structure">
+                  <button type="button" id="scModeSscBtn" class="sc-mode-btn" data-sc-mode="ssc">SSC Structure</button>
+                  <button type="button" id="scModeRailwayBtn" class="sc-mode-btn active" data-sc-mode="railway">Railway Structure</button>
+                </div>
+                <div class="sc-rank-badges">
+                  <span id="scAirBadge" class="sc-air-badge mono-num">AIR #1 / 1</span>
+                  <span id="scPercentileBadge" class="sc-pct-pill mono-num">100%ile</span>
+                </div>
+                <button type="button" id="scDownloadPdfBtn" class="btn btn-primary btn-sm sc-pdf-btn">
+                  <svg viewBox="0 0 20 20" fill="none" class="icon-16" aria-hidden="true">
+                    <path d="M10 3.5V12.2M10 12.2L6.8 9M10 12.2L13.2 9M4.5 14V15.3C4.5 15.9 4.95 16.3 5.5 16.3H14.5C15.05 16.3 15.5 15.9 15.5 15.3V14"
+                      stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Download Scorecard PDF</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="scCandidateMeta" class="sc-candidate-bar">
+              Candidate: <strong>Candidate</strong>
+            </div>
+
+            <div class="sc-kpi-row">
+              <div class="sc-kpi-card tone-blue">
+                <span class="sc-kpi-label">Total Marks</span>
+                <strong id="scTotalScore" class="sc-kpi-val mono-num">0 / 100</strong>
+                <span id="scCutoffNote" class="sc-kpi-sub mono-num">Cut-off: 40</span>
+              </div>
+              <div class="sc-kpi-card tone-emerald">
+                <span class="sc-kpi-label">Accuracy</span>
+                <strong id="scAccuracy" class="sc-kpi-val mono-num">0%</strong>
+                <span class="sc-kpi-sub">Attempt accuracy</span>
+              </div>
+              <div class="sc-kpi-card tone-sky">
+                <span class="sc-kpi-label">Time Spent</span>
+                <strong id="scTimeSpent" class="sc-kpi-val mono-num">00:00</strong>
+                <span class="sc-kpi-sub">Active duration</span>
+              </div>
+              <div class="sc-kpi-card tone-slate">
+                <span class="sc-kpi-label">Attempted</span>
+                <strong id="scAttempted" class="sc-kpi-val mono-num">0 / 100</strong>
+                <span id="scAttemptCountsSub" class="sc-kpi-sub mono-num">0 Right • 0 Wrong</span>
+              </div>
+              <div class="sc-kpi-card tone-status" id="scStatusCard">
+                <span class="sc-kpi-label">Status</span>
+                <strong id="scStatus" class="sc-kpi-val">QUALIFIED</strong>
+                <span id="scScorePctNote" class="sc-kpi-sub mono-num">0% score</span>
+              </div>
+            </div>
+
+            <div class="sc-body-grid">
+              <div class="sc-table-panel">
+                <div class="sc-panel-head">
+                  <h4>Section-wise Subject Breakdown</h4>
+                  <span id="scStructureTag" class="sc-structure-tag">Railway CBT Pattern</span>
+                </div>
+                <div class="sc-table-scroll">
+                  <table class="sc-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Subject</th>
+                        <th scope="col">Qs</th>
+                        <th scope="col">Correct</th>
+                        <th scope="col">Incorrect</th>
+                        <th scope="col">Unattempted</th>
+                        <th scope="col">Accuracy</th>
+                        <th scope="col">Score</th>
+                      </tr>
+                    </thead>
+                    <tbody id="scSubjectTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="sc-benchmark-panel">
+                <div class="sc-panel-head">
+                  <h4>Performance Benchmark</h4>
+                  <span class="sc-structure-tag">Student vs Topper vs Avg</span>
+                </div>
+                <div id="scBenchmarkBars" class="sc-benchmark-bars"></div>
+              </div>
+            </div>
+
+            <!-- Interactive Mixed-Question Classifier & Distributor -->
+            <details id="scMixerDetails" class="sc-mixer-box">
+              <summary class="sc-mixer-summary">
+                <span>Mixed Questions / Attempt Classifier &amp; Distributor (SSC &amp; Railway)</span>
+                <span class="sc-mixer-badge">Auto Subject Split</span>
+              </summary>
+              <div class="sc-mixer-body">
+                <p class="sc-mixer-help">
+                  Paste mixed question JSON or text lines (e.g. <code>Railway | Train crosses pole in 12s | correct | 1 | 35s</code> or <code>[Science] SI unit of force | wrong | -0.33</code>). Questions automatically group into SSC or Railway subjects with live score, accuracy, and PDF updates.
+                </p>
+                <div class="sc-mixer-fields">
+                  <label class="sc-mini-field">
+                    <span>+Marks</span>
+                    <input id="scPosMarksInput" type="number" step="0.25" value="1" />
+                  </label>
+                  <label class="sc-mini-field">
+                    <span>-Negative</span>
+                    <input id="scNegMarksInput" type="number" step="0.01" min="0" value="0.33" />
+                  </label>
+                  <label class="sc-mini-field">
+                    <span>Cut-off %</span>
+                    <input id="scCutoffInput" type="number" min="0" max="100" value="40" />
+                  </label>
+                </div>
+                <textarea id="scMixedInput" class="sc-mixed-textarea" rows="4"
+                  placeholder="Paste JSON array or lines of mixed questions/attempts..."
+                  aria-label="Mixed questions input"></textarea>
+                <div class="sc-mixer-actions">
+                  <button type="button" id="scDistributeBtn" class="btn btn-primary btn-sm">Distribute Mixed Questions</button>
+                  <button type="button" id="scLoadTestQsBtn" class="btn btn-outline btn-sm">Load Active Test Questions</button>
+                  <button type="button" id="scResetMixerBtn" class="btn btn-outline btn-sm">Reset to Test Result</button>
+                </div>
+              </div>
+            </details>
+
+            <footer class="sc-footer-bar">
+              <div class="sc-footer-tg">
+                <span class="sc-tg-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="10" fill="#229ED9" />
+                    <path d="M17 7.6L6.4 11.7C5.7 12 5.7 12.4 6.3 12.6L9 13.4L15.3 9.5C15.6 9.3 15.9 9.4 15.6 9.6L10.5 14.2L10.3 17C10.6 17 10.7 16.9 10.9 16.7L12.3 15.3L15.1 17.4C15.6 17.7 16 17.5 16.1 16.9L17.9 8.4C18.1 7.7 17.6 7.4 17 7.6Z" fill="#FFFFFF" />
+                  </svg>
+                </span>
+                <div>
+                  <div class="sc-footer-title">Official TestPro Telegram Community &amp; Updates</div>
+                  <a id="scTelegramFooterLink" class="sc-tg-link" href="https://t.me/testproyourexampartner" target="_blank" rel="noopener noreferrer">https://t.me/testproyourexampartner</a>
+                </div>
+              </div>
+              <div class="sc-verify-seal">
+                <span class="sc-verify-badge">VERIFIED RANK &amp; SCORECARD</span>
+                <a class="sc-verify-link" href="https://t.me/testproyourexampartner" target="_blank" rel="noopener noreferrer">t.me/testproyourexampartner</a>
+              </div>
+            </footer>
+          </section>
+
           <!-- Post-Attempt 5-Star Rating & Feedback (Write-Only) -->
           <section id="testFeedbackCard" class="surface-card an-feedback-card" aria-labelledby="anFeedbackHeading">
             <div id="anFeedbackFormBody" class="an-feedback-form-body">
