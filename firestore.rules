@@ -18,20 +18,44 @@ service cloud.firestore {
       }
     }
 
-    // Shared PII-free test rankings & leaderboards (authenticated read, owner write)
+    // Shared PII-free test rankings & leaderboards (first-attempt immutable, name sync only on update)
     match /testRankings/{testKey}/participants/{userId} {
       allow read: if isSignedIn();
-      allow write: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && request.resource.data.score is number
+        && request.resource.data.accuracy is number;
+      allow update: if isOwner(userId)
+        && request.resource.data.score == resource.data.score
+        && request.resource.data.accuracy == resource.data.accuracy
+        && request.resource.data.timeTakenSeconds == resource.data.timeTakenSeconds
+        && request.resource.data.correct == resource.data.correct
+        && request.resource.data.incorrect == resource.data.incorrect
+        && request.resource.data.unattempted == resource.data.unattempted
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'displayName', 'updatedAt']);
+      allow delete: if false;
     }
 
     match /leaderboard/{userId} {
       allow read: if isSignedIn();
-      allow write: if isOwner(userId);
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId);
+      allow delete: if false;
     }
 
     match /testResults/{testId}/entries/{userId} {
       allow read: if isSignedIn();
-      allow write: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && request.resource.data.score is number
+        && request.resource.data.accuracy is number;
+      allow update: if isOwner(userId)
+        && request.resource.data.score == resource.data.score
+        && request.resource.data.accuracy == resource.data.accuracy
+        && request.resource.data.timeTakenSeconds == resource.data.timeTakenSeconds
+        && request.resource.data.correct == resource.data.correct
+        && request.resource.data.incorrect == resource.data.incorrect
+        && request.resource.data.unattempted == resource.data.unattempted
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'displayName', 'updatedAt']);
+      allow delete: if false;
     }
 
     // Write-only post-test 5-star ratings and feedback (viewable only in Firebase Console)
