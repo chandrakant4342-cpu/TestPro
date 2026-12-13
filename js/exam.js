@@ -10,6 +10,11 @@ import { authService, normalizeTestKey, sanitizePublicName } from "./auth.js";
 import { isAppOnline, requireOnlineForTest } from "./online-only.js";
 import { downloadPerformanceReportPdf } from "./pdf-report.js";
 import {
+  buildOfficialScorecardModel,
+  detectExamMode,
+  distributeMixedQuestions
+} from "./scorecard.js";
+import {
   getCachedTranslation,
   isAutoTranslatableLang,
   translateQuestionRuntime
@@ -1211,6 +1216,10 @@ export class ExamEngine {
     this._feedbackRating = 0;
     this._feedbackHoverRating = 0;
     this._feedbackLoadToken = 0;
+    this._scorecardModeOverride = null;
+    this._scorecardMixedOverride = null;
+    this._activeScorecardModel = null;
+    this._mixerDebounceTimer = null;
 
     this._cacheDom();
     this._bindEvents();
@@ -1376,7 +1385,36 @@ export class ExamEngine {
       anFeedbackRatingLabel: document.getElementById("anFeedbackRatingLabel"),
       anFeedbackInput: document.getElementById("anFeedbackInput"),
       anFeedbackNote: document.getElementById("anFeedbackNote"),
-      anFeedbackSubmitBtn: document.getElementById("anFeedbackSubmitBtn")
+      anFeedbackSubmitBtn: document.getElementById("anFeedbackSubmitBtn"),
+
+      // Official Scorecard & Mixed-Question Distributor
+      officialScorecardSection: document.getElementById("officialScorecardSection"),
+      scSubtitle: document.getElementById("scSubtitle"),
+      scModeSscBtn: document.getElementById("scModeSscBtn"),
+      scModeRailwayBtn: document.getElementById("scModeRailwayBtn"),
+      scAirBadge: document.getElementById("scAirBadge"),
+      scPercentileBadge: document.getElementById("scPercentileBadge"),
+      scDownloadPdfBtn: document.getElementById("scDownloadPdfBtn"),
+      scCandidateMeta: document.getElementById("scCandidateMeta"),
+      scTotalScore: document.getElementById("scTotalScore"),
+      scCutoffNote: document.getElementById("scCutoffNote"),
+      scAccuracy: document.getElementById("scAccuracy"),
+      scTimeSpent: document.getElementById("scTimeSpent"),
+      scAttempted: document.getElementById("scAttempted"),
+      scAttemptCountsSub: document.getElementById("scAttemptCountsSub"),
+      scStatusCard: document.getElementById("scStatusCard"),
+      scStatus: document.getElementById("scStatus"),
+      scScorePctNote: document.getElementById("scScorePctNote"),
+      scStructureTag: document.getElementById("scStructureTag"),
+      scSubjectTableBody: document.getElementById("scSubjectTableBody"),
+      scBenchmarkBars: document.getElementById("scBenchmarkBars"),
+      scPosMarksInput: document.getElementById("scPosMarksInput"),
+      scNegMarksInput: document.getElementById("scNegMarksInput"),
+      scCutoffInput: document.getElementById("scCutoffInput"),
+      scMixedInput: document.getElementById("scMixedInput"),
+      scDistributeBtn: document.getElementById("scDistributeBtn"),
+      scLoadTestQsBtn: document.getElementById("scLoadTestQsBtn"),
+      scResetMixerBtn: document.getElementById("scResetMixerBtn")
     };
   }
 
@@ -1545,6 +1583,68 @@ export class ExamEngine {
       this.dom.analyticsSolutionsSection?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
     this.dom.anExportReportBtn?.addEventListener("click", () => this._exportAnalyticsReport());
+    this.dom.scDownloadPdfBtn?.addEventListener("click", () => this._exportAnalyticsReport());
+
+    const switchScorecardMode = (nextMode) => {
+      this._scorecardModeOverride = nextMode;
+      if (!this._scorecardMixedOverride) {
+        if (this.dom.scPosMarksInput) this.dom.scPosMarksInput.value = nextMode === "railway" ? "1" : "2";
+        if (this.dom.scNegMarksInput) this.dom.scNegMarksInput.value = nextMode === "railway" ? "0.33" : "0.5";
+      } else {
+        this._applyMixedDistributor({ notifyOnEmpty: false });
+        return;
+      }
+      this._renderOfficialScorecard();
+    };
+    this.dom.scModeSscBtn?.addEventListener("click", () => switchScorecardMode("ssc"));
+    this.dom.scModeRailwayBtn?.addEventListener("click", () => switchScorecardMode("railway"));
+
+    this.dom.scDistributeBtn?.addEventListener("click", () => this._applyMixedDistributor({ notifyOnEmpty: true }));
+    const scheduleLiveDistribute = () => {
+      if (!String(this.dom.scMixedInput?.value || "").trim()) return;
+      if (this._mixerDebounceTimer) window.clearTimeout(this._mixerDebounceTimer);
+      this._mixerDebounceTimer = window.setTimeout(() => {
+        this._applyMixedDistributor({ notifyOnEmpty: false });
+      }, 180);
+    };
+    this.dom.scMixedInput?.addEventListener("input", scheduleLiveDistribute);
+    this.dom.scPosMarksInput?.addEventListener("input", scheduleLiveDistribute);
+    this.dom.scNegMarksInput?.addEventListener("input", scheduleLiveDistribute);
+    this.dom.scCutoffInput?.addEventListener("input", scheduleLiveDistribute);
+
+    this.dom.scLoadTestQsBtn?.addEventListener("click", () => {
+      const test = this.activeAnalyticsTest;
+      const attempt = this.activeAnalyticsAttempt;
+      if (!test || !Array.isArray(test.questions)) return;
+      const respMap = new Map((attempt?.responses || []).map((r) => [String(r.questionId), r]));
+      const payload = test.questions.map((q, idx) => {
+        const r = respMap.get(String(q.id)) || attempt?.responses?.[idx];
+        const sel = r?.selectedIndex;
+        let status = "unattempted";
+        if (sel !== null && sel !== undefined) {
+          status = Number(sel) === Number(q.correctIndex) ? "correct" : "incorrect";
+        }
+        return {
+          id: q.id,
+          section: q.section || q.subject || "",
+          question: q.question_en || q.en?.prompt || "",
+          status,
+          timeSpentSeconds: Number(r?.timeSpentSeconds || 0)
+        };
+      });
+      if (this.dom.scMixedInput) {
+        this.dom.scMixedInput.value = JSON.stringify(payload, null, 2);
+      }
+      this._applyMixedDistributor({ notifyOnEmpty: false });
+      this.onNotify?.("Loaded active test questions into classifier.");
+    });
+
+    this.dom.scResetMixerBtn?.addEventListener("click", () => {
+      this._scorecardMixedOverride = null;
+      if (this.dom.scMixedInput) this.dom.scMixedInput.value = "";
+      this._renderOfficialScorecard();
+      this.onNotify?.("Scorecard restored to test attempt.");
+    });
     this.dom.anSearchInput?.addEventListener("input", (e) => {
       this.analyticsSearchQuery = String(e.target.value || "").trim().toLowerCase();
       if (this._latestAnalyticsLb && this.dom.analyticsLeaderboardList && this.activeAnalyticsTest) {
@@ -3122,7 +3222,168 @@ export class ExamEngine {
         ? `1st Attempt Rank: #${lb.rank} (${lb.percentile}%ile)`
         : activeCopy.yourRankCohort(lb.rank, lb.percentile);
       renderLeaderboardRows(this.dom.analyticsLeaderboardList, lb, safeMaxScore, this.analyticsSearchQuery, activeLang);
+      this._renderOfficialScorecard();
     };
+    this._renderOfficialScorecard();
+  }
+
+  _applyMixedDistributor({ notifyOnEmpty = false } = {}) {
+    const rawText = String(this.dom.scMixedInput?.value || "").trim();
+    if (!rawText) {
+      if (notifyOnEmpty) this.onNotify?.("Paste mixed question JSON or text lines first.");
+      return;
+    }
+    try {
+      const mode = this._scorecardModeOverride || detectExamMode(this.activeAnalyticsTest || "railway");
+      const pos = Number(this.dom.scPosMarksInput?.value);
+      const neg = Number(this.dom.scNegMarksInput?.value);
+      const cutoff = Number(this.dom.scCutoffInput?.value);
+      this._scorecardMixedOverride = distributeMixedQuestions(rawText, {
+        examMode: mode,
+        positiveMarks: Number.isFinite(pos) ? pos : undefined,
+        negativeMarks: Number.isFinite(neg) ? neg : undefined,
+        cutOffPercent: Number.isFinite(cutoff) && cutoff >= 0 ? cutoff : 40
+      });
+      this._renderOfficialScorecard();
+      if (notifyOnEmpty) {
+        this.onNotify?.(`Distributed ${this._scorecardMixedOverride.totalQuestions} questions across ${mode.toUpperCase()} subjects.`);
+      }
+    } catch (err) {
+      if (notifyOnEmpty) {
+        this.onNotify?.(`Could not parse mixed questions: ${err?.message || "Invalid format"}`);
+      }
+    }
+  }
+
+  _renderOfficialScorecard() {
+    if (!this.dom.officialScorecardSection) return;
+    const attempt = this.activeAnalyticsAttempt;
+    const test = this.activeAnalyticsTest;
+    if (!attempt && !this._scorecardMixedOverride) return;
+
+    const candidateName = authService.getPublicDisplayName();
+    const model = buildOfficialScorecardModel({
+      attempt,
+      test,
+      leaderboard: this._latestAnalyticsLb,
+      candidateName,
+      examModeOverride: this._scorecardModeOverride,
+      distributedOverride: this._scorecardMixedOverride
+    });
+    this._activeScorecardModel = model;
+
+    const isRailway = model.examMode === "railway";
+    this.dom.scModeRailwayBtn?.classList.toggle("active", isRailway);
+    this.dom.scModeSscBtn?.classList.toggle("active", !isRailway);
+    if (this.dom.scStructureTag) {
+      this.dom.scStructureTag.textContent = isRailway ? "Railway CBT Pattern" : "SSC CBT Pattern";
+    }
+    if (this.dom.scSubtitle) {
+      this.dom.scSubtitle.textContent = `${model.examLabel} • Verified Performance Statement`;
+    }
+    if (this.dom.scAirBadge) {
+      this.dom.scAirBadge.textContent = `AIR #${model.rankNum} / ${model.totalParticipants}`;
+    }
+    if (this.dom.scPercentileBadge) {
+      this.dom.scPercentileBadge.textContent = `${model.percentile}%ile`;
+    }
+    if (this.dom.scCandidateMeta) {
+      this.dom.scCandidateMeta.innerHTML = "";
+      const items = [
+        ["Candidate", model.candidateName],
+        ["Mock Test", model.testTitle],
+        ["Attempt ID", `#${model.attemptId}`],
+        ["Pattern", isRailway ? "Railway CBT (+1 / -0.33)" : "SSC CBT (+2 / -0.5)"]
+      ];
+      items.forEach(([k, v], idx) => {
+        if (idx > 0) {
+          const sep = document.createElement("span");
+          sep.textContent = "•";
+          this.dom.scCandidateMeta.appendChild(sep);
+        }
+        const span = document.createElement("span");
+        span.textContent = `${k}: `;
+        const strong = document.createElement("strong");
+        strong.textContent = String(v);
+        span.appendChild(strong);
+        this.dom.scCandidateMeta.appendChild(span);
+      });
+    }
+
+    if (this.dom.scTotalScore) {
+      this.dom.scTotalScore.textContent = `${formatMarks(model.totalScore)} / ${formatMarks(model.maxScore)}`;
+    }
+    if (this.dom.scCutoffNote) {
+      this.dom.scCutoffNote.textContent = `Cut-off: ${formatMarks(model.cutOffScore)} (${model.cutOffPercent}%)`;
+    }
+    if (this.dom.scAccuracy) {
+      this.dom.scAccuracy.textContent = `${formatMarks(model.accuracy)}%`;
+    }
+    if (this.dom.scTimeSpent) {
+      this.dom.scTimeSpent.textContent = formatTimeMMSS(model.timeSpentSeconds);
+    }
+    if (this.dom.scAttempted) {
+      this.dom.scAttempted.textContent = `${model.attempted} / ${model.totalQuestions}`;
+    }
+    if (this.dom.scAttemptCountsSub) {
+      this.dom.scAttemptCountsSub.textContent = `${model.correct} Right • ${model.incorrect} Wrong`;
+    }
+    if (this.dom.scStatus) {
+      this.dom.scStatus.textContent = model.status;
+    }
+    if (this.dom.scStatusCard) {
+      this.dom.scStatusCard.classList.toggle("is-pass", model.status === "QUALIFIED");
+      this.dom.scStatusCard.classList.toggle("is-fail", model.status !== "QUALIFIED");
+    }
+    if (this.dom.scScorePctNote) {
+      this.dom.scScorePctNote.textContent = `${formatMarks(model.scorePercent)}% of max marks`;
+    }
+
+    if (this.dom.scSubjectTableBody) {
+      this.dom.scSubjectTableBody.innerHTML = "";
+      model.sections.forEach((sec) => {
+        const tr = document.createElement("tr");
+        const cells = [
+          [sec.label, ""],
+          [String(sec.total), "mono-num"],
+          [String(sec.correct), "mono-num sc-td-good"],
+          [String(sec.incorrect), "mono-num sc-td-bad"],
+          [String(sec.unattempted), "mono-num"],
+          [`${formatMarks(sec.accuracy)}%`, "mono-num sc-td-acc"],
+          [formatMarks(sec.score), "mono-num"]
+        ];
+        cells.forEach(([txt, cls]) => {
+          const td = document.createElement("td");
+          if (cls) td.className = cls;
+          td.textContent = txt;
+          tr.appendChild(td);
+        });
+        this.dom.scSubjectTableBody.appendChild(tr);
+      });
+    }
+
+    if (this.dom.scBenchmarkBars) {
+      this.dom.scBenchmarkBars.innerHTML = "";
+      const maxBench = Math.max(1, Number(model.benchmarks?.maxScore || 1));
+      const bars = [
+        { label: "Student Score", val: model.benchmarks.studentScore, cls: "is-student" },
+        { label: "Topper Score", val: model.benchmarks.topperScore, cls: "is-topper" },
+        { label: "Cohort Average", val: model.benchmarks.averageScore, cls: "is-avg" }
+      ];
+      bars.forEach((b) => {
+        const wrap = document.createElement("div");
+        wrap.className = "sc-bench-item";
+        const ratio = Math.max(0, Math.min(100, (Number(b.val || 0) / maxBench) * 100));
+        wrap.innerHTML = `
+          <div class="sc-bench-top">
+            <span>${b.label}</span>
+            <span class="mono-num">${formatMarks(b.val)} / ${formatMarks(maxBench)}</span>
+          </div>
+          <div class="sc-bench-track"><div class="sc-bench-fill ${b.cls}" style="width:${ratio}%"></div></div>
+        `;
+        this.dom.scBenchmarkBars.appendChild(wrap);
+      });
+    }
   }
 
   setAnalyticsLanguage(langCode) {
@@ -3139,60 +3400,66 @@ export class ExamEngine {
     }
   }
 
-  _exportAnalyticsReport() {
+  async _exportAnalyticsReport() {
     const attempt = this.activeAnalyticsAttempt;
     const test = this.activeAnalyticsTest;
-    if (!attempt || !test) return;
+    if (!attempt && !this._activeScorecardModel) return;
 
-    const calc = calculateAttemptMetrics(attempt, test);
-    const rules = getTestRules(test);
+    const model =
+      this._activeScorecardModel ||
+      buildOfficialScorecardModel({
+        attempt,
+        test,
+        leaderboard: this._latestAnalyticsLb,
+        candidateName: authService.getPublicDisplayName(),
+        examModeOverride: this._scorecardModeOverride,
+        distributedOverride: this._scorecardMixedOverride
+      });
+
+    const rules = test ? getTestRules(test) : CONFIG.markingDefaults;
     const totalDurationSec = Number(rules.durationMinutes || 60) * 60;
-    const sections = calculateSectionBreakdown(attempt, test).map((s) => ({
+    const sections = model.sections.map((s) => ({
       ...s,
-      timeText: formatTimeMMSS(s.timeSpentSeconds)
+      timeText: formatTimeMMSS(s.timeSpentSeconds || 0)
     }));
-    const lb = this._latestAnalyticsLb;
-    const dt = attempt.submittedAt ? new Date(attempt.submittedAt) : new Date();
+    const dt = attempt?.submittedAt ? new Date(attempt.submittedAt) : new Date();
     const completedText = !Number.isNaN(dt.getTime())
       ? dt.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
       : "Recent";
-    const secMeta = getSectionMeta(test.section || test.category);
-    const rawSub = String(test.subject || test.subSection || "Mock Test").trim();
-    const subLabelMap = {
-      "sectional-test": "Sectional Test",
-      "full-mock": "Full Mock",
-      "current-affairs": "Current Affairs",
-      "static": "Static GK"
-    };
-    const subName = subLabelMap[rawSub.toLowerCase()] || rawSub;
-    const candidateName = authService.getPublicDisplayName();
-    const rankNum = lb?.rank ?? 1;
-    const totalParticipants = lb?.totalParticipants ?? 1;
-    const pctVal = lb?.percentile !== null && lb?.percentile !== undefined ? lb.percentile : 100;
 
     try {
-      downloadPerformanceReportPdf({
-        filenameBase: `${normalizeTestKey(test.id || test.title)}_TestPro_Report`,
-        candidateName,
-        examSubtitle: `${secMeta.label} • ${subName} • Mock Test`,
-        testTitle: test.title || attempt.testTitle || "Mock Test",
-        attemptShortId: String(attempt.attemptId || "TP01").slice(-8).toUpperCase(),
+      await downloadPerformanceReportPdf({
+        filenameBase: `${normalizeTestKey(test?.id || model.testTitle)}_TestPro_Official_Scorecard`,
+        candidateName: model.candidateName,
+        examSubtitle: `${model.examLabel} • Official CBT Scorecard`,
+        examLabel: model.examLabel,
+        testTitle: model.testTitle,
+        attemptShortId: model.attemptId,
         completedText,
-        timeTakenText: `${formatTimeMMSS(attempt.timeTakenSeconds)} / ${formatTimeMMSS(totalDurationSec)}`,
-        scoreText: `${formatMarks(calc.score)} / ${formatMarks(calc.maxScore)}`,
-        scorePercent: calc.scorePercent,
-        accuracyText: `${formatMarks(calc.accuracy)}%`,
-        rankText: `#${rankNum}`,
-        participantsText: `of ${totalParticipants} participant${totalParticipants === 1 ? "" : "s"}`,
-        percentileText: `${pctVal}%`,
-        attempted: calc.totalAttempts,
-        totalQuestions: calc.totalQuestions,
-        correct: calc.correct,
-        incorrect: calc.incorrect,
-        unattempted: calc.notAttempted,
+        timeTakenText: `${formatTimeMMSS(model.timeSpentSeconds)} / ${formatTimeMMSS(totalDurationSec)}`,
+        scoreText: `${formatMarks(model.totalScore)} / ${formatMarks(model.maxScore)}`,
+        totalScore: model.totalScore,
+        maxScore: model.maxScore,
+        scorePercent: model.scorePercent,
+        accuracyText: `${formatMarks(model.accuracy)}%`,
+        accuracy: model.accuracy,
+        rankNum: model.rankNum,
+        totalParticipants: model.totalParticipants,
+        percentile: model.percentile,
+        rankText: `#${model.rankNum}`,
+        participantsText: `of ${model.totalParticipants} participant${model.totalParticipants === 1 ? "" : "s"}`,
+        percentileText: `${model.percentile}%`,
+        attempted: model.attempted,
+        totalQuestions: model.totalQuestions,
+        correct: model.correct,
+        incorrect: model.incorrect,
+        unattempted: model.unattempted,
+        status: model.status,
+        cutOffScore: model.cutOffScore,
+        benchmarks: model.benchmarks,
         sections
       });
-      this.onNotify?.("PDF Report Card downloaded.");
+      this.onNotify?.("Official Scorecard PDF downloaded.");
     } catch (err) {
       console.warn("[TestPro Analytics] PDF report export failed:", err?.message || err);
       this.onNotify?.("Could not generate PDF report on this browser.");
@@ -3211,6 +3478,12 @@ export class ExamEngine {
     this.solutionFilter = "all";
     this.analyticsLang = normalizeLanguageCode(CONFIG.features.defaultLanguage || "en");
     this.analyticsSearchQuery = "";
+    this._scorecardModeOverride = detectExamMode(test);
+    this._scorecardMixedOverride = null;
+    if (this.dom.scMixedInput) this.dom.scMixedInput.value = "";
+    const scRules = getTestRules(test);
+    if (this.dom.scPosMarksInput) this.dom.scPosMarksInput.value = String(scRules.positiveMarks ?? (this._scorecardModeOverride === "railway" ? 1 : 2));
+    if (this.dom.scNegMarksInput) this.dom.scNegMarksInput.value = String(scRules.negativeMarks ?? (this._scorecardModeOverride === "railway" ? 0.33 : 0.5));
     if (this.dom.anSearchInput) this.dom.anSearchInput.value = "";
     this._syncAnalyticsLangControls();
 
