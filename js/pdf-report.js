@@ -1,385 +1,634 @@
 /**
- * TestPro PDF Report Card Generator (js/pdf-report.js)
+ * TestPro Official Scorecard PDF Generator (js/pdf-report.js)
  * ---------------------------------------------------------------------------
- * Renders a crisp high-DPI A4 Performance Report Card with the TestPro icon,
- * branding, candidate stats, attempt breakdown, and section-wise bars, then
- * packages it into a valid binary PDF 1.4 file download without external libs.
+ * Generates a crisp multi-element A4 Official Scorecard PDF with vector shapes,
+ * TestPro blue-and-green checkmark icon, AIR & Percentile badges, KPI summary,
+ * SSC/Railway subject-wise breakdown table, Student vs Topper vs Average bars,
+ * and clickable URI link annotations pointing to https://t.me/testproyourexampartner.
+ *
+ * Uses client-side jsPDF via CDN ESM when online, and falls back seamlessly to
+ * an in-house vector PDF 1.4 writer with genuine /Subtype /Link annotations.
  */
 
-function roundRectPath(ctx, x, y, w, h, r) {
-  const rad = Math.min(r, w / 2, h / 2);
-  ctx.beginPath();
-  ctx.moveTo(x + rad, y);
-  ctx.lineTo(x + w - rad, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
-  ctx.lineTo(x + w, y + h - rad);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
-  ctx.lineTo(x + rad, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
-  ctx.lineTo(x, y + rad);
-  ctx.quadraticCurveTo(x, y, x + rad, y);
-  ctx.closePath();
-}
+const TELEGRAM_URL = "https://t.me/testproyourexampartner";
+const TELEGRAM_SHORT = "t.me/testproyourexampartner";
+const JSPDF_ESM_URL = "https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.es.min.js";
 
-function fillRoundedRect(ctx, x, y, w, h, r, fill, stroke = null, lineWidth = 1) {
-  roundRectPath(ctx, x, y, w, h, r);
-  if (fill) {
-    ctx.fillStyle = fill;
-    ctx.fill();
+let _jsPdfPromise = null;
+
+async function loadJsPdfConstructor() {
+  if (typeof window === "undefined") return null;
+  if (!_jsPdfPromise) {
+    _jsPdfPromise = Promise.race([
+      import(JSPDF_ESM_URL).then((mod) => mod?.jsPDF || mod?.default?.jsPDF || mod?.default || null),
+      new Promise((resolve) => window.setTimeout(() => resolve(null), 3500))
+    ]).catch(() => null);
   }
-  if (stroke) {
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = lineWidth;
-    ctx.stroke();
+  const ctor = await _jsPdfPromise;
+  if (!ctor) _jsPdfPromise = null;
+  return ctor;
+}
+
+function pdfSafeText(str) {
+  return String(str ?? "")
+    .replace(/₹/g, "Rs.")
+    .replace(/•/g, "|")
+    .replace(/[–—]/g, "-")
+    .replace(/[^\x20-\x7E]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function pdfEscapeLiteral(str) {
+  return pdfSafeText(str).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+}
+
+function hexToRgb01(hex) {
+  const clean = String(hex || "#0F172A").replace("#", "");
+  const r = parseInt(clean.slice(0, 2), 16) || 0;
+  const g = parseInt(clean.slice(2, 4), 16) || 0;
+  const b = parseInt(clean.slice(4, 6), 16) || 0;
+  return [Number((r / 255).toFixed(3)), Number((g / 255).toFixed(3)), Number((b / 255).toFixed(3))];
+}
+
+function hexToRgb255(hex) {
+  const clean = String(hex || "#0F172A").replace("#", "");
+  return [
+    parseInt(clean.slice(0, 2), 16) || 0,
+    parseInt(clean.slice(2, 4), 16) || 0,
+    parseInt(clean.slice(4, 6), 16) || 0
+  ];
+}
+
+function truncateToChars(str, maxChars) {
+  const s = pdfSafeText(str);
+  return s.length <= maxChars ? s : `${s.slice(0, Math.max(3, maxChars - 3))}...`;
+}
+
+function normalizeReportPayload(rawData = {}) {
+  const totalScore = Number(rawData.totalScore ?? rawData.score ?? 0) || 0;
+  const maxScore = Math.max(1, Number(rawData.maxScore ?? 100) || 100);
+  const rankNum = rawData.rankNum ?? String(rawData.rankText || "1").replace(/[^\d]/g, "") ?? "1";
+  const totalParticipants = Number(rawData.totalParticipants ?? 1) || 1;
+  const percentile = rawData.percentile !== undefined && rawData.percentile !== null
+    ? rawData.percentile
+    : String(rawData.percentileText || "100").replace("%", "");
+  const scoreText = rawData.scoreText || `${totalScore} / ${maxScore}`;
+  const accuracyText = rawData.accuracyText || `${rawData.accuracy ?? 0}%`;
+  const timeTakenText = rawData.timeTakenText || rawData.timeText || "00:00";
+  const attempted = Number(rawData.attempted ?? 0);
+  const totalQuestions = Math.max(1, Number(rawData.totalQuestions ?? 1));
+  const correct = Number(rawData.correct ?? 0);
+  const incorrect = Number(rawData.incorrect ?? 0);
+  const unattempted = Number(rawData.unattempted ?? Math.max(0, totalQuestions - attempted));
+  const statusText = rawData.status || (totalScore >= (Number(rawData.cutOffScore) || 0) ? "QUALIFIED" : "BELOW CUT-OFF");
+  const cutOffScore = rawData.cutOffScore !== undefined ? rawData.cutOffScore : Number((maxScore * 0.4).toFixed(2));
+  const benchmarks = rawData.benchmarks || {
+    studentScore: totalScore,
+    topperScore: totalScore,
+    averageScore: totalScore,
+    maxScore
+  };
+
+  return {
+    filenameBase: rawData.filenameBase || "TestPro_Official_Scorecard",
+    candidateName: pdfSafeText(rawData.candidateName || "Candidate"),
+    examSubtitle: pdfSafeText(rawData.examSubtitle || rawData.examLabel || "SSC & Railway CBT Official Scorecard"),
+    testTitle: pdfSafeText(rawData.testTitle || "Mock Test"),
+    attemptShortId: pdfSafeText(rawData.attemptShortId || rawData.attemptId || "TP01"),
+    completedText: pdfSafeText(rawData.completedText || "Recent"),
+    timeTakenText: pdfSafeText(timeTakenText),
+    scoreText: pdfSafeText(scoreText),
+    scorePercent: Number(rawData.scorePercent ?? Math.round((totalScore / maxScore) * 100)) || 0,
+    accuracyText: pdfSafeText(accuracyText),
+    rankBadge: `AIR #${rankNum} / ${totalParticipants}`,
+    percentileBadge: `${percentile}%ile`,
+    attemptedText: `${attempted} / ${totalQuestions}`,
+    correct,
+    incorrect,
+    unattempted,
+    statusText: pdfSafeText(statusText),
+    cutOffText: `${cutOffScore} marks`,
+    sections: Array.isArray(rawData.sections) ? rawData.sections.slice(0, 6) : [],
+    benchmarks,
+    telegramUrl: TELEGRAM_URL,
+    telegramShort: TELEGRAM_SHORT
+  };
+}
+
+/**
+ * Pure PDF 1.4 Vector Content Stream Builder (zero external dependency fallback)
+ * Renders crisp multi-element A4 graphics + Helvetica text + real URI /Subtype /Link annotations.
+ */
+export function buildVectorScorecardPdfBlob(rawData) {
+  const d = normalizeReportPayload(rawData);
+  const W = 595.28;
+  const H = 841.89;
+  const M = 28;
+  const CW = W - M * 2;
+  const ops = [];
+
+  const yPdf = (topY) => H - topY;
+  const fillRgb = (hex) => {
+    const [r, g, b] = hexToRgb01(hex);
+    ops.push(`${r} ${g} ${b} rg`);
+  };
+  const strokeRgb = (hex) => {
+    const [r, g, b] = hexToRgb01(hex);
+    ops.push(`${r} ${g} ${b} RG`);
+  };
+  const rect = (x, topY, w, h, fillHex, strokeHex = null, lw = 0.8) => {
+    const bottomY = H - (topY + h);
+    if (fillHex) fillRgb(fillHex);
+    if (strokeHex) {
+      strokeRgb(strokeHex);
+      ops.push(`${lw} w`);
+    }
+    ops.push(`${x.toFixed(2)} ${bottomY.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re ${fillHex && strokeHex ? "B" : fillHex ? "f" : "S"}`);
+  };
+  const textAt = (txt, x, topY, size = 10, bold = false, hex = "#0F172A") => {
+    fillRgb(hex);
+    ops.push("BT");
+    ops.push(`/${bold ? "F2" : "F1"} ${size} Tf`);
+    ops.push(`1 0 0 1 ${x.toFixed(2)} ${yPdf(topY).toFixed(2)} Tm`);
+    ops.push(`(${pdfEscapeLiteral(txt)}) Tj`);
+    ops.push("ET");
+  };
+
+  // Page soft ice-blue outer background
+  rect(0, 0, W, H, "#F4F8FF");
+  // Main crisp white sheet frame
+  rect(M - 4, 18, CW + 8, H - 36, "#FFFFFF", "#DCE6F5", 1);
+
+  // Header band
+  rect(M + 6, 28, CW - 12, 68, "#EFF6FF", "#BFDBFE", 0.9);
+  // TestPro blue icon + white T + green checkmark badge
+  rect(M + 18, 42, 40, 40, "#2563EB");
+  rect(M + 26, 51, 24, 5, "#FFFFFF");
+  rect(M + 35.5, 51, 5, 21, "#FFFFFF");
+  rect(M + 46, 68, 13, 13, "#10B981", "#FFFFFF", 1);
+  textAt("v", M + 50, 77.5, 8.5, true, "#FFFFFF");
+
+  textAt("Test", M + 68, 59, 20, true, "#0F172A");
+  textAt("Pro", M + 109, 59, 20, true, "#0EA5E9");
+  textAt("SSC & Railway Official CBT Scorecard", M + 68, 76, 9, false, "#475569");
+
+  // AIR & Percentile top-right badges
+  rect(W - M - 188, 39, 98, 22, "#FEF3C7", "#FCD34D", 0.8);
+  textAt(truncateToChars(d.rankBadge, 16), W - M - 180, 53.5, 8.5, true, "#92400E");
+  rect(W - M - 84, 39, 68, 22, "#EDE9FE", "#C4B5FD", 0.8);
+  textAt(truncateToChars(d.percentileBadge, 11), W - M - 76, 53.5, 8.5, true, "#5B21B6");
+  textAt(`Attempt #${truncateToChars(d.attemptShortId, 10)}`, W - M - 188, 77, 8, false, "#64748B");
+
+  // Candidate & Test Info Card
+  let cy = 108;
+  rect(M + 6, cy, CW - 12, 62, "#F8FAFC", "#E2E8F0", 0.8);
+  textAt(d.examSubtitle.toUpperCase(), M + 18, cy + 16, 8, true, "#2563EB");
+  textAt(truncateToChars(d.testTitle, 64), M + 18, cy + 34, 14, true, "#0F172A");
+  textAt(`Candidate: ${truncateToChars(d.candidateName, 36)}   |   Completed: ${truncateToChars(d.completedText, 24)}`, M + 18, cy + 51, 8.5, false, "#475569");
+
+  // 5 KPI Summary Cards Row
+  cy = 182;
+  const kpiGap = 7;
+  const kpiW = (CW - 12 - kpiGap * 4) / 5;
+  const kpis = [
+    { label: "TOTAL SCORE", val: d.scoreText, bg: "#EFF6FF", bd: "#BFDBFE", fg: "#1D4ED8" },
+    { label: "ACCURACY", val: d.accuracyText, bg: "#ECFDF5", bd: "#A7F3D0", fg: "#047857" },
+    { label: "TIME SPENT", val: d.timeTakenText, bg: "#F0F9FF", bd: "#BAE6FD", fg: "#0369A1" },
+    { label: "ATTEMPTED", val: d.attemptedText, bg: "#F8FAFC", bd: "#CBD5E1", fg: "#0F172A" },
+    {
+      label: "STATUS",
+      val: d.statusText,
+      bg: d.statusText === "QUALIFIED" ? "#ECFDF5" : "#FFF1F2",
+      bd: d.statusText === "QUALIFIED" ? "#A7F3D0" : "#FECDD3",
+      fg: d.statusText === "QUALIFIED" ? "#047857" : "#BE123C"
+    }
+  ];
+  kpis.forEach((k, idx) => {
+    const kx = M + 6 + idx * (kpiW + kpiGap);
+    rect(kx, cy, kpiW, 54, k.bg, k.bd, 0.8);
+    textAt(k.label, kx + 8, cy + 16, 7, true, "#64748B");
+    textAt(truncateToChars(k.val, 14), kx + 8, cy + 37, 11, true, k.fg);
+  });
+
+  // Cut-off & Attempt Counts Strip
+  cy = 246;
+  rect(M + 6, cy, CW - 12, 26, "#F8FAFC", "#E2E8F0", 0.7);
+  textAt(
+    `Correct: ${d.correct}   |   Incorrect: ${d.incorrect}   |   Unattempted: ${d.unattempted}   |   Target Cut-off: ${d.cutOffText}`,
+    M + 18,
+    cy + 16,
+    8.5,
+    true,
+    "#334155"
+  );
+
+  // Subject-wise Breakdown Table
+  cy = 284;
+  const rows = d.sections;
+  const tableH = 54 + Math.max(1, rows.length) * 28;
+  rect(M + 6, cy, CW - 12, tableH, "#FFFFFF", "#CBD5E1", 0.8);
+  rect(M + 6, cy, CW - 12, 26, "#F1F5F9", "#CBD5E1", 0.8);
+  textAt("Section-wise / Subject Performance Breakdown", M + 18, cy + 16.5, 10, true, "#0F172A");
+
+  const colsY = cy + 42;
+  textAt("SUBJECT", M + 18, colsY, 7.5, true, "#64748B");
+  textAt("TOTAL", M + 235, colsY, 7.5, true, "#64748B");
+  textAt("CORRECT", M + 280, colsY, 7.5, true, "#64748B");
+  textAt("WRONG", M + 332, colsY, 7.5, true, "#64748B");
+  textAt("SKIPPED", M + 380, colsY, 7.5, true, "#64748B");
+  textAt("ACCURACY", M + 432, colsY, 7.5, true, "#64748B");
+  textAt("SCORE", M + 490, colsY, 7.5, true, "#64748B");
+
+  if (!rows.length) {
+    textAt("No subject breakdown rows recorded.", M + 18, colsY + 24, 9, false, "#64748B");
+  } else {
+    rows.forEach((sec, idx) => {
+      const ry = colsY + 22 + idx * 28;
+      if (idx % 2 === 1) {
+        rect(M + 8, ry - 12, CW - 16, 24, "#F8FAFC");
+      }
+      textAt(truncateToChars(sec.label || sec.subject || "Subject", 36), M + 18, ry + 3, 8.5, true, "#0F172A");
+      textAt(String(sec.total ?? 0), M + 242, ry + 3, 8.5, false, "#334155");
+      textAt(String(sec.correct ?? 0), M + 292, ry + 3, 8.5, true, "#047857");
+      textAt(String(sec.incorrect ?? 0), M + 340, ry + 3, 8.5, true, "#BE123C");
+      textAt(String(sec.unattempted ?? Math.max(0, (sec.total || 0) - (sec.attempted || 0))), M + 390, ry + 3, 8.5, false, "#64748B");
+      textAt(`${sec.accuracy ?? 0}%`, M + 440, ry + 3, 8.5, true, "#1D4ED8");
+      textAt(String(sec.score !== undefined ? sec.score : sec.correct ?? 0), M + 494, ry + 3, 8.5, true, "#0F172A");
+    });
   }
-}
 
-function drawTestProBrandIcon(ctx, x, y, size) {
-  ctx.save();
-  // Blue square badge
-  fillRoundedRect(ctx, x, y, size, size, size * 0.24, "#2563EB");
+  // Student vs Topper vs Average Benchmark Bars
+  cy = cy + tableH + 14;
+  rect(M + 6, cy, CW - 12, 114, "#FFFFFF", "#CBD5E1", 0.8);
+  textAt("Benchmark Comparison (Student vs. Topper vs. Average)", M + 18, cy + 20, 10, true, "#0F172A");
+  const maxBench = Math.max(1, Number(d.benchmarks?.maxScore || 100));
+  const bars = [
+    { label: "Your Score", val: Number(d.benchmarks?.studentScore ?? 0), color: "#2563EB" },
+    { label: "Topper Score", val: Number(d.benchmarks?.topperScore ?? 0), color: "#10B981" },
+    { label: "Cohort Average", val: Number(d.benchmarks?.averageScore ?? 0), color: "#F59E0B" }
+  ];
+  bars.forEach((b, idx) => {
+    const by = cy + 38 + idx * 24;
+    textAt(b.label, M + 18, by + 10, 8.5, true, "#334155");
+    rect(M + 115, by + 1, 330, 10, "#E2E8F0");
+    const ratio = Math.max(0, Math.min(1, b.val / maxBench));
+    if (ratio > 0) {
+      rect(M + 115, by + 1, Math.max(4, 330 * ratio), 10, b.color);
+    }
+    textAt(`${b.val} / ${maxBench}`, M + 456, by + 10, 8.5, true, "#0F172A");
+  });
 
-  // White 'T' letterform
-  ctx.fillStyle = "#FFFFFF";
-  const barTop = y + size * 0.26;
-  const barLeft = x + size * 0.23;
-  const barW = size * 0.54;
-  const barH = size * 0.13;
-  const stemW = size * 0.14;
-  const stemH = size * 0.48;
-  ctx.fillRect(barLeft, barTop, barW, barH);
-  ctx.fillRect(x + (size - stemW) / 2, barTop, stemW, stemH);
+  // Footer Community & Verification Bar + Clickable URI Link Annotations
+  const fy = H - 86;
+  rect(M + 6, fy, CW - 12, 54, "#EFF6FF", "#93C5FD", 0.9);
+  textAt("Official TestPro Community & Verification", M + 18, fy + 20, 9.5, true, "#0F172A");
+  textAt(`Join Telegram: ${d.telegramUrl}`, M + 18, fy + 38, 9, true, "#1D4ED8");
+  rect(W - M - 166, fy + 11, 148, 32, "#FFFFFF", "#93C5FD", 0.8);
+  textAt("VERIFIED SCORECARD", W - M - 156, fy + 25, 7.5, true, "#047857");
+  textAt(d.telegramShort, W - M - 156, fy + 37, 7.5, true, "#1D4ED8");
 
-  // Green verified checkmark circle
-  const cx = x + size * 0.75;
-  const cy = y + size * 0.72;
-  const cr = size * 0.18;
-  ctx.beginPath();
-  ctx.arc(cx, cy, cr, 0, Math.PI * 2);
-  ctx.fillStyle = "#10B981";
-  ctx.fill();
-  ctx.lineWidth = Math.max(1.5, size * 0.035);
-  ctx.strokeStyle = "#FFFFFF";
-  ctx.stroke();
+  // Clickable PDF link rectangles in PDF coordinates (origin bottom-left)
+  const annot1Rect = [M + 16, H - (fy + 44), M + 295, H - (fy + 25)];
+  const annot2Rect = [W - M - 166, H - (fy + 43), W - M - 18, H - (fy + 11)];
 
-  // Checkmark stroke
-  ctx.beginPath();
-  ctx.moveTo(cx - cr * 0.45, cy + cr * 0.04);
-  ctx.lineTo(cx - cr * 0.1, cy + cr * 0.4);
-  ctx.lineTo(cx + cr * 0.48, cy - cr * 0.34);
-  ctx.strokeStyle = "#FFFFFF";
-  ctx.lineWidth = Math.max(1.8, size * 0.045);
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
-  ctx.stroke();
-  ctx.restore();
-}
-
-function fitText(ctx, text, maxWidth) {
-  const str = String(text || "");
-  if (ctx.measureText(str).width <= maxWidth) return str;
-  let clipped = str;
-  while (clipped.length > 3 && ctx.measureText(`${clipped}...`).width > maxWidth) {
-    clipped = clipped.slice(0, -1);
-  }
-  return `${clipped}...`;
-}
-
-function buildPdfFromJpeg(jpegBytes, imgWidth, imgHeight) {
-  const pageW = 595.28; // A4 width in pt
-  const pageH = 841.89; // A4 height in pt
-  const contentStream = `q\n${pageW.toFixed(2)} 0 0 ${pageH.toFixed(2)} 0 0 cm\n/Im1 Do\nQ\n`;
-  const encoder = new TextEncoder();
-
+  const streamContent = ops.join("\n") + "\n";
+  const enc = new TextEncoder();
   const chunks = [];
-  let byteOffset = 0;
-  const pushStr = (str) => {
-    const bytes = encoder.encode(str);
-    chunks.push(bytes);
-    byteOffset += bytes.length;
-  };
-  const pushBytes = (bytes) => {
-    chunks.push(bytes);
-    byteOffset += bytes.length;
+  let offset = 0;
+  const offsets = [0];
+
+  const writeStr = (s) => {
+    const b = enc.encode(s);
+    chunks.push(b);
+    offset += b.length;
   };
 
-  const offsets = [0]; // obj 0 free head
-  pushStr("%PDF-1.4\n%\xFF\xFF\xFF\xFF\n");
+  writeStr("%PDF-1.4\n");
 
   // 1: Catalog
-  offsets.push(byteOffset);
-  pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+  offsets.push(offset);
+  writeStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
 
   // 2: Pages
-  offsets.push(byteOffset);
-  pushStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+  offsets.push(offset);
+  writeStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
 
-  // 3: Page
-  offsets.push(byteOffset);
-  pushStr(
-    `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] /Resources << /XObject << /Im1 5 0 R >> >> /Contents 4 0 R >>\nendobj\n`
+  // 3: Page with Helvetica fonts + /Annots link annotations
+  offsets.push(offset);
+  writeStr(
+    `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W.toFixed(2)} ${H.toFixed(2)}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Annots [7 0 R 8 0 R] /Contents 4 0 R >>\nendobj\n`
   );
 
-  // 4: Contents
-  offsets.push(byteOffset);
-  pushStr(`4 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}endstream\nendobj\n`);
+  // 4: Contents vector stream
+  const streamLen = enc.encode(streamContent).length;
+  offsets.push(offset);
+  writeStr(`4 0 obj\n<< /Length ${streamLen} >>\nstream\n${streamContent}endstream\nendobj\n`);
 
-  // 5: Image XObject
-  offsets.push(byteOffset);
-  pushStr(
-    `5 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgWidth} /Height ${imgHeight} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`
+  // 5: Helvetica Regular
+  offsets.push(offset);
+  writeStr("5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n");
+
+  // 6: Helvetica Bold
+  offsets.push(offset);
+  writeStr("6 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n");
+
+  // 7: Telegram Footer Link Annotation
+  offsets.push(offset);
+  writeStr(
+    `7 0 obj\n<< /Type /Annot /Subtype /Link /Rect [${annot1Rect.map((n) => n.toFixed(2)).join(" ")}] /Border [0 0 0] /A << /S /URI /URI (${TELEGRAM_URL}) >> >>\nendobj\n`
   );
-  pushBytes(jpegBytes);
-  pushStr("\nendstream\nendobj\n");
 
-  const xrefStart = byteOffset;
-  pushStr(`xref\n0 ${offsets.length}\n`);
-  pushStr("0000000000 65535 f \n");
+  // 8: Verification Seal Link Annotation
+  offsets.push(offset);
+  writeStr(
+    `8 0 obj\n<< /Type /Annot /Subtype /Link /Rect [${annot2Rect.map((n) => n.toFixed(2)).join(" ")}] /Border [0 0 0] /A << /S /URI /URI (${TELEGRAM_URL}) >> >>\nendobj\n`
+  );
+
+  const xrefStart = offset;
+  writeStr(`xref\n0 ${offsets.length}\n`);
+  writeStr("0000000000 65535 f \n");
   for (let i = 1; i < offsets.length; i += 1) {
-    pushStr(`${String(offsets[i]).padStart(10, "0")} 00000 n \n`);
+    writeStr(`${String(offsets[i]).padStart(10, "0")} 00000 n \n`);
   }
-  pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+  writeStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
 
   return new Blob(chunks, { type: "application/pdf" });
 }
 
-export function downloadPerformanceReportPdf(data) {
-  const W = 1240;
-  const H = 1754;
-  const canvas = document.createElement("canvas");
-  canvas.width = W;
-  canvas.height = H;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("Canvas 2D context unavailable");
+function renderWithJsPdf(jsPDFCtor, rawData) {
+  const d = normalizeReportPayload(rawData);
+  const doc = new jsPDFCtor({ orientation: "portrait", unit: "pt", format: "a4" });
+  const W = doc.internal.pageSize.getWidth();
+  const H = doc.internal.pageSize.getHeight();
+  const M = 28;
+  const CW = W - M * 2;
 
-  const fontSans = "Inter, 'Segoe UI', Roboto, Arial, sans-serif";
+  const setFill = (hex) => doc.setFillColor(...hexToRgb255(hex));
+  const setDraw = (hex) => doc.setDrawColor(...hexToRgb255(hex));
+  const setTxt = (hex) => doc.setTextColor(...hexToRgb255(hex));
 
-  // Crisp white A4 sheet
-  ctx.fillStyle = "#FFFFFF";
-  ctx.fillRect(0, 0, W, H);
+  // Soft ice-blue backdrop & crisp white card sheet
+  setFill("#F4F8FF");
+  doc.rect(0, 0, W, H, "F");
+  setFill("#FFFFFF");
+  setDraw("#DCE6F5");
+  doc.setLineWidth(1);
+  doc.roundedRect(M - 4, 18, CW + 8, H - 36, 10, 10, "FD");
 
-  // Top Header Band
-  fillRoundedRect(ctx, 56, 48, W - 112, 148, 22, "#EFF6FF", "#BFDBFE", 2);
-  drawTestProBrandIcon(ctx, 88, 82, 80);
+  // Header band
+  setFill("#EFF6FF");
+  setDraw("#BFDBFE");
+  doc.roundedRect(M + 6, 28, CW - 12, 68, 8, 8, "FD");
 
-  ctx.fillStyle = "#0F172A";
-  ctx.font = `800 42px ${fontSans}`;
-  ctx.fillText("Test", 188, 122);
-  const testW = ctx.measureText("Test").width;
-  ctx.fillStyle = "#0EA5E9";
-  ctx.fillText("Pro", 188 + testW, 122);
+  // TestPro blue icon + white T + green checkmark
+  setFill("#2563EB");
+  doc.roundedRect(M + 18, 42, 40, 40, 9, 9, "F");
+  setFill("#FFFFFF");
+  doc.rect(M + 26, 51, 24, 5, "F");
+  doc.rect(M + 35.5, 51, 5, 21, "F");
+  setFill("#10B981");
+  setDraw("#FFFFFF");
+  doc.setLineWidth(1.2);
+  doc.circle(M + 52, 74, 7.5, "FD");
+  setDraw("#FFFFFF");
+  doc.setLineWidth(1.5);
+  doc.line(M + 48.5, 74, M + 51.2, 76.8);
+  doc.line(M + 51.2, 76.8, M + 55.8, 71.2);
 
-  ctx.fillStyle = "#475569";
-  ctx.font = `600 20px ${fontSans}`;
-  ctx.fillText("SSC & Railway CBT Hub", 188, 156);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(20);
+  setTxt("#0F172A");
+  doc.text("Test", M + 68, 59);
+  const tw = doc.getTextWidth("Test");
+  setTxt("#0EA5E9");
+  doc.text("Pro", M + 68 + tw, 59);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(9);
+  setTxt("#475569");
+  doc.text("SSC & Railway Official CBT Scorecard", M + 68, 76);
 
-  // Right Pill Badge
-  fillRoundedRect(ctx, W - 418, 92, 330, 54, 27, "#4F46E5");
-  ctx.fillStyle = "#FFFFFF";
-  ctx.font = `700 18px ${fontSans}`;
-  ctx.textAlign = "center";
-  ctx.fillText("PERFORMANCE REPORT CARD", W - 253, 125);
-  ctx.textAlign = "left";
+  // AIR & Percentile Badges
+  setFill("#FEF3C7");
+  setDraw("#FCD34D");
+  doc.roundedRect(W - M - 188, 39, 98, 22, 6, 6, "FD");
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(8.5);
+  setTxt("#92400E");
+  doc.text(truncateToChars(d.rankBadge, 16), W - M - 180, 53.5);
 
-  // Test & Candidate Meta Card
-  let y = 224;
-  fillRoundedRect(ctx, 56, y, W - 112, 198, 20, "#F8FAFC", "#E2E8F0", 2);
+  setFill("#EDE9FE");
+  setDraw("#C4B5FD");
+  doc.roundedRect(W - M - 84, 39, 68, 22, 6, 6, "FD");
+  setTxt("#5B21B6");
+  doc.text(truncateToChars(d.percentileBadge, 11), W - M - 76, 53.5);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8);
+  setTxt("#64748B");
+  doc.text(`Attempt #${truncateToChars(d.attemptShortId, 10)}`, W - M - 188, 77);
 
-  ctx.fillStyle = "#4F46E5";
-  ctx.font = `700 18px ${fontSans}`;
-  ctx.fillText(String(data.examSubtitle || "MOCK TEST ANALYTICS").toUpperCase(), 88, y + 42);
+  // Student & Test Metadata
+  let cy = 108;
+  setFill("#F8FAFC");
+  setDraw("#E2E8F0");
+  doc.roundedRect(M + 6, cy, CW - 12, 62, 8, 8, "FD");
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(8);
+  setTxt("#2563EB");
+  doc.text(d.examSubtitle.toUpperCase(), M + 18, cy + 16);
+  doc.setFontSize(14);
+  setTxt("#0F172A");
+  doc.text(truncateToChars(d.testTitle, 64), M + 18, cy + 34);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8.5);
+  setTxt("#475569");
+  doc.text(`Candidate: ${truncateToChars(d.candidateName, 36)}   |   Completed: ${truncateToChars(d.completedText, 24)}`, M + 18, cy + 51);
 
-  ctx.fillStyle = "#0F172A";
-  ctx.font = `800 34px ${fontSans}`;
-  ctx.fillText(fitText(ctx, data.testTitle || "Mock Test", W - 200), 88, y + 88);
+  // KPI Cards Row
+  cy = 182;
+  const kpiGap = 7;
+  const kpiW = (CW - 12 - kpiGap * 4) / 5;
+  const kpis = [
+    { label: "TOTAL SCORE", val: d.scoreText, bg: "#EFF6FF", bd: "#BFDBFE", fg: "#1D4ED8" },
+    { label: "ACCURACY", val: d.accuracyText, bg: "#ECFDF5", bd: "#A7F3D0", fg: "#047857" },
+    { label: "TIME SPENT", val: d.timeTakenText, bg: "#F0F9FF", bd: "#BAE6FD", fg: "#0369A1" },
+    { label: "ATTEMPTED", val: d.attemptedText, bg: "#F8FAFC", bd: "#CBD5E1", fg: "#0F172A" },
+    {
+      label: "STATUS",
+      val: d.statusText,
+      bg: d.statusText === "QUALIFIED" ? "#ECFDF5" : "#FFF1F2",
+      bd: d.statusText === "QUALIFIED" ? "#A7F3D0" : "#FECDD3",
+      fg: d.statusText === "QUALIFIED" ? "#047857" : "#BE123C"
+    }
+  ];
+  kpis.forEach((k, idx) => {
+    const kx = M + 6 + idx * (kpiW + kpiGap);
+    setFill(k.bg);
+    setDraw(k.bd);
+    doc.roundedRect(kx, cy, kpiW, 54, 6, 6, "FD");
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(7);
+    setTxt("#64748B");
+    doc.text(k.label, kx + 8, cy + 16);
+    doc.setFontSize(11);
+    setTxt(k.fg);
+    doc.text(truncateToChars(k.val, 14), kx + 8, cy + 37);
+  });
 
-  ctx.fillStyle = "#334155";
-  ctx.font = `600 21px ${fontSans}`;
-  ctx.fillText(`Candidate: ${fitText(ctx, data.candidateName || "Candidate", 460)}`, 88, y + 132);
-
-  ctx.fillStyle = "#64748B";
-  ctx.font = `600 18px ${fontSans}`;
-  ctx.fillText(
-    `Completed: ${data.completedText || "-"}   •   Time Taken: ${data.timeTakenText || "-"}   •   Attempt ID: #${data.attemptShortId || "TP"}`,
-    88,
-    y + 168
+  // Cut-off & Summary Row
+  cy = 246;
+  setFill("#F8FAFC");
+  setDraw("#E2E8F0");
+  doc.roundedRect(M + 6, cy, CW - 12, 26, 6, 6, "FD");
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(8.5);
+  setTxt("#334155");
+  doc.text(
+    `Correct: ${d.correct}   |   Incorrect: ${d.incorrect}   |   Unattempted: ${d.unattempted}   |   Target Cut-off: ${d.cutOffText}`,
+    M + 18,
+    cy + 16
   );
 
-  // 4 Primary KPI Cards
-  y = 452;
-  const kpiGap = 18;
-  const kpiW = (W - 112 - kpiGap * 3) / 4;
-  const kpis = [
-    { label: "TOTAL SCORE", val: `${data.scoreText}`, sub: `${data.scorePercent}% of max marks`, bg: "#EFF6FF", bd: "#BFDBFE", fg: "#1D4ED8" },
-    { label: "ACCURACY", val: `${data.accuracyText}`, sub: `${data.correct} right answers`, bg: "#ECFDF5", bd: "#A7F3D0", fg: "#047857" },
-    { label: "LIVE RANK", val: `${data.rankText}`, sub: `${data.participantsText}`, bg: "#FFFBEB", bd: "#FDE68A", fg: "#B45309" },
-    { label: "PERCENTILE", val: `${data.percentileText}`, sub: "Relative standing", bg: "#F5F3FF", bd: "#DDD6FE", fg: "#6D28D9" }
-  ];
+  // Subject Breakdown Table
+  cy = 284;
+  const rows = d.sections;
+  const tableH = 54 + Math.max(1, rows.length) * 28;
+  setFill("#FFFFFF");
+  setDraw("#CBD5E1");
+  doc.roundedRect(M + 6, cy, CW - 12, tableH, 8, 8, "FD");
+  setFill("#F1F5F9");
+  doc.roundedRect(M + 6, cy, CW - 12, 26, 8, 8, "FD");
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(10);
+  setTxt("#0F172A");
+  doc.text("Section-wise / Subject Performance Breakdown", M + 18, cy + 16.5);
 
-  kpis.forEach((k, idx) => {
-    const kx = 56 + idx * (kpiW + kpiGap);
-    fillRoundedRect(ctx, kx, y, kpiW, 146, 18, k.bg, k.bd, 2);
-    ctx.fillStyle = "#475569";
-    ctx.font = `700 16px ${fontSans}`;
-    ctx.fillText(k.label, kx + 22, y + 38);
+  const colsY = cy + 42;
+  doc.setFontSize(7.5);
+  setTxt("#64748B");
+  doc.text("SUBJECT", M + 18, colsY);
+  doc.text("TOTAL", M + 235, colsY);
+  doc.text("CORRECT", M + 280, colsY);
+  doc.text("WRONG", M + 332, colsY);
+  doc.text("SKIPPED", M + 380, colsY);
+  doc.text("ACCURACY", M + 432, colsY);
+  doc.text("SCORE", M + 490, colsY);
 
-    ctx.fillStyle = k.fg;
-    ctx.font = `800 36px ${fontSans}`;
-    ctx.fillText(fitText(ctx, k.val, kpiW - 40), kx + 22, y + 88);
-
-    ctx.fillStyle = "#64748B";
-    ctx.font = `600 16px ${fontSans}`;
-    ctx.fillText(fitText(ctx, k.sub, kpiW - 40), kx + 22, y + 122);
-  });
-
-  // Attempt Distribution & Breakdown Box
-  y = 628;
-  fillRoundedRect(ctx, 56, y, W - 112, 232, 20, "#FFFFFF", "#E2E8F0", 2);
-
-  ctx.fillStyle = "#0F172A";
-  ctx.font = `800 24px ${fontSans}`;
-  ctx.fillText("Attempt Distribution", 88, y + 46);
-
-  const totalQ = Math.max(1, Number(data.totalQuestions || 1));
-  const barX = 88;
-  const barY = y + 70;
-  const barW = W - 176;
-  const barH = 20;
-  fillRoundedRect(ctx, barX, barY, barW, barH, 10, "#E2E8F0");
-
-  const wCorrect = (Number(data.correct || 0) / totalQ) * barW;
-  const wIncorrect = (Number(data.incorrect || 0) / totalQ) * barW;
-  if (wCorrect > 0) {
-    fillRoundedRect(ctx, barX, barY, Math.max(10, wCorrect), barH, 10, "#10B981");
-  }
-  if (wIncorrect > 0) {
-    fillRoundedRect(ctx, barX + wCorrect, barY, Math.max(8, wIncorrect), barH, 6, "#F43F5E");
-  }
-
-  const statY = y + 114;
-  const statW = (W - 176 - kpiGap * 3) / 4;
-  const attemptStats = [
-    { label: "Total Attempts", val: `${data.attempted} / ${data.totalQuestions}`, bg: "#F0F9FF", bd: "#BAE6FD", fg: "#0369A1" },
-    { label: "Total Correct", val: String(data.correct), bg: "#ECFDF5", bd: "#A7F3D0", fg: "#047857" },
-    { label: "Total Incorrect", val: String(data.incorrect), bg: "#FFF1F2", bd: "#FECDD3", fg: "#BE123C" },
-    { label: "Not Attempted", val: String(data.unattempted), bg: "#F1F5F9", bd: "#CBD5E1", fg: "#334155" }
-  ];
-  attemptStats.forEach((s, idx) => {
-    const sx = 88 + idx * (statW + kpiGap);
-    fillRoundedRect(ctx, sx, statY, statW, 92, 14, s.bg, s.bd, 1.5);
-    ctx.fillStyle = "#475569";
-    ctx.font = `700 15px ${fontSans}`;
-    ctx.fillText(s.label, sx + 18, statY + 32);
-    ctx.fillStyle = s.fg;
-    ctx.font = `800 30px ${fontSans}`;
-    ctx.fillText(s.val, sx + 18, statY + 72);
-  });
-
-  // Section-wise Breakdown Card
-  y = 890;
-  const sections = Array.isArray(data.sections) ? data.sections.slice(0, 6) : [];
-  const secCardH = Math.max(250, 126 + Math.max(1, sections.length) * 92);
-  fillRoundedRect(ctx, 56, y, W - 112, secCardH, 20, "#FFFFFF", "#E2E8F0", 2);
-
-  ctx.fillStyle = "#0F172A";
-  ctx.font = `800 24px ${fontSans}`;
-  ctx.fillText("Section-wise Performance Breakdown", 88, y + 48);
-
-  // Table column captions
-  ctx.fillStyle = "#64748B";
-  ctx.font = `700 16px ${fontSans}`;
-  ctx.fillText("SECTION / SUBJECT", 88, y + 88);
-  ctx.fillText("PROGRESS BAR", 500, y + 88);
-  ctx.fillText("ACCURACY", 850, y + 88);
-  ctx.fillText("SCORE RATIO", 995, y + 88);
-  ctx.fillText("TIME", 1130, y + 88);
-
-  ctx.strokeStyle = "#E2E8F0";
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(88, y + 102);
-  ctx.lineTo(W - 88, y + 102);
-  ctx.stroke();
-
-  const toneColors = {
-    blue: "#3B82F6",
-    amber: "#F59E0B",
-    teal: "#14B8A6",
-    indigo: "#6366F1",
-    violet: "#8B5CF6",
-    emerald: "#10B981"
-  };
-
-  if (!sections.length) {
-    ctx.fillStyle = "#64748B";
-    ctx.font = `600 19px ${fontSans}`;
-    ctx.fillText("Section-wise question data not available for this attempt.", 88, y + 165);
+  if (!rows.length) {
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    setTxt("#64748B");
+    doc.text("No subject breakdown rows recorded.", M + 18, colsY + 24);
   } else {
-    sections.forEach((sec, idx) => {
-      const sy = y + 132 + idx * 88;
-      ctx.fillStyle = "#0F172A";
-      ctx.font = `700 20px ${fontSans}`;
-      ctx.fillText(fitText(ctx, sec.label || "General", 380), 88, sy + 20);
-
-      // Bar
-      fillRoundedRect(ctx, 500, sy + 6, 310, 14, 7, "#E2E8F0");
-      const accClamped = Math.max(0, Math.min(100, Number(sec.accuracy || 0)));
-      if (accClamped > 0) {
-        fillRoundedRect(ctx, 500, sy + 6, Math.max(12, (310 * accClamped) / 100), 14, 7, toneColors[sec.tone] || "#3B82F6");
+    rows.forEach((sec, idx) => {
+      const ry = colsY + 22 + idx * 28;
+      if (idx % 2 === 1) {
+        setFill("#F8FAFC");
+        doc.rect(M + 8, ry - 12, CW - 16, 24, "F");
       }
-
-      ctx.fillStyle = "#0F172A";
-      ctx.font = `700 19px ${fontSans}`;
-      ctx.fillText(`${sec.accuracy}%`, 850, sy + 20);
-      ctx.fillText(`${sec.correct} / ${sec.total}`, 995, sy + 20);
-
-      ctx.fillStyle = "#475569";
-      ctx.fillText(sec.timeText || "00:00", 1130, sy + 20);
-
-      if (idx < sections.length - 1) {
-        ctx.strokeStyle = "#F1F5F9";
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(88, sy + 52);
-        ctx.lineTo(W - 88, sy + 52);
-        ctx.stroke();
-      }
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8.5);
+      setTxt("#0F172A");
+      doc.text(truncateToChars(sec.label || sec.subject || "Subject", 36), M + 18, ry + 3);
+      doc.setFont("helvetica", "normal");
+      setTxt("#334155");
+      doc.text(String(sec.total ?? 0), M + 242, ry + 3);
+      doc.setFont("helvetica", "bold");
+      setTxt("#047857");
+      doc.text(String(sec.correct ?? 0), M + 292, ry + 3);
+      setTxt("#BE123C");
+      doc.text(String(sec.incorrect ?? 0), M + 340, ry + 3);
+      doc.setFont("helvetica", "normal");
+      setTxt("#64748B");
+      doc.text(String(sec.unattempted ?? Math.max(0, (sec.total || 0) - (sec.attempted || 0))), M + 390, ry + 3);
+      doc.setFont("helvetica", "bold");
+      setTxt("#1D4ED8");
+      doc.text(`${sec.accuracy ?? 0}%`, M + 440, ry + 3);
+      setTxt("#0F172A");
+      doc.text(String(sec.score !== undefined ? sec.score : sec.correct ?? 0), M + 494, ry + 3);
     });
   }
 
-  // Footer
-  ctx.strokeStyle = "#E2E8F0";
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(56, H - 108);
-  ctx.lineTo(W - 56, H - 108);
-  ctx.stroke();
+  // Benchmark Bars
+  cy = cy + tableH + 14;
+  setFill("#FFFFFF");
+  setDraw("#CBD5E1");
+  doc.roundedRect(M + 6, cy, CW - 12, 114, 8, 8, "FD");
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(10);
+  setTxt("#0F172A");
+  doc.text("Benchmark Comparison (Student vs. Topper vs. Average)", M + 18, cy + 20);
+  const maxBench = Math.max(1, Number(d.benchmarks?.maxScore || 100));
+  const bars = [
+    { label: "Your Score", val: Number(d.benchmarks?.studentScore ?? 0), color: "#2563EB" },
+    { label: "Topper Score", val: Number(d.benchmarks?.topperScore ?? 0), color: "#10B981" },
+    { label: "Cohort Average", val: Number(d.benchmarks?.averageScore ?? 0), color: "#F59E0B" }
+  ];
+  bars.forEach((b, idx) => {
+    const by = cy + 38 + idx * 24;
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(8.5);
+    setTxt("#334155");
+    doc.text(b.label, M + 18, by + 10);
+    setFill("#E2E8F0");
+    doc.roundedRect(M + 115, by + 1, 330, 10, 4, 4, "F");
+    const ratio = Math.max(0, Math.min(1, b.val / maxBench));
+    if (ratio > 0) {
+      setFill(b.color);
+      doc.roundedRect(M + 115, by + 1, Math.max(4, 330 * ratio), 10, 4, 4, "F");
+    }
+    setTxt("#0F172A");
+    doc.text(`${b.val} / ${maxBench}`, M + 456, by + 10);
+  });
 
-  drawTestProBrandIcon(ctx, 56, H - 84, 34);
-  ctx.fillStyle = "#475569";
-  ctx.font = `600 17px ${fontSans}`;
-  ctx.fillText("Generated by TestPro • SSC & Railway CBT Hub", 104, H - 61);
+  // Footer with Clickable Link Annotations
+  const fy = H - 86;
+  setFill("#EFF6FF");
+  setDraw("#93C5FD");
+  doc.roundedRect(M + 6, fy, CW - 12, 54, 8, 8, "FD");
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(9.5);
+  setTxt("#0F172A");
+  doc.text("Official TestPro Community & Verification", M + 18, fy + 20);
+  doc.setFontSize(9);
+  setTxt("#1D4ED8");
+  doc.text(`Join Telegram: ${d.telegramUrl}`, M + 18, fy + 38);
+  doc.link(M + 16, fy + 25, 275, 19, { url: TELEGRAM_URL });
 
-  ctx.textAlign = "right";
-  ctx.fillStyle = "#64748B";
-  ctx.fillText(`Telegram: https://t.me/testproyourexampartner`, W - 56, H - 61);
-  ctx.textAlign = "left";
+  setFill("#FFFFFF");
+  setDraw("#93C5FD");
+  doc.roundedRect(W - M - 166, fy + 11, 148, 32, 6, 6, "FD");
+  doc.setFontSize(7.5);
+  setTxt("#047857");
+  doc.text("VERIFIED SCORECARD", W - M - 156, fy + 25);
+  setTxt("#1D4ED8");
+  doc.text(d.telegramShort, W - M - 156, fy + 37);
+  doc.link(W - M - 166, fy + 11, 148, 32, { url: TELEGRAM_URL });
 
-  const dataUrl = canvas.toDataURL("image/jpeg", 0.94);
-  const base64 = dataUrl.split(",")[1];
-  const raw = window.atob(base64);
-  const jpegBytes = new Uint8Array(raw.length);
-  for (let i = 0; i < raw.length; i += 1) {
-    jpegBytes[i] = raw.charCodeAt(i);
+  return doc.output("blob");
+}
+
+export async function generatePerformanceReportPdfBlob(data) {
+  const jsPDFCtor = await loadJsPdfConstructor();
+  if (typeof jsPDFCtor === "function") {
+    try {
+      return renderWithJsPdf(jsPDFCtor, data);
+    } catch (err) {
+      console.warn("[TestPro PDF] jsPDF render fallback to built-in vector PDF:", err?.message || err);
+    }
   }
+  return buildVectorScorecardPdfBlob(data);
+}
 
-  const pdfBlob = buildPdfFromJpeg(jpegBytes, W, H);
+export async function downloadPerformanceReportPdf(data) {
+  const pdfBlob = await generatePerformanceReportPdfBlob(data);
   const url = URL.createObjectURL(pdfBlob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `${data.filenameBase || "TestPro_Report"}.pdf`;
+  link.download = `${data.filenameBase || "TestPro_Official_Scorecard"}.pdf`;
   document.body.appendChild(link);
   link.click();
   link.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+  return true;
 }
