@@ -30,7 +30,7 @@ const MATH_RE =
   /\b(algebra|geometry|trigonometry|sin\b|cos\b|tan\b|cot\b|sec\b|cosec\b|profit|loss|discount|ratio|proportion|percentages?|percent|average|arithmetic mean|median|mode|range|standard deviation|variance|skew|scatter|correlation|simple interest|compound interest|time and work|pipes?|cistern|boats?|stream|trains?|speed|distance|lcm|hcf|remainder|perimeter|area|volume|chords?|radius|diameter|circle|triangle|rectangle|cube|cylinder|sphere|arithmetic progression|polynomial|equation|x\^2|x\^3|1\/x|freight loading|maintenance budget|pie chart|data interpretation|data sufficiency|tickets sold|male passenger|female passenger|batch of \d+ candidates)\b/i;
 
 const REASONING_RE =
-  /\b(syllogisms?|statements?|conclusions?|assumptions?|course of action|assertion|coding|decoding|blood relations?|analog(?:y|ies)|series|venn|puzzles?|seating|circular table|facing the centre|directions?|north|south|east|west|mirror image|water image|dice|calendar|clock|odd one out|missing number|alphabet|alphabetical|logical|ranked|row of)\b/i;
+  /\b(syllogisms?|statement(?:s)?\s*(?:and|&|[-–/])\s*(?:conclusions?|assumptions?|arguments?|courses?\s+of\s+action)|conclusion(?:s)?\s+(?:follow|follows|logically)|course of action|assertion\s*(?:and|&)\s*reason|coding|decoding|blood relations?|analog(?:y|ies)|series|venn|puzzles?|seating|circular table|facing the centre|directions?|north|south|east|west|mirror image|water image|dice|calendar|clock|odd one out|missing number|alphabet|alphabetical|logical|ranked|row of)\b/i;
 
 const ENGLISH_RE =
   /\b(synonyms?|antonyms?|idioms?|phrases?|reading comprehension|passage|grammar|active voice|passive voice|narration|direct speech|indirect speech|spellings?|misspelt|one[- ]word substitution|cloze|error spotting|fill in the blanks?|prepositions?|conjunctions?|nouns?|pronouns?|adjectives?|adverbs?|vocabulary)\b/i;
@@ -38,30 +38,63 @@ const ENGLISH_RE =
 const GA_RE =
   /\b(constitution|polity|articles?|schedules?|amendments?|parliament|lok sabha|rajya sabha|president|prime minister|supreme court|governor|panchayat|fundamental rights?|directive principles?|constituent assembly|history|dynast(?:y|ies)|mughal|maurya|gupta|harappa|indus valley|gandhi|revolt|freedom|geography|rivers?|mountains?|monsoon|soil|plateau|latitude|longitude|climate|economy|economics|rbi|gdp|inflation|budget|fiscal|gst|five[- ]year|current affairs|schemes?|yojana|awards?|nobel|olympic|summits?|ministr(?:y|ies)|railway zones?|census|static gk|national parks?|biosphere|dance|festivals?)\b/i;
 
+const RAILWAY_MODE_RE = /\b(railway|rrb|rrc|ntpc|station\s*master|group\s*d|alp|technician)\b/i;
+const SSC_MODE_RE = /\b(ssc|cgl|chsl|mts|cpo|gd|steno)\b/i;
+
 export function detectExamMode(testOrHint) {
   if (typeof testOrHint === "string") {
-    return testOrHint.trim().toLowerCase() === "railway" ? "railway" : "ssc";
+    return RAILWAY_MODE_RE.test(testOrHint) ? "railway" : "ssc";
   }
   const combined = [
+    testOrHint?.examCategory,
+    testOrHint?.examType,
     testOrHint?.exam,
     testOrHint?.section,
     testOrHint?.category,
+    testOrHint?.folder,
+    testOrHint?.subSection,
+    testOrHint?.testTitle,
     testOrHint?.title
   ]
     .filter(Boolean)
-    .join(" ")
-    .toLowerCase();
-  if (
-    combined.includes("railway") ||
-    combined.includes("rrb") ||
-    combined.includes("ntpc") ||
-    combined.includes("station master") ||
-    combined.includes("group d") ||
-    combined.includes("alp")
-  ) {
+    .join(" ");
+  if (RAILWAY_MODE_RE.test(combined)) {
     return "railway";
   }
+  if (SSC_MODE_RE.test(combined)) {
+    return "ssc";
+  }
   return "ssc";
+}
+
+export function isFullMockTest(testOrHint, totalQuestions = 0) {
+  if (Number(totalQuestions) >= 80) return true;
+  if (!testOrHint || typeof testOrHint !== "object") return false;
+  const hay = [
+    testOrHint.folder,
+    testOrHint.subSection,
+    testOrHint.group,
+    testOrHint.category,
+    testOrHint.stage,
+    testOrHint.testTitle,
+    testOrHint.title
+  ]
+    .filter(Boolean)
+    .join(" ");
+  return /\bfull[\s_-]*mock\b|\bfull[\s_-]*length\b/i.test(hay);
+}
+
+export function buildScorecardPdfFilename(candidateName = "Candidate", testTitle = "Mock_Test") {
+  const sanitize = (v, fallback) => {
+    const clean = String(v || "")
+      .trim()
+      .replace(/[^a-zA-Z0-9]+/g, "_")
+      .replace(/^_+|_+$/g, "");
+    return clean || fallback;
+  };
+  const stu = sanitize(candidateName, "Candidate");
+  const tst = sanitize(testTitle, "Mock_Test");
+  return `TestPro_Scorecard_${stu}_${tst}`;
 }
 
 export function getSubjectStructureForMode(examMode = "ssc") {
@@ -306,7 +339,8 @@ export function distributeMixedQuestions(
     positiveMarks = null,
     negativeMarks = null,
     cutOffPercent = 40,
-    totalTimeSeconds = null
+    totalTimeSeconds = null,
+    isFullMock = null
   } = {}
 ) {
   const mode = detectExamMode(examMode);
@@ -400,7 +434,7 @@ export function distributeMixedQuestions(
   let totalScore = 0;
   let maxScore = 0;
 
-  const sections = Array.from(bucketMap.values()).map((b) => {
+  let sections = Array.from(bucketMap.values()).map((b) => {
     b.accuracy = b.attempted > 0 ? Number(((b.correct / b.attempted) * 100).toFixed(1)) : 0;
     b.scoreRatio = b.maxScore > 0 ? Math.max(0, Math.min(100, Math.round((b.score / b.maxScore) * 100))) : 0;
     totalQuestions += b.total;
@@ -412,6 +446,20 @@ export function distributeMixedQuestions(
     maxScore += b.maxScore;
     return b;
   });
+
+  const fullMock = isFullMock !== null && isFullMock !== undefined ? Boolean(isFullMock) : totalQuestions >= 80;
+  if (totalQuestions > 0) {
+    if (mode === "railway") {
+      // Railway: show only active sections on mini/sectional tests; on full mocks include General Science only if science questions exist
+      sections = fullMock
+        ? sections.filter((b) => b.subject !== "General Science & Technical" || b.total > 0)
+        : sections.filter((b) => b.total > 0);
+    } else if (!fullMock) {
+      // SSC: show all 4 SSC sections on full mocks, or only active sections on mini/sectional tests
+      const activeOnly = sections.filter((b) => b.total > 0);
+      if (activeOnly.length > 0) sections = activeOnly;
+    }
+  }
 
   totalScore = Number(totalScore.toFixed(2));
   maxScore = Number(maxScore.toFixed(2));
@@ -470,6 +518,15 @@ export function buildOfficialScorecardModel({
     const responses = Array.isArray(attempt?.responses) ? attempt.responses : [];
     const respByQId = new Map(responses.map((r) => [String(r.questionId), r]));
 
+    const fullMockFlag = isFullMockTest(test || attempt, questions.length);
+    const parentSubjectHint = !fullMockFlag
+      ? String(test?.subject || test?.subSection || test?.group || "").trim()
+      : "";
+    const usableParentTag =
+      parentSubjectHint && !/^(sectional|full[-_\s]*mock|mock|all|mixed)$/i.test(parentSubjectHint)
+        ? parentSubjectHint
+        : "";
+
     const combinedItems = questions.map((q, idx) => {
       const resp = respByQId.get(String(q.id)) || responses[idx];
       const sel = resp?.selectedIndex;
@@ -480,9 +537,9 @@ export function buildOfficialScorecardModel({
       }
       return {
         id: q.id,
-        section: q.section,
-        subject: q.subject,
-        topic: q.topic,
+        section: q.section || "",
+        subject: q.subject || usableParentTag,
+        topic: q.topic || "",
         question: q.question_en || q.en?.prompt || "",
         correctIndex: ansIdx,
         selectedIndex: sel,
@@ -495,7 +552,8 @@ export function buildOfficialScorecardModel({
       examMode: mode,
       positiveMarks: pos,
       negativeMarks: neg,
-      totalTimeSeconds: attempt?.timeTakenSeconds ?? 0
+      totalTimeSeconds: attempt?.timeTakenSeconds ?? 0,
+      isFullMock: fullMockFlag
     });
   }
 
