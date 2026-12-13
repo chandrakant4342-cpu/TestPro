@@ -736,6 +736,257 @@ function playFeedbackTone(freq = 540, durationMs = 45) {
   }
 }
 
+const DI_DEFAULT_COLORS = ["#2563eb", "#0ea5e9", "#10b981", "#f59e0b", "#8b5cf6", "#ef4444", "#14b8a6"];
+
+function buildDiTableCard(diTable, useHi) {
+  const card = document.createElement("div");
+  card.className = "di-card di-table-card";
+
+  const titleText = useHi ? (diTable.title_hi || diTable.title || "") : (diTable.title || diTable.title_hi || "");
+  if (titleText) {
+    const head = document.createElement("div");
+    head.className = "di-card-head";
+    const titleEl = document.createElement("div");
+    titleEl.className = "di-card-title";
+    titleEl.textContent = String(titleText);
+    head.appendChild(titleEl);
+    card.appendChild(head);
+  }
+
+  const headers = useHi && Array.isArray(diTable.headers_hi) && diTable.headers_hi.length
+    ? diTable.headers_hi
+    : (Array.isArray(diTable.headers) ? diTable.headers : []);
+  const rows = useHi && Array.isArray(diTable.rows_hi) && diTable.rows_hi.length
+    ? diTable.rows_hi
+    : (Array.isArray(diTable.rows) ? diTable.rows : []);
+
+  const scrollWrap = document.createElement("div");
+  scrollWrap.className = "di-table-scroll";
+
+  const table = document.createElement("table");
+  table.className = "di-table";
+
+  if (headers.length) {
+    const thead = document.createElement("thead");
+    const tr = document.createElement("tr");
+    headers.forEach((h) => {
+      const th = document.createElement("th");
+      th.scope = "col";
+      th.textContent = String(h ?? "");
+      tr.appendChild(th);
+    });
+    thead.appendChild(tr);
+    table.appendChild(thead);
+  }
+
+  if (rows.length) {
+    const tbody = document.createElement("tbody");
+    rows.forEach((row) => {
+      if (!Array.isArray(row)) return;
+      const tr = document.createElement("tr");
+      row.forEach((cell) => {
+        const td = document.createElement("td");
+        td.textContent = String(cell ?? "");
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+  }
+
+  scrollWrap.appendChild(table);
+  card.appendChild(scrollWrap);
+  return card;
+}
+
+function buildPieChartCard(pieChart, useHi) {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const segments = Array.isArray(pieChart.segments) ? pieChart.segments : [];
+  const totalPct = segments.reduce((sum, s) => sum + Math.max(0, Number(s?.percentage) || 0), 0) || 100;
+
+  const card = document.createElement("div");
+  card.className = "di-card di-pie-card";
+
+  const head = document.createElement("div");
+  head.className = "di-card-head";
+  const titleEl = document.createElement("div");
+  titleEl.className = "di-card-title";
+  titleEl.textContent = String(
+    useHi ? (pieChart.title_hi || pieChart.title || "Pie Chart") : (pieChart.title || pieChart.title_hi || "Pie Chart")
+  );
+  head.appendChild(titleEl);
+
+  const totalText = pieChart.totalAmount ? String(pieChart.totalAmount) : "";
+  if (totalText) {
+    const badge = document.createElement("span");
+    badge.className = "di-total-badge";
+    const totalLabel = useHi ? (pieChart.totalLabel_hi || pieChart.totalLabel || "") : (pieChart.totalLabel || "");
+    badge.textContent = totalLabel ? `${totalLabel}: ${totalText}` : totalText;
+    head.appendChild(badge);
+  }
+  card.appendChild(head);
+
+  const body = document.createElement("div");
+  body.className = "di-pie-body";
+
+  const svgWrap = document.createElement("div");
+  svgWrap.className = "di-pie-svg-wrap";
+
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 220 220");
+  svg.setAttribute("class", "di-pie-svg");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", titleEl.textContent);
+
+  const cx = 110;
+  const cy = 110;
+  const radius = 94;
+  let currentAngle = -Math.PI / 2;
+
+  const readout = document.createElement("div");
+  readout.className = "di-pie-active-readout";
+  readout.textContent = useHi ? "विवरण देखने के लिए किसी स्लाइस पर टैप/होवर करें" : "Hover or tap a slice to inspect";
+
+  const sliceEls = [];
+  const legendEls = [];
+
+  const setActiveSlice = (activeIdx) => {
+    sliceEls.forEach((el, idx) => el.classList.toggle("is-active", idx === activeIdx));
+    legendEls.forEach((el, idx) => el.classList.toggle("is-active", idx === activeIdx));
+    const seg = segments[activeIdx];
+    if (seg) {
+      const label = useHi ? (seg.label_hi || seg.label || "") : (seg.label || seg.label_hi || "");
+      const pct = Number(seg.percentage) || 0;
+      const amt = seg.amount ? ` (${seg.amount})` : "";
+      readout.textContent = `${label}: ${pct}%${amt}`;
+    }
+  };
+
+  segments.forEach((seg, idx) => {
+    const pct = Math.max(0, Number(seg?.percentage) || 0);
+    const sliceAngle = (pct / totalPct) * Math.PI * 2;
+    const endAngle = currentAngle + sliceAngle;
+    const midAngle = currentAngle + sliceAngle / 2;
+    const color = String(seg?.color || DI_DEFAULT_COLORS[idx % DI_DEFAULT_COLORS.length]);
+
+    const x1 = cx + radius * Math.cos(currentAngle);
+    const y1 = cy + radius * Math.sin(currentAngle);
+    const x2 = cx + radius * Math.cos(endAngle);
+    const y2 = cy + radius * Math.sin(endAngle);
+    const largeArc = sliceAngle > Math.PI ? 1 : 0;
+
+    const path = document.createElementNS(SVG_NS, "path");
+    const d =
+      pct >= totalPct
+        ? `M ${cx} ${cy - radius} A ${radius} ${radius} 0 1 1 ${cx - 0.01} ${cy - radius} Z`
+        : `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${radius} ${radius} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;
+    path.setAttribute("d", d);
+    path.setAttribute("fill", color);
+    path.setAttribute("class", "di-pie-slice");
+    path.setAttribute("tabindex", "0");
+
+    const segLabel = useHi ? (seg?.label_hi || seg?.label || "") : (seg?.label || seg?.label_hi || "");
+    path.setAttribute("aria-label", `${segLabel}: ${pct}%${seg?.amount ? ` (${seg.amount})` : ""}`);
+
+    const activate = () => setActiveSlice(idx);
+    path.addEventListener("pointerenter", activate);
+    path.addEventListener("focus", activate);
+    path.addEventListener("click", activate);
+
+    svg.appendChild(path);
+    sliceEls.push(path);
+
+    if (pct >= 7) {
+      const labelR = radius * 0.63;
+      const lx = cx + labelR * Math.cos(midAngle);
+      const ly = cy + labelR * Math.sin(midAngle);
+      const txt = document.createElementNS(SVG_NS, "text");
+      txt.setAttribute("x", lx.toFixed(1));
+      txt.setAttribute("y", ly.toFixed(1));
+      txt.setAttribute("text-anchor", "middle");
+      txt.setAttribute("dominant-baseline", "central");
+      txt.setAttribute("class", "di-pie-slice-label");
+      txt.textContent = `${pct}%`;
+      svg.appendChild(txt);
+    }
+
+    currentAngle = endAngle;
+  });
+
+  svgWrap.appendChild(svg);
+  svgWrap.appendChild(readout);
+
+  const legend = document.createElement("ul");
+  legend.className = "di-pie-legend";
+  segments.forEach((seg, idx) => {
+    const li = document.createElement("li");
+    li.className = "di-pie-legend-item";
+    li.setAttribute("tabindex", "0");
+
+    const color = String(seg?.color || DI_DEFAULT_COLORS[idx % DI_DEFAULT_COLORS.length]);
+    const swatch = document.createElement("span");
+    swatch.className = "di-pie-swatch";
+    swatch.style.backgroundColor = color;
+
+    const labelSpan = document.createElement("span");
+    labelSpan.className = "di-pie-legend-label";
+    labelSpan.textContent = String(useHi ? (seg?.label_hi || seg?.label || "") : (seg?.label || seg?.label_hi || ""));
+
+    const metricsSpan = document.createElement("span");
+    metricsSpan.className = "di-pie-legend-val";
+    const pct = Number(seg?.percentage) || 0;
+    metricsSpan.textContent = seg?.amount ? `${pct}% • ${seg.amount}` : `${pct}%`;
+
+    li.appendChild(swatch);
+    li.appendChild(labelSpan);
+    li.appendChild(metricsSpan);
+
+    const activate = () => setActiveSlice(idx);
+    li.addEventListener("pointerenter", activate);
+    li.addEventListener("focus", activate);
+    li.addEventListener("click", activate);
+
+    legend.appendChild(li);
+    legendEls.push(li);
+  });
+
+  body.appendChild(svgWrap);
+  body.appendChild(legend);
+  card.appendChild(body);
+  return card;
+}
+
+/**
+ * Renders structured DI visual aids (table and/or pie chart) for a question.
+ */
+export function renderQuestionVisuals(containerEl, question, lang = "en") {
+  if (!containerEl) return;
+  containerEl.innerHTML = "";
+
+  const diTable = question?.diTable && typeof question.diTable === "object" ? question.diTable : null;
+  const hasTable = Boolean(diTable && ((Array.isArray(diTable.headers) && diTable.headers.length) || (Array.isArray(diTable.rows) && diTable.rows.length)));
+  const pieChart = question?.hasPieChart && question?.pieChart && typeof question.pieChart === "object" ? question.pieChart : null;
+  const hasPie = Boolean(pieChart && Array.isArray(pieChart.segments) && pieChart.segments.length > 0);
+
+  if (!hasTable && !hasPie) {
+    containerEl.hidden = true;
+    containerEl.classList.remove("di-visual-wrap--split");
+    return;
+  }
+
+  const useHi = normalizeLanguageCode(lang) === "hi";
+  containerEl.hidden = false;
+  containerEl.setAttribute("lang", useHi ? "hi" : "en");
+  containerEl.classList.toggle("di-visual-wrap--split", hasTable && hasPie);
+
+  if (hasPie) {
+    containerEl.appendChild(buildPieChartCard(pieChart, useHi));
+  }
+  if (hasTable) {
+    containerEl.appendChild(buildDiTableCard(diTable, useHi));
+  }
+}
+
 export function syncSegmentedSlider(container) {
   if (!container) return;
   const indicator = container.querySelector(".seg-indicator");
@@ -850,6 +1101,7 @@ export class ExamEngine {
       examBookmarkBtn: document.getElementById("examBookmarkBtn"),
       examQuestionStage: document.getElementById("examQuestionStage"),
       examLangFallbackNote: document.getElementById("examLangFallbackNote"),
+      examQuestionVisuals: document.getElementById("examQuestionVisuals"),
       examQuestionStem: document.getElementById("examQuestionStem"),
       examOptionsList: document.getElementById("examOptionsList"),
       clearResponseBtn: document.getElementById("clearResponseBtn"),
@@ -2035,6 +2287,7 @@ export class ExamEngine {
     }
 
     this.dom.examQuestionStem.setAttribute("lang", renderLang);
+    renderQuestionVisuals(this.dom.examQuestionVisuals, question, renderLang);
     renderMathAwareText(this.dom.examQuestionStem, loc.prompt);
     const options = loc.options || [];
 
@@ -3043,6 +3296,7 @@ export class ExamEngine {
             <span>${bookmarked ? copy.bookmarked : copy.bookmark}</span>
           </button>
         </div>
+        <div class="di-visual-wrap sol-di-visuals" hidden></div>
         <p class="question-stem" style="margin:0; font-size:1.02rem;"></p>
         <div class="solution-options"></div>
         <div class="explanation-box">
@@ -3050,6 +3304,9 @@ export class ExamEngine {
           <div class="explanation-text"></div>
         </div>
       `;
+
+      const solVisuals = card.querySelector(".sol-di-visuals");
+      renderQuestionVisuals(solVisuals, question, loc.actualLang);
 
       const solStem = card.querySelector(".question-stem");
       solStem.setAttribute("lang", loc.actualLang);
