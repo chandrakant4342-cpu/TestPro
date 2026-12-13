@@ -66,9 +66,6 @@ class AuthSyncService {
     this._syncToken = 0;
     this._profileFullName = "";
     this._leaderboardCache = new Map();
-    this.isAdmin = false;
-    this._adminCheckedUid = null;
-    this._adminFeedbackCache = [];
 
     // Pre-hydrate synchronously from browserLocalPersistence so cached UI renders immediately
     const fbCfg = CONFIG.firebase || {};
@@ -455,9 +452,6 @@ class AuthSyncService {
   _handleUserChange(firebaseUser) {
     const token = ++this._syncToken;
     this._leaderboardCache.clear();
-    this.isAdmin = false;
-    this._adminCheckedUid = null;
-    this._adminFeedbackCache = [];
 
     if (!firebaseUser) {
       this.user = null;
@@ -506,6 +500,19 @@ class AuthSyncService {
     const cloudUserData = userSnap.exists() ? userSnap.data() : {};
     const cloudName = String(cloudUserData.fullName || cloudUserData.profile?.fullName || "").trim();
     if (cloudName) this._profileFullName = cloudName;
+    if (cloudUserData.feedbackSubmittedTests && typeof cloudUserData.feedbackSubmittedTests === "object") {
+      const localDone = this._readFeedbackSubmittedMap(expectedUid);
+      let changed = false;
+      Object.entries(cloudUserData.feedbackSubmittedTests).forEach(([k, v]) => {
+        if (v === true && !localDone[k]) {
+          localDone[k] = true;
+          changed = true;
+        }
+      });
+      if (changed) {
+        this._writeFeedbackSubmittedMap(localDone, expectedUid);
+      }
+    }
     const cloudBookmarks = Array.isArray(cloudUserData.bookmarks) ? cloudUserData.bookmarks : [];
 
     const attemptsRef = collection(this._db, usersCol, expectedUid, attemptsColName);
@@ -1095,13 +1102,13 @@ class AuthSyncService {
     };
   }
 
-  _feedbackStorageKey(uid = this.user?.uid) {
-    return `testpro_feedback_v1::${uid || "guest"}`;
+  _feedbackSubmittedKey(uid = this.user?.uid) {
+    return `testpro_feedback_submitted_v1::${uid || "guest"}`;
   }
 
-  _readLocalFeedbackMap(uid = this.user?.uid) {
+  _readFeedbackSubmittedMap(uid = this.user?.uid) {
     try {
-      const raw = localStorage.getItem(this._feedbackStorageKey(uid));
+      const raw = localStorage.getItem(this._feedbackSubmittedKey(uid));
       if (!raw) return {};
       const parsed = JSON.parse(raw);
       return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
@@ -1110,154 +1117,53 @@ class AuthSyncService {
     }
   }
 
-  _writeLocalFeedbackMap(map, uid = this.user?.uid) {
+  _writeFeedbackSubmittedMap(map, uid = this.user?.uid) {
     try {
-      localStorage.setItem(this._feedbackStorageKey(uid), JSON.stringify(map || {}));
+      localStorage.setItem(this._feedbackSubmittedKey(uid), JSON.stringify(map || {}));
     } catch {
       // Ignore storage quota errors
     }
   }
 
-  getLocalFeedbackEntries() {
-    const map = this._readLocalFeedbackMap();
-    return Object.values(map)
-      .filter((item) => item && typeof item === "object" && Number(item.rating) >= 1)
-      .sort((a, b) => Date.parse(b.updatedAt || b.createdAt || 0) - Date.parse(a.updatedAt || a.createdAt || 0));
-  }
-
-  getAdminFeedbackCache() {
-    return Array.isArray(this._adminFeedbackCache) ? [...this._adminFeedbackCache] : [];
-  }
-
-  async checkIsAdmin(force = false) {
-    if (!this.user?.uid) {
-      this.isAdmin = false;
-      this._adminCheckedUid = null;
-      return false;
-    }
-    if (!force && this._adminCheckedUid === this.user.uid) {
-      return this.isAdmin;
-    }
-
-    const adminUids = Array.isArray(CONFIG.admin?.uids) ? CONFIG.admin.uids.map((u) => String(u).trim()).filter(Boolean) : [];
-    const adminEmails = Array.isArray(CONFIG.admin?.emails)
-      ? CONFIG.admin.emails.map((e) => String(e).trim().toLowerCase()).filter(Boolean)
-      : [];
-    const userEmail = String(this.user.email || "").trim().toLowerCase();
-
-    if (adminUids.includes(this.user.uid) || (userEmail && adminEmails.includes(userEmail))) {
-      this.isAdmin = true;
-      this._adminCheckedUid = this.user.uid;
-      return true;
-    }
-
-    if (!this.isReady && this._initPromise) {
-      await this._initPromise.catch(() => {});
-    }
-
-    if (!this._db || !this._fb) {
-      this.isAdmin = false;
-      return false;
-    }
-
-    try {
-      const { doc, getDoc, getDocFromServer } = this._fb.fsMod;
-      const adminsCol = CONFIG.authSettings.firestoreAdminsCollection || "admins";
-      const adminRef = doc(this._db, adminsCol, this.user.uid);
-      const snap =
-        typeof getDocFromServer === "function"
-          ? await withTimeout(getDocFromServer(adminRef), 5000, "Admin check").catch(() =>
-              withTimeout(getDoc(adminRef), 4000, "Admin check fallback")
-            )
-          : await withTimeout(getDoc(adminRef), 5000, "Admin check");
-      this.isAdmin = Boolean(snap?.exists?.());
-      this._adminCheckedUid = this.user.uid;
-      return this.isAdmin;
-    } catch {
-      this.isAdmin = false;
-      this._adminCheckedUid = this.user.uid;
-      return false;
-    }
-  }
-
-  async getUserTestFeedback(testId) {
-    if (!testId) return null;
+  hasSubmittedFeedback(testId, attemptId = null) {
+    if (!testId) return false;
+    const map = this._readFeedbackSubmittedMap();
     const testKey = normalizeTestKey(testId);
-    const localMap = this._readLocalFeedbackMap();
-    const localEntry = localMap[testKey] || null;
-
-    if (!this.isReady && this._initPromise) {
-      await this._initPromise.catch(() => {});
-    }
-    if (!this.user?.uid || !this._db || !this._fb) {
-      return localEntry;
-    }
-
-    try {
-      const { doc, getDoc, getDocFromServer } = this._fb.fsMod;
-      const fbCol = CONFIG.authSettings.firestoreFeedbackCollection || "testFeedback";
-      const fbRef = doc(this._db, fbCol, `${this.user.uid}__${testKey}`);
-      const snap =
-        typeof getDocFromServer === "function"
-          ? await withTimeout(getDocFromServer(fbRef), 5000, "Load test feedback").catch(() =>
-              withTimeout(getDoc(fbRef), 4000, "Load test feedback fallback")
-            )
-          : await withTimeout(getDoc(fbRef), 5000, "Load test feedback");
-
-      if (snap?.exists?.()) {
-        const d = snap.data() || {};
-        const entry = {
-          id: snap.id,
-          userId: d.userId || this.user.uid,
-          userName: sanitizePublicName(d.userName || this.getPublicDisplayName()),
-          testId: d.testId || testId,
-          testKey: d.testKey || testKey,
-          testTitle: d.testTitle || testId,
-          section: d.section || "ssc",
-          rating: Number(d.rating) || 5,
-          feedback: String(d.feedback || ""),
-          createdAt: d.createdAt || d.updatedAt || new Date().toISOString(),
-          updatedAt: d.updatedAt || d.createdAt || new Date().toISOString()
-        };
-        localMap[testKey] = entry;
-        this._writeLocalFeedbackMap(localMap);
-        return entry;
-      }
-      return localEntry;
-    } catch (err) {
-      console.warn("[TestPro Feedback] Cloud feedback check skipped:", err?.message || err);
-      return localEntry;
-    }
+    if (map[testKey] === true) return true;
+    if (attemptId && map[`att_${attemptId}`] === true) return true;
+    return false;
   }
 
-  async submitTestFeedback({ testId, testTitle = "", section = "ssc", rating, feedback = "" }) {
+  async submitTestFeedback({ testId, attemptId = "", testTitle = "", section = "ssc", rating, feedback = "" }) {
     const cleanRating = Math.min(5, Math.max(1, Math.round(Number(rating) || 0)));
     if (!testId || !Number.isFinite(cleanRating) || cleanRating < 1) {
       return { ok: false, reason: "invalid_rating", message: "Please select a 1 to 5 star rating." };
     }
 
     const testKey = normalizeTestKey(testId);
-    const localMap = this._readLocalFeedbackMap();
-    const existing = localMap[testKey] || null;
-    const nowIso = new Date().toISOString();
+    if (this.hasSubmittedFeedback(testId, attemptId)) {
+      return { ok: true, alreadySubmitted: true };
+    }
+
     const uid = this.user?.uid || "guest";
-    const docId = `${uid}__${testKey}`;
+    const nowIso = new Date().toISOString();
     const entry = {
-      id: docId,
       userId: uid,
       userName: this.getPublicDisplayName(),
       testId: String(testId),
       testKey,
       testTitle: String(testTitle || testId),
       section: String(section || "ssc"),
+      attemptId: attemptId ? String(attemptId) : "",
       rating: cleanRating,
       feedback: String(feedback || "").trim().slice(0, 2000),
-      createdAt: existing?.createdAt || nowIso,
-      updatedAt: nowIso
+      createdAt: nowIso
     };
 
-    localMap[testKey] = entry;
-    this._writeLocalFeedbackMap(localMap);
+    const doneMap = this._readFeedbackSubmittedMap(uid);
+    doneMap[testKey] = true;
+    if (attemptId) doneMap[`att_${attemptId}`] = true;
+    this._writeFeedbackSubmittedMap(doneMap, uid);
 
     let syncedToCloud = false;
     let cloudError = null;
@@ -1268,77 +1174,29 @@ class AuthSyncService {
 
     if (this.user?.uid && this._db && this._fb) {
       try {
-        const { doc, setDoc } = this._fb.fsMod;
+        const { collection, addDoc, doc, setDoc } = this._fb.fsMod;
         const fbCol = CONFIG.authSettings.firestoreFeedbackCollection || "testFeedback";
-        const fbRef = doc(this._db, fbCol, docId);
-        await withTimeout(setDoc(fbRef, entry, { merge: true }), 7000, "Submit feedback");
+        const userRef = doc(this._db, CONFIG.authSettings.firestoreUsersCollection, this.user.uid);
+        await withTimeout(
+          Promise.all([
+            addDoc(collection(this._db, fbCol), entry),
+            setDoc(userRef, { feedbackSubmittedTests: { [testKey]: true } }, { merge: true }).catch(() => {})
+          ]),
+          7000,
+          "Submit feedback"
+        );
         syncedToCloud = true;
       } catch (err) {
         cloudError = err?.message || "Firestore write failed";
-        console.warn("[TestPro Feedback] Saved locally; Firestore write failed:", cloudError);
+        console.warn("[TestPro Feedback] Write-only Firestore create failed:", cloudError);
       }
     }
 
-    if (this.isAdmin) {
-      this._adminFeedbackCache = [
-        entry,
-        ...this._adminFeedbackCache.filter((item) => item.id !== entry.id)
-      ];
-    }
-
-    this._notify();
     return {
       ok: true,
-      entry,
-      isUpdate: Boolean(existing),
       syncedToCloud,
       cloudError
     };
-  }
-
-  async fetchAllFeedbackForAdmin({ limitCount = 250, forceRefresh = false } = {}) {
-    const allowed = await this.checkIsAdmin(forceRefresh);
-    if (!allowed) {
-      return { ok: false, reason: "forbidden", items: [] };
-    }
-    if (!this._db || !this._fb) {
-      return { ok: false, reason: "unavailable", items: this.getAdminFeedbackCache() };
-    }
-
-    try {
-      const { collection, query, orderBy, limit } = this._fb.fsMod;
-      const fbCol = CONFIG.authSettings.firestoreFeedbackCollection || "testFeedback";
-      const q = query(collection(this._db, fbCol), orderBy("updatedAt", "desc"), limit(limitCount));
-      const snap = await this._getDocsFresh(q, "Admin feedback list");
-      const items = [];
-      snap.forEach((docSnap) => {
-        const d = docSnap.data() || {};
-        items.push({
-          id: docSnap.id,
-          userId: d.userId || "",
-          userName: sanitizePublicName(d.userName || "Candidate"),
-          testId: String(d.testId || ""),
-          testKey: String(d.testKey || ""),
-          testTitle: String(d.testTitle || d.testId || "Mock Test"),
-          section: String(d.section || "ssc"),
-          rating: Math.max(1, Math.min(5, Number(d.rating) || 0)),
-          feedback: String(d.feedback || ""),
-          createdAt: d.createdAt || d.updatedAt || "",
-          updatedAt: d.updatedAt || d.createdAt || ""
-        });
-      });
-      this._adminFeedbackCache = items;
-      return { ok: true, items };
-    } catch (err) {
-      const code = err?.code || "";
-      console.warn("[TestPro Admin Feedback] Fetch failed:", err?.message || err);
-      return {
-        ok: false,
-        reason: code === "permission-denied" ? "permission-denied" : "error",
-        message: err?.message || "Could not load feedback.",
-        items: this.getAdminFeedbackCache()
-      };
-    }
   }
 }
 
