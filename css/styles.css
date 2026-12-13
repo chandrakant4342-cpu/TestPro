@@ -7315,6 +7315,8 @@ body.is-offline [data-requires-online="true"] {
   width: 196px;
   max-width: 100%;
   height: auto;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
   display: block;
   overflow: visible;
 }
