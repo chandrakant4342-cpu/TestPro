@@ -249,92 +249,9 @@ function getRankMedalSvg(rank) {
   </svg>`;
 }
 
-export function getAnalyticsUiCopy(langCode = "en") {
-  const code = normalizeLanguageCode(langCode);
-  if (code === "hi") {
-    return {
-      isHi: true,
-      mockTest: "मॉक टेस्ट",
-      completed: "पूर्ण",
-      justNow: "अभी-अभी",
-      timeTaken: "लिया गया समय",
-      attemptId: "प्रयास आईडी",
-      viewSolutions: "समाधान देखें",
-      exportReport: "रिपोर्ट डाउनलोड",
-      reattemptTest: "पुनः प्रयास करें",
-      guestSyncTitle: "गेस्ट मोड में स्थानीय रूप से सहेजा गया।",
-      guestSyncDesc: "सभी डिवाइस पर अपना स्कोर और बुकमार्क सिंक करने के लिए Google से साइन इन करें।",
-      guestSyncBtn: "Google के साथ जारी रखें",
-      scoreAccuracyTitle: "स्कोर और सटीकता",
-      overallSummary: "समग्र प्रयास सारांश",
-      totalScore: "कुल स्कोर",
-      ofMaxMarks: (pct) => `अधिकतम अंकों का ${pct}%`,
-      accuracy: "सटीकता",
-      attemptAccuracy: "प्रयास सटीकता",
-      correctIncorrectSub: (c, w) => `${c} सही • ${w} गलत`,
-      attemptCountNote: (att, total) => `${total} प्रश्नों में से कुल ${att} प्रयास`,
-      perfRankTitle: "प्रदर्शन और रैंक सारांश",
-      rankShort: "रैंक",
-      percentileSuffix: "%इल",
-      correctWord: "सही",
-      incorrectWord: "गलत",
-      unattemptedWord: "छोड़े गए",
-      metricLabels: {
-        score: "स्कोर",
-        rank: "रैंक",
-        percentile: "पर्सेंटाइल",
-        accuracy: "सटीकता",
-        attempts: "कुल प्रयास",
-        correct: "कुल सही",
-        incorrect: "कुल गलत",
-        unattempted: "बिना प्रयास"
-      },
-      sectionPerfTitle: "विषयवार प्रदर्शन",
-      subjectBreakdown: "विषय विभाजन",
-      noSectionData: "कोई विषय विभाजन उपलब्ध नहीं है।",
-      leaderboardTitle: "मॉक टेस्ट लीडरबोर्ड",
-      participantCount: (n) => `${n} प्रतिभागी`,
-      showingTop50: " • शीर्ष 50 प्रदर्शित",
-      yourRankCohort: (rank, pct) => `आपकी रैंक: #${rank} (${pct}%इल)`,
-      lbHeaders: {
-        rank: "रैंक",
-        candidate: "अभ्यर्थी",
-        attempts: "प्रयास",
-        accuracy: "सटीकता",
-        timeTaken: "समय",
-        score: "स्कोर"
-      },
-      lbYourRank: "आपकी रैंक",
-      lbOfCount: (rank, total, pct) => `#${rank} / ${total}${pct ? ` • ${pct}` : ""}`,
-      lbTop50Divider: "शीर्ष 50 लीडरबोर्ड",
-      lbNoSearchMatch: "आपकी खोज से कोई लीडरबोर्ड प्रविष्टि मेल नहीं खाती।",
-      lbNoRecords: "अभी तक कोई वास्तविक प्रयास रिकॉर्ड नहीं मिला।",
-      youSuffix: " (आप)",
-      youPill: "आप",
-      attemptsUnit: () => "प्रयास",
-      solutionsTitle: "विस्तृत समाधान",
-      filters: {
-        all: "सभी",
-        correct: "सही",
-        incorrect: "गलत",
-        unattempted: "बिना प्रयास",
-        bookmarked: "बुकमार्क"
-      },
-      noMatchingQuestions: "इस फ़िल्टर से कोई प्रश्न मेल नहीं खाता।",
-      solBadges: {
-        correct: "सही",
-        incorrect: "गलत",
-        unattempted: "बिना प्रयास"
-      },
-      solTimePrefix: "समय:",
-      bookmark: "बुकमार्क",
-      bookmarked: "बुकमार्क किया गया",
-      explanation: "व्याख्या",
-      translating: "अनुवाद हो रहा है...",
-      showingFallback: (actLabel, reqLabel) => `${actLabel} दिखाया जा रहा है (${reqLabel} उपलब्ध नहीं)`
-    };
-  }
-
+export function getAnalyticsUiCopy() {
+  // All UI chrome, headings, buttons, filters, and analytics labels remain strictly in English.
+  // Language toggles scope only to question stems, options, and question explanations.
   return {
     isHi: false,
     mockTest: "Mock Test",
@@ -418,7 +335,7 @@ export function getAnalyticsUiCopy(langCode = "en") {
   };
 }
 
-function localizeAnalyticsSubjectLabel(rawLabel, langCode = "en") {
+function localizeAnalyticsSubjectLabel(rawLabel) {
   const clean = String(rawLabel || "").trim();
   const baseMap = {
     "sectional-test": "Sectional Test",
@@ -431,30 +348,7 @@ function localizeAnalyticsSubjectLabel(rawLabel, langCode = "en") {
     geography: "Geography",
     science: "Science"
   };
-  const enLabel = baseMap[clean.toLowerCase()] || clean || "General";
-  if (normalizeLanguageCode(langCode) !== "hi") return enLabel;
-  const hiMap = {
-    "Sectional Test": "सेक्शनल टेस्ट",
-    "Full Mock": "फुल मॉक",
-    "Current Affairs": "करंट अफेयर्स",
-    "Static GK": "स्टैटिक GK",
-    "Polity": "राजव्यवस्था (Polity)",
-    "History": "इतिहास (History)",
-    "Economics": "अर्थशास्त्र (Economics)",
-    "Geography": "भूगोल (Geography)",
-    "Science": "विज्ञान (Science)",
-    "General Awareness": "सामान्य जागरूकता (GA)",
-    "Mathematics": "गणित (Maths)",
-    "General Intelligence & Reasoning": "तर्कशक्ति (Reasoning)",
-    "Reasoning": "तर्कशक्ति (Reasoning)",
-    "Quant": "गणित (Quant)",
-    "Quantitative Aptitude": "गणित (Quant)",
-    "English": "अंग्रेज़ी (English)",
-    "Mixed GK & Current Affairs": "मिश्रित GK और करंट अफेयर्स",
-    "Mock Test": "मॉक टेस्ट",
-    "General": "सामान्य"
-  };
-  return hiMap[enLabel] || enLabel;
+  return baseMap[clean.toLowerCase()] || clean || "General";
 }
 
 function createLeaderboardRowEl(entry, maxScore, lang = "en") {
@@ -1234,7 +1128,7 @@ export class ExamEngine {
   openInstructions(test, { historyMode = "push" } = {}) {
     this.pendingTest = test;
     const existingDraft = this.loadDraft(test.id);
-    this.selectedLang = normalizeLanguageCode(existingDraft?.selectedLang || CONFIG.features.defaultLanguage || "en");
+    this.selectedLang = normalizeLanguageCode(CONFIG.features.defaultLanguage || "en");
     const rules = getTestRules(test);
     const totalMarks = Number((test.questions.length * rules.positiveMarks).toFixed(2));
 
@@ -2497,7 +2391,6 @@ export class ExamEngine {
       delete this.dom.viewExam.dataset.cbtMode;
       this.dom.viewExam.style.removeProperty("--ssc-zoom-scale");
     }
-    this.analyticsLang = lang;
     if (this.onAttemptSaved) this.onAttemptSaved(attemptRecord);
     if (autoSubmitted) this.onNotify("Time is up! Test auto-submitted.");
 
@@ -2722,10 +2615,7 @@ export class ExamEngine {
     this._syncAnalyticsLangControls();
     if (!this.activeAnalyticsAttempt || !this.activeAnalyticsTest) return;
     try {
-      this._renderAnalyticsSummaryUI({ animateRings: false });
-      if (this._latestAnalyticsLb) {
-        this._applyLeaderboardUI(this._latestAnalyticsLb);
-      }
+      // Only re-render question stems, options, and explanations; keep all surrounding UI chrome in English.
       this._renderSolutions();
     } catch (err) {
       console.warn("[TestPro Analytics] Language switch error:", err?.message || err);
@@ -2802,7 +2692,7 @@ export class ExamEngine {
     this.activeAnalyticsAttempt = attempt;
     this.activeAnalyticsTest = test;
     this.solutionFilter = "all";
-    this.analyticsLang = normalizeLanguageCode(attempt.language || CONFIG.features.defaultLanguage || "en");
+    this.analyticsLang = normalizeLanguageCode(CONFIG.features.defaultLanguage || "en");
     this.analyticsSearchQuery = "";
     if (this.dom.anSearchInput) this.dom.anSearchInput.value = "";
     this._syncAnalyticsLangControls();
@@ -2880,9 +2770,9 @@ export class ExamEngine {
     const test = this.activeAnalyticsTest;
     if (!attempt || !test) return;
 
-    const solLang = normalizeLanguageCode(this.analyticsLang || attempt.language || "en");
+    const solLang = normalizeLanguageCode(this.analyticsLang || CONFIG.features.defaultLanguage || "en");
     this.analyticsLang = solLang;
-    const copy = getAnalyticsUiCopy(solLang);
+    const copy = getAnalyticsUiCopy();
     const searchNorm = String(this.analyticsSearchQuery || "").trim().toLowerCase();
 
     const safeResponses = Array.isArray(attempt.responses) ? attempt.responses : [];
