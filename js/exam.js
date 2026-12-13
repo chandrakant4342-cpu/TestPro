@@ -958,35 +958,137 @@ function buildPieChartCard(pieChart, useHi) {
   return card;
 }
 
+function normalizeTableVisual(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const src = raw.data && typeof raw.data === "object" ? { ...raw, ...raw.data } : raw;
+  const headers = Array.isArray(src.headers) ? src.headers : [];
+  const rows = Array.isArray(src.rows) ? src.rows : [];
+  const headersHi = Array.isArray(src.headers_hi) ? src.headers_hi : [];
+  const rowsHi = Array.isArray(src.rows_hi) ? src.rows_hi : [];
+  if (!headers.length && !rows.length && !headersHi.length && !rowsHi.length) return null;
+  return {
+    title: src.title || "",
+    title_hi: src.title_hi || "",
+    headers,
+    headers_hi: headersHi,
+    rows,
+    rows_hi: rowsHi
+  };
+}
+
+function normalizePieVisual(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const src = raw.data && typeof raw.data === "object" && !Array.isArray(raw.data) ? { ...raw, ...raw.data } : raw;
+  let segments = [];
+  const rawList = Array.isArray(src.segments)
+    ? src.segments
+    : Array.isArray(src.slices)
+      ? src.slices
+      : Array.isArray(raw.data)
+        ? raw.data
+        : null;
+
+  if (rawList) {
+    segments = rawList
+      .filter((item) => item && typeof item === "object")
+      .map((item, idx) => ({
+        label: item.label || item.name || item.title || `Item ${idx + 1}`,
+        label_hi: item.label_hi || item.name_hi || item.title_hi || "",
+        percentage: Number(item.percentage ?? item.percent ?? item.value ?? 0) || 0,
+        amount: item.amount ?? item.valueLabel ?? "",
+        color: item.color || DI_DEFAULT_COLORS[idx % DI_DEFAULT_COLORS.length]
+      }));
+  } else if (Array.isArray(src.labels) && (Array.isArray(src.values) || Array.isArray(src.percentages))) {
+    const vals = Array.isArray(src.percentages) ? src.percentages : src.values;
+    const rawSum = vals.reduce((acc, v) => acc + Math.max(0, Number(v) || 0), 0);
+    const shouldNormalizeToPct = !Array.isArray(src.percentages) && rawSum > 0 && Math.abs(rawSum - 100) > 1.5;
+    segments = src.labels.map((lbl, idx) => {
+      const rawVal = Math.max(0, Number(vals[idx]) || 0);
+      const pct = shouldNormalizeToPct ? Number(((rawVal / rawSum) * 100).toFixed(1)) : rawVal;
+      return {
+        label: String(lbl ?? ""),
+        label_hi: String(src.labels_hi?.[idx] ?? ""),
+        percentage: pct,
+        amount: src.amounts?.[idx] ?? "",
+        color: src.colors?.[idx] || DI_DEFAULT_COLORS[idx % DI_DEFAULT_COLORS.length]
+      };
+    });
+  }
+
+  if (!segments.length) return null;
+  return {
+    title: src.title || "Chart",
+    title_hi: src.title_hi || "",
+    totalLabel: src.totalLabel || "",
+    totalLabel_hi: src.totalLabel_hi || "",
+    totalAmount: src.totalAmount || "",
+    segments
+  };
+}
+
+function extractQuestionVisuals(question) {
+  const tables = [];
+  const pies = [];
+  if (!question || typeof question !== "object") return { tables, pies };
+
+  const directTable = normalizeTableVisual(question.diTable);
+  if (directTable) tables.push(directTable);
+
+  if (question.hasPieChart || question.pieChart) {
+    const directPie = normalizePieVisual(question.pieChart);
+    if (directPie) pies.push(directPie);
+  }
+
+  const pushGenericVisual = (v) => {
+    if (!v || typeof v !== "object") return;
+    const t = String(v.type || v.kind || "").trim().toLowerCase();
+    if (t === "table" || t === "di_table" || t === "ditable") {
+      const tbl = normalizeTableVisual(v);
+      if (tbl) tables.push(tbl);
+    } else if (t === "pie_chart" || t === "piechart" || t === "pie") {
+      const pie = normalizePieVisual(v);
+      if (pie) pies.push(pie);
+    } else if (t === "pie_and_table" || t === "combo") {
+      const pie = normalizePieVisual(v.pieChart || v);
+      const tbl = normalizeTableVisual(v.diTable || v);
+      if (pie) pies.push(pie);
+      if (tbl) tables.push(tbl);
+    }
+  };
+
+  if (question.visual) pushGenericVisual(question.visual);
+  if (Array.isArray(question.visuals)) {
+    question.visuals.forEach(pushGenericVisual);
+  }
+
+  return { tables, pies };
+}
+
 /**
  * Renders structured DI visual aids (table and/or pie chart) for a question.
+ * Returns true if any visual was rendered.
  */
 export function renderQuestionVisuals(containerEl, question, lang = "en") {
-  if (!containerEl) return;
+  if (!containerEl) return false;
   containerEl.innerHTML = "";
 
-  const diTable = question?.diTable && typeof question.diTable === "object" ? question.diTable : null;
-  const hasTable = Boolean(diTable && ((Array.isArray(diTable.headers) && diTable.headers.length) || (Array.isArray(diTable.rows) && diTable.rows.length)));
-  const pieChart = question?.hasPieChart && question?.pieChart && typeof question.pieChart === "object" ? question.pieChart : null;
-  const hasPie = Boolean(pieChart && Array.isArray(pieChart.segments) && pieChart.segments.length > 0);
+  const { tables, pies } = extractQuestionVisuals(question);
+  const totalCount = tables.length + pies.length;
 
-  if (!hasTable && !hasPie) {
+  if (totalCount === 0) {
     containerEl.hidden = true;
     containerEl.classList.remove("di-visual-wrap--split");
-    return;
+    return false;
   }
 
   const useHi = normalizeLanguageCode(lang) === "hi";
   containerEl.hidden = false;
   containerEl.setAttribute("lang", useHi ? "hi" : "en");
-  containerEl.classList.toggle("di-visual-wrap--split", hasTable && hasPie);
+  containerEl.classList.toggle("di-visual-wrap--split", totalCount >= 2);
 
-  if (hasPie) {
-    containerEl.appendChild(buildPieChartCard(pieChart, useHi));
-  }
-  if (hasTable) {
-    containerEl.appendChild(buildDiTableCard(diTable, useHi));
-  }
+  pies.forEach((pie) => containerEl.appendChild(buildPieChartCard(pie, useHi)));
+  tables.forEach((tbl) => containerEl.appendChild(buildDiTableCard(tbl, useHi)));
+  return true;
 }
 
 export function syncSegmentedSlider(container) {
@@ -2310,7 +2412,8 @@ export class ExamEngine {
     }
 
     this.dom.examQuestionStem.setAttribute("lang", renderLang);
-    renderQuestionVisuals(this.dom.examQuestionVisuals, question, renderLang);
+    const hasDiVisual = renderQuestionVisuals(this.dom.examQuestionVisuals, question, renderLang);
+    this.dom.examQuestionStage?.classList.toggle("has-di-visual", hasDiVisual);
     renderMathAwareText(this.dom.examQuestionStem, loc.prompt);
     const options = loc.options || [];
 
@@ -3329,7 +3432,8 @@ export class ExamEngine {
       `;
 
       const solVisuals = card.querySelector(".sol-di-visuals");
-      renderQuestionVisuals(solVisuals, question, loc.actualLang);
+      const solHasDi = renderQuestionVisuals(solVisuals, question, loc.actualLang);
+      card.classList.toggle("has-di-visual", solHasDi);
 
       const solStem = card.querySelector(".question-stem");
       solStem.setAttribute("lang", loc.actualLang);
