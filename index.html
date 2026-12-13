@@ -428,6 +428,16 @@
               </svg>
               <span class="an-nav-label">Bookmarks</span>
             </button>
+
+            <button type="button" id="dashAdminFeedbackNav" class="an-nav-item" data-dash-nav="admin-feedback"
+              title="Feedback &amp; Ratings" hidden>
+              <svg viewBox="0 0 20 20" fill="none" class="icon-18" aria-hidden="true">
+                <path
+                  d="M10 2.8L12.1 7.1L16.8 7.8L13.4 11.1L14.2 15.8L10 13.5L5.8 15.8L6.6 11.1L3.2 7.8L7.9 7.1L10 2.8Z"
+                  stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              </svg>
+              <span class="an-nav-label">Feedback &amp; Ratings</span>
+            </button>
           </nav>
 
           <div class="an-sidebar-footer">
@@ -1219,6 +1229,16 @@
             </svg>
             <span class="an-nav-label">Bookmarks</span>
           </button>
+
+          <button type="button" id="anAdminFeedbackNav" class="an-nav-item" data-an-nav="admin-feedback"
+            title="Feedback &amp; Ratings" hidden>
+            <svg viewBox="0 0 20 20" fill="none" class="icon-18" aria-hidden="true">
+              <path
+                d="M10 2.8L12.1 7.1L16.8 7.8L13.4 11.1L14.2 15.8L10 13.5L5.8 15.8L6.6 11.1L3.2 7.8L7.9 7.1L10 2.8Z"
+                stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            </svg>
+            <span class="an-nav-label">Feedback &amp; Ratings</span>
+          </button>
         </nav>
 
         <div class="an-sidebar-footer">
@@ -1452,6 +1472,57 @@
             </div>
           </div>
 
+          <!-- Post-Attempt 5-Star Rating & Feedback -->
+          <section id="testFeedbackCard" class="surface-card an-feedback-card" aria-labelledby="anFeedbackHeading">
+            <div class="an-feedback-head">
+              <div>
+                <h3 id="anFeedbackHeading">Rate This Mock Test</h3>
+                <p class="an-card-sub">Share a 1–5 star rating and feedback on question quality or explanations.</p>
+              </div>
+              <span id="anFeedbackStatusBadge" class="badge badge-neutral">Not Submitted</span>
+            </div>
+
+            <div class="an-feedback-rating-row">
+              <div id="anFeedbackStars" class="fb-stars-row" role="radiogroup" aria-label="Rate this mock test out of 5 stars">
+                <button type="button" class="fb-star-btn" data-fb-star="1" role="radio" aria-checked="false" aria-label="1 star">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2.8l2.85 5.77 6.37.93-4.61 4.49 1.09 6.35L12 17.34l-5.7 3 1.09-6.35L2.78 9.5l6.37-.93L12 2.8z" />
+                  </svg>
+                </button>
+                <button type="button" class="fb-star-btn" data-fb-star="2" role="radio" aria-checked="false" aria-label="2 stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2.8l2.85 5.77 6.37.93-4.61 4.49 1.09 6.35L12 17.34l-5.7 3 1.09-6.35L2.78 9.5l6.37-.93L12 2.8z" />
+                  </svg>
+                </button>
+                <button type="button" class="fb-star-btn" data-fb-star="3" role="radio" aria-checked="false" aria-label="3 stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2.8l2.85 5.77 6.37.93-4.61 4.49 1.09 6.35L12 17.34l-5.7 3 1.09-6.35L2.78 9.5l6.37-.93L12 2.8z" />
+                  </svg>
+                </button>
+                <button type="button" class="fb-star-btn" data-fb-star="4" role="radio" aria-checked="false" aria-label="4 stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2.8l2.85 5.77 6.37.93-4.61 4.49 1.09 6.35L12 17.34l-5.7 3 1.09-6.35L2.78 9.5l6.37-.93L12 2.8z" />
+                  </svg>
+                </button>
+                <button type="button" class="fb-star-btn" data-fb-star="5" role="radio" aria-checked="false" aria-label="5 stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2.8l2.85 5.77 6.37.93-4.61 4.49 1.09 6.35L12 17.34l-5.7 3 1.09-6.35L2.78 9.5l6.37-.93L12 2.8z" />
+                  </svg>
+                </button>
+              </div>
+              <span id="anFeedbackRatingLabel" class="an-feedback-rating-label">Select a rating</span>
+            </div>
+
+            <textarea id="anFeedbackInput" class="fb-textarea" rows="3" maxlength="1000"
+              placeholder="Write your feedback or suggestions for this mock test (optional)..."
+              aria-label="Test feedback comments"></textarea>
+
+            <div class="an-feedback-actions">
+              <p id="anFeedbackNote" class="muted-text an-feedback-note">Your rating helps improve upcoming SSC &amp; Railway mock sets.</p>
+              <button type="button" id="anFeedbackSubmitBtn" class="btn btn-primary btn-sm">Submit Feedback</button>
+            </div>
+          </section>
+
           <!-- Test Leaderboard -->
           <section id="analyticsLeaderboardCard" class="surface-card leaderboard-card">
             <div class="leaderboard-head">
@@ -1502,6 +1573,44 @@
         </div>
 
         <div id="myHubContent" class="my-hub-content"></div>
+      </div>
+    </section>
+
+    <!-- View 6: Owner/Admin Feedback & Ratings -->
+    <section id="viewAdminFeedback" class="view" hidden>
+      <div class="container analytics-wrap">
+        <div class="analytics-topbar an-hero-row">
+          <div>
+            <button type="button" id="adminFeedbackBackBtn" class="btn btn-ghost btn-sm">&larr; Dashboard</button>
+            <h2 class="analytics-title">Feedback &amp; Ratings</h2>
+            <p class="muted-text">Owner/Admin view of candidate 5-star ratings and test feedback.</p>
+          </div>
+          <div class="analytics-top-actions">
+            <button type="button" id="adminFeedbackRefreshBtn" class="btn btn-outline btn-sm">Refresh</button>
+          </div>
+        </div>
+
+        <div id="adminFeedbackStats" class="admin-fb-stats"></div>
+
+        <div class="surface-card admin-fb-toolbar">
+          <div class="admin-fb-filters">
+            <input type="search" id="adminFeedbackSearchInput" class="admin-fb-search"
+              placeholder="Search by user, test name, or comment..." aria-label="Search feedback" />
+            <select id="adminFeedbackRatingFilter" class="admin-fb-select" aria-label="Filter by star rating">
+              <option value="all">All Ratings</option>
+              <option value="5">5 Stars</option>
+              <option value="4">4 Stars</option>
+              <option value="3">3 Stars</option>
+              <option value="2">2 Stars</option>
+              <option value="1">1 Star</option>
+            </select>
+            <select id="adminFeedbackTestFilter" class="admin-fb-select" aria-label="Filter by mock test">
+              <option value="all">All Mock Tests</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="adminFeedbackList" class="admin-fb-list"></div>
       </div>
     </section>
   </div>
