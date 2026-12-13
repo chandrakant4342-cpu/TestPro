@@ -11,8 +11,10 @@ import { isAppOnline, requireOnlineForTest } from "./online-only.js";
 import { downloadPerformanceReportPdf } from "./pdf-report.js";
 import {
   buildOfficialScorecardModel,
+  buildQrMatrixForUrl,
   detectExamMode,
-  distributeMixedQuestions
+  distributeMixedQuestions,
+  getSubjectVisualMeta
 } from "./scorecard.js";
 import {
   getCachedTranslation,
@@ -1389,25 +1391,39 @@ export class ExamEngine {
 
       // Official Scorecard & Mixed-Question Distributor
       officialScorecardSection: document.getElementById("officialScorecardSection"),
+      scExamHeaderTitle: document.getElementById("scExamHeaderTitle"),
       scSubtitle: document.getElementById("scSubtitle"),
+      scExamDateMeta: document.getElementById("scExamDateMeta"),
       scModeSscBtn: document.getElementById("scModeSscBtn"),
       scModeRailwayBtn: document.getElementById("scModeRailwayBtn"),
+      scCandAvatar: document.getElementById("scCandAvatar"),
+      scCandName: document.getElementById("scCandName"),
+      scCandRoll: document.getElementById("scCandRoll"),
       scAirBadge: document.getElementById("scAirBadge"),
+      scAirTotal: document.getElementById("scAirTotal"),
       scPercentileBadge: document.getElementById("scPercentileBadge"),
       scDownloadPdfBtn: document.getElementById("scDownloadPdfBtn"),
-      scCandidateMeta: document.getElementById("scCandidateMeta"),
       scTotalScore: document.getElementById("scTotalScore"),
+      scMarksMax: document.getElementById("scMarksMax"),
       scCutoffNote: document.getElementById("scCutoffNote"),
+      scHeroQualBadge: document.getElementById("scHeroQualBadge"),
       scAccuracy: document.getElementById("scAccuracy"),
+      scAccRingCircle: document.getElementById("scAccRingCircle"),
+      scAccSub: document.getElementById("scAccSub"),
       scTimeSpent: document.getElementById("scTimeSpent"),
+      scTimeSub: document.getElementById("scTimeSub"),
       scAttempted: document.getElementById("scAttempted"),
+      scAttemptProgress: document.getElementById("scAttemptProgress"),
       scAttemptCountsSub: document.getElementById("scAttemptCountsSub"),
       scStatusCard: document.getElementById("scStatusCard"),
       scStatus: document.getElementById("scStatus"),
+      scStarsRow: document.getElementById("scStarsRow"),
       scScorePctNote: document.getElementById("scScorePctNote"),
       scStructureTag: document.getElementById("scStructureTag"),
       scSubjectTableBody: document.getElementById("scSubjectTableBody"),
       scBenchmarkBars: document.getElementById("scBenchmarkBars"),
+      scInsightText: document.getElementById("scInsightText"),
+      scQrWrap: document.getElementById("scQrWrap"),
       scPosMarksInput: document.getElementById("scPosMarksInput"),
       scNegMarksInput: document.getElementById("scNegMarksInput"),
       scCutoffInput: document.getElementById("scCutoffInput"),
@@ -3255,6 +3271,14 @@ export class ExamEngine {
     }
   }
 
+  _subjectIconHtml(kind) {
+    if (kind === "math") return "%";
+    if (kind === "reasoning") return "&#9733;";
+    if (kind === "science") return "&#9883;";
+    if (kind === "english") return "Aa";
+    return "&#9673;";
+  }
+
   _renderOfficialScorecard() {
     if (!this.dom.officialScorecardSection) return;
     const attempt = this.activeAnalyticsAttempt;
@@ -3262,6 +3286,7 @@ export class ExamEngine {
     if (!attempt && !this._scorecardMixedOverride) return;
 
     const candidateName = authService.getPublicDisplayName();
+    const authUser = authService.getAuthState()?.user;
     const model = buildOfficialScorecardModel({
       attempt,
       test,
@@ -3276,88 +3301,172 @@ export class ExamEngine {
     this.dom.scModeRailwayBtn?.classList.toggle("active", isRailway);
     this.dom.scModeSscBtn?.classList.toggle("active", !isRailway);
     if (this.dom.scStructureTag) {
-      this.dom.scStructureTag.textContent = isRailway ? "Railway CBT Pattern" : "SSC CBT Pattern";
+      this.dom.scStructureTag.textContent = isRailway ? "Railway CBT (+1 / -0.33)" : "SSC CBT (+2 / -0.5)";
+    }
+    if (this.dom.scExamHeaderTitle) {
+      this.dom.scExamHeaderTitle.textContent = `EXAM: ${String(model.testTitle || "").toUpperCase()}`;
     }
     if (this.dom.scSubtitle) {
-      this.dom.scSubtitle.textContent = `${model.examLabel} • Verified Performance Statement`;
+      this.dom.scSubtitle.textContent = `${model.examLabel} • FULL LENGTH CBT OFFICIAL REPORT`;
+    }
+    if (this.dom.scExamDateMeta) {
+      const dt = model.submittedAt ? new Date(model.submittedAt) : new Date();
+      const dtLabel = !Number.isNaN(dt.getTime())
+        ? dt.toLocaleString("en-US", { month: "short", year: "numeric" }).toUpperCase()
+        : "DEC 2026";
+      this.dom.scExamDateMeta.textContent = `DATE: ${dtLabel}`;
+    }
+
+    if (this.dom.scCandAvatar) {
+      const photoUrl = authUser?.photoURL || "";
+      this.dom.scCandAvatar.innerHTML = "";
+      if (photoUrl) {
+        const img = document.createElement("img");
+        img.src = photoUrl;
+        img.alt = model.candidateName;
+        this.dom.scCandAvatar.appendChild(img);
+      } else {
+        const initials = model.candidateName
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map((w) => w[0].toUpperCase())
+          .join("") || "TP";
+        this.dom.scCandAvatar.textContent = initials;
+      }
+    }
+    if (this.dom.scCandName) {
+      this.dom.scCandName.textContent = model.candidateName.toUpperCase();
+    }
+    if (this.dom.scCandRoll) {
+      this.dom.scCandRoll.textContent = `Attempt ID: TP-${model.attemptId}`;
     }
     if (this.dom.scAirBadge) {
-      this.dom.scAirBadge.textContent = `AIR #${model.rankNum} / ${model.totalParticipants}`;
+      this.dom.scAirBadge.textContent = `AIR ${model.rankNum}`;
+    }
+    if (this.dom.scAirTotal) {
+      this.dom.scAirTotal.textContent = `/ ${Number(model.totalParticipants || 1).toLocaleString("en-IN")}`;
     }
     if (this.dom.scPercentileBadge) {
       this.dom.scPercentileBadge.textContent = `${model.percentile}%ile`;
     }
-    if (this.dom.scCandidateMeta) {
-      this.dom.scCandidateMeta.innerHTML = "";
-      const items = [
-        ["Candidate", model.candidateName],
-        ["Mock Test", model.testTitle],
-        ["Attempt ID", `#${model.attemptId}`],
-        ["Pattern", isRailway ? "Railway CBT (+1 / -0.33)" : "SSC CBT (+2 / -0.5)"]
-      ];
-      items.forEach(([k, v], idx) => {
-        if (idx > 0) {
-          const sep = document.createElement("span");
-          sep.textContent = "•";
-          this.dom.scCandidateMeta.appendChild(sep);
-        }
-        const span = document.createElement("span");
-        span.textContent = `${k}: `;
-        const strong = document.createElement("strong");
-        strong.textContent = String(v);
-        span.appendChild(strong);
-        this.dom.scCandidateMeta.appendChild(span);
-      });
-    }
 
     if (this.dom.scTotalScore) {
-      this.dom.scTotalScore.textContent = `${formatMarks(model.totalScore)} / ${formatMarks(model.maxScore)}`;
+      this.dom.scTotalScore.textContent = formatMarks(model.totalScore);
+    }
+    if (this.dom.scMarksMax) {
+      this.dom.scMarksMax.textContent = `/ ${formatMarks(model.maxScore)}`;
     }
     if (this.dom.scCutoffNote) {
-      this.dom.scCutoffNote.textContent = `Cut-off: ${formatMarks(model.cutOffScore)} (${model.cutOffPercent}%)`;
+      this.dom.scCutoffNote.textContent = `CUT-OFF: ${formatMarks(model.cutOffScore)}`;
     }
+    if (this.dom.scHeroQualBadge) {
+      const isPass = model.status === "QUALIFIED";
+      this.dom.scHeroQualBadge.textContent = isPass ? "QUALIFIED ✓" : "BELOW CUT-OFF";
+      this.dom.scHeroQualBadge.classList.toggle("is-pass", isPass);
+      this.dom.scHeroQualBadge.classList.toggle("is-fail", !isPass);
+    }
+
     if (this.dom.scAccuracy) {
       this.dom.scAccuracy.textContent = `${formatMarks(model.accuracy)}%`;
     }
-    if (this.dom.scTimeSpent) {
-      this.dom.scTimeSpent.textContent = formatTimeMMSS(model.timeSpentSeconds);
+    if (this.dom.scAccRingCircle) {
+      const circ = 87.96;
+      const ratio = Math.max(0, Math.min(1, Number(model.accuracy || 0) / 100));
+      this.dom.scAccRingCircle.style.strokeDashoffset = String((circ * (1 - ratio)).toFixed(2));
     }
+    if (this.dom.scAccSub) {
+      this.dom.scAccSub.textContent = `${model.correct} Correct • ${model.incorrect} Incorrect`;
+    }
+
+    const rules = test ? getTestRules(test) : CONFIG.markingDefaults;
+    const totalMins = Number(rules.durationMinutes || (isRailway ? 120 : 60));
+    const spentSec = Math.max(0, Math.round(Number(model.timeSpentSeconds || 0)));
+    const spentM = Math.floor(spentSec / 60);
+    const spentS = spentSec % 60;
+    if (this.dom.scTimeSpent) {
+      this.dom.scTimeSpent.innerHTML = `${spentM}m ${String(spentS).padStart(2, "0")}s <small>/ ${totalMins}m</small>`;
+    }
+    if (this.dom.scTimeSub) {
+      const avgPerQ = model.attempted > 0 ? Math.round(spentSec / model.attempted) : 0;
+      this.dom.scTimeSub.textContent = avgPerQ > 0 ? `Avg Pace: ${avgPerQ}s / Q` : "Active CBT Duration";
+    }
+
     if (this.dom.scAttempted) {
-      this.dom.scAttempted.textContent = `${model.attempted} / ${model.totalQuestions}`;
+      this.dom.scAttempted.innerHTML = `${model.attempted} <small>/ ${model.totalQuestions} Questions</small>`;
+    }
+    if (this.dom.scAttemptProgress) {
+      this.dom.scAttemptProgress.style.width = `${Math.max(0, Math.min(100, model.attemptRate || 0))}%`;
     }
     if (this.dom.scAttemptCountsSub) {
-      this.dom.scAttemptCountsSub.textContent = `${model.correct} Right • ${model.incorrect} Wrong`;
+      this.dom.scAttemptCountsSub.textContent = `${formatMarks(model.attemptRate)}% Attempt Rate`;
     }
     if (this.dom.scStatus) {
-      this.dom.scStatus.textContent = model.status;
+      this.dom.scStatus.textContent = model.statusTier;
     }
     if (this.dom.scStatusCard) {
       this.dom.scStatusCard.classList.toggle("is-pass", model.status === "QUALIFIED");
       this.dom.scStatusCard.classList.toggle("is-fail", model.status !== "QUALIFIED");
     }
+    if (this.dom.scStarsRow) {
+      const stars = Math.max(1, Math.min(5, Number(model.ratingStars || 3)));
+      this.dom.scStarsRow.innerHTML = Array.from({ length: 5 }, (_, idx) =>
+        `<span class="${idx < stars ? "" : "sc-star-dim"}">&#9733;</span>`
+      ).join("");
+    }
     if (this.dom.scScorePctNote) {
-      this.dom.scScorePctNote.textContent = `${formatMarks(model.scorePercent)}% of max marks`;
+      this.dom.scScorePctNote.textContent = `${formatMarks(model.scorePercent)}% score`;
     }
 
     if (this.dom.scSubjectTableBody) {
       this.dom.scSubjectTableBody.innerHTML = "";
       model.sections.forEach((sec) => {
+        const meta = getSubjectVisualMeta(sec.label);
         const tr = document.createElement("tr");
-        const cells = [
-          [sec.label, ""],
-          [String(sec.total), "mono-num"],
-          [String(sec.correct), "mono-num sc-td-good"],
-          [String(sec.incorrect), "mono-num sc-td-bad"],
-          [String(sec.unattempted), "mono-num"],
-          [`${formatMarks(sec.accuracy)}%`, "mono-num sc-td-acc"],
-          [formatMarks(sec.score), "mono-num"]
-        ];
-        cells.forEach(([txt, cls]) => {
+
+        const tdSub = document.createElement("td");
+        const subjDiv = document.createElement("div");
+        subjDiv.className = "sc-subj-cell";
+        const icoSpan = document.createElement("span");
+        icoSpan.className = "sc-subj-badge";
+        icoSpan.style.backgroundColor = meta.bg;
+        icoSpan.style.color = meta.fg;
+        icoSpan.innerHTML = this._subjectIconHtml(meta.kind);
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = sec.label;
+        subjDiv.appendChild(icoSpan);
+        subjDiv.appendChild(nameSpan);
+        tdSub.appendChild(subjDiv);
+        tr.appendChild(tdSub);
+
+        [String(sec.correct), String(sec.incorrect), String(sec.unattempted)].forEach((val) => {
           const td = document.createElement("td");
-          if (cls) td.className = cls;
-          td.textContent = txt;
+          td.className = "mono-num";
+          td.textContent = val;
           tr.appendChild(td);
         });
+
+        const tdScore = document.createElement("td");
+        tdScore.className = "mono-num sc-score-frac";
+        tdScore.innerHTML = `<strong>${formatMarks(sec.score)}</strong> <span>/ ${formatMarks(sec.maxScore)}</span>`;
+        tr.appendChild(tdScore);
+
+        const tdAcc = document.createElement("td");
+        const accPct = Math.max(0, Math.min(100, Number(sec.accuracy || 0)));
+        const capWrap = document.createElement("div");
+        capWrap.className = "sc-acc-capsule-wrap";
+        const capFill = document.createElement("span");
+        capFill.className = "sc-acc-capsule-fill";
+        capFill.style.width = `${accPct}%`;
+        capFill.style.backgroundColor = meta.bar;
+        const capTxt = document.createElement("span");
+        capTxt.className = `sc-acc-capsule-text mono-num${accPct < 35 ? " is-dark" : ""}`;
+        capTxt.textContent = `${formatMarks(sec.accuracy)}%`;
+        capWrap.appendChild(capFill);
+        capWrap.appendChild(capTxt);
+        tdAcc.appendChild(capWrap);
+        tr.appendChild(tdAcc);
+
         this.dom.scSubjectTableBody.appendChild(tr);
       });
     }
@@ -3366,23 +3475,48 @@ export class ExamEngine {
       this.dom.scBenchmarkBars.innerHTML = "";
       const maxBench = Math.max(1, Number(model.benchmarks?.maxScore || 1));
       const bars = [
-        { label: "Student Score", val: model.benchmarks.studentScore, cls: "is-student" },
-        { label: "Topper Score", val: model.benchmarks.topperScore, cls: "is-topper" },
-        { label: "Cohort Average", val: model.benchmarks.averageScore, cls: "is-avg" }
+        { label: model.candidateName, val: model.benchmarks.studentScore, cls: "is-student" },
+        { label: "Topper (Highest)", val: model.benchmarks.topperScore, cls: "is-topper" },
+        { label: "Average Score", val: model.benchmarks.averageScore, cls: "is-avg" }
       ];
       bars.forEach((b) => {
-        const wrap = document.createElement("div");
-        wrap.className = "sc-bench-item";
+        const row = document.createElement("div");
+        row.className = "sc-bench-row";
         const ratio = Math.max(0, Math.min(100, (Number(b.val || 0) / maxBench) * 100));
-        wrap.innerHTML = `
-          <div class="sc-bench-top">
-            <span>${b.label}</span>
-            <span class="mono-num">${formatMarks(b.val)} / ${formatMarks(maxBench)}</span>
-          </div>
-          <div class="sc-bench-track"><div class="sc-bench-fill ${b.cls}" style="width:${ratio}%"></div></div>
-        `;
-        this.dom.scBenchmarkBars.appendChild(wrap);
+        const nameEl = document.createElement("span");
+        nameEl.className = "sc-bench-name";
+        nameEl.textContent = b.label;
+        const track = document.createElement("div");
+        track.className = "sc-bench-track";
+        const fill = document.createElement("div");
+        fill.className = `sc-bench-fill ${b.cls}`;
+        fill.style.width = `${ratio}%`;
+        track.appendChild(fill);
+        const valEl = document.createElement("span");
+        valEl.className = `sc-bench-val mono-num ${b.cls}`;
+        valEl.textContent = formatMarks(b.val);
+        row.appendChild(nameEl);
+        row.appendChild(track);
+        row.appendChild(valEl);
+        this.dom.scBenchmarkBars.appendChild(row);
       });
+    }
+
+    if (this.dom.scInsightText) {
+      this.dom.scInsightText.textContent = model.insightText;
+    }
+
+    if (this.dom.scQrWrap && !this.dom.scQrWrap.dataset.rendered) {
+      const mat = buildQrMatrixForUrl(model.telegramUrl);
+      const n = mat.length;
+      const rects = [];
+      for (let r = 0; r < n; r += 1) {
+        for (let c = 0; c < n; c += 1) {
+          if (mat[r][c]) rects.push(`<rect x="${c + 2}" y="${r + 2}" width="1" height="1" />`);
+        }
+      }
+      this.dom.scQrWrap.innerHTML = `<svg viewBox="0 0 ${n + 4} ${n + 4}" shape-rendering="crispEdges" role="img" aria-label="QR code for TestPro Telegram community"><rect width="${n + 4}" height="${n + 4}" fill="#ffffff"/><g fill="#0f172a">${rects.join("")}</g></svg>`;
+      this.dom.scQrWrap.dataset.rendered = "true";
     }
   }
 
@@ -3443,6 +3577,10 @@ export class ExamEngine {
         scorePercent: model.scorePercent,
         accuracyText: `${formatMarks(model.accuracy)}%`,
         accuracy: model.accuracy,
+        attemptRate: model.attemptRate,
+        statusTier: model.statusTier,
+        ratingStars: model.ratingStars,
+        insightText: model.insightText,
         rankNum: model.rankNum,
         totalParticipants: model.totalParticipants,
         percentile: model.percentile,
