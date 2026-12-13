@@ -34,6 +34,83 @@ import {
   syncSegmentedSlider
 } from "./exam.js";
 
+function deriveAutoDiVisual(promptEn = "", section = "") {
+  const text = String(promptEn || "").trim();
+  const sec = String(section || "").toLowerCase();
+  if (!text || /data\s*sufficiency/i.test(text)) return null;
+  const isDiContext =
+    /data\s*(interpretation|analysis)/i.test(sec) ||
+    /\b(pie\s*chart|following\s+table|freight\s+loading\s+table|maintenance\s+budget)\b/i.test(text);
+  if (!isDiContext) return null;
+
+  // Pattern 1: Percentage share distribution summing cleanly to 100% (pie_chart)
+  const shareItems = [];
+  const pctRe = /([A-Za-z][A-Za-z0-9\s&/-]{1,34}?)\s*(?:=|:)?\s*(\d+(?:\.\d+)?)\s*%/g;
+  let m;
+  while ((m = pctRe.exec(text)) !== null) {
+    const label = m[1].replace(/^(?:and|for|with|in)\s+/i, "").trim();
+    const pct = Number(m[2]);
+    if (label && Number.isFinite(pct) && pct > 0 && pct < 100) {
+      shareItems.push({ label_en: label, label_hi: label, percentage: pct });
+    }
+  }
+  if (shareItems.length >= 3 && shareItems.length <= 10) {
+    const sum = shareItems.reduce((a, b) => a + b.percentage, 0);
+    if (Math.abs(sum - 100) <= 0.5) {
+      const totalMatch = text.match(/₹\s*([\d,]+)/);
+      const totalNum = totalMatch ? Number(totalMatch[1].replace(/,/g, "")) : null;
+      return {
+        type: "pie_chart",
+        title_en: "Percentage Distribution",
+        title_hi: "प्रतिशत वितरण",
+        unit_en: totalNum ? "₹" : "%",
+        unit_hi: totalNum ? "₹" : "%",
+        total: totalNum,
+        slices: shareItems.map((s) => ({
+          ...s,
+          value: totalNum ? Math.round((s.percentage / 100) * totalNum) : s.percentage
+        }))
+      };
+    }
+  }
+
+  // Pattern 2: Semicolon-separated numeric series (e.g. "NR: 40,48,52,60; WR: 50,55,65,70")
+  const blockMatch = text.match(/\(([^()]*;[^()]*)\)/);
+  if (blockMatch) {
+    const parts = blockMatch[1]
+      .split(";")
+      .map((p) => p.trim())
+      .filter(Boolean);
+    const parsedRows = [];
+    for (const part of parts) {
+      const rm = part.match(/^([A-Za-z0-9\s&.-]+?)[:\s]+([\d.,%\s]+)$/);
+      if (!rm) continue;
+      const vals = rm[2]
+        .split(/[\s,]+/)
+        .map((v) => v.trim())
+        .filter(Boolean);
+      if (vals.length >= 2) {
+        parsedRows.push([rm[1].trim(), ...vals]);
+      }
+    }
+    if (parsedRows.length >= 2 && parsedRows.every((r) => r.length === parsedRows[0].length)) {
+      const colCount = parsedRows[0].length;
+      const columnsEn = ["Category", ...Array.from({ length: colCount - 1 }, (_, i) => `Value ${i + 1}`)];
+      const columnsHi = ["श्रेणी", ...Array.from({ length: colCount - 1 }, (_, i) => `मान ${i + 1}`)];
+      return {
+        type: "table",
+        title_en: "Data Table",
+        title_hi: "डेटा तालिका",
+        columns_en: columnsEn,
+        columns_hi: columnsHi,
+        rows: parsedRows
+      };
+    }
+  }
+
+  return null;
+}
+
 export function normalizeModularTestSet(rawSet, defaults = {}) {
   if (!rawSet || !rawSet.id) return null;
 
@@ -157,6 +234,12 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
     }
     if (Array.isArray(q.visuals) && q.visuals.length > 0) {
       normalizedQuestion.visuals = q.visuals;
+    }
+    if (!normalizedQuestion.visual && !normalizedQuestion.visuals && !normalizedQuestion.diTable && !normalizedQuestion.pieChart) {
+      const autoVisual = deriveAutoDiVisual(qEn, normalizedQuestion.section);
+      if (autoVisual) {
+        normalizedQuestion.visual = autoVisual;
+      }
     }
     return normalizedQuestion;
   });
