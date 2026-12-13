@@ -1,0 +1,304 @@
+#!/usr/bin/env node
+/**
+ * Dynamically scans all test directories in the repository and regenerates
+ * index.json files (plus data/tests.json testFiles) whenever test JSON sets
+ * are added, modified, or deleted.
+ */
+
+const fs = require("node:fs");
+const path = require("node:path");
+
+const ROOT_DIR = process.cwd();
+
+const IGNORED_DIRS = new Set([
+  ".git",
+  ".github",
+  ".vscode",
+  ".idea",
+  ".firebase",
+  "node_modules",
+  "scripts",
+  "css",
+  "js",
+  "icons",
+  "dist",
+  "build"
+]);
+
+const IGNORED_JSON_FILES = new Set([
+  "index.json",
+  "tests.json",
+  "package.json",
+  "package-lock.json",
+  "manifest.json",
+  "firebase.json",
+  "firestore.json",
+  "tsconfig.json",
+  "jsconfig.json",
+  ".eslintrc.json",
+  ".prettierrc.json",
+  "vercel.json",
+  "netlify.json"
+]);
+
+function toPosixRel(absPath) {
+  return `./${path.relative(ROOT_DIR, absPath).split(path.sep).join("/")}`;
+}
+
+function naturalCompare(a, b) {
+  return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: "base" });
+}
+
+function safeReadJson(filePath) {
+  try {
+    return JSON.parse(fs.readFileSync(filePath, "utf8"));
+  } catch {
+    return null;
+  }
+}
+
+function writeJsonIfChanged(filePath, dataObj) {
+  const nextText = JSON.stringify(dataObj, null, 2) + "\n";
+  let prevText = null;
+  if (fs.existsSync(filePath)) {
+    prevText = fs.readFileSync(filePath, "utf8").replace(/\r\n/g, "\n");
+  }
+  if (prevText === nextText) return false;
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  fs.writeFileSync(filePath, nextText, "utf8");
+  return true;
+}
+
+function isTestSetJson(parsed) {
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return false;
+  if (!Array.isArray(parsed.questions)) return false;
+  return Boolean(parsed.id || parsed.title);
+}
+
+function titleCaseSegment(segment) {
+  const special = {
+    ssc: "SSC",
+    railway: "Railway",
+    gk: "GK",
+    "static-gk": "Static GK",
+    "current-affairs": "Current Affairs",
+    sectional: "Sectional Test",
+    "full-mock": "FULL MOCK"
+  };
+  const key = String(segment || "").trim().toLowerCase();
+  if (special[key]) return special[key];
+  return key
+    .split(/[-_]+/)
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
+function inferDefaultsForDir(relDirPosix) {
+  const parts = relDirPosix.split("/").filter(Boolean);
+  const dataIdx = parts[0] === "data" ? 1 : 0;
+  const examRaw = (parts[dataIdx] || "ssc").toLowerCase();
+  const isRailway = examRaw === "railway";
+  const exam = isRailway ? "Railway" : titleCaseSegment(examRaw);
+  const section = isRailway ? "railway" : examRaw || "ssc";
+  const subjectSeg = parts[parts.length - 1] || examRaw;
+
+  const subSectionMap = {
+    economy: "economics",
+    "static-gk": "static",
+    sectional: "sectional-test"
+  };
+  const subSection = subSectionMap[subjectSeg.toLowerCase()] || subjectSeg.toLowerCase();
+  const group =
+    subSection === "science"
+      ? "science"
+      : subSection === "sectional-test"
+        ? "sectional"
+        : subSection === "full-mock"
+          ? "full-mock"
+          : subSection === "maths"
+            ? "maths"
+            : subSection === "reasoning"
+              ? "reasoning"
+              : subSection === "english"
+                ? "english"
+                : "gk";
+
+  const marking = isRailway
+    ? { correct: 1, wrong: -0.33, unattempted: 0 }
+    : { correct: 2, wrong: -0.5, unattempted: 0 };
+
+  return {
+    exam,
+    section,
+    group,
+    subSection,
+    subject: titleCaseSegment(subjectSeg),
+    marking,
+    defaultDurationMinutes: subSection === "full-mock" ? (isRailway ? 90 : 60) : 20
+  };
+}
+
+function scanTree(absDir) {
+  const entries = fs.readdirSync(absDir, { withFileTypes: true });
+  const testFiles = [];
+  const childResults = [];
+  let hasIndexJson = false;
+
+  for (const entry of entries) {
+    if (entry.isDirectory()) {
+      if (IGNORED_DIRS.has(entry.name) || entry.name.startsWith(".")) continue;
+      childResults.push(scanTree(path.join(absDir, entry.name)));
+      continue;
+    }
+
+    if (!entry.isFile()) continue;
+    const lower = entry.name.toLowerCase();
+    if (lower === "index.json") {
+      hasIndexJson = true;
+      continue;
+    }
+    if (!lower.endsWith(".json") || IGNORED_JSON_FILES.has(lower)) continue;
+
+    const fullPath = path.join(absDir, entry.name);
+    const parsed = safeReadJson(fullPath);
+    if (isTestSetJson(parsed)) {
+      testFiles.push({
+        absPath: fullPath,
+        relPath: toPosixRel(fullPath),
+        id: String(parsed.id || path.basename(entry.name, ".json")),
+        title: String(parsed.title || parsed.id || path.basename(entry.name, ".json"))
+      });
+    }
+  }
+
+  testFiles.sort((a, b) => naturalCompare(a.relPath, b.relPath));
+
+  const relDir = path.relative(ROOT_DIR, absDir).split(path.sep).join("/");
+  const isRoot = absDir === ROOT_DIR;
+  const isDataRoot = relDir === "data";
+
+  const childIndexes = childResults
+    .filter((c) => c.managedIndexRelPath)
+    .map((c) => c.managedIndexRelPath)
+    .sort(naturalCompare);
+
+  const allDescendantTests = [
+    ...testFiles,
+    ...childResults.flatMap((c) => c.allDescendantTests)
+  ];
+
+  // Manage index.json for:
+  // - Any folder (other than repo root & data root) containing test JSON files
+  // - Any folder that already has an index.json
+  // - Any parent folder (other than repo root & data root) whose subdirectories contain managed index.json files
+  const shouldManageIndex =
+    !isRoot &&
+    !isDataRoot &&
+    (testFiles.length > 0 || hasIndexJson || childIndexes.length > 0);
+
+  let managedIndexRelPath = null;
+  if (shouldManageIndex) {
+    const indexAbsPath = path.join(absDir, "index.json");
+    const existing = safeReadJson(indexAbsPath) || {};
+    const defaults = inferDefaultsForDir(relDir);
+
+    const orderedSetFiles = (() => {
+      const existingOrder = Array.isArray(existing.setFiles) ? existing.setFiles : [];
+      const currentByRel = new Map(testFiles.map((t) => [t.relPath, t]));
+      const result = [];
+      for (const p of existingOrder) {
+        if (currentByRel.has(p)) {
+          result.push(p);
+          currentByRel.delete(p);
+        }
+      }
+      const remaining = Array.from(currentByRel.keys()).sort(naturalCompare);
+      return [...result, ...remaining];
+    })();
+
+    const isParentContainer = childIndexes.length > 0 && testFiles.length === 0 && !existing.subject;
+    const nextIndex = {
+      ...existing,
+      exam: existing.exam || defaults.exam,
+      section: existing.section || defaults.section,
+      ...(isParentContainer
+        ? {}
+        : {
+            group: existing.group || defaults.group,
+            subSection: existing.subSection || defaults.subSection,
+            subject: existing.subject || defaults.subject,
+            marking: existing.marking || defaults.marking,
+            defaultDurationMinutes: existing.defaultDurationMinutes ?? defaults.defaultDurationMinutes
+          }),
+      ...(childIndexes.length > 0 ? { childIndexes } : {}),
+      ...(orderedSetFiles.length > 0 || Array.isArray(existing.setFiles) ? { setFiles: orderedSetFiles } : {}),
+      sets: Array.isArray(existing.sets) ? existing.sets : []
+    };
+
+    if (childIndexes.length === 0 && "childIndexes" in nextIndex) {
+      delete nextIndex.childIndexes;
+    }
+    if (orderedSetFiles.length === 0 && !existing.setFiles?.length) {
+      delete nextIndex.setFiles;
+    }
+
+    const updated = writeJsonIfChanged(indexAbsPath, nextIndex);
+    if (updated) {
+      console.log(`Updated ${toPosixRel(indexAbsPath)}`);
+    }
+    managedIndexRelPath = toPosixRel(indexAbsPath);
+  }
+
+  return {
+    absDir,
+    relDir,
+    managedIndexRelPath,
+    testFiles,
+    allDescendantTests
+  };
+}
+
+function syncRootCatalog(discoveredTests) {
+  const catalogPath = path.join(ROOT_DIR, "data", "tests.json");
+  if (!fs.existsSync(catalogPath)) return;
+  const manifest = safeReadJson(catalogPath);
+  if (!manifest || typeof manifest !== "object") return;
+
+  const dataTests = discoveredTests.filter((t) => t.relPath.startsWith("./data/"));
+  const existingFiles = Array.isArray(manifest.testFiles) ? manifest.testFiles : [];
+  const available = new Set(dataTests.map((t) => t.relPath));
+
+  const nextTestFiles = [];
+  const seen = new Set();
+
+  for (const p of existingFiles) {
+    if (available.has(p) && !seen.has(p)) {
+      seen.add(p);
+      nextTestFiles.push(p);
+    }
+  }
+
+  const additions = Array.from(available)
+    .filter((p) => !seen.has(p))
+    .sort(naturalCompare);
+  nextTestFiles.push(...additions);
+
+  const nextManifest = {
+    ...manifest,
+    testFiles: nextTestFiles,
+    tests: Array.isArray(manifest.tests) ? manifest.tests : []
+  };
+
+  if (writeJsonIfChanged(catalogPath, nextManifest)) {
+    console.log("Updated ./data/tests.json");
+  }
+}
+
+function main() {
+  const result = scanTree(ROOT_DIR);
+  syncRootCatalog(result.allDescendantTests);
+  console.log(`Index sync complete. Discovered ${result.allDescendantTests.length} test JSON file(s).`);
+}
+
+main();
