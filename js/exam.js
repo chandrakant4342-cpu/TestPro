@@ -834,6 +834,8 @@ function buildPieChartCard(pieChart, useHi) {
 
   const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("viewBox", "0 0 220 220");
+  svg.setAttribute("width", "196");
+  svg.setAttribute("height", "196");
   svg.setAttribute("class", "di-pie-svg");
   svg.setAttribute("role", "img");
   svg.setAttribute("aria-label", titleEl.textContent);
@@ -2072,6 +2074,18 @@ export class ExamEngine {
     this.timerInterval = window.setInterval(() => this._tickTimer(), 1000);
   }
 
+  refreshActiveTestDefinition(freshTest) {
+    if (!freshTest || !freshTest.id || !this.session || this.session.test?.id !== freshTest.id) {
+      return false;
+    }
+    this.session.test = freshTest;
+    this._saveTestSnapshot(freshTest, this.session.ownerId);
+    if (this.dom.viewExam && !this.dom.viewExam.hidden) {
+      this._renderExamQuestion(false);
+    }
+    return true;
+  }
+
   abortSession({ clearActivePointer = true } = {}) {
     if (this.session) {
       this._recordElapsedForCurrent();
@@ -2284,6 +2298,15 @@ export class ExamEngine {
         this.dom.examLangFallbackNote.hidden = true;
         this.dom.examLangFallbackNote.textContent = "";
       }
+    }
+
+    if (!this.dom.examQuestionVisuals && this.dom.examQuestionStem?.parentNode) {
+      const visEl = document.createElement("div");
+      visEl.id = "examQuestionVisuals";
+      visEl.className = "di-visual-wrap";
+      visEl.hidden = true;
+      this.dom.examQuestionStem.parentNode.insertBefore(visEl, this.dom.examQuestionStem);
+      this.dom.examQuestionVisuals = visEl;
     }
 
     this.dom.examQuestionStem.setAttribute("lang", renderLang);
