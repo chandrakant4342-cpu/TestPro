@@ -9,15 +9,6 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == userId;
     }
 
-    // Owner/Admin access: grant admin either via custom claim, an admins/{uid} doc in Firestore,
-    // or by adding your verified owner Google email(s) to the allowlist below.
-    function isAdmin() {
-      return isSignedIn() && (
-        request.auth.token.admin == true ||
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
-      );
-    }
-
     // User-owned profiles and private test attempts
     match /users/{userId} {
       allow read, write: if isOwner(userId);
@@ -25,12 +16,6 @@ service cloud.firestore {
       match /attempts/{attemptId} {
         allow read, write: if isOwner(userId);
       }
-    }
-
-    // Admin marker documents (managed via Firebase Console only)
-    match /admins/{userId} {
-      allow read: if isOwner(userId);
-      allow write: if false;
     }
 
     // Shared PII-free test rankings & leaderboards (authenticated read, owner write)
@@ -49,7 +34,7 @@ service cloud.firestore {
       allow write: if isOwner(userId);
     }
 
-    // Post-test 5-star ratings and feedback
+    // Write-only post-test 5-star ratings and feedback (viewable only in Firebase Console)
     match /testFeedback/{feedbackId} {
       allow create: if isSignedIn()
         && request.resource.data.userId == request.auth.uid
@@ -60,18 +45,7 @@ service cloud.firestore {
         && request.resource.data.feedback is string
         && request.resource.data.feedback.size() <= 2000;
 
-      allow update: if isSignedIn()
-        && resource.data.userId == request.auth.uid
-        && request.resource.data.userId == request.auth.uid
-        && request.resource.data.rating is number
-        && request.resource.data.rating >= 1
-        && request.resource.data.rating <= 5
-        && request.resource.data.testId is string
-        && request.resource.data.feedback is string
-        && request.resource.data.feedback.size() <= 2000;
-
-      allow read: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
-      allow delete: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow read, update, delete: if false;
     }
   }
 }
