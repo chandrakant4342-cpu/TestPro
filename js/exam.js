@@ -746,13 +746,14 @@ export function syncSegmentedSlider(container) {
 }
 
 export class ExamEngine {
-  constructor({ onNavigateView, onAttemptSaved, onNotify, onRequestGoogleLogin, onOverlayChange, onOpenInfoModal }) {
+  constructor({ onNavigateView, onAttemptSaved, onNotify, onRequestGoogleLogin, onOverlayChange, onOpenInfoModal, onFeedbackSubmitted = null }) {
     this.onNavigateView = onNavigateView;
     this.onAttemptSaved = onAttemptSaved;
     this.onNotify = onNotify;
     this.onRequestGoogleLogin = onRequestGoogleLogin;
     this.onOverlayChange = onOverlayChange;
     this.onOpenInfoModal = onOpenInfoModal;
+    this.onFeedbackSubmitted = onFeedbackSubmitted;
 
     this.pendingTest = null;
     this.selectedLang = CONFIG.features.defaultLanguage || "en";
@@ -772,6 +773,9 @@ export class ExamEngine {
     this._questionTranslateAbort = null;
     this._solutionsRenderToken = 0;
     this._solutionsTranslateAbort = null;
+    this._feedbackRating = 0;
+    this._feedbackHoverRating = 0;
+    this._feedbackLoadToken = 0;
 
     this._cacheDom();
     this._bindEvents();
@@ -927,7 +931,15 @@ export class ExamEngine {
       analyticsLeaderboardList: document.getElementById("analyticsLeaderboardList"),
       analyticsSolutionsSection: document.getElementById("analyticsSolutionsSection"),
       solutionFilters: document.getElementById("solutionFilters"),
-      solutionsList: document.getElementById("solutionsList")
+      solutionsList: document.getElementById("solutionsList"),
+      testFeedbackCard: document.getElementById("testFeedbackCard"),
+      anFeedbackHeading: document.getElementById("anFeedbackHeading"),
+      anFeedbackStatusBadge: document.getElementById("anFeedbackStatusBadge"),
+      anFeedbackStars: document.getElementById("anFeedbackStars"),
+      anFeedbackRatingLabel: document.getElementById("anFeedbackRatingLabel"),
+      anFeedbackInput: document.getElementById("anFeedbackInput"),
+      anFeedbackNote: document.getElementById("anFeedbackNote"),
+      anFeedbackSubmitBtn: document.getElementById("anFeedbackSubmitBtn")
     };
   }
 
@@ -1120,6 +1132,38 @@ export class ExamEngine {
     this.dom.analyticsGoogleBtn.addEventListener("click", () => {
       if (this.onRequestGoogleLogin) this.onRequestGoogleLogin();
     });
+
+    // Post-attempt 5-star rating & feedback
+    if (this.dom.anFeedbackStars) {
+      this.dom.anFeedbackStars.querySelectorAll("[data-fb-star]").forEach((starBtn) => {
+        const val = Number(starBtn.dataset.fbStar || 0);
+        starBtn.addEventListener("click", () => {
+          this._feedbackRating = val;
+          this._feedbackHoverRating = 0;
+          this._renderFeedbackStars();
+        });
+        starBtn.addEventListener("pointerenter", () => {
+          this._feedbackHoverRating = val;
+          this._renderFeedbackStars();
+        });
+        starBtn.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+            e.preventDefault();
+            this._feedbackRating = Math.min(5, (this._feedbackRating || 0) + 1);
+            this._renderFeedbackStars();
+          } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+            e.preventDefault();
+            this._feedbackRating = Math.max(1, (this._feedbackRating || 2) - 1);
+            this._renderFeedbackStars();
+          }
+        });
+      });
+      this.dom.anFeedbackStars.addEventListener("pointerleave", () => {
+        this._feedbackHoverRating = 0;
+        this._renderFeedbackStars();
+      });
+    }
+    this.dom.anFeedbackSubmitBtn?.addEventListener("click", () => this._submitAnalyticsFeedback());
   }
 
   /* -----------------------------------------------------------------------
@@ -2617,6 +2661,7 @@ export class ExamEngine {
     try {
       // Only re-render question stems, options, and explanations; keep all surrounding UI chrome in English.
       this._renderSolutions();
+      this._initAnalyticsFeedbackCard(test);
     } catch (err) {
       console.warn("[TestPro Analytics] Language switch error:", err?.message || err);
     }
@@ -2723,6 +2768,7 @@ export class ExamEngine {
         });
 
       this._renderSolutions();
+      this._initAnalyticsFeedbackCard(test);
     } catch (err) {
       console.error("[TestPro Analytics] Failed to render analytics:", err);
       if (this.dom.analyticsLeaderboardList) {
@@ -2763,6 +2809,129 @@ export class ExamEngine {
     if (!this.activeAnalyticsAttempt) return;
     const authState = authService.getAuthState();
     this.dom.guestSyncBanner.hidden = !CONFIG.features.enableGoogleLogin || authState.isLoggedIn;
+  }
+
+  _renderFeedbackStars() {
+    const activeVal = this._feedbackHoverRating || this._feedbackRating || 0;
+    const ratingTexts = {
+      1: "1 / 5 — Needs Improvement",
+      2: "2 / 5 — Fair",
+      3: "3 / 5 — Good",
+      4: "4 / 5 — Very Good",
+      5: "5 / 5 — Excellent"
+    };
+    this.dom.anFeedbackStars?.querySelectorAll("[data-fb-star]").forEach((btn) => {
+      const val = Number(btn.dataset.fbStar || 0);
+      const isActive = val <= activeVal;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-checked", String(this._feedbackRating === val));
+    });
+    if (this.dom.anFeedbackRatingLabel) {
+      this.dom.anFeedbackRatingLabel.textContent = ratingTexts[activeVal] || "Select a rating";
+    }
+  }
+
+  _applyFeedbackStateUI(entry) {
+    const hasExisting = Boolean(entry && Number(entry.rating) >= 1);
+    this._feedbackRating = hasExisting ? Math.max(1, Math.min(5, Number(entry.rating))) : 0;
+    this._feedbackHoverRating = 0;
+    this._renderFeedbackStars();
+
+    if (this.dom.anFeedbackInput) {
+      this.dom.anFeedbackInput.value = hasExisting ? String(entry.feedback || "") : "";
+    }
+    if (this.dom.anFeedbackStatusBadge) {
+      this.dom.anFeedbackStatusBadge.textContent = hasExisting ? "Submitted ✓" : "Not Submitted";
+      this.dom.anFeedbackStatusBadge.className = hasExisting ? "badge badge-emerald" : "badge badge-neutral";
+    }
+    if (this.dom.anFeedbackSubmitBtn) {
+      this.dom.anFeedbackSubmitBtn.textContent = hasExisting ? "Update Feedback" : "Submit Feedback";
+    }
+    if (this.dom.anFeedbackNote) {
+      if (hasExisting) {
+        const dt = entry.updatedAt ? new Date(entry.updatedAt) : null;
+        const when = dt && !Number.isNaN(dt.getTime())
+          ? dt.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
+          : "Recently";
+        this.dom.anFeedbackNote.textContent = `Feedback saved (${when}). You can edit and update it anytime.`;
+      } else {
+        this.dom.anFeedbackNote.textContent = "Your rating helps improve upcoming SSC & Railway mock sets.";
+      }
+    }
+  }
+
+  _initAnalyticsFeedbackCard(test) {
+    if (!this.dom.testFeedbackCard || !test) return;
+    this._applyFeedbackStateUI(null);
+    this._feedbackLoadToken = (this._feedbackLoadToken || 0) + 1;
+    const token = this._feedbackLoadToken;
+
+    authService
+      .getUserTestFeedback(test.id)
+      .then((entry) => {
+        if (token !== this._feedbackLoadToken || this.activeAnalyticsTest?.id !== test.id) return;
+        if (entry) {
+          this._applyFeedbackStateUI(entry);
+        }
+      })
+      .catch(() => { });
+  }
+
+  async _submitAnalyticsFeedback() {
+    const test = this.activeAnalyticsTest;
+    if (!test) return;
+    const rating = Number(this._feedbackRating || 0);
+    if (rating < 1 || rating > 5) {
+      if (this.dom.anFeedbackNote) {
+        this.dom.anFeedbackNote.textContent = "Please choose a 1 to 5 star rating before submitting.";
+      }
+      this.onNotify?.("Please select a 1 to 5 star rating.");
+      return;
+    }
+
+    const btn = this.dom.anFeedbackSubmitBtn;
+    const comment = String(this.dom.anFeedbackInput?.value || "").trim();
+    const secMeta = getSectionMeta(test.section || test.category);
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+    }
+
+    try {
+      const res = await authService.submitTestFeedback({
+        testId: test.id,
+        testTitle: test.title || test.id,
+        section: secMeta.id,
+        rating,
+        feedback: comment
+      });
+      if (!res?.ok) {
+        this.onNotify?.(res?.message || "Could not save feedback.");
+        return;
+      }
+      this._applyFeedbackStateUI(res.entry);
+      const actionMsg = res.isUpdate ? "Feedback updated!" : "Thank you! Feedback submitted.";
+      if (this.dom.anFeedbackNote) {
+        this.dom.anFeedbackNote.textContent = res.syncedToCloud
+          ? `${actionMsg} Synced to cloud.`
+          : `${actionMsg} Saved locally.`;
+      }
+      this.onNotify?.(actionMsg);
+      this.onFeedbackSubmitted?.(res);
+    } catch (err) {
+      console.warn("[TestPro Feedback] Submit failed:", err?.message || err);
+      this.onNotify?.("Could not save feedback right now. Please try again.");
+      if (btn) btn.textContent = "Submit Feedback";
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        if (btn.textContent === "Saving...") {
+          btn.textContent = authService.getLocalFeedbackEntries().some((e) => e.testId === test.id)
+            ? "Update Feedback"
+            : "Submit Feedback";
+        }
+      }
+    }
   }
 
   _renderSolutions() {
