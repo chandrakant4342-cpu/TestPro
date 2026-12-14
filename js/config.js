@@ -94,13 +94,8 @@ export const CONFIG = {
         negativeMarks: 0.5,
         durationMinutes: 10
       },
-      logoSvg: `
-        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <path d="M14 2.8L23 6.4V13.4C23 19.1 19.1 23.6 14 25.4C8.9 23.6 5 19.1 5 13.4V6.4L14 2.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M14 7.4L19.5 10.6H8.5L14 7.4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-          <path d="M10.2 12.6V17.6M14 12.6V17.6M17.8 12.6V17.6M8.8 18.8H19.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
-      `
+      iconPng: "./icons/ssc-exam.png",
+      logoSvg: `<img src="./icons/ssc-exam.png" alt="" class="exam-emblem-png" aria-hidden="true" />`
     },
     {
       id: "railway",
@@ -116,15 +111,8 @@ export const CONFIG = {
         negativeMarks: 0.33,
         durationMinutes: 10
       },
-      logoSvg: `
-        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <rect x="6.5" y="4.5" width="15" height="14.5" rx="4.5" stroke="currentColor" stroke-width="1.8"/>
-          <path d="M9.5 9.2H18.5V13.2H9.5V9.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-          <circle cx="10.4" cy="16.2" r="1.1" fill="currentColor"/>
-          <circle cx="17.6" cy="16.2" r="1.1" fill="currentColor"/>
-          <path d="M10.2 19L7.2 24M17.8 19L20.8 24M8.5 21.8H19.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-        </svg>
-      `
+      iconPng: "./icons/railway-exam.png",
+      logoSvg: `<img src="./icons/railway-exam.png" alt="" class="exam-emblem-png" aria-hidden="true" />`
     }
   ],
 
