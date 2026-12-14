@@ -8435,6 +8435,315 @@ body.is-ssc-cbt .option-text {
   user-select: text;
 }
 
+/* ---------------------------------------------------------------------------
+ * Unified CBT Solution Viewer (Both SSC & Railway + Single-Q Re-attempt)
+ * ------------------------------------------------------------------------- */
+#viewExam[data-solution-mode="true"] .exam-footer-left,
+#viewExam[data-solution-mode="true"] .exam-footer-right,
+#viewExam[data-solution-mode="true"] .ssc-sub-links,
+#viewExam[data-solution-mode="true"] #sscAnalysisWrap,
+#viewExam[data-solution-mode="true"] .palette-legend-compact,
+#viewExam[data-solution-mode="true"] .cbt-palette-actions,
+#viewExam[data-solution-mode="true"] #examSubmitBtn,
+#viewExam[data-solution-mode="true"] #examPauseBtn,
+#viewExam[data-solution-mode="true"] #examTimerBox,
+#viewExam[data-solution-mode="true"] #railTimerWrap,
+#viewExam[data-solution-mode="true"] #railReportBtn,
+#viewExam[data-solution-mode="true"] #drawerSubmitBtn,
+#viewExam[data-solution-mode="true"] #sscFooterSubmitBtn {
+  display: none !important;
+}
+
+#viewExam[data-solution-mode="true"] .cbt-palette-section-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  background: var(--sky-soft);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--sky-text);
+}
+
+.sol-back-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-weight: 700;
+}
+body.is-railway-cbt #viewExam[data-solution-mode="true"] .sol-back-btn,
+body.is-ssc-cbt.is-solution-cbt #viewExam[data-solution-mode="true"] .sol-back-btn {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  min-height: 34px;
+}
+@media (max-width: 1023px) {
+  #viewExam[data-solution-mode="true"] .sol-back-btn {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+  }
+  #viewExam[data-solution-mode="true"] .sol-back-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+}
+
+.sol-subject-tag {
+  font-weight: 700;
+  font-size: 0.74rem;
+}
+.sol-status-badge {
+  font-weight: 700;
+  font-size: 0.74rem;
+}
+
+/* Color-coded Solution Palette Buttons & Summary Chips */
+.pal-sol-correct {
+  background: #10B981 !important;
+  color: #FFFFFF !important;
+  border-color: #059669 !important;
+}
+.pal-sol-incorrect {
+  background: #EF4444 !important;
+  color: #FFFFFF !important;
+  border-color: #DC2626 !important;
+}
+.pal-sol-unattempted {
+  background: #E2E8F0 !important;
+  color: #334155 !important;
+  border-color: #94A3B8 !important;
+}
+[data-theme="dark"] .pal-sol-unattempted {
+  background: #334155 !important;
+  color: #E2E8F0 !important;
+  border-color: #64748B !important;
+}
+
+/* Solution Option Highlights (Default Review + Checked Re-attempt) */
+.option-card.is-sol-review {
+  cursor: default;
+  opacity: 1;
+}
+.option-card.is-sol-review:hover,
+.option-card.is-sol-review:active {
+  transform: none;
+}
+.option-card.is-sol-practice {
+  cursor: pointer;
+}
+.option-card.is-sol-correct {
+  border-color: #10B981 !important;
+  border-width: 2px;
+  background: rgba(16, 185, 129, 0.11) !important;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.15);
+}
+.option-card.is-sol-correct .option-letter {
+  background: #10B981 !important;
+  border-color: #059669 !important;
+  color: #FFFFFF !important;
+}
+.option-card.is-sol-wrong {
+  border-color: #EF4444 !important;
+  border-width: 2px;
+  background: rgba(239, 68, 68, 0.09) !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.14);
+}
+.option-card.is-sol-wrong .option-letter {
+  background: #EF4444 !important;
+  border-color: #DC2626 !important;
+  color: #FFFFFF !important;
+}
+[data-theme="dark"] .option-card.is-sol-correct {
+  background: rgba(16, 185, 129, 0.18) !important;
+}
+[data-theme="dark"] .option-card.is-sol-wrong {
+  background: rgba(239, 68, 68, 0.18) !important;
+}
+
+.sol-opt-tag {
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.sol-opt-tag.is-correct {
+  background: #DCFCE7;
+  color: #047857;
+  border: 1px solid #86EFAC;
+}
+.sol-opt-tag.is-wrong {
+  background: #FEE2E2;
+  color: #B91C1C;
+  border: 1px solid #FCA5A5;
+}
+[data-theme="dark"] .sol-opt-tag.is-correct {
+  background: rgba(16, 185, 129, 0.25);
+  color: #6EE7B7;
+  border-color: rgba(16, 185, 129, 0.5);
+}
+[data-theme="dark"] .sol-opt-tag.is-wrong {
+  background: rgba(239, 68, 68, 0.25);
+  color: #FCA5A5;
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+/* Inline Explanation Box directly below Options */
+.sol-explanation-card {
+  margin-top: 18px;
+  padding: 15px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  background: var(--well);
+}
+.sol-exp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.sol-exp-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.sol-official-attempt-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.sol-official-attempt-badge.is-correct {
+  background: #DCFCE7;
+  color: #047857;
+  border: 1px solid #86EFAC;
+}
+.sol-official-attempt-badge.is-wrong {
+  background: #FEE2E2;
+  color: #B91C1C;
+  border: 1px solid #FCA5A5;
+}
+.sol-official-attempt-badge.is-neutral {
+  background: var(--surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-strong);
+}
+[data-theme="dark"] .sol-official-attempt-badge.is-correct {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6EE7B7;
+  border-color: rgba(16, 185, 129, 0.45);
+}
+[data-theme="dark"] .sol-official-attempt-badge.is-wrong {
+  background: rgba(239, 68, 68, 0.22);
+  color: #FCA5A5;
+  border-color: rgba(239, 68, 68, 0.45);
+}
+.sol-explanation-text {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.sol-explanation-text[lang="hi"],
+.sol-explanation-text[lang="mr"] { font-family: var(--font-hi); font-size: 1rem; line-height: 1.72; }
+
+/* Solution Mode Footer Bar (Re-attempt Question + Previous / Next) */
+#viewExam[data-solution-mode="true"] .exam-footer {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px max(10px, env(safe-area-inset-bottom, 10px));
+}
+.sol-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+.sol-footer-actions[hidden] {
+  display: none !important;
+}
+.sol-footer-left,
+.sol-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sol-practice-hint {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--amber);
+}
+.sol-drawer-back-btn[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 1023px) {
+  #viewExam[data-solution-mode="true"] .exam-footer {
+    padding: 9px max(12px, calc((100% - 728px) / 2)) max(10px, env(safe-area-inset-bottom, 10px));
+  }
+  #viewExam[data-solution-mode="true"] .sol-footer-actions .btn {
+    min-height: 42px;
+    padding: 7px 14px;
+    font-size: 0.84rem;
+  }
+  #viewExam[data-solution-mode="true"] .palette-footer {
+    display: flex !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #viewExam[data-solution-mode="true"] .option-card {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  #viewExam[data-solution-mode="true"] .sol-opt-tag {
+    margin-left: 40px;
+  }
+  #viewExam[data-solution-mode="true"] .sol-footer-actions {
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  #viewExam[data-solution-mode="true"] .sol-footer-left {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  #viewExam[data-solution-mode="true"] .sol-practice-hint {
+    display: none;
+  }
+  #viewExam[data-solution-mode="true"] .sol-footer-right {
+    flex-shrink: 0;
+    gap: 6px;
+  }
+  #viewExam[data-solution-mode="true"] .sol-footer-actions .btn {
+    min-height: 40px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  #viewExam[data-solution-mode="true"] .sol-explanation-card {
+    padding: 12px 13px;
+    margin-top: 14px;
+  }
+  #viewExam[data-solution-mode="true"] .sol-back-btn {
+    padding: 5px 9px;
+    font-size: 0.72rem;
+    min-height: 32px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mg-enter {
     opacity: 1 !important;
