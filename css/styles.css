@@ -8408,6 +8408,33 @@ body.is-ssc-cbt .option-text {
   .sc-mixer-actions .btn { width: 100%; min-height: 42px; }
 }
 
+/* Active-Test Anti-Copy & Selection Guard (strictly scoped to active test question/option/explanation area) */
+#viewExam[data-test-active="true"] #examQuestionStage,
+#viewExam[data-test-active="true"] #examQuestionStage *,
+#viewExam[data-test-active="true"] .cbt-q-prompt-card,
+#viewExam[data-test-active="true"] .cbt-q-prompt-card *,
+#viewExam[data-test-active="true"] .question-stem,
+#viewExam[data-test-active="true"] .di-visual-wrap,
+#viewExam[data-test-active="true"] .di-visual-wrap *,
+#viewExam[data-test-active="true"] .options-list,
+#viewExam[data-test-active="true"] .options-list *,
+#viewExam[data-test-active="true"] .option-card,
+#viewExam[data-test-active="true"] .solution-explanation {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+#viewExam[data-test-active="true"] input,
+#viewExam[data-test-active="true"] textarea,
+#viewExam[data-test-active="true"] select {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mg-enter {
     opacity: 1 !important;
