@@ -1900,8 +1900,11 @@ class TestProApp {
       card.dataset.sectionId = sec.id;
       card.setAttribute("role", "tab");
       card.setAttribute("aria-selected", String(isActive));
+      const emblemHtml = sec.iconPng
+        ? `<img src="${sec.iconPng}" alt="${sec.fullTitle || `${sec.label} Exams`}" class="exam-cat-emblem-img" />`
+        : sec.logoSvg;
       card.innerHTML = `
-        <span class="exam-cat-emblem ${sec.id === "railway" ? "is-railway" : "is-ssc"}" aria-hidden="true">${sec.logoSvg}</span>
+        <span class="exam-cat-emblem ${sec.id === "railway" ? "is-railway" : "is-ssc"}">${emblemHtml}</span>
         <span class="exam-cat-body">
           <strong class="exam-cat-title"></strong>
           <span class="exam-cat-tags">${tags.map((t, idx) => `<span class="exam-tag tone-${idx % 6}">${t}</span>`).join("")}</span>
