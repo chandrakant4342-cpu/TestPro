@@ -713,7 +713,11 @@ class TestProApp {
         } else if (key === "analytics") {
           window.scrollTo({ top: 0, behavior: "smooth" });
         } else if (key === "solutions") {
-          document.getElementById("analyticsSolutionsSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (this.examEngine?.activeAnalyticsAttempt && this.examEngine?.activeAnalyticsTest) {
+            this.examEngine.openSolutionViewer();
+          } else {
+            document.getElementById("analyticsSolutionsSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
         } else if (key === "bookmarks") {
           this.openMyAnalytics("bookmarks");
         }
@@ -1593,7 +1597,7 @@ class TestProApp {
       }
 
       // Prevent popping back into an already-submitted/empty exam session
-      if (parsed.view === "exam" && !this.examEngine?.session) {
+      if (parsed.view === "exam" && !this.examEngine?.session && !this.examEngine?.solutionSession) {
         if ((rawState?.seq ?? 0) > 0) {
           this._isRestoringFromHistory = false;
           window.history.back();
@@ -1619,6 +1623,9 @@ class TestProApp {
 
     if (view !== "exam" && this.currentView === "exam" && this.examEngine?.session) {
       this.examEngine.abortSession();
+    }
+    if (view !== "exam" && this.currentView === "exam" && this.examEngine?.solutionSession) {
+      this.examEngine.closeSolutionViewer({ navigate: false });
     }
 
     if (view === "dashboard") {
