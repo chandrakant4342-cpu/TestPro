@@ -1223,6 +1223,7 @@ export class ExamEngine {
     this._scorecardMixedOverride = null;
     this._activeScorecardModel = null;
     this._mixerDebounceTimer = null;
+    this._copyGuardListeners = [];
 
     this._cacheDom();
     this._bindEvents();
@@ -2272,6 +2273,7 @@ export class ExamEngine {
     this._syncPaletteToggleUI();
     this._saveTestSnapshot(test, this.session.ownerId);
     this._persistDraft({ setActivePointer: true });
+    this._setActiveTestCopyProtection(true);
     this.onNavigateView("exam", { historyMode, testId: test.id });
 
     this.timerInterval = window.setInterval(() => this._tickTimer(), 1000);
@@ -2359,6 +2361,7 @@ export class ExamEngine {
     this._syncPaletteToggleUI();
     this._saveTestSnapshot(test, this.session.ownerId);
     this._persistDraft({ setActivePointer: true });
+    this._setActiveTestCopyProtection(true);
     this.onNavigateView("exam", { historyMode, testId: test.id });
     document.documentElement.classList.remove("tp-resuming-exam");
 
@@ -2393,6 +2396,7 @@ export class ExamEngine {
     this._stopTimer();
     this.pendingAutoSubmit = false;
     this.session = null;
+    this._setActiveTestCopyProtection(false);
     document.body.classList.remove("is-railway-cbt", "is-ssc-cbt");
     if (this.dom.viewExam) {
       delete this.dom.viewExam.dataset.cbtMode;
@@ -2403,6 +2407,79 @@ export class ExamEngine {
     this._togglePaletteDrawer(false, { syncHistory: false, persistPref: false });
     this.dom.examWorkspace?.classList.remove("is-palette-collapsed");
     document.body.classList.remove("is-railway-cbt", "is-ssc-cbt");
+  }
+
+  _setActiveTestCopyProtection(enabled) {
+    const examRoot = this.dom.viewExam;
+    if (!examRoot) return;
+
+    if (Array.isArray(this._copyGuardListeners) && this._copyGuardListeners.length) {
+      this._copyGuardListeners.forEach(([target, type, fn, opts]) => {
+        target?.removeEventListener?.(type, fn, opts);
+      });
+      this._copyGuardListeners = [];
+    }
+
+    if (!enabled) {
+      examRoot.removeAttribute("data-test-active");
+      return;
+    }
+
+    examRoot.setAttribute("data-test-active", "true");
+
+    const isEditableTarget = (el) => {
+      if (!el || typeof el !== "object") return false;
+      const tag = String(el.tagName || "").toUpperCase();
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "OPTION") return true;
+      return Boolean(el.isContentEditable);
+    };
+
+    const getEventEl = (node) => (node?.nodeType === 3 ? node.parentElement : node);
+
+    const isProtectedZone = (node) => {
+      const el = getEventEl(node);
+      return Boolean(
+        el?.closest?.(
+          "#examQuestionStage, .cbt-q-prompt-card, .question-stem, .di-visual-wrap, .options-list, .option-card, .solution-explanation"
+        )
+      );
+    };
+
+    const onBlockClipboard = (e) => {
+      if (isEditableTarget(e.target)) return;
+      const selNode = typeof window !== "undefined" ? window.getSelection?.()?.anchorNode : null;
+      if (!isProtectedZone(e.target) && !isProtectedZone(selNode)) return;
+      e.preventDefault();
+      try {
+        window.getSelection?.()?.removeAllRanges?.();
+      } catch {
+        // Ignore selection clear error
+      }
+    };
+
+    const onBlockSelectStart = (e) => {
+      if (isEditableTarget(e.target)) return;
+      if (!isProtectedZone(e.target)) return;
+      e.preventDefault();
+    };
+
+    const onBlockContextMenu = (e) => {
+      if (isEditableTarget(e.target)) return;
+      if (!isProtectedZone(e.target)) return;
+      e.preventDefault();
+    };
+
+    const stageEl = this.dom.examQuestionStage || examRoot;
+    const attach = (target, type, fn, opts = false) => {
+      if (!target?.addEventListener) return;
+      target.addEventListener(type, fn, opts);
+      this._copyGuardListeners.push([target, type, fn, opts]);
+    };
+
+    attach(examRoot, "copy", onBlockClipboard, false);
+    attach(examRoot, "cut", onBlockClipboard, false);
+    attach(stageEl, "selectstart", onBlockSelectStart, false);
+    attach(stageEl, "contextmenu", onBlockContextMenu, false);
   }
 
   _stopTimer() {
@@ -3004,6 +3081,7 @@ export class ExamEngine {
     const completedTest = test;
     this._clearDraft(completedTest.id);
     this.session = null;
+    this._setActiveTestCopyProtection(false);
     document.body.classList.remove("is-railway-cbt", "is-ssc-cbt");
     if (this.dom.viewExam) {
       delete this.dom.viewExam.dataset.cbtMode;
