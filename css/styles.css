@@ -1431,6 +1431,16 @@ body.is-no-internet-screen .view:not(#viewExam) {
   box-shadow: var(--shadow-sm);
 }
 .covered-pill svg { width: 16px; height: 16px; flex-shrink: 0; }
+.covered-pill img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 1px;
+}
 .pill-ssc { background: linear-gradient(135deg, #0284C7, #2563EB); }
 .pill-railway { background: linear-gradient(135deg, #F59E0B, #EA580C); }
 .pill-state { background: linear-gradient(135deg, #10B981, #0D9488); }
@@ -1940,6 +1950,7 @@ body.is-no-internet-screen .view:not(#viewExam) {
 .exam-cat-emblem {
   width: 58px;
   height: 58px;
+  padding: 4px;
   border-radius: 14px;
   display: grid;
   place-items: center;
@@ -1958,6 +1969,12 @@ body.is-no-internet-screen .view:not(#viewExam) {
 .exam-cat-emblem svg {
   width: 32px;
   height: 32px;
+}
+.exam-cat-emblem img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  display: block;
 }
 .exam-cat-body {
   flex: 1 1 auto;
@@ -2215,7 +2232,14 @@ body.is-no-internet-screen .view:not(#viewExam) {
   align-items: center;
   gap: 6px;
 }
-.cat-badge-with-icon svg { width: 14px; height: 14px; flex-shrink: 0; }
+.cat-badge-with-icon svg,
+.cat-badge-with-icon img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
 
 .badge {
   display: inline-flex;
@@ -6695,10 +6719,17 @@ body.is-offline [data-requires-online="true"] {
   .exam-cat-emblem {
     width: 48px;
     height: 48px;
+    padding: 3px;
   }
   .exam-cat-emblem svg {
     width: 26px;
     height: 26px;
+  }
+  .exam-cat-emblem img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    display: block;
   }
   .dash-folders .folder-chips {
     display: flex;
