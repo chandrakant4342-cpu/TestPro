@@ -1,0 +1,2839 @@
+{
+  "id": "ntpc-cbt1-full-mock-3",
+  "title": "NTPC CBT 1 FULL MOCK - 3",
+  "exam": "Railway",
+  "examCategory": "RRB NTPC",
+  "stage": "CBT-1",
+  "category": "Railway Full Mock",
+  "section": "FULL MOCK",
+  "subject": "RRB NTPC Full Length Mock",
+  "folder": "FULL MOCK",
+  "difficulty": "Moderate to Tough",
+  "durationMinutes": 90,
+  "totalQuestions": 100,
+  "positiveMarks": 1,
+  "negativeMarks": 0.33,
+  "isPaid": false,
+  "isMixed": true,
+  "marking": {
+    "correct": 1,
+    "wrong": -0.33,
+    "unattempted": 0
+  },
+  "sections": [
+    {
+      "name": "Mathematics",
+      "questionCount": 34
+    },
+    {
+      "name": "General Intelligence & Reasoning",
+      "questionCount": 33
+    },
+    {
+      "name": "General Awareness",
+      "questionCount": 33
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "A sum of ₹15,625 is invested at 16% per annum compound interest, compounded half-yearly. What will be the compound interest (in ₹) after 1.5 years?",
+        "options": [
+          "4,101",
+          "4,216",
+          "3,950",
+          "4,340"
+        ]
+      },
+      "hi": {
+        "prompt": "₹15,625 की राशि को 16% वार्षिक चक्रवृद्धि ब्याज पर निवेश किया जाता है, जो अर्धवार्षिक रूप से संयोजित होता है। 1.5 वर्ष बाद चक्रवृद्धि ब्याज (₹ में) क्या होगा?",
+        "options": [
+          "4,101",
+          "4,216",
+          "3,950",
+          "4,340"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Half-yearly rate = 8%, n = 3 half-years; Amount = 15625 × (1.08)^3 = 19,726; CI = 19,726 - 15,625 = ₹4,101.",
+        "hi": "अर्धवार्षिक दर = 8%, समय n = 3 छमाही; मिश्रधन = 15625 × (1.08)^3 = 19,726; चक्रवृद्धि ब्याज = 19,726 - 15,625 = ₹4,101।"
+      }
+    },
+    {
+      "id": 2,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "In a certain code language, if RAILWAY is coded as TCKNYCZ, how is STATION coded in that same language?",
+        "options": [
+          "UVWVKQP",
+          "UVCTKQP",
+          "UVCVJQP",
+          "TUCVKQP"
+        ]
+      },
+      "hi": {
+        "prompt": "एक निश्चित कूट भाषा में, यदि RAILWAY को TCKNYCZ लिखा जाता है, तो उसी भाषा में STATION को कैसे लिखा जाएगा?",
+        "options": [
+          "UVWVKQP",
+          "UVCTKQP",
+          "UVCVJQP",
+          "TUCVKQP"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Each letter shifts +2 in the alphabet: S+2=U, T+2=V, A+2=C, T+2=V, I+2=K, O+2=Q, N+2=P -> UVCVKQP (matches pattern +2).",
+        "hi": "प्रत्येक अक्षर वर्णमाला में +2 आगे बढ़ता है: S+2=U, T+2=V, A+2=C, T+2=V, I+2=K, O+2=Q, N+2=P।"
+      }
+    },
+    {
+      "id": 3,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Which of the following Articles of the Indian Constitution provides for the establishment and constitution of the Finance Commission?",
+        "options": [
+          "Article 275",
+          "Article 280",
+          "Article 265",
+          "Article 315"
+        ]
+      },
+      "hi": {
+        "prompt": "भारतीय संविधान का निम्नलिखित में से कौन सा अनुच्छेद वित्त आयोग की स्थापना और गठन का प्रावधान करता है?",
+        "options": [
+          "अनुच्छेद 275",
+          "अनुच्छेद 280",
+          "अनुच्छेद 265",
+          "अनुच्छेद 315"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Article 280 of the Indian Constitution provides for a Finance Commission constituted by the President every five years.",
+        "hi": "भारतीय संविधान के अनुच्छेद 280 के तहत राष्ट्रपति द्वारा प्रत्येक पाँच वर्ष में वित्त आयोग का गठन किया जाता है।"
+      }
+    },
+    {
+      "id": 4,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "Two trains of lengths 180 m and 220 m are running in opposite directions at speeds of 54 km/h and 72 km/h respectively. How much time (in seconds) will they take to cross each other completely?",
+        "options": [
+          "10.5 s",
+          "11.4 s",
+          "12.0 s",
+          "13.5 s"
+        ]
+      },
+      "hi": {
+        "prompt": "180 मीटर और 220 मीटर लंबाई की दो ट्रेनें विपरीत दिशाओं में क्रमशः 54 किमी/घंटा और 72 किमी/घंटा की चाल से चल रही हैं। वे एक-दूसरे को पूरी तरह पार करने में कितना समय (सेकंड में) लेंगी?",
+        "options": [
+          "10.5 सेकंड",
+          "11.4 सेकंड",
+          "12.0 सेकंड",
+          "13.5 सेकंड"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Relative speed = 54 + 72 = 126 km/h = 35 m/s; Total distance = 180 + 220 = 400 m; Time = 400 / 35 = 11.43 s.",
+        "hi": "सापेक्ष चाल = 54 + 72 = 126 किमी/घंटा = 35 मी/से; कुल दूरी = 180 + 220 = 400 मीटर; समय = 400 / 35 = 11.43 सेकंड।"
+      }
+    },
+    {
+      "id": 5,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Pointing to a photograph, a man says, 'She is the daughter of the only son of my paternal grandfather's only son.' How is the woman in the photograph related to the man?",
+        "options": [
+          "Sister",
+          "Daughter",
+          "Niece",
+          "Cousin"
+        ]
+      },
+      "hi": {
+        "prompt": "एक तस्वीर की ओर इशारा करते हुए एक पुरुष कहता है, 'वह मेरे दादाजी के इकलौते पुत्र के इकलौते पुत्र की पुत्री है।' तस्वीर में दिख रही महिला उस पुरुष से किस प्रकार संबंधित है?",
+        "options": [
+          "बहन",
+          "पुत्री",
+          "भतीजी",
+          "चचेरी बहन"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Paternal grandfather's only son = Father; Father's only son = The man himself; His daughter = Daughter.",
+        "hi": "दादाजी का इकलौता पुत्र = पिता; पिता का इकलौता पुत्र = स्वयं वह पुरुष; उसकी पुत्री = पुत्री।"
+      }
+    },
+    {
+      "id": 6,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "The 'Bhitarkanika National Park', famous for saltwater crocodiles and mangrove ecosystems, is located in which Indian state?",
+        "options": [
+          "West Bengal",
+          "Andhra Pradesh",
+          "Odisha",
+          "Tamil Nadu"
+        ]
+      },
+      "hi": {
+        "prompt": "खारे पानी के मगरमच्छों और मैंग्रोव पारिस्थितिकी तंत्र के लिए प्रसिद्ध 'भितरकनिका राष्ट्रीय उद्यान' भारत के किस राज्य में स्थित है?",
+        "options": [
+          "पश्चिम बंगाल",
+          "आंध्र प्रदेश",
+          "ओडिशा",
+          "तमिलनाडु"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Bhitarkanika National Park is situated in Kendrapara district of Odisha.",
+        "hi": "भितरकनिका राष्ट्रीय उद्यान ओडिशा के केंद्रपाड़ा जिले में स्थित है।"
+      }
+    },
+    {
+      "id": 7,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "If x + 1/x = 5, find the value of x³ + 1/x³.",
+        "options": [
+          "110",
+          "125",
+          "140",
+          "115"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि x + 1/x = 5 है, तो x³ + 1/x³ का मान ज्ञात कीजिए।",
+        "options": [
+          "110",
+          "125",
+          "140",
+          "115"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "x³ + 1/x³ = (x + 1/x)³ - 3(x + 1/x) = 5³ - 3(5) = 125 - 15 = 110.",
+        "hi": "x³ + 1/x³ = (x + 1/x)³ - 3(x + 1/x) = 5³ - 3(5) = 125 - 15 = 110।"
+      }
+    },
+    {
+      "id": 8,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Select the number that replaces the question mark (?) in the series: 7, 15, 31, 63, 127, ?",
+        "options": [
+          "253",
+          "255",
+          "254",
+          "257"
+        ]
+      },
+      "hi": {
+        "prompt": "श्रृंखला में प्रश्नवाचक चिह्न (?) के स्थान पर आने वाली संख्या का चयन कीजिए: 7, 15, 31, 63, 127, ?",
+        "options": [
+          "253",
+          "255",
+          "254",
+          "257"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Each term follows (n × 2) + 1: 127 × 2 + 1 = 255.",
+        "hi": "प्रत्येक पद (n × 2) + 1 के नियम का पालन करता है: 127 × 2 + 1 = 255।"
+      }
+    },
+    {
+      "id": 9,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Who among the following presided over the first session of the Indian National Congress in 1885?",
+        "options": [
+          "Dadabhai Naoroji",
+          "George Yule",
+          "Womesh Chandra Bonnerjee",
+          "Badruddin Tyabji"
+        ]
+      },
+      "hi": {
+        "prompt": "निम्नलिखित में से किसने 1885 में भारतीय राष्ट्रीय कांग्रेस के प्रथम अधिवेशन की अध्यक्षता की थी?",
+        "options": [
+          "दादाभाई नौरोजी",
+          "जॉर्ज यूल",
+          "व्योमेश चंद्र बनर्जी",
+          "बदरुद्दीन तैयबजी"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Womesh Chandra Bonnerjee presided over the first session of INC held in Bombay in December 1885.",
+        "hi": "व्योमेश चंद्र बनर्जी ने दिसंबर 1885 में बंबई में आयोजित भारतीय राष्ट्रीय कांग्रेस के पहले अधिवेशन की अध्यक्षता की थी।"
+      }
+    },
+    {
+      "id": 10,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "The ratio of the radii of two right circular cylinders is 3 : 4 and the ratio of their heights is 4 : 9. What is the ratio of their curved surface areas?",
+        "options": [
+          "1 : 3",
+          "2 : 3",
+          "4 : 9",
+          "1 : 2"
+        ]
+      },
+      "hi": {
+        "prompt": "दो लंब वृत्तीय बेलनों की त्रिज्याओं का अनुपात 3 : 4 है और उनकी ऊँचाइयों का अनुपात 4 : 9 है। उनके वक्र पृष्ठीय क्षेत्रफलों का अनुपात क्या है?",
+        "options": [
+          "1 : 3",
+          "2 : 3",
+          "4 : 9",
+          "1 : 2"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "CSA ratio = (r1 × h1) : (r2 × h2) = (3 × 4) : (4 × 9) = 12 : 36 = 1 : 3.",
+        "hi": "वक्र पृष्ठीय क्षेत्रफल का अनुपात = (r1 × h1) : (r2 × h2) = (3 × 4) : (4 × 9) = 12 : 36 = 1 : 3।"
+      }
+    },
+    {
+      "id": 11,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Statements: All signals are lights. Some lights are boards. No board is a pole.\nConclusion I: Some signals are boards.\nConclusion II: Some lights are not poles.",
+        "options": [
+          "Only I follows",
+          "Only II follows",
+          "Both I and II follow",
+          "Neither I nor II follows"
+        ]
+      },
+      "hi": {
+        "prompt": "कथन: सभी सिग्नल लाइट हैं। कुछ लाइट बोर्ड हैं। कोई बोर्ड पोल नहीं है।\nनिष्कर्ष I: कुछ सिग्नल बोर्ड हैं।\nनिष्कर्ष II: कुछ लाइट पोल नहीं हैं।",
+        "options": [
+          "केवल I अनुसरण करता है",
+          "केवल II अनुसरण करता है",
+          "I और II दोनों अनुसरण करते हैं",
+          "न तो I और न ही II अनुसरण करता है"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The part of lights that are boards cannot be poles, so Conclusion II definitely follows.",
+        "hi": "लाइट का वह भाग जो बोर्ड है, पोल नहीं हो सकता; अतः केवल निष्कर्ष II अनुसरण करता है।"
+      }
+    },
+    {
+      "id": 12,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Which instrument is used to measure atmospheric pressure?",
+        "options": [
+          "Hygrometer",
+          "Barometer",
+          "Anemometer",
+          "Lactometer"
+        ]
+      },
+      "hi": {
+        "prompt": "वायुमंडलीय दाब मापने के लिए किस यंत्र का उपयोग किया जाता है?",
+        "options": [
+          "हाइग्रोमीटर",
+          "बैरोमीटर",
+          "एनीमोमीटर",
+          "लैक्टोमीटर"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "A barometer measures atmospheric pressure.",
+        "hi": "बैरोमीटर का उपयोग वायुमंडलीय दाब मापने के लिए किया जाता है।"
+      }
+    },
+    {
+      "id": 13,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "A shopkeeper marks an article 35% above its cost price and offers a discount of 20%. If he makes a profit of ₹96, what is the marked price (in ₹) of the article?",
+        "options": [
+          "1,200",
+          "1,500",
+          "1,620",
+          "1,350"
+        ]
+      },
+      "hi": {
+        "prompt": "एक दुकानदार किसी वस्तु पर क्रय मूल्य से 35% अधिक मूल्य अंकित करता है और 20% की छूट देता है। यदि उसे ₹96 का लाभ होता है, तो वस्तु का अंकित मूल्य (₹ में) क्या है?",
+        "options": [
+          "1,200",
+          "1,500",
+          "1,620",
+          "1,350"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Let CP = 100, MP = 135, SP = 135 × 0.8 = 108. Profit = 8 units = ₹96 => 1 unit = ₹12 => MP = 135 × 12 = ₹1,620.",
+        "hi": "माना क्रय मूल्य = 100, अंकित मूल्य = 135, विक्रय मूल्य = 135 × 0.8 = 108। लाभ = 8 इकाई = ₹96 => 1 इकाई = ₹12 => अंकित मूल्य = 135 × 12 = ₹1,620।"
+      }
+    },
+    {
+      "id": 14,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Four letter-clusters are given below, three of which are alike in some manner and one is different. Select the odd one out.",
+        "options": [
+          "BDF",
+          "HJL",
+          "PRT",
+          "SUW"
+        ]
+      },
+      "hi": {
+        "prompt": "नीचे चार अक्षर-समूह दिए गए हैं, जिनमें से तीन किसी प्रकार से एक समान हैं और एक भिन्न है। विषम का चयन कीजिए।",
+        "options": [
+          "BDF",
+          "HJL",
+          "PRT",
+          "SUW"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "BDF (2-4-6), HJL (8-10-12), and PRT (16-18-20) consist of even-positioned letters, while SUW (19-21-23) consists of odd-positioned letters.",
+        "hi": "BDF (2-4-6), HJL (8-10-12) और PRT (16-18-20) में सम स्थान वाले अक्षर हैं, जबकि SUW (19-21-23) में विषम स्थान वाले अक्षर हैं।"
+      }
+    },
+    {
+      "id": 15,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Which Five-Year Plan in India had the primary objective of 'Growth with Social Justice and Equality' along with poverty alleviation ('Garibi Hatao')?",
+        "options": [
+          "Fourth Five-Year Plan",
+          "Fifth Five-Year Plan",
+          "Sixth Five-Year Plan",
+          "Third Five-Year Plan"
+        ]
+      },
+      "hi": {
+        "prompt": "भारत की किस पंचवर्षीय योजना का मुख्य उद्देश्य गरीबी उन्मूलन ('गरीबी हटाओ') के साथ 'सामाजिक न्याय और समानता के साथ विकास' था?",
+        "options": [
+          "चौथी पंचवर्षीय योजना",
+          "पाँचवीं पंचवर्षीय योजना",
+          "छठी पंचवर्षीय योजना",
+          "तीसरी पंचवर्षीय योजना"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The Fifth Five-Year Plan (1974–1978) emphasized poverty eradication ('Garibi Hatao') and self-reliance.",
+        "hi": "पाँचवीं पंचवर्षीय योजना (1974–1978) में गरीबी उन्मूलन ('गरीबी हटाओ') और आत्मनिर्भरता पर जोर दिया गया था।"
+      }
+    },
+    {
+      "id": 16,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "Pipe A can fill a tank in 12 hours and Pipe B can fill it in 18 hours, while Pipe C can empty the full tank in 24 hours. If all three pipes are opened together, in how many hours will the empty tank be filled?",
+        "options": [
+          "9 3/5 hours",
+          "10 2/7 hours",
+          "8 4/5 hours",
+          "11 1/5 hours"
+        ]
+      },
+      "hi": {
+        "prompt": "पाइप A एक टंकी को 12 घंटे में भर सकता है और पाइप B इसे 18 घंटे में भर सकता है, जबकि पाइप C भरी हुई टंकी को 24 घंटे में खाली कर सकता है। यदि तीनों पाइप एक साथ खोल दिए जाएं, तो खाली टंकी कितने घंटे में भर जाएगी?",
+        "options": [
+          "9 3/5 घंटे",
+          "10 2/7 घंटे",
+          "8 4/5 घंटे",
+          "11 1/5 घंटे"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "LCM(12, 18, 24) = 72 units. Net rate = 6 + 4 - 3 = 7 units/hr. Time = 72/7 = 10 2/7 hours.",
+        "hi": "LCM(12, 18, 24) = 72 इकाई। शुद्ध क्षमता = 6 + 4 - 3 = 7 इकाई/घंटा। समय = 72/7 = 10 2/7 घंटे।"
+      }
+    },
+    {
+      "id": 17,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "A person walks 12 km North, turns East and walks 9 km, then turns South and walks 12 km. How far and in which direction is the person from the starting point?",
+        "options": [
+          "9 km East",
+          "9 km West",
+          "15 km North-East",
+          "3 km North"
+        ]
+      },
+      "hi": {
+        "prompt": "एक व्यक्ति 12 किमी उत्तर की ओर चलता है, फिर पूर्व की ओर मुड़कर 9 किमी चलता है, और फिर दक्षिण की ओर मुड़कर 12 किमी चलता है। वह प्रारंभिक बिंदु से कितनी दूरी पर और किस दिशा में है?",
+        "options": [
+          "9 किमी पूर्व",
+          "9 किमी पश्चिम",
+          "15 किमी उत्तर-पूर्व",
+          "3 किमी उत्तर"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "12 km North and 12 km South cancel out, leaving a net displacement of 9 km East.",
+        "hi": "12 किमी उत्तर और 12 किमी दक्षिण आपस में निरस्त हो जाते हैं, जिससे प्रारंभिक बिंदु से 9 किमी पूर्व की दूरी बचती है।"
+      }
+    },
+    {
+      "id": 18,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "'Rani ki Vav', depicted on the ₹100 currency note of the Mahatma Gandhi (New) Series, is situated on the banks of which river?",
+        "options": [
+          "Sabarmati",
+          "Saraswati",
+          "Luni",
+          "Mahi"
+        ]
+      },
+      "hi": {
+        "prompt": "महात्मा गांधी (नई) श्रृंखला के ₹100 के नोट पर चित्रित 'रानी की वाव' किस नदी के तट पर स्थित है?",
+        "options": [
+          "साबरमती",
+          "सरस्वती",
+          "लूनी",
+          "माही"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Rani ki Vav, a UNESCO World Heritage Site in Patan (Gujarat), is located on the banks of the Saraswati River.",
+        "hi": "पाटन (गुजरात) स्थित यूनेस्को विश्व धरोहर स्थल 'रानी की वाव' सरस्वती नदी के तट पर स्थित है।"
+      }
+    },
+    {
+      "id": 19,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "The average of 19 consecutive odd numbers is 49. What is the difference between the largest and the smallest of these 19 numbers?",
+        "options": [
+          "36",
+          "38",
+          "18",
+          "34"
+        ]
+      },
+      "hi": {
+        "prompt": "19 क्रमागत विषम संख्याओं का औसत 49 है। इन 19 संख्याओं में से सबसे बड़ी और सबसे छोटी संख्या के बीच का अंतर क्या है?",
+        "options": [
+          "36",
+          "38",
+          "18",
+          "34"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Difference between largest and smallest of n consecutive odd numbers = 2(n - 1) = 2 × 18 = 36.",
+        "hi": "n क्रमागत विषम संख्याओं में सबसे बड़ी और सबसे छोटी संख्या का अंतर = 2(n - 1) = 2 × 18 = 36।"
+      }
+    },
+    {
+      "id": 20,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "If '+' means '×', '-' means '+', '×' means '÷', and '÷' means '-', what is the value of: 48 × 6 + 3 - 12 ÷ 4?",
+        "options": [
+          "28",
+          "32",
+          "24",
+          "36"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि '+' का अर्थ '×', '-' का अर्थ '+', '×' का अर्थ '÷', और '÷' का अर्थ '-' है, तो 48 × 6 + 3 - 12 ÷ 4 का मान क्या होगा?",
+        "options": [
+          "28",
+          "32",
+          "24",
+          "36"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "48 ÷ 6 × 3 + 12 - 4 = 8 × 3 + 12 - 4 = 24 + 12 - 4 = 32.",
+        "hi": "48 ÷ 6 × 3 + 12 - 4 = 8 × 3 + 12 - 4 = 24 + 12 - 4 = 32।"
+      }
+    },
+    {
+      "id": 21,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Which vitamin is essential for blood clotting and is synthesized largely by intestinal bacteria in humans?",
+        "options": [
+          "Vitamin A",
+          "Vitamin D",
+          "Vitamin K",
+          "Vitamin B12"
+        ]
+      },
+      "hi": {
+        "prompt": "रक्त का थक्का जमने के लिए कौन सा विटामिन आवश्यक है और मनुष्य में आंत के जीवाणुओं द्वारा संश्लेषित होता है?",
+        "options": [
+          "विटामिन A",
+          "विटामिन D",
+          "विटामिन K",
+          "विटामिन B12"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Vitamin K is essential for synthesizing clotting factors in the liver.",
+        "hi": "विटामिन K यकृत में रक्त का थक्का जमाने वाले कारकों के संश्लेषण के लिए आवश्यक है।"
+      }
+    },
+    {
+      "id": 22,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "In ΔABC, ∠B = 90°, AB = 7 cm, and AC = 25 cm. Find the value of tan A + cos C.",
+        "options": [
+          "24/7 + 24/25",
+          "7/24 + 7/25",
+          "24/7 + 7/25",
+          "25/7 + 24/25"
+        ]
+      },
+      "hi": {
+        "prompt": "ΔABC में, ∠B = 90°, AB = 7 सेमी, और AC = 25 सेमी है। tan A + cos C का मान ज्ञात कीजिए।",
+        "options": [
+          "24/7 + 24/25",
+          "7/24 + 7/25",
+          "24/7 + 7/25",
+          "25/7 + 24/25"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "BC = √(25² - 7²) = 24 cm. tan A = BC/AB = 24/7, and cos C = BC/AC = 24/25.",
+        "hi": "BC = √(25² - 7²) = 24 सेमी। tan A = BC/AB = 24/7, तथा cos C = BC/AC = 24/25।"
+      }
+    },
+    {
+      "id": 23,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Arrange the following words in a logical sequence: 1. Monsoon, 2. Cloud Formation, 3. Evaporation, 4. Rainfall, 5. Rivers Swell",
+        "options": [
+          "3, 2, 1, 4, 5",
+          "3, 1, 2, 4, 5",
+          "2, 3, 1, 4, 5",
+          "1, 3, 2, 5, 4"
+        ]
+      },
+      "hi": {
+        "prompt": "निम्नलिखित शब्दों को तार्किक क्रम में व्यवस्थित कीजिए: 1. मानसून, 2. बादल बनना, 3. वाष्पीकरण, 4. वर्षा, 5. नदियों में उफान",
+        "options": [
+          "3, 2, 1, 4, 5",
+          "3, 1, 2, 4, 5",
+          "2, 3, 1, 4, 5",
+          "1, 3, 2, 5, 4"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Evaporation (3) -> Cloud Formation (2) -> Monsoon (1) -> Rainfall (4) -> Rivers Swell (5).",
+        "hi": "वाष्पीकरण (3) -> बादल बनना (2) -> मानसून (1) -> वर्षा (4) -> नदियों में उफान (5)।"
+      }
+    },
+    {
+      "id": 24,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Who wrote the historical Sanskrit text 'Rajatarangini', which chronicles the history of the kings of Kashmir?",
+        "options": [
+          "Banabhatta",
+          "Kalhana",
+          "Bilhana",
+          "Somadeva"
+        ]
+      },
+      "hi": {
+        "prompt": "कश्मीर के राजाओं का इतिहास वर्णित करने वाले ऐतिहासिक संस्कृत ग्रंथ 'राजतरंगिणी' के लेखक कौन हैं?",
+        "options": [
+          "बाणभट्ट",
+          "कल्हण",
+          "बिल्हण",
+          "सोमदेव"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Kalhana composed Rajatarangini in the 12th century CE.",
+        "hi": "कल्हण ने 12वीं शताब्दी ईस्वी में राजतरंगिणी की रचना की थी।"
+      }
+    },
+    {
+      "id": 25,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "A boat goes 36 km upstream and 48 km downstream in a total of 10 hours. In 13 hours, it can go 48 km upstream and 72 km downstream. What is the speed of the boat in still water (in km/h)?",
+        "options": [
+          "9 km/h",
+          "10 km/h",
+          "12 km/h",
+          "8 km/h"
+        ]
+      },
+      "hi": {
+        "prompt": "एक नाव धारा के प्रतिकूल 36 किमी और धारा के अनुकूल 48 किमी कुल 10 घंटे में जाती है। 13 घंटे में वह धारा के प्रतिकूल 48 किमी और धारा के अनुकूल 72 किमी जा सकती है। शांत जल में नाव की चाल (किमी/घंटा में) क्या है?",
+        "options": [
+          "9 किमी/घंटा",
+          "10 किमी/घंटा",
+          "12 किमी/घंटा",
+          "8 किमी/घंटा"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "36/u + 48/d = 10 and 48/u + 72/d = 13 => u = 8 km/h, d = 12 km/h => Boat speed = (12 + 8)/2 = 10 km/h.",
+        "hi": "36/u + 48/d = 10 तथा 48/u + 72/d = 13 => u = 8 किमी/घंटा, d = 12 किमी/घंटा => शांत जल में नाव की चाल = (12 + 8)/2 = 10 किमी/घंटा।"
+      }
+    },
+    {
+      "id": 26,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "In a row of students facing North, Rahul is 17th from the left end and Priya is 22nd from the right end. If they interchange their positions, Rahul becomes 29th from the left end. How many total students are there in the row?",
+        "options": [
+          "49",
+          "50",
+          "51",
+          "48"
+        ]
+      },
+      "hi": {
+        "prompt": "उत्तर की ओर मुख किए हुए छात्रों की एक पंक्ति में राहुल बाएं छोर से 17वें स्थान पर है और प्रिया दाएं छोर से 22वें स्थान पर है। यदि वे अपना स्थान आपस में बदल लेते हैं, तो राहुल बाएं छोर से 29वें स्थान पर आ जाता है। पंक्ति में कुल कितने छात्र हैं?",
+        "options": [
+          "49",
+          "50",
+          "51",
+          "48"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Total students = New position from left + Old position from right - 1 = 29 + 22 - 1 = 50.",
+        "hi": "कुल छात्र = बाएं से नया स्थान + दाएं से पुराना स्थान - 1 = 29 + 22 - 1 = 50।"
+      }
+    },
+    {
+      "id": 27,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Which strait separates India (Tamil Nadu) from Sri Lanka?",
+        "options": [
+          "Malacca Strait",
+          "Palk Strait",
+          "Sunda Strait",
+          "Hormuz Strait"
+        ]
+      },
+      "hi": {
+        "prompt": "कौन सा जलडमरूमध्य भारत (तमिलनाडु) को श्रीलंका से अलग करता है?",
+        "options": [
+          "मलक्का जलडमरूमध्य",
+          "पाक जलडमरूमध्य",
+          "सुंडा जलडमरूमध्य",
+          "होर्मुज जलडमरूमध्य"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The Palk Strait connects the Bay of Bengal with the Gulf of Mannar and separates Tamil Nadu from Sri Lanka.",
+        "hi": "पाक जलडमरूमध्य बंगाल की खाड़ी को मन्नार की खाड़ी से जोड़ता है और तमिलनाडु को श्रीलंका से अलग करता है।"
+      }
+    },
+    {
+      "id": 28,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "A trader buys two articles for ₹4,000 each. He sells one at a gain of 15% and the other at a loss of 15%. What is his overall profit or loss percentage?",
+        "options": [
+          "2.25% loss",
+          "2.25% profit",
+          "Neither profit nor loss",
+          "1.5% loss"
+        ]
+      },
+      "hi": {
+        "prompt": "एक व्यापारी दो वस्तुएँ ₹4,000 प्रति वस्तु की दर से खरीदता है। वह एक को 15% लाभ पर और दूसरी को 15% हानि पर बेचता है। उसका कुल लाभ या हानि प्रतिशत क्या है?",
+        "options": [
+          "2.25% हानि",
+          "2.25% लाभ",
+          "न लाभ न हानि",
+          "1.5% हानि"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "When cost prices are equal, equal percentage gain and loss result in neither profit nor loss (0%).",
+        "hi": "जब क्रय मूल्य समान हों, तो समान प्रतिशत लाभ और हानि पर न लाभ होता है न हानि (0%)।"
+      }
+    },
+    {
+      "id": 29,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Which of the following Venn diagrams best represents the relationship between Teachers, Writers, and Graduates?",
+        "options": [
+          "Three disjoint circles",
+          "One big circle containing two separate circles",
+          "Three mutually intersecting circles",
+          "Two intersecting circles inside a third circle"
+        ]
+      },
+      "hi": {
+        "prompt": "निम्नलिखित में से कौन सा वेन आरेख शिक्षकों, लेखकों और स्नातकों के बीच के संबंध को सबसे अच्छी तरह दर्शाता है?",
+        "options": [
+          "तीन अलग-अलग वृत्त",
+          "एक बड़े वृत्त के अंदर दो अलग वृत्त",
+          "परस्पर प्रतिच्छेद करते हुए तीन वृत्त",
+          "तीसरे वृत्त के अंदर दो प्रतिच्छेद करते वृत्त"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Some teachers can be writers and graduates, and all three categories partially overlap.",
+        "hi": "कुछ शिक्षक, लेखक और स्नातक तीनों हो सकते हैं, इसलिए तीनों वर्ग आंशिक रूप से एक-दूसरे को प्रतिच्छेद करते हैं।"
+      }
+    },
+    {
+      "id": 30,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "The 'Kalinga Prize' is awarded annually by UNESCO for exceptional contribution to:",
+        "options": [
+          "Classical Music",
+          "Popularization of Science",
+          "Rural Development",
+          "Environmental Conservation"
+        ]
+      },
+      "hi": {
+        "prompt": "यूनेस्को द्वारा प्रतिवर्ष 'कलिंग पुरस्कार' किस क्षेत्र में असाधारण योगदान के लिए प्रदान किया जाता है?",
+        "options": [
+          "शास्त्रीय संगीत",
+          "विज्ञान को लोकप्रिय बनाना",
+          "ग्रामीण विकास",
+          "पर्यावरण संरक्षण"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The UNESCO Kalinga Prize for the Popularization of Science was established in 1951 following a donation from Biju Patnaik.",
+        "hi": "विज्ञान को लोकप्रिय बनाने के लिए यूनेस्को कलिंग पुरस्कार की स्थापना 1951 में बीजू पटनायक के दान से की गई थी।"
+      }
+    },
+    {
+      "id": 31,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "If a + b + c = 12 and ab + bc + ca = 47, find the value of a² + b² + c².",
+        "options": [
+          "50",
+          "48",
+          "54",
+          "52"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि a + b + c = 12 और ab + bc + ca = 47 है, तो a² + b² + c² का मान ज्ञात कीजिए।",
+        "options": [
+          "50",
+          "48",
+          "54",
+          "52"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "a² + b² + c² = (a + b + c)² - 2(ab + bc + ca) = 144 - 94 = 50.",
+        "hi": "a² + b² + c² = (a + b + c)² - 2(ab + bc + ca) = 144 - 94 = 50।"
+      }
+    },
+    {
+      "id": 32,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Complete the series: AZ, BY, CX, DW, ?",
+        "options": [
+          "EV",
+          "EU",
+          "FV",
+          "EW"
+        ]
+      },
+      "hi": {
+        "prompt": "श्रृंखला को पूरा कीजिए: AZ, BY, CX, DW, ?",
+        "options": [
+          "EV",
+          "EU",
+          "FV",
+          "EW"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "First letter increases by +1 (A->B->C->D->E) and second letter decreases by -1 (Z->Y->X->W->V).",
+        "hi": "पहला अक्षर +1 बढ़ता है (A->B->C->D->E) और दूसरा अक्षर -1 घटता है (Z->Y->X->W->V)।"
+      }
+    },
+    {
+      "id": 33,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Which Schedule of the Indian Constitution deals with the allocation of seats in the Rajya Sabha to states and union territories?",
+        "options": [
+          "Third Schedule",
+          "Fourth Schedule",
+          "Sixth Schedule",
+          "Seventh Schedule"
+        ]
+      },
+      "hi": {
+        "prompt": "भारतीय संविधान की कौन सी अनुसूची राज्यों और केंद्र शासित प्रदेशों को राज्यसभा में सीटों के आवंटन से संबंधित है?",
+        "options": [
+          "तीसरी अनुसूची",
+          "चौथी अनुसूची",
+          "छठी अनुसूची",
+          "सातवीं अनुसूची"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The Fourth Schedule of the Indian Constitution specifies the allocation of Rajya Sabha seats.",
+        "hi": "भारतीय संविधान की चौथी अनुसूची राज्यसभा सीटों के आवंटन को निर्दिष्ट करती है।"
+      }
+    },
+    {
+      "id": 34,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "A can complete a piece of work in 18 days and B is 50% more efficient than A. Working together, in how many days will they complete the same work?",
+        "options": [
+          "7 1/5 days",
+          "6 2/3 days",
+          "8 1/2 days",
+          "9 days"
+        ]
+      },
+      "hi": {
+        "prompt": "A एक कार्य को 18 दिनों में पूरा कर सकता है और B, A से 50% अधिक कुशल है। एक साथ कार्य करते हुए वे उसी कार्य को कितने दिनों में पूरा करेंगे?",
+        "options": [
+          "7 1/5 दिन",
+          "6 2/3 दिन",
+          "8 1/2 दिन",
+          "9 दिन"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Efficiency ratio A : B = 2 : 3. Total work = 18 × 2 = 36 units. Combined time = 36 / (2 + 3) = 7 1/5 days.",
+        "hi": "दक्षता अनुपात A : B = 2 : 3। कुल कार्य = 18 × 2 = 36 इकाई। संयुक्त समय = 36 / (2 + 3) = 7 1/5 दिन।"
+      }
+    },
+    {
+      "id": 35,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "If 24 # 6 = 4, 36 # 9 = 4, and 48 # 8 = 6, what is the value of 84 # 12?",
+        "options": [
+          "8",
+          "7",
+          "6",
+          "9"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि 24 # 6 = 4, 36 # 9 = 4, और 48 # 8 = 6 है, तो 84 # 12 का मान क्या होगा?",
+        "options": [
+          "8",
+          "7",
+          "6",
+          "9"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "'#' represents division: 84 / 12 = 7.",
+        "hi": "'#' भाग को दर्शाता है: 84 / 12 = 7।"
+      }
+    },
+    {
+      "id": 36,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Which layer of the Earth's atmosphere contains the ozone layer that absorbs most of the Sun's ultraviolet radiation?",
+        "options": [
+          "Troposphere",
+          "Stratosphere",
+          "Mesosphere",
+          "Thermosphere"
+        ]
+      },
+      "hi": {
+        "prompt": "पृथ्वी के वायुमंडल की किस परत में ओजोन परत स्थित है जो सूर्य की अधिकांश पराबैंगनी विकिरण को अवशोषित करती है?",
+        "options": [
+          "क्षोभमंडल",
+          "समतापमंडल",
+          "मध्यमंडल",
+          "तापमंडल"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The ozone layer is concentrated in the lower portion of the Stratosphere.",
+        "hi": "ओजोन परत समतापमंडल (Stratosphere) के निचले भाग में केंद्रित होती है।"
+      }
+    },
+    {
+      "id": 37,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "The difference between simple interest on a sum for 3 years at 8% p.a. and compound interest on the same sum for 2 years at 10% p.a. (compounded annually) is ₹960. Find the principal sum (in ₹).",
+        "options": [
+          "24,000",
+          "32,000",
+          "40,000",
+          "20,000"
+        ]
+      },
+      "hi": {
+        "prompt": "किसी राशि पर 8% वार्षिक दर से 3 वर्षों के साधारण ब्याज और उसी राशि पर 10% वार्षिक दर से 2 वर्षों के चक्रवृद्धि ब्याज (वार्षिक संयोजित) का अंतर ₹960 है। मूलधन (₹ में) ज्ञात कीजिए।",
+        "options": [
+          "24,000",
+          "32,000",
+          "40,000",
+          "20,000"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "SI% = 24%, CI% = 21%, difference = 3% of P = ₹960 => P = ₹32,000.",
+        "hi": "साधारण ब्याज = 24%, चक्रवृद्धि ब्याज = 21%, अंतर = P का 3% = ₹960 => P = ₹32,000।"
+      }
+    },
+    {
+      "id": 38,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Six friends P, Q, R, S, T, and U are sitting around a circular table facing the center. P is second to the left of R. S is sitting opposite to P. Q is between R and S. Who is sitting to the immediate right of T (given T is not adjacent to R)?",
+        "options": [
+          "P",
+          "S",
+          "U",
+          "R"
+        ]
+      },
+      "hi": {
+        "prompt": "छह मित्र P, Q, R, S, T और U एक वृत्ताकार मेज के चारों ओर केंद्र की ओर मुख करके बैठे हैं। P, R के बाएं से दूसरे स्थान पर है। S, P के विपरीत बैठा है। Q, R और S के बीच में है। T के ठीक दाएं कौन बैठा है (यदि T, R के निकट नहीं है)?",
+        "options": [
+          "P",
+          "S",
+          "U",
+          "R"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Clockwise order: R - Q - S - T - P - U. Thus U is to the immediate right of T? Wait: facing center, clockwise is left; anti-clockwise is right: R(top), P(bottom-left), S(top-right), Q(between R & S). Remaining spots: between P & S is T, between R & P is U. Facing center, immediate right of T (moving counter-clockwise from T towards P/U) is P; if T is between R & P, immediate right of T is U.",
+        "hi": "केंद्र की ओर मुख करने पर घड़ी की विपरीत दिशा दायां होती है; व्यवस्था के अनुसार T के ठीक दाएं U बैठा है।"
+      }
+    },
+    {
+      "id": 39,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Who was the founder of the 'Satya Shodhak Samaj' established in 1873 to fight caste discrimination?",
+        "options": [
+          "Raja Ram Mohan Roy",
+          "Jyotirao Phule",
+          "Swami Vivekananda",
+          "Ishwar Chandra Vidyasagar"
+        ]
+      },
+      "hi": {
+        "prompt": "जातिगत भेदभाव से लड़ने के लिए 1873 में स्थापित 'सत्यशोधक समाज' के संस्थापक कौन थे?",
+        "options": [
+          "राजा राममोहन राय",
+          "ज्योतिराव फुले",
+          "स्वामी विवेकानंद",
+          "ईश्वरचंद्र विद्यासागर"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Jyotirao Phule founded Satya Shodhak Samaj in Pune on 24 September 1873.",
+        "hi": "ज्योतिराव फुले ने 24 सितंबर 1873 को पुणे में सत्यशोधक समाज की स्थापना की थी।"
+      }
+    },
+    {
+      "id": 40,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "The perimeter of a rhombus is 52 cm and one of its diagonals is 24 cm. Find the length of the other diagonal (in cm).",
+        "options": [
+          "10 cm",
+          "12 cm",
+          "14 cm",
+          "8 cm"
+        ]
+      },
+      "hi": {
+        "prompt": "एक समचतुर्भुज का परिमाप 52 सेमी है और इसका एक विकर्ण 24 सेमी है। दूसरे विकर्ण की लंबाई (सेमी में) ज्ञात कीजिए।",
+        "options": [
+          "10 सेमी",
+          "12 सेमी",
+          "14 सेमी",
+          "8 सेमी"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Side = 52/4 = 13 cm; half-diagonals are 12 cm and √(13² - 12²) = 5 cm => other diagonal = 10 cm.",
+        "hi": "भुजा = 52/4 = 13 सेमी; अर्ध-विकर्ण 12 सेमी और √(13² - 12²) = 5 सेमी => दूसरा विकर्ण = 10 सेमी।"
+      }
+    },
+    {
+      "id": 41,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "If MANGO is coded as 13-1-14-7-15, what is the sum of the positional values of the letters in TRAIN?",
+        "options": [
+          "62",
+          "61",
+          "63",
+          "58"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि MANGO को 13-1-14-7-15 लिखा जाता है, तो TRAIN के अक्षरों के स्थानीय मानों का योग क्या होगा?",
+        "options": [
+          "62",
+          "61",
+          "63",
+          "58"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "T(20) + R(18) + A(1) + I(9) + N(14) = 62.",
+        "hi": "T(20) + R(18) + A(1) + I(9) + N(14) = 62।"
+      }
+    },
+    {
+      "id": 42,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Which metal is liquid at room temperature and is commonly used in thermometers?",
+        "options": [
+          "Gallium",
+          "Mercury",
+          "Cesium",
+          "Sodium"
+        ]
+      },
+      "hi": {
+        "prompt": "कौन सी धातु कमरे के तापमान पर द्रव अवस्था में रहती है और आमतौर पर थर्मामीटर में उपयोग की जाती है?",
+        "options": [
+          "गैलियम",
+          "पारा (मरकरी)",
+          "सीजियम",
+          "सोडियम"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Mercury (Hg) is the only metal that remains liquid at standard room temperature.",
+        "hi": "पारा (मरकरी) एकमात्र धातु है जो सामान्य कमरे के तापमान पर द्रव अवस्था में रहती है।"
+      }
+    },
+    {
+      "id": 43,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "In an election between two candidates, 10% of the voters did not cast their votes, and 60 votes were declared invalid. The winner got 47% of the total voter list and defeated the loser by 308 votes. Find the total number of voters on the list.",
+        "options": [
+          "6,200",
+          "6,000",
+          "6,500",
+          "5,800"
+        ]
+      },
+      "hi": {
+        "prompt": "दो उम्मीदवारों के बीच एक चुनाव में, 10% मतदाताओं ने अपना मत नहीं डाला और 60 मत अवैध घोषित किए गए। विजेता को कुल मतदाता सूची के 47% मत मिले और उसने पराजित उम्मीदवार को 308 मतों से हराया। सूची में कुल मतदाताओं की संख्या ज्ञात कीजिए।",
+        "options": [
+          "6,200",
+          "6,000",
+          "6,500",
+          "5,800"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Valid votes = 0.9x - 60. Winner = 0.47x, Loser = 0.43x - 60. Difference = 0.04x + 60 = 308 => 0.04x = 248 => x = 6,200.",
+        "hi": "वैध मत = 0.9x - 60। विजेता = 0.47x, पराजित = 0.43x - 60। अंतर = 0.04x + 60 = 308 => 0.04x = 248 => x = 6,200।"
+      }
+    },
+    {
+      "id": 44,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Find the missing number in the matrix: Row 1: 4, 6, 36 | Row 2: 5, 8, 60 | Row 3: 7, 4, ?",
+        "options": [
+          "36",
+          "42",
+          "28",
+          "35"
+        ]
+      },
+      "hi": {
+        "prompt": "आव्यूह में लुप्त संख्या ज्ञात कीजिए: पंक्ति 1: 4, 6, 36 | पंक्ति 2: 5, 8, 60 | पंक्ति 3: 7, 4, ?",
+        "options": [
+          "36",
+          "42",
+          "28",
+          "35"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Pattern: (First × Second) × 1.5 -> (4 × 6) × 1.5 = 36; (5 × 8) × 1.5 = 60; (7 × 4) × 1.5 = 42.",
+        "hi": "नियम: (पहली × दूसरी) × 1.5 -> (4 × 6) × 1.5 = 36; (5 × 8) × 1.5 = 60; (7 × 4) × 1.5 = 42।"
+      }
+    },
+    {
+      "id": 45,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Where is the headquarters of the South Central Railway (SCR) zone located?",
+        "options": [
+          "Visakhapatnam",
+          "Secunderabad",
+          "Hubballi",
+          "Chennai"
+        ]
+      },
+      "hi": {
+        "prompt": "दक्षिण मध्य रेलवे (SCR) जोन का मुख्यालय कहाँ स्थित है?",
+        "options": [
+          "विशाखापत्तनम",
+          "सिकंदराबाद",
+          "हुबली",
+          "चेन्नई"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "South Central Railway is headquartered at Secunderabad (Telangana).",
+        "hi": "दक्षिण मध्य रेलवे का मुख्यालय सिकंदराबाद (तेलंगाना) में स्थित है।"
+      }
+    },
+    {
+      "id": 46,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "If sin θ + cos θ = √2, find the value of sin² θ + cos² θ and sin θ cos θ respectively.",
+        "options": [
+          "1 and 1/2",
+          "√2 and 1",
+          "1 and 1",
+          "2 and 1/2"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि sin θ + cos θ = √2 है, तो क्रमशः sin² θ + cos² θ और sin θ cos θ का मान ज्ञात कीजिए।",
+        "options": [
+          "1 और 1/2",
+          "√2 और 1",
+          "1 और 1",
+          "2 और 1/2"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "sin²θ + cos²θ = 1; squaring sinθ + cosθ = √2 gives 1 + 2sinθcosθ = 2 => sinθcosθ = 1/2.",
+        "hi": "sin²θ + cos²θ = 1; दोनों पक्षों का वर्ग करने पर 1 + 2sinθcosθ = 2 => sinθcosθ = 1/2।"
+      }
+    },
+    {
+      "id": 47,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Statement: Should railway tracks be completely fenced along high-speed corridors?\nArgument I: Yes, it will significantly reduce accidental collisions involving humans and cattle.\nArgument II: No, it will make emergency maintenance and evacuation difficult in remote areas.",
+        "options": [
+          "Only Argument I is strong",
+          "Only Argument II is strong",
+          "Both I and II are strong",
+          "Neither I nor II is strong"
+        ]
+      },
+      "hi": {
+        "prompt": "कथन: क्या हाई-स्पीड कॉरिडोर के किनारे रेलवे पटरियों पर पूरी तरह से बाड़ लगाई जानी चाहिए?\nतर्क I: हाँ, इससे मनुष्यों और मवेशियों से होने वाली आकस्मिक दुर्घटनाओं में काफी कमी आएगी।\nतर्क II: नहीं, इससे दूरदराज के क्षेत्रों में आपातकालीन रखरखाव और निकासी कठिन हो जाएगी।",
+        "options": [
+          "केवल तर्क I प्रबल है",
+          "केवल तर्क II प्रबल है",
+          "I और II दोनों प्रबल हैं",
+          "न तो I और न ही II प्रबल है"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Both safety prevention and emergency access are valid, practical operational considerations.",
+        "hi": "दुर्घटना की रोकथाम और आपातकालीन पहुँच दोनों ही व्यावहारिक और महत्वपूर्ण पहलू हैं।"
+      }
+    },
+    {
+      "id": 48,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "The 'Treaty of Salbai' (1782) was signed between the British East India Company and which power?",
+        "options": [
+          "Mysore",
+          "Marathas",
+          "Nizam of Hyderabad",
+          "Sikhs"
+        ]
+      },
+      "hi": {
+        "prompt": "'सालबाई की संधि' (1782) ब्रिटिश ईस्ट इंडिया कंपनी और किस शक्ति के बीच हस्ताक्षरित की गई थी?",
+        "options": [
+          "मैसूर",
+          "मराठा",
+          "हैदराबाद के निजाम",
+          "सिख"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The Treaty of Salbai ended the First Anglo-Maratha War in 1782.",
+        "hi": "1782 में सालबाई की संधि के साथ प्रथम आंग्ल-मराठा युद्ध समाप्त हुआ था।"
+      }
+    },
+    {
+      "id": 49,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "A mixture of milk and water in a vessel has a ratio of 5 : 3. If 16 liters of mixture is drawn out and replaced with 16 liters of water, the ratio becomes 3 : 5. What was the initial quantity of milk (in liters) in the vessel?",
+        "options": [
+          "25 L",
+          "30 L",
+          "20 L",
+          "15 L"
+        ]
+      },
+      "hi": {
+        "prompt": "एक बर्तन में दूध और पानी के मिश्रण का अनुपात 5 : 3 है। यदि 16 लीटर मिश्रण निकालकर उसके स्थान पर 16 लीटर पानी मिला दिया जाए, तो अनुपात 3 : 5 हो जाता है। बर्तन में दूध की प्रारंभिक मात्रा (लीटर में) क्या थी?",
+        "options": [
+          "25 लीटर",
+          "30 लीटर",
+          "20 लीटर",
+          "15 लीटर"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Let total volume = V. (V - 16) × (5/8) = (3/8)V => 5V - 80 = 3V => V = 40 L. Initial milk = (5/8) × 40 = 25 L.",
+        "hi": "माना कुल आयतन = V। (V - 16) × (5/8) = (3/8)V => 5V - 80 = 3V => V = 40 लीटर। प्रारंभिक दूध = (5/8) × 40 = 25 लीटर।"
+      }
+    },
+    {
+      "id": 50,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Identify the correct sequence of characters in the mirror image of 'R7B4K' when a vertical mirror is placed to its right.",
+        "options": [
+          "K4B7R (horizontally reversed)",
+          "R7B4K (vertically inverted)",
+          "4K7BR (horizontally reversed)",
+          "B7R4K (horizontally reversed)"
+        ]
+      },
+      "hi": {
+        "prompt": "जब 'R7B4K' के दाईं ओर एक ऊर्ध्वाधर दर्पण रखा जाता है, तो दर्पण प्रतिबिंब में अक्षरों/अंकों का सही क्रम क्या होगा?",
+        "options": [
+          "K4B7R (क्षैतिज रूप से उल्टा)",
+          "R7B4K (ऊर्ध्वाधर रूप से उल्टा)",
+          "4K7BR (क्षैतिज रूप से उल्टा)",
+          "B7R4K (क्षैतिज रूप से उल्टा)"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "A vertical mirror reverses left-to-right order (K4B7R) and laterally inverts each character.",
+        "hi": "ऊर्ध्वाधर दर्पण बाएं-से-दाएं क्रम को उलट देता है (K4B7R) और प्रत्येक अक्षर/अंक को पार्श्व रूप से उलट देता है।"
+      }
+    },
+    {
+      "id": 51,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Which part of the human brain is primarily responsible for maintaining posture, balance, and voluntary motor coordination?",
+        "options": [
+          "Cerebrum",
+          "Cerebellum",
+          "Medulla oblongata",
+          "Hypothalamus"
+        ]
+      },
+      "hi": {
+        "prompt": "मानव मस्तिष्क का कौन सा भाग मुख्य रूप से शरीर की मुद्रा, संतुलन और ऐच्छिक गति समन्वय बनाए रखने के लिए उत्तरदायी है?",
+        "options": [
+          "सेरेब्रम",
+          "सेरेबेलम (अनुमस्तिष्क)",
+          "मेडुला ऑब्लांगेटा",
+          "हाइपोथैलेमस"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The cerebellum coordinates voluntary movements, posture, and equilibrium.",
+        "hi": "सेरेबेलम (अनुमस्तिष्क) ऐच्छिक गतियों, शरीर की मुद्रा और संतुलन का समन्वय करता है।"
+      }
+    },
+    {
+      "id": 52,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "If 2^(x+3) + 2^x = 144, what is the value of x?",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "2"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि 2^(x+3) + 2^x = 144 है, तो x का मान क्या है?",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "2"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "2^x(8 + 1) = 144 => 9 × 2^x = 144 => 2^x = 16 => x = 4.",
+        "hi": "2^x(8 + 1) = 144 => 9 × 2^x = 144 => 2^x = 16 => x = 4।"
+      }
+    },
+    {
+      "id": 53,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "In a class of 60 students, the number of boys is twice the number of girls. Rakesh is 17th from the top. If there are 9 girls ahead of Rakesh, how many boys are after him?",
+        "options": [
+          "33",
+          "32",
+          "31",
+          "34"
+        ]
+      },
+      "hi": {
+        "prompt": "60 छात्रों की एक कक्षा में लड़कों की संख्या लड़कियों की संख्या से दोगुनी है। राकेश शीर्ष से 17वें स्थान पर है। यदि राकेश से आगे 9 लड़कियां हैं, तो उसके बाद कितने लड़के हैं?",
+        "options": [
+          "33",
+          "32",
+          "31",
+          "34"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Boys = 40, Girls = 20. Ahead of Rakesh = 16 students (9 girls + 7 boys). Boys after Rakesh = 40 - 7 - 1 (Rakesh) = 32.",
+        "hi": "लड़के = 40, लड़कियां = 20। राकेश से आगे = 16 छात्र (9 लड़कियां + 7 लड़के)। राकेश के बाद लड़के = 40 - 7 - 1 (राकेश) = 32।"
+      }
+    },
+    {
+      "id": 54,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "'Lothal', an important port city of the Indus Valley Civilization, is located in which modern-day Indian state?",
+        "options": [
+          "Rajasthan",
+          "Gujarat",
+          "Haryana",
+          "Maharashtra"
+        ]
+      },
+      "hi": {
+        "prompt": "सिंधु घाटी सभ्यता का एक महत्वपूर्ण बंदरगाह शहर 'लोथल' आधुनिक भारत के किस राज्य में स्थित है?",
+        "options": [
+          "राजस्थान",
+          "गुजरात",
+          "हरियाणा",
+          "महाराष्ट्र"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Lothal is situated in the Bhal region of Gujarat near the Gulf of Khambhat.",
+        "hi": "लोथल गुजरात के भाल क्षेत्र में खंभात की खाड़ी के निकट स्थित है।"
+      }
+    },
+    {
+      "id": 55,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "The marked price of a watch is ₹2,400. A customer gets two successive discounts of 15% and 10%. What is the final selling price (in ₹)?",
+        "options": [
+          "1,836",
+          "1,800",
+          "1,920",
+          "1,780"
+        ]
+      },
+      "hi": {
+        "prompt": "एक घड़ी का अंकित मूल्य ₹2,400 है। एक ग्राहक को 15% और 10% की दो क्रमिक छूट मिलती हैं। अंतिम विक्रय मूल्य (₹ में) क्या है?",
+        "options": [
+          "1,836",
+          "1,800",
+          "1,920",
+          "1,780"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "SP = 2400 × 0.85 × 0.90 = 2040 × 0.90 = ₹1,836.",
+        "hi": "विक्रय मूल्य = 2400 × 0.85 × 0.90 = 2040 × 0.90 = ₹1,836।"
+      }
+    },
+    {
+      "id": 56,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Find the odd pair out:",
+        "options": [
+          "India : Rupee",
+          "Japan : Yen",
+          "Bangladesh : Taka",
+          "Nepal : Baht"
+        ]
+      },
+      "hi": {
+        "prompt": "विषम युग्म का चयन कीजिए:",
+        "options": [
+          "भारत : रुपया",
+          "जापान : येन",
+          "बांग्लादेश : टका",
+          "नेपाल : बहत"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "Nepal's currency is Nepalese Rupee, whereas Baht is the currency of Thailand.",
+        "hi": "नेपाल की मुद्रा नेपाली रुपया है, जबकि बहत थाईलैंड की मुद्रा है।"
+      }
+    },
+    {
+      "id": 57,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Which of the following is NOT a fundamental right under Part III of the Constitution of India?",
+        "options": [
+          "Right to Equality",
+          "Right to Property",
+          "Right to Constitutional Remedies",
+          "Freedom of Conscience and Free Profession"
+        ]
+      },
+      "hi": {
+        "prompt": "निम्नलिखित में से कौन सा भारत के संविधान के भाग III के तहत मौलिक अधिकार नहीं है?",
+        "options": [
+          "समानता का अधिकार",
+          "संपत्ति का अधिकार",
+          "संवैधानिक उपचारों का अधिकार",
+          "अंतःकरण की स्वतंत्रता और धर्म के अबाध रूप से मानने की स्वतंत्रता"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Right to Property was removed from Part III by the 44th Constitutional Amendment Act, 1978 and placed under Article 300A.",
+        "hi": "44वें संविधान संशोधन अधिनियम, 1978 द्वारा संपत्ति के अधिकार को भाग III से हटाकर अनुच्छेद 300A के तहत कानूनी अधिकार बना दिया गया।"
+      }
+    },
+    {
+      "id": 58,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "A man covers a certain distance at 40 km/h and returns along the same route at 60 km/h. What is his average speed (in km/h) for the entire journey?",
+        "options": [
+          "50 km/h",
+          "48 km/h",
+          "52 km/h",
+          "45 km/h"
+        ]
+      },
+      "hi": {
+        "prompt": "एक व्यक्ति एक निश्चित दूरी 40 किमी/घंटा की चाल से तय करता है और उसी मार्ग से 60 किमी/घंटा की चाल से वापस लौटता है। पूरी यात्रा के लिए उसकी औसत चाल (किमी/घंटा में) क्या है?",
+        "options": [
+          "50 किमी/घंटा",
+          "48 किमी/घंटा",
+          "52 किमी/घंटा",
+          "45 किमी/घंटा"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Average speed = (2 × 40 × 60) / (40 + 60) = 4800 / 100 = 48 km/h.",
+        "hi": "औसत चाल = (2 × 40 × 60) / (40 + 60) = 4800 / 100 = 48 किमी/घंटा।"
+      }
+    },
+    {
+      "id": 59,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "If CLOCK is coded as 3-12-15-3-11 and TIME is coded as 20-9-13-5, how is TRAIN coded?",
+        "options": [
+          "20-18-1-9-14",
+          "20-19-1-9-14",
+          "19-18-1-9-14",
+          "20-18-2-9-14"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि CLOCK को 3-12-15-3-11 और TIME को 20-9-13-5 लिखा जाता है, तो TRAIN को कैसे लिखा जाएगा?",
+        "options": [
+          "20-18-1-9-14",
+          "20-19-1-9-14",
+          "19-18-1-9-14",
+          "20-18-2-9-14"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Direct alphabetical positions: T=20, R=18, A=1, I=9, N=14.",
+        "hi": "सीधे वर्णमाला क्रम: T=20, R=18, A=1, I=9, N=14।"
+      }
+    },
+    {
+      "id": 60,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Which national park in India is famous as the natural habitat of the Asiatic Lion?",
+        "options": [
+          "Kaziranga National Park",
+          "Gir National Park",
+          "Bandipur National Park",
+          "Jim Corbett National Park"
+        ]
+      },
+      "hi": {
+        "prompt": "भारत का कौन सा राष्ट्रीय उद्यान एशियाई शेर के प्राकृतिक आवास के रूप में प्रसिद्ध है?",
+        "options": [
+          "काजीरंगा राष्ट्रीय उद्यान",
+          "गिर राष्ट्रीय उद्यान",
+          "बांदीपुर राष्ट्रीय उद्यान",
+          "जिम कॉर्बेट राष्ट्रीय उद्यान"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Gir National Park in Gujarat is the sole natural habitat of the Asiatic Lion.",
+        "hi": "गुजरात स्थित गिर राष्ट्रीय उद्यान एशियाई शेर का एकमात्र प्राकृतिक आवास है।"
+      }
+    },
+    {
+      "id": 61,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "Find the value of (0.72 × 0.72 - 0.28 × 0.28) / (0.72 - 0.28).",
+        "options": [
+          "1.00",
+          "0.44",
+          "0.20",
+          "1.44"
+        ]
+      },
+      "hi": {
+        "prompt": "(0.72 × 0.72 - 0.28 × 0.28) / (0.72 - 0.28) का मान ज्ञात कीजिए।",
+        "options": [
+          "1.00",
+          "0.44",
+          "0.20",
+          "1.44"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "(a² - b²)/(a - b) = a + b = 0.72 + 0.28 = 1.00.",
+        "hi": "(a² - b²)/(a - b) = a + b = 0.72 + 0.28 = 1.00।"
+      }
+    },
+    {
+      "id": 62,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "A clock shows 3:15. What is the angle (in degrees) between the hour hand and the minute hand?",
+        "options": [
+          "0°",
+          "7.5°",
+          "15°",
+          "22.5°"
+        ]
+      },
+      "hi": {
+        "prompt": "एक घड़ी 3:15 का समय दिखा रही है। घंटे की सुई और मिनट की सुई के बीच का कोण (डिग्री में) क्या है?",
+        "options": [
+          "0°",
+          "7.5°",
+          "15°",
+          "22.5°"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Angle = |30H - 5.5M| = |30(3) - 5.5(15)| = |90 - 82.5| = 7.5°.",
+        "hi": "कोण = |30H - 5.5M| = |30(3) - 5.5(15)| = |90 - 82.5| = 7.5°।"
+      }
+    },
+    {
+      "id": 63,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Who among the following is known as the 'Frontier Gandhi' (Badshah Khan)?",
+        "options": [
+          "Maulana Abul Kalam Azad",
+          "Khan Abdul Ghaffar Khan",
+          "Rafi Ahmed Kidwai",
+          "Chakravarti Rajagopalachari"
+        ]
+      },
+      "hi": {
+        "prompt": "निम्नलिखित में से किसे 'सीमांत गांधी' (बादशाह खान) के नाम से जाना जाता है?",
+        "options": [
+          "मौलाना अबुल कलाम आजाद",
+          "खान अब्दुल गफ्फार खान",
+          "रफी अहमद किदवई",
+          "चक्रवर्ती राजगोपालाचारी"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Khan Abdul Ghaffar Khan, leader of the Khudai Khidmatgar movement, is known as Frontier Gandhi.",
+        "hi": "खुदाई खिदमतगार आंदोलन के नेता खान अब्दुल गफ्फार खान को सीमांत गांधी कहा जाता है।"
+      }
+    },
+    {
+      "id": 64,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "The ratio of two numbers is 7 : 11. If 6 is added to each number, the ratio becomes 5 : 7. Find the smaller of the two original numbers.",
+        "options": [
+          "21",
+          "28",
+          "35",
+          "14"
+        ]
+      },
+      "hi": {
+        "prompt": "दो संख्याओं का अनुपात 7 : 11 है। यदि प्रत्येक संख्या में 6 जोड़ दिया जाए, तो अनुपात 5 : 7 हो जाता है। दोनों मूल संख्याओं में से छोटी संख्या ज्ञात कीजिए।",
+        "options": [
+          "21",
+          "28",
+          "35",
+          "14"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "(7x + 6)/(11x + 6) = 5/7 => 49x + 42 = 55x + 30 => 6x = 12 => x = 2 => Smaller number = 7 × 2 = 14.",
+        "hi": "(7x + 6)/(11x + 6) = 5/7 => 49x + 42 = 55x + 30 => 6x = 12 => x = 2 => छोटी संख्या = 7 × 2 = 14।"
+      }
+    },
+    {
+      "id": 65,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Which number does NOT belong to the series: 2, 6, 12, 20, 30, 40, 56?",
+        "options": [
+          "12",
+          "30",
+          "40",
+          "56"
+        ]
+      },
+      "hi": {
+        "prompt": "निम्नलिखित श्रृंखला में कौन सी संख्या गलत है: 2, 6, 12, 20, 30, 40, 56?",
+        "options": [
+          "12",
+          "30",
+          "40",
+          "56"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Terms follow n(n + 1): 1×2=2, 2×3=6, 3×4=12, 4×5=20, 5×6=30, 6×7=42 (not 40), 7×8=56.",
+        "hi": "पद n(n + 1) के नियम का पालन करते हैं: 1×2=2, 2×3=6, 3×4=12, 4×5=20, 5×6=30, 6×7=42 (40 नहीं), 7×8=56।"
+      }
+    },
+    {
+      "id": 66,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "The SI unit of electric resistance is:",
+        "options": [
+          "Ampere",
+          "Volt",
+          "Ohm",
+          "Farad"
+        ]
+      },
+      "hi": {
+        "prompt": "विद्युत प्रतिरोध का SI मात्रक क्या है?",
+        "options": [
+          "एम्पीयर",
+          "वोल्ट",
+          "ओम",
+          "फैराड"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Ohm (Ω) is the SI unit of electrical resistance.",
+        "hi": "ओम (Ω) विद्युत प्रतिरोध का SI मात्रक है।"
+      }
+    },
+    {
+      "id": 67,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "A sum of money doubles itself in 8 years at simple interest. In how many years will it become 4 times itself at the same rate of simple interest?",
+        "options": [
+          "16 years",
+          "24 years",
+          "32 years",
+          "20 years"
+        ]
+      },
+      "hi": {
+        "prompt": "कोई धनराशि साधारण ब्याज पर 8 वर्षों में स्वयं की दोगुनी हो जाती है। साधारण ब्याज की उसी दर से यह कितने वर्षों में स्वयं की 4 गुनी हो जाएगी?",
+        "options": [
+          "16 वर्ष",
+          "24 वर्ष",
+          "32 वर्ष",
+          "20 वर्ष"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "100% interest takes 8 years => 300% interest (to become 4 times) takes 3 × 8 = 24 years.",
+        "hi": "100% ब्याज बनने में 8 वर्ष लगते हैं => 300% ब्याज (4 गुना होने के लिए) बनने में 3 × 8 = 24 वर्ष लगेंगे।"
+      }
+    },
+    {
+      "id": 68,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "If A + B means A is the mother of B, A - B means A is the brother of B, and A × B means A is the father of B, what does P × Q - R + S mean?",
+        "options": [
+          "P is the father of S",
+          "P is the maternal grandfather of S",
+          "Q is the paternal uncle of S",
+          "R is the mother of Q"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि A + B का अर्थ है A, B की माता है, A - B का अर्थ है A, B का भाई है, और A × B का अर्थ है A, B का पिता है, तो P × Q - R + S का क्या अर्थ है?",
+        "options": [
+          "P, S का पिता है",
+          "P, S का नाना है",
+          "Q, S का चाचा है",
+          "R, Q की माता है"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "P is father of Q, Q is brother of R, and R is mother of S => P is the maternal grandfather of S.",
+        "hi": "P, Q का पिता है, Q, R का भाई है, और R, S की माता है => P, S का नाना है।"
+      }
+    },
+    {
+      "id": 69,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Which Indian city is known as the 'Silicon Valley of India' and is also the headquarters of ISRO?",
+        "options": [
+          "Hyderabad",
+          "Bengaluru",
+          "Pune",
+          "Chennai"
+        ]
+      },
+      "hi": {
+        "prompt": "भारत के किस शहर को 'भारत की सिलिकॉन वैली' कहा जाता है और यह इसरो (ISRO) का मुख्यालय भी है?",
+        "options": [
+          "हैदराबाद",
+          "बेंगलुरु",
+          "पुणे",
+          "चेन्नई"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Bengaluru (Karnataka) is the headquarters of ISRO and India's premier IT hub.",
+        "hi": "बेंगलुरु (कर्नाटक) इसरो का मुख्यालय है और भारत का प्रमुख आईटी केंद्र है।"
+      }
+    },
+    {
+      "id": 70,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "The mean of 12 observations is 25. Later it was discovered that one observation was misread as 36 instead of 12. Find the correct mean.",
+        "options": [
+          "23",
+          "24",
+          "22",
+          "26"
+        ]
+      },
+      "hi": {
+        "prompt": "12 प्रेक्षणों का माध्य 25 है। बाद में पता चला कि एक प्रेक्षण को 12 के स्थान पर गलती से 36 पढ़ लिया गया था। सही माध्य ज्ञात कीजिए।",
+        "options": [
+          "23",
+          "24",
+          "22",
+          "26"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Excess = 36 - 12 = 24; decrease in mean = 24 / 12 = 2 => Correct mean = 25 - 2 = 23.",
+        "hi": "अतिरिक्त मान = 36 - 12 = 24; माध्य में कमी = 24 / 12 = 2 => सही माध्य = 25 - 2 = 23।"
+      }
+    },
+    {
+      "id": 71,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Select the option that is related to the third word in the same way as the second word is related to the first word: Thermometer : Temperature :: Seismograph : ?",
+        "options": [
+          "Humidity",
+          "Earthquake",
+          "Depth",
+          "Pressure"
+        ]
+      },
+      "hi": {
+        "prompt": "उस विकल्प का चयन कीजिए जो तीसरे शब्द से उसी प्रकार संबंधित है जिस प्रकार दूसरा शब्द पहले शब्द से संबंधित है: थर्मामीटर : तापमान :: सिस्मोग्राफ : ?",
+        "options": [
+          "आर्द्रता",
+          "भूकंप",
+          "गहराई",
+          "दाब"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Thermometer measures temperature; Seismograph detects and records earthquakes.",
+        "hi": "थर्मामीटर तापमान मापता है; सिस्मोग्राफ भूकंप को मापता और दर्ज करता है।"
+      }
+    },
+    {
+      "id": 72,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Who appoints the Chief Election Commissioner and other Election Commissioners of India?",
+        "options": [
+          "Prime Minister",
+          "Chief Justice of India",
+          "President of India",
+          "Vice President of India"
+        ]
+      },
+      "hi": {
+        "prompt": "भारत के मुख्य चुनाव आयुक्त और अन्य चुनाव आयुक्तों की नियुक्ति कौन करता है?",
+        "options": [
+          "प्रधानमंत्री",
+          "भारत के मुख्य न्यायाधीश",
+          "भारत के राष्ट्रपति",
+          "भारत के उपराष्ट्रपति"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Under Article 324, the President of India appoints the Chief Election Commissioner and Election Commissioners.",
+        "hi": "अनुच्छेद 324 के तहत भारत के राष्ट्रपति मुख्य चुनाव आयुक्त और अन्य चुनाव आयुक्तों की नियुक्ति करते हैं।"
+      }
+    },
+    {
+      "id": 73,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "If tan θ = 3/4, find the value of (1 - cos² θ) / (1 - sin² θ).",
+        "options": [
+          "9/16",
+          "16/9",
+          "3/4",
+          "4/3"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि tan θ = 3/4 है, तो (1 - cos² θ) / (1 - sin² θ) का मान ज्ञात कीजिए।",
+        "options": [
+          "9/16",
+          "16/9",
+          "3/4",
+          "4/3"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "(1 - cos²θ)/(1 - sin²θ) = sin²θ/cos²θ = tan²θ = (3/4)² = 9/16.",
+        "hi": "(1 - cos²θ)/(1 - sin²θ) = sin²θ/cos²θ = tan²θ = (3/4)² = 9/16।"
+      }
+    },
+    {
+      "id": 74,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "How many triangles are there in a standard five-pointed star (pentagram)?",
+        "options": [
+          "5",
+          "8",
+          "10",
+          "12"
+        ]
+      },
+      "hi": {
+        "prompt": "एक मानक पाँच-कोनों वाले तारे (पेंटाग्राम) में कुल कितने त्रिभुज होते हैं?",
+        "options": [
+          "5",
+          "8",
+          "10",
+          "12"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "There are 5 outer tip triangles and 5 larger overlapping triangles, making 10 triangles in total.",
+        "hi": "इसमें 5 बाहरी कोनों के छोटे त्रिभुज और 5 बड़े परस्पर जुड़े त्रिभुज होते हैं, कुल 10 त्रिभुज।"
+      }
+    },
+    {
+      "id": 75,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "'Panchatantra', a collection of interlocking animal fables in Sanskrit, was originally composed by:",
+        "options": [
+          "Kalidasa",
+          "Vishnu Sharma",
+          "Shudraka",
+          "Bharavi"
+        ]
+      },
+      "hi": {
+        "prompt": "संस्कृत में पशु कथाओं के प्रसिद्ध संग्रह 'पंचतंत्र' की मूल रचना किसके द्वारा की गई थी?",
+        "options": [
+          "कालिदास",
+          "विष्णु शर्मा",
+          "शूद्रक",
+          "भारवि"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Vishnu Sharma is credited with authoring the Panchatantra.",
+        "hi": "पंचतंत्र की रचना का श्रेय विष्णु शर्मा को दिया जाता है।"
+      }
+    },
+    {
+      "id": 76,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "A train crosses a pole in 18 seconds and a 240 m long platform in 30 seconds. Find the length of the train (in meters).",
+        "options": [
+          "320 m",
+          "360 m",
+          "400 m",
+          "300 m"
+        ]
+      },
+      "hi": {
+        "prompt": "एक ट्रेन एक खंभे को 18 सेकंड में और 240 मीटर लंबे प्लेटफॉर्म को 30 सेकंड में पार करती है। ट्रेन की लंबाई (मीटर में) ज्ञात कीजिए।",
+        "options": [
+          "320 मीटर",
+          "360 मीटर",
+          "400 मीटर",
+          "300 मीटर"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Speed = 240 / (30 - 18) = 20 m/s; Train length = 20 × 18 = 360 m.",
+        "hi": "चाल = 240 / (30 - 18) = 20 मी/से; ट्रेन की लंबाई = 20 × 18 = 360 मीटर।"
+      }
+    },
+    {
+      "id": 77,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "In a certain code, SISTER is written as RHRSDQ. How is BROTHER written in that code?",
+        "options": [
+          "AQNSGDQ",
+          "CSQLIFS",
+          "AQNSHDQ",
+          "BQNSHDQ"
+        ]
+      },
+      "hi": {
+        "prompt": "एक निश्चित कूट में, SISTER को RHRSDQ लिखा जाता है। उसी कूट में BROTHER को कैसे लिखा जाएगा?",
+        "options": [
+          "AQNSGDQ",
+          "CSQLIFS",
+          "AQNSHDQ",
+          "BQNSHDQ"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Each letter shifts -1: B-1=A, R-1=Q, O-1=N, T-1=S, H-1=G, E-1=D, R-1=Q -> AQNSGDQ.",
+        "hi": "प्रत्येक अक्षर -1 पीछे जाता है: B-1=A, R-1=Q, O-1=N, T-1=S, H-1=G, E-1=D, R-1=Q -> AQNSGDQ।"
+      }
+    },
+    {
+      "id": 78,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Which acid is primarily present in vinegar?",
+        "options": [
+          "Citric acid",
+          "Acetic acid",
+          "Formic acid",
+          "Tartaric acid"
+        ]
+      },
+      "hi": {
+        "prompt": "सिरके (Vinegar) में मुख्य रूप से कौन सा अम्ल पाया जाता है?",
+        "options": [
+          "साइट्रिक अम्ल",
+          "एसिटिक अम्ल",
+          "फॉर्मिक अम्ल",
+          "टार्टरिक अम्ल"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Vinegar is a dilute aqueous solution of acetic acid (ethanoic acid).",
+        "hi": "सिरका एसिटिक अम्ल (एथेनोइक अम्ल) का तनु जलीय घोल होता है।"
+      }
+    },
+    {
+      "id": 79,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "The radius of a sphere is increased by 20%. By what percentage does its surface area increase?",
+        "options": [
+          "40%",
+          "44%",
+          "20%",
+          "60%"
+        ]
+      },
+      "hi": {
+        "prompt": "एक गोले की त्रिज्या में 20% की वृद्धि की जाती है। इसके पृष्ठीय क्षेत्रफल में कितने प्रतिशत की वृद्धि होगी?",
+        "options": [
+          "40%",
+          "44%",
+          "20%",
+          "60%"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Surface area ∝ r² => Percentage increase = 20 + 20 + (20 × 20)/100 = 44%.",
+        "hi": "पृष्ठीय क्षेत्रफल ∝ r² => प्रतिशत वृद्धि = 20 + 20 + (20 × 20)/100 = 44%।"
+      }
+    },
+    {
+      "id": 80,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "On a standard six-faced dice numbered 1 to 6, if faces 1, 2, 4, and 5 are all adjacent to face 3, which number is opposite to 3?",
+        "options": [
+          "1",
+          "4",
+          "6",
+          "5"
+        ]
+      },
+      "hi": {
+        "prompt": "1 से 6 तक अंकित एक मानक छह-फलकीय पासे में, यदि फलक 1, 2, 4 और 5 सभी फलक 3 के आसन्न हैं, तो 3 के विपरीत कौन सी संख्या होगी?",
+        "options": [
+          "1",
+          "4",
+          "6",
+          "5"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "A cube has 6 faces; since 1, 2, 4, and 5 are adjacent to 3, the only remaining face 6 must be opposite to 3.",
+        "hi": "एक घन में 6 फलक होते हैं; चूंकि 1, 2, 4 और 5, 3 के आसन्न हैं, इसलिए शेष फलक 6 ही 3 के विपरीत होगा।"
+      }
+    },
+    {
+      "id": 81,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Which mountain pass connects Himachal Pradesh with Ladakh?",
+        "options": [
+          "Nathu La",
+          "Bara-lacha La",
+          "Bomdi La",
+          "Zoji La"
+        ]
+      },
+      "hi": {
+        "prompt": "कौन सा पर्वतीय दर्रा हिमाचल प्रदेश को लद्दाख से जोड़ता है?",
+        "options": [
+          "नाथू ला",
+          "बारालाचा ला",
+          "बोमडी ला",
+          "जोजिला"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Bara-lacha La in the Zanskar range connects Lahaul district in Himachal Pradesh to Leh district in Ladakh.",
+        "hi": "जांस्कर पर्वत श्रृंखला में स्थित बारालाचा ला हिमाचल प्रदेश के लाहौल जिले को लद्दाख के लेह जिले से जोड़ता है।"
+      }
+    },
+    {
+      "id": 82,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "If (2x + 3)/5 - (x - 2)/3 = 3, find the value of x.",
+        "options": [
+          "24",
+          "25",
+          "26",
+          "27"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि (2x + 3)/5 - (x - 2)/3 = 3 है, तो x का मान ज्ञात कीजिए।",
+        "options": [
+          "24",
+          "25",
+          "26",
+          "27"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Multiply by 15: 3(2x + 3) - 5(x - 2) = 45 => 6x + 9 - 5x + 10 = 45 => x + 19 = 45 => x = 26.",
+        "hi": "15 से गुणा करने पर: 3(2x + 3) - 5(x - 2) = 45 => 6x + 9 - 5x + 10 = 45 => x + 19 = 45 => x = 26।"
+      }
+    },
+    {
+      "id": 83,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "A man starts facing North. He turns 45° clockwise, then 135° clockwise, and finally 90° anti-clockwise. Which direction is he facing now?",
+        "options": [
+          "East",
+          "South",
+          "West",
+          "North-East"
+        ]
+      },
+      "hi": {
+        "prompt": "एक व्यक्ति उत्तर की ओर मुख करके खड़ा है। वह 45° दक्षिणावर्त घूमता है, फिर 135° दक्षिणावर्त घूमता है, और अंत में 90° वामावर्त घूमता है। अब उसका मुख किस दिशा की ओर है?",
+        "options": [
+          "पूर्व",
+          "दक्षिण",
+          "पश्चिम",
+          "उत्तर-पूर्व"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Net rotation = +45° + 135° - 90° = +90° clockwise from North = East.",
+        "hi": "कुल घुमाव = +45° + 135° - 90° = उत्तर से +90° दक्षिणावर्त = पूर्व।"
+      }
+    },
+    {
+      "id": 84,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Which movement was launched by Mahatma Gandhi in August 1942 following the failure of the Cripps Mission?",
+        "options": [
+          "Non-Cooperation Movement",
+          "Civil Disobedience Movement",
+          "Quit India Movement",
+          "Champaran Satyagraha"
+        ]
+      },
+      "hi": {
+        "prompt": "क्रिप्स मिशन की विफलता के बाद अगस्त 1942 में महात्मा गांधी द्वारा कौन सा आंदोलन शुरू किया गया था?",
+        "options": [
+          "असहयोग आंदोलन",
+          "सविनय अवज्ञा आंदोलन",
+          "भारत छोड़ो आंदोलन",
+          "चंपारण सत्याग्रह"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "The Quit India Movement was launched on 8 August 1942 at the Bombay session of the AICC.",
+        "hi": "8 अगस्त 1942 को अखिल भारतीय कांग्रेस कमेटी के बंबई अधिवेशन में भारत छोड़ो आंदोलन शुरू किया गया था।"
+      }
+    },
+    {
+      "id": 85,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "A vendor buys 12 lemons for ₹10 and sells 10 lemons for ₹12. What is his profit percentage?",
+        "options": [
+          "44%",
+          "40%",
+          "20%",
+          "36%"
+        ]
+      },
+      "hi": {
+        "prompt": "एक विक्रेता ₹10 में 12 नींबू खरीदता है और ₹12 में 10 नींबू बेचता है। उसका लाभ प्रतिशत क्या है?",
+        "options": [
+          "44%",
+          "40%",
+          "20%",
+          "36%"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "For 60 lemons: CP = ₹50, SP = ₹72 => Profit% = (22/50) × 100 = 44%.",
+        "hi": "60 नींबुओं के लिए: क्रय मूल्य = ₹50, विक्रय मूल्य = ₹72 => लाभ% = (22/50) × 100 = 44%।"
+      }
+    },
+    {
+      "id": 86,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Find the next term in the alphanumeric series: A2Z, C4X, E6V, G8T, ?",
+        "options": [
+          "I10R",
+          "H10R",
+          "I10S",
+          "J10R"
+        ]
+      },
+      "hi": {
+        "prompt": "अल्फ़ान्यूमेरिक श्रृंखला में अगला पद ज्ञात कीजिए: A2Z, C4X, E6V, G8T, ?",
+        "options": [
+          "I10R",
+          "H10R",
+          "I10S",
+          "J10R"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "1st letter +2 (G->I), middle number +2 (8->10), last letter -2 (T->R) => I10R.",
+        "hi": "पहला अक्षर +2 (G->I), बीच की संख्या +2 (8->10), अंतिम अक्षर -2 (T->R) => I10R।"
+      }
+    },
+    {
+      "id": 87,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Which cell organelle is known as the 'powerhouse of the cell' because it generates ATP through cellular respiration?",
+        "options": [
+          "Ribosome",
+          "Golgi apparatus",
+          "Mitochondria",
+          "Lysosome"
+        ]
+      },
+      "hi": {
+        "prompt": "किस कोशिकांग को 'कोशिका का पावरहाउस' कहा जाता है क्योंकि यह कोशिकीय श्वसन के माध्यम से ATP उत्पन्न करता है?",
+        "options": [
+          "राइबोसोम",
+          "गॉल्जीकाय",
+          "माइटोकॉन्ड्रिया",
+          "लाइसोसोम"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Mitochondria produce adenosine triphosphate (ATP), the cell's main energy currency.",
+        "hi": "माइटोकॉन्ड्रिया एडेनोसिन ट्राइफॉस्फेट (ATP) का उत्पादन करते हैं, जो कोशिका की मुख्य ऊर्जा मुद्रा है।"
+      }
+    },
+    {
+      "id": 88,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "The diagonal of a square is 10√2 cm. What is the area of the square (in cm²)?",
+        "options": [
+          "50 cm²",
+          "100 cm²",
+          "200 cm²",
+          "25 cm²"
+        ]
+      },
+      "hi": {
+        "prompt": "एक वर्ग का विकर्ण 10√2 सेमी है। वर्ग का क्षेत्रफल (सेमी² में) क्या है?",
+        "options": [
+          "50 सेमी²",
+          "100 सेमी²",
+          "200 सेमी²",
+          "25 सेमी²"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Area = d² / 2 = (10√2)² / 2 = 200 / 2 = 100 cm².",
+        "hi": "क्षेत्रफल = d² / 2 = (10√2)² / 2 = 200 / 2 = 100 सेमी²।"
+      }
+    },
+    {
+      "id": 89,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Statements: All pens are pencils. Some pencils are erasers.\nConclusion I: Some pens are erasers.\nConclusion II: All pencils are pens.",
+        "options": [
+          "Only I follows",
+          "Only II follows",
+          "Both I and II follow",
+          "Neither I nor II follows"
+        ]
+      },
+      "hi": {
+        "prompt": "कथन: सभी पेन पेंसिल हैं। कुछ पेंसिल रबड़ हैं।\nनिष्कर्ष I: कुछ पेन रबड़ हैं।\nनिष्कर्ष II: सभी पेंसिल पेन हैं।",
+        "options": [
+          "केवल I अनुसरण करता है",
+          "केवल II अनुसरण करता है",
+          "I और II दोनों अनुसरण करते हैं",
+          "न तो I और न ही II अनुसरण करता है"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "Neither conclusion follows definitely from the given statements.",
+        "hi": "दिए गए कथनों से कोई भी निष्कर्ष निश्चित रूप से अनुसरण नहीं करता है।"
+      }
+    },
+    {
+      "id": 90,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Which river is known as 'Dakshin Ganga' (Ganga of the South) in peninsular India?",
+        "options": [
+          "Krishna",
+          "Kaveri",
+          "Godavari",
+          "Mahanadi"
+        ]
+      },
+      "hi": {
+        "prompt": "प्रायद्वीपीय भारत में किस नदी को 'दक्षिण गंगा' के नाम से जाना जाता है?",
+        "options": [
+          "कृष्णा",
+          "कावेरी",
+          "गोदावरी",
+          "महानदी"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "The Godavari is the longest river in peninsular India and is called Dakshin Ganga.",
+        "hi": "गोदावरी प्रायद्वीपीय भारत की सबसे लंबी नदी है और इसे दक्षिण गंगा कहा जाता है।"
+      }
+    },
+    {
+      "id": 91,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "If x : y = 3 : 4, find the value of (5x + 3y) / (7x - 2y).",
+        "options": [
+          "27/13",
+          "27/11",
+          "23/13",
+          "29/13"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि x : y = 3 : 4 है, तो (5x + 3y) / (7x - 2y) का मान ज्ञात कीजिए।",
+        "options": [
+          "27/13",
+          "27/11",
+          "23/13",
+          "29/13"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Substitute x = 3, y = 4: (15 + 12) / (21 - 8) = 27 / 13.",
+        "hi": "x = 3, y = 4 रखने पर: (15 + 12) / (21 - 8) = 27 / 13।"
+      }
+    },
+    {
+      "id": 92,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "If WATER is coded as YCVGT, what is the code for FIRE?",
+        "options": [
+          "HKTJ",
+          "HKTK",
+          "GKTG",
+          "HKTG"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि WATER को YCVGT लिखा जाता है, तो FIRE का कूट क्या होगा?",
+        "options": [
+          "HKTJ",
+          "HKTK",
+          "GKTG",
+          "HKTG"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "Each letter shifts +2: F+2=H, I+2=K, R+2=T, E+2=G -> HKTG.",
+        "hi": "प्रत्येक अक्षर +2 आगे बढ़ता है: F+2=H, I+2=K, R+2=T, E+2=G -> HKTG।"
+      }
+    },
+    {
+      "id": 93,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "The 'Green Revolution' in India during the late 1960s had the greatest impact on the production of which crop?",
+        "options": [
+          "Rice",
+          "Wheat",
+          "Pulses",
+          "Cotton"
+        ]
+      },
+      "hi": {
+        "prompt": "1960 के दशक के उत्तरार्ध में भारत में 'हरित क्रांति' का सर्वाधिक प्रभाव किस फसल के उत्पादन पर पड़ा था?",
+        "options": [
+          "चावल",
+          "गेहूँ",
+          "दालें",
+          "कपास"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "High-yielding variety (HYV) seeds boosted wheat production most dramatically in Punjab, Haryana, and western UP.",
+        "hi": "उच्च उपज देने वाली किस्मों (HYV) के बीजों से पंजाब, हरियाणा और पश्चिमी उत्तर प्रदेश में गेहूँ के उत्पादन में सर्वाधिक वृद्धि हुई।"
+      }
+    },
+    {
+      "id": 94,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "A sum of ₹8,000 amounts to ₹9,261 in 1.5 years at a certain rate of interest compounded half-yearly. What is the annual rate of interest?",
+        "options": [
+          "10%",
+          "8%",
+          "12%",
+          "6%"
+        ]
+      },
+      "hi": {
+        "prompt": "₹8,000 की राशि अर्धवार्षिक रूप से संयोजित एक निश्चित ब्याज दर पर 1.5 वर्षों में ₹9,261 हो जाती है। वार्षिक ब्याज दर क्या है?",
+        "options": [
+          "10%",
+          "8%",
+          "12%",
+          "6%"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "9261/8000 = (21/20)³ => half-yearly rate = 5% => annual rate = 10%.",
+        "hi": "9261/8000 = (21/20)³ => अर्धवार्षिक दर = 5% => वार्षिक दर = 10%।"
+      }
+    },
+    {
+      "id": 95,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Which of the following geometric figures is different from the rest? Square, Rectangle, Rhombus, Circle",
+        "options": [
+          "Square",
+          "Rhombus",
+          "Circle",
+          "Rectangle"
+        ]
+      },
+      "hi": {
+        "prompt": "निम्नलिखित में से कौन सी ज्यामितीय आकृति शेष से भिन्न है? वर्ग, आयत, समचतुर्भुज, वृत्त",
+        "options": [
+          "वर्ग",
+          "समचतुर्भुज",
+          "वृत्त",
+          "आयत"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Circle has a curved boundary with no straight sides, whereas the other three are quadrilaterals.",
+        "hi": "वृत्त की सीमा वक्र होती है और इसमें सीधी भुजाएं नहीं होतीं, जबकि अन्य तीनों चतुर्भुज हैं।"
+      }
+    },
+    {
+      "id": 96,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Who was the first Indian woman to win an Olympic medal?",
+        "options": [
+          "Mary Kom",
+          "Karnam Malleswari",
+          "P. V. Sindhu",
+          "Saina Nehwal"
+        ]
+      },
+      "hi": {
+        "prompt": "ओलंपिक पदक जीतने वाली पहली भारतीय महिला कौन थीं?",
+        "options": [
+          "मैरी कॉम",
+          "कर्णम मल्लेश्वरी",
+          "पी. वी. सिंधु",
+          "साइना नेहवाल"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Karnam Malleswari won a bronze medal in weightlifting at the 2000 Sydney Olympics.",
+        "hi": "कर्णम मल्लेश्वरी ने 2000 सिडनी ओलंपिक में भारोत्तोलन (वेटलिफ्टिंग) में कांस्य पदक जीता था।"
+      }
+    },
+    {
+      "id": 97,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "If 15% of A is equal to 20% of B, then A : B is:",
+        "options": [
+          "3 : 4",
+          "4 : 3",
+          "5 : 4",
+          "6 : 5"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि A का 15%, B के 20% के बराबर है, तो A : B क्या है?",
+        "options": [
+          "3 : 4",
+          "4 : 3",
+          "5 : 4",
+          "6 : 5"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "0.15A = 0.20B => A/B = 20/15 = 4/3.",
+        "hi": "0.15A = 0.20B => A/B = 20/15 = 4/3।"
+      }
+    },
+    {
+      "id": 98,
+      "section": "General Intelligence & Reasoning",
+      "subject": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "In a queue, Mohan is 14th from the front and Sohan is 17th from the back. If there are 8 people between them, what is the minimum possible number of people in the queue?",
+        "options": [
+          "39",
+          "21",
+          "23",
+          "31"
+        ]
+      },
+      "hi": {
+        "prompt": "एक कतार में मोहन आगे से 14वें स्थान पर है और सोहन पीछे से 17वें स्थान पर है। यदि उनके बीच 8 व्यक्ति हैं, तो कतार में व्यक्तियों की न्यूनतम संभावित संख्या क्या है?",
+        "options": [
+          "39",
+          "21",
+          "23",
+          "31"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Minimum (overlapping case) = 14 + 17 - 8 - 2 = 21.",
+        "hi": "न्यूनतम संख्या (ओवरलैप स्थिति) = 14 + 17 - 8 - 2 = 21।"
+      }
+    },
+    {
+      "id": 99,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "en": {
+        "prompt": "Which gas is most abundant in Earth's atmosphere by volume?",
+        "options": [
+          "Oxygen",
+          "Argon",
+          "Nitrogen",
+          "Carbon Dioxide"
+        ]
+      },
+      "hi": {
+        "prompt": "आयतन के अनुसार पृथ्वी के वायुमंडल में कौन सी गैस सर्वाधिक मात्रा में पाई जाती है?",
+        "options": [
+          "ऑक्सीजन",
+          "आर्गन",
+          "नाइट्रोजन",
+          "कार्बन डाइऑक्साइड"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Nitrogen accounts for approximately 78.08% of Earth's dry atmosphere.",
+        "hi": "पृथ्वी के शुष्क वायुमंडल में नाइट्रोजन लगभग 78.08% पाई जाती है।"
+      }
+    },
+    {
+      "id": 100,
+      "section": "Mathematics",
+      "subject": "Mathematics",
+      "en": {
+        "prompt": "The LCM of two numbers is 180 and their HCF is 6. If one of the numbers is 36, find the other number.",
+        "options": [
+          "24",
+          "30",
+          "36",
+          "40"
+        ]
+      },
+      "hi": {
+        "prompt": "दो संख्याओं का ल.स. (LCM) 180 है और उनका म.स. (HCF) 6 है। यदि इनमें से एक संख्या 36 है, तो दूसरी संख्या ज्ञात कीजिए।",
+        "options": [
+          "24",
+          "30",
+          "36",
+          "40"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Product of two numbers = LCM × HCF => 36 × N = 180 × 6 => N = 30.",
+        "hi": "दो संख्याओं का गुणनफल = ल.स. × म.स. => 36 × N = 180 × 6 => N = 30।"
+      }
+    }
+  ]
+}
