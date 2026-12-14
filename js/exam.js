@@ -1224,6 +1224,7 @@ export class ExamEngine {
     this._activeScorecardModel = null;
     this._mixerDebounceTimer = null;
     this._copyGuardListeners = [];
+    this.solutionSession = null;
 
     this._cacheDom();
     this._bindEvents();
@@ -1270,6 +1271,7 @@ export class ExamEngine {
       mobilePaletteToggleText: document.getElementById("mobilePaletteToggleText"),
       mobilePaletteBadge: document.getElementById("mobilePaletteBadge"),
       examSubmitBtn: document.getElementById("examSubmitBtn"),
+      solBackToScorecardBtn: document.getElementById("solBackToScorecardBtn"),
       sscFooterSubmitBtn: document.getElementById("sscFooterSubmitBtn"),
       sscCenterTestTitle: document.getElementById("sscCenterTestTitle"),
       sscCenterCandidateName: document.getElementById("sscCenterCandidateName"),
@@ -1288,6 +1290,8 @@ export class ExamEngine {
       examQNumCircle: document.getElementById("examQNumCircle"),
       examQCounter: document.getElementById("examQCounter"),
       examQMarks: document.getElementById("examQMarks"),
+      solSubjectTag: document.getElementById("solSubjectTag"),
+      solStatusBadge: document.getElementById("solStatusBadge"),
       examMobileQHeading: document.getElementById("examMobileQHeading"),
       railMarkPos: document.getElementById("railMarkPos"),
       railMarkNeg: document.getElementById("railMarkNeg"),
@@ -1301,6 +1305,14 @@ export class ExamEngine {
       examQuestionVisuals: document.getElementById("examQuestionVisuals"),
       examQuestionStem: document.getElementById("examQuestionStem"),
       examOptionsList: document.getElementById("examOptionsList"),
+      solExplanationCard: document.getElementById("solExplanationCard"),
+      solOfficialAttemptBadge: document.getElementById("solOfficialAttemptBadge"),
+      solExplanationText: document.getElementById("solExplanationText"),
+      solFooterActions: document.getElementById("solFooterActions"),
+      solReattemptBtn: document.getElementById("solReattemptBtn"),
+      solPracticeHint: document.getElementById("solPracticeHint"),
+      solPrevBtn: document.getElementById("solPrevBtn"),
+      solNextBtn: document.getElementById("solNextBtn"),
       clearResponseBtn: document.getElementById("clearResponseBtn"),
       markReviewNextBtn: document.getElementById("markReviewNextBtn"),
       prevQuestionBtn: document.getElementById("prevQuestionBtn"),
@@ -1320,6 +1332,7 @@ export class ExamEngine {
       railQuestionPaperBtn: document.getElementById("railQuestionPaperBtn"),
       railInstructionsBtn: document.getElementById("railInstructionsBtn"),
       drawerSubmitBtn: document.getElementById("drawerSubmitBtn"),
+      drawerBackToScorecardBtn: document.getElementById("drawerBackToScorecardBtn"),
 
       // Submit modal
       submitModal: document.getElementById("submitModal"),
@@ -1485,8 +1498,16 @@ export class ExamEngine {
     this.dom.resumeFromOverlayBtn.addEventListener("click", () => this._togglePause(false));
 
     const handleExamLangChange = (nextVal) => {
-      if (!this.session || this.session.isPaused || !CONFIG.features.enableBilingual) return;
-      this.session.lang = normalizeLanguageCode(nextVal);
+      if (!CONFIG.features.enableBilingual) return;
+      const normalizedLang = normalizeLanguageCode(nextVal);
+      if (this.solutionSession) {
+        this.solutionSession.lang = normalizedLang;
+        this.analyticsLang = normalizedLang;
+        this._renderSolutionQuestion(false);
+        return;
+      }
+      if (!this.session || this.session.isPaused) return;
+      this.session.lang = normalizedLang;
       this._renderExamQuestion(false);
       this._persistDraft();
     };
@@ -1529,11 +1550,31 @@ export class ExamEngine {
     this.dom.railReportBtn?.addEventListener("click", () => this._openRailwayReportModal());
 
     this.dom.examBookmarkBtn.addEventListener("click", async () => {
+      if (this.solutionSession) {
+        const q = this.solutionSession.items[this.solutionSession.currentIndex]?.question;
+        if (!q) return;
+        const added = await authService.toggleBookmark(this.solutionSession.test.id, q.id);
+        this._syncBookmarkButton(this.solutionSession.test.id, q.id);
+        this.onNotify(added ? "Question bookmarked" : "Bookmark removed");
+        return;
+      }
       if (!this.session || this.session.isPaused) return;
       const q = this.session.test.questions[this.session.currentIndex];
       const added = await authService.toggleBookmark(this.session.test.id, q.id);
       this._syncBookmarkButton(this.session.test.id, q.id);
       this.onNotify(added ? "Question bookmarked" : "Bookmark removed");
+    });
+
+    this.dom.solBackToScorecardBtn?.addEventListener("click", () => this.closeSolutionViewer({ navigate: true }));
+    this.dom.drawerBackToScorecardBtn?.addEventListener("click", () => this.closeSolutionViewer({ navigate: true }));
+    this.dom.solReattemptBtn?.addEventListener("click", () => this._toggleSingleQuestionReattempt());
+    this.dom.solPrevBtn?.addEventListener("click", () => {
+      if (!this.solutionSession) return;
+      this._jumpSolutionQuestion(this.solutionSession.currentIndex - 1);
+    });
+    this.dom.solNextBtn?.addEventListener("click", () => {
+      if (!this.solutionSession) return;
+      this._jumpSolutionQuestion(this.solutionSession.currentIndex + 1);
     });
 
     this.dom.clearResponseBtn.addEventListener("click", () => this._clearCurrentResponse());
@@ -1599,7 +1640,11 @@ export class ExamEngine {
       this.onNavigateView("dashboard");
     });
     this.dom.anViewSolutionsBtn?.addEventListener("click", () => {
-      this.dom.analyticsSolutionsSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (this.activeAnalyticsAttempt && this.activeAnalyticsTest) {
+        this.openSolutionViewer();
+      } else {
+        this.dom.analyticsSolutionsSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     });
     this.dom.anExportReportBtn?.addEventListener("click", () => this._exportAnalyticsReport());
     this.dom.scTogglePreviewBtn?.addEventListener("click", () => {
@@ -2226,6 +2271,11 @@ export class ExamEngine {
    * --------------------------------------------------------------------- */
   startExam(test, lang = "en", { historyMode = "push" } = {}) {
     this._stopTimer();
+    if (this.solutionSession) {
+      this.closeSolutionViewer({ navigate: false });
+    } else {
+      this._syncSolutionUiMode(false);
+    }
     const rules = getTestRules(test);
     const totalSeconds = rules.durationMinutes * 60;
     const { isRailway, isSsc } = this._applyCbtLayoutMode(test);
@@ -2286,6 +2336,11 @@ export class ExamEngine {
     }
 
     this._stopTimer();
+    if (this.solutionSession) {
+      this.closeSolutionViewer({ navigate: false });
+    } else {
+      this._syncSolutionUiMode(false);
+    }
     const rules = getTestRules(test);
     const totalSeconds = Number(draft.totalSeconds) > 0 ? Number(draft.totalSeconds) : rules.durationMinutes * 60;
     const qCount = test.questions.length;
@@ -2932,7 +2987,8 @@ export class ExamEngine {
 
   _isInlinePaletteViewport() {
     if (typeof window === "undefined") return false;
-    return Boolean((this.session?.isRailway || this.session?.isSsc) && window.innerWidth >= 1024);
+    const activeSess = this.session || this.solutionSession;
+    return Boolean((activeSess?.isRailway || activeSess?.isSsc) && window.innerWidth >= 1024);
   }
 
   _isPaletteCurrentlyVisible() {
@@ -2958,8 +3014,9 @@ export class ExamEngine {
       this.dom.mobilePaletteToggle.setAttribute("aria-expanded", String(visible));
       this.dom.mobilePaletteToggle.classList.toggle("is-palette-open", visible);
     }
+    const activeSess = this.session || this.solutionSession;
     if (this.dom.mobilePaletteToggleText) {
-      if (!this._isInlinePaletteViewport() && (this.session?.isSsc || this.session?.isRailway)) {
+      if (!this._isInlinePaletteViewport() && (activeSess?.isSsc || activeSess?.isRailway)) {
         this.dom.mobilePaletteToggleText.textContent = visible ? "Hide" : "Palette";
       } else {
         this.dom.mobilePaletteToggleText.textContent = visible ? "Hide Palette" : "Show Palette";
@@ -2972,10 +3029,15 @@ export class ExamEngine {
         this.dom.markReviewNextBtn.textContent = this.session.isSsc ? "Mark for Review" : "Mark for Review & Next";
       }
     }
-    if (this.dom.mobilePaletteBadge && this.session) {
-      const counts = this._getPaletteCounts();
-      const answered = counts.answered + counts["answered-marked"];
-      this.dom.mobilePaletteBadge.textContent = `${answered}/${this.session.test.questions.length}`;
+    if (this.dom.mobilePaletteBadge && activeSess) {
+      if (this.solutionSession) {
+        const solved = this.solutionSession.items.filter((i) => i.officialOutcome !== "unattempted").length;
+        this.dom.mobilePaletteBadge.textContent = `${solved}/${this.solutionSession.items.length}`;
+      } else if (this.session) {
+        const counts = this._getPaletteCounts();
+        const answered = counts.answered + counts["answered-marked"];
+        this.dom.mobilePaletteBadge.textContent = `${answered}/${this.session.test.questions.length}`;
+      }
     }
   }
 
@@ -4126,5 +4188,478 @@ export class ExamEngine {
         }
       })();
     }
+  }
+
+  /* -----------------------------------------------------------------------
+   * Unified CBT Solution Viewer (Both SSC & Railway + Single-Q Re-attempt)
+   * --------------------------------------------------------------------- */
+  _syncSolutionUiMode(enabled) {
+    const viewEl = this.dom.viewExam;
+    if (viewEl) {
+      if (enabled) {
+        viewEl.setAttribute("data-solution-mode", "true");
+      } else {
+        viewEl.removeAttribute("data-solution-mode");
+      }
+    }
+    document.body.classList.toggle("is-solution-cbt", Boolean(enabled));
+
+    if (this.dom.solBackToScorecardBtn) this.dom.solBackToScorecardBtn.hidden = !enabled;
+    if (this.dom.solFooterActions) this.dom.solFooterActions.hidden = !enabled;
+    if (this.dom.drawerBackToScorecardBtn) this.dom.drawerBackToScorecardBtn.hidden = !enabled;
+
+    if (this.dom.examSubmitBtn) this.dom.examSubmitBtn.hidden = enabled;
+    if (this.dom.examPauseBtn) this.dom.examPauseBtn.hidden = enabled;
+    if (this.dom.examTimerBox) this.dom.examTimerBox.hidden = enabled;
+    if (this.dom.railTimerWrap) this.dom.railTimerWrap.hidden = enabled;
+    if (this.dom.railReportBtn) this.dom.railReportBtn.hidden = enabled;
+    if (this.dom.drawerSubmitBtn) this.dom.drawerSubmitBtn.hidden = enabled;
+    if (this.dom.railQuestionPaperBtn) this.dom.railQuestionPaperBtn.hidden = enabled;
+    if (this.dom.railInstructionsBtn) this.dom.railInstructionsBtn.hidden = enabled;
+    if (this.dom.sscFooterSubmitBtn) this.dom.sscFooterSubmitBtn.hidden = enabled;
+
+    if (!enabled) {
+      if (this.dom.solSubjectTag) this.dom.solSubjectTag.hidden = true;
+      if (this.dom.solStatusBadge) this.dom.solStatusBadge.hidden = true;
+      if (this.dom.solExplanationCard) this.dom.solExplanationCard.hidden = true;
+      if (this.dom.solPracticeHint) this.dom.solPracticeHint.hidden = true;
+      if (!this.session) {
+        document.body.classList.remove("is-railway-cbt", "is-ssc-cbt");
+        if (viewEl) {
+          delete viewEl.dataset.cbtMode;
+          viewEl.style.removeProperty("--ssc-zoom-scale");
+        }
+      }
+    }
+  }
+
+  openSolutionViewer(attempt = this.activeAnalyticsAttempt, test = this.activeAnalyticsTest, { historyMode = "push", initialIndex = 0 } = {}) {
+    if (!attempt || !test || !Array.isArray(test.questions) || !test.questions.length) {
+      this.dom.analyticsSolutionsSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    this._stopTimer();
+    this._setActiveTestCopyProtection(false);
+    const { isRailway, isSsc } = this._applyCbtLayoutMode(test);
+    const safeResponses = Array.isArray(attempt.responses) ? attempt.responses : [];
+
+    const items = test.questions.map((q, idx) => {
+      const resp =
+        safeResponses.find((r) => String(r.questionId) === String(q.id)) ||
+        safeResponses[idx] ||
+        null;
+      const rawSel = resp?.selectedIndex;
+      const userSelectedIndex =
+        rawSel !== null && rawSel !== undefined && Number.isInteger(Number(rawSel)) ? Number(rawSel) : null;
+      const correctIndex = Number(q.correctIndex ?? q.answer ?? 0);
+      let officialOutcome = "unattempted";
+      if (userSelectedIndex !== null) {
+        officialOutcome = userSelectedIndex === correctIndex ? "correct" : "incorrect";
+      }
+      return {
+        index: idx,
+        question: q,
+        userSelectedIndex,
+        correctIndex,
+        officialOutcome,
+        timeSpentSeconds: Math.max(0, Number(resp?.timeSpentSeconds || 0))
+      };
+    });
+
+    this.solutionSession = {
+      attempt,
+      test,
+      isRailway,
+      isSsc,
+      rules: getTestRules(test),
+      lang: normalizeLanguageCode(this.analyticsLang || attempt.language || CONFIG.features.defaultLanguage || "en"),
+      currentIndex: Math.max(0, Math.min(items.length - 1, Number(initialIndex) || 0)),
+      items,
+      reattempts: new Map()
+    };
+
+    if (this.dom.examBrandBadge) this.dom.examBrandBadge.textContent = CONFIG.branding.appName;
+    if (this.dom.examTestTitle) this.dom.examTestTitle.textContent = test.title || "Mock Test";
+    if (this.dom.examLangSelect) {
+      this.dom.examLangSelect.hidden = !CONFIG.features.enableBilingual;
+    }
+    if (this.dom.examBookmarkBtn) {
+      this.dom.examBookmarkBtn.hidden = !CONFIG.features.enableBookmarks;
+    }
+
+    this._syncSolutionUiMode(true);
+    const savedHidden = this._readInlinePalettePref();
+    this.dom.examWorkspace?.classList.toggle(
+      "is-palette-collapsed",
+      Boolean((isRailway || isSsc) && this._isInlinePaletteViewport() && savedHidden)
+    );
+    this.dom.questionPaletteDrawer?.classList.remove("open");
+    this.dom.paletteBackdrop?.classList.remove("open");
+    this.dom.examPauseOverlay.hidden = true;
+    this.dom.submitModal.hidden = true;
+
+    this._renderSolutionQuestion(true);
+    this._renderSolutionPalette();
+    this._syncPaletteToggleUI();
+    this.onNavigateView("exam", { historyMode, testId: test.id });
+  }
+
+  closeSolutionViewer({ navigate = true } = {}) {
+    this._questionTranslateAbort?.abort();
+    this._questionTranslateAbort = null;
+    this.solutionSession = null;
+    this._syncSolutionUiMode(false);
+    this.dom.questionPaletteDrawer?.classList.remove("open");
+    this.dom.paletteBackdrop?.classList.remove("open");
+
+    if (navigate) {
+      if (this.activeAnalyticsAttempt && this.activeAnalyticsTest) {
+        this.showAnalytics(this.activeAnalyticsAttempt, this.activeAnalyticsTest, { historyMode: "replace" });
+      } else {
+        this.onNavigateView("dashboard", { historyMode: "replace" });
+      }
+    }
+  }
+
+  _jumpSolutionQuestion(index) {
+    if (!this.solutionSession) return;
+    if (index < 0 || index >= this.solutionSession.items.length) return;
+    this.solutionSession.currentIndex = index;
+    this._renderSolutionQuestion(true);
+    this._renderSolutionPalette();
+  }
+
+  _toggleSingleQuestionReattempt() {
+    if (!this.solutionSession) return;
+    const idx = this.solutionSession.currentIndex;
+    const existing = this.solutionSession.reattempts.get(idx);
+
+    if (existing?.active && !existing.checked) {
+      // Cancel waiting re-attempt back to official solution view
+      this.solutionSession.reattempts.delete(idx);
+    } else {
+      // Start fresh ephemeral single-question practice attempt
+      this.solutionSession.reattempts.set(idx, {
+        active: true,
+        pickedIndex: null,
+        checked: false
+      });
+    }
+    this._renderSolutionQuestion(false);
+  }
+
+  _renderSolutionQuestion(animate = true) {
+    const sess = this.solutionSession;
+    if (!sess) return;
+    const { test, currentIndex, lang, items, reattempts } = sess;
+    const item = items[currentIndex];
+    if (!item) return;
+
+    const { question, userSelectedIndex, correctIndex, officialOutcome, timeSpentSeconds } = item;
+    const reattempt = reattempts.get(currentIndex) || null;
+    const isReattemptActive = Boolean(reattempt?.active);
+    const isPracticeWaiting = Boolean(isReattemptActive && !reattempt.checked);
+    const isPracticeChecked = Boolean(isReattemptActive && reattempt.checked);
+
+    if (this.dom.examQNumCircle) {
+      this.dom.examQNumCircle.textContent = String(currentIndex + 1);
+    }
+    if (this.dom.examMobileQHeading) {
+      this.dom.examMobileQHeading.textContent = `Question No. ${currentIndex + 1}`;
+    }
+    if (this.dom.examQCounter) {
+      this.dom.examQCounter.textContent = `Question No. ${currentIndex + 1} of ${items.length}`;
+    }
+    if (this.dom.examQMarks) {
+      this.dom.examQMarks.hidden = true;
+    }
+    if (this.dom.railQuestionTime) {
+      this.dom.railQuestionTime.textContent = formatTimeMMSS(timeSpentSeconds);
+    }
+
+    if (this.dom.solSubjectTag) {
+      const qSub = String(question.section || question.subject || question.topic || test.subject || test.folder || "").trim();
+      this.dom.solSubjectTag.textContent = qSub;
+      this.dom.solSubjectTag.hidden = !qSub;
+    }
+
+    if (this.dom.solStatusBadge) {
+      if (isPracticeWaiting) {
+        this.dom.solStatusBadge.textContent = "Practice Re-attempt";
+        this.dom.solStatusBadge.className = "badge badge-amber sol-status-badge";
+      } else if (isPracticeChecked) {
+        const practiceCorrect = reattempt.pickedIndex === correctIndex;
+        this.dom.solStatusBadge.textContent = practiceCorrect ? "Re-attempt: Correct" : "Re-attempt: Incorrect";
+        this.dom.solStatusBadge.className = `badge ${practiceCorrect ? "badge-emerald" : "badge-rose"} sol-status-badge`;
+      } else if (officialOutcome === "correct") {
+        this.dom.solStatusBadge.textContent = "Correct";
+        this.dom.solStatusBadge.className = "badge badge-emerald sol-status-badge";
+      } else if (officialOutcome === "incorrect") {
+        this.dom.solStatusBadge.textContent = "Incorrect";
+        this.dom.solStatusBadge.className = "badge badge-rose sol-status-badge";
+      } else {
+        this.dom.solStatusBadge.textContent = "Unattempted";
+        this.dom.solStatusBadge.className = "badge badge-neutral sol-status-badge";
+      }
+      this.dom.solStatusBadge.hidden = false;
+    }
+
+    const activeLang = CONFIG.features.enableBilingual ? normalizeLanguageCode(lang) : "en";
+    if (this.dom.examLangSelect) this.dom.examLangSelect.value = activeLang;
+    if (this.dom.railLangSelect) this.dom.railLangSelect.value = activeLang;
+
+    this._syncBookmarkButton(test.id, question.id);
+
+    const loc = getLocalizedQuestionData(question, activeLang, { testId: test.id });
+    const renderLang = loc.actualLang;
+
+    this._questionTranslateAbort?.abort();
+    this._questionTranslateAbort = null;
+    this._questionRenderToken = (this._questionRenderToken || 0) + 1;
+    const renderToken = this._questionRenderToken;
+
+    this.dom.examQuestionStem.classList.toggle("is-translating", Boolean(loc.needsTranslation));
+    if (this.dom.examLangFallbackNote) {
+      if (loc.needsTranslation) {
+        const reqMeta = getLanguageMeta(loc.requestedLang);
+        this.dom.examLangFallbackNote.classList.add("is-translating");
+        this.dom.examLangFallbackNote.innerHTML = `<span class="tr-spinner" aria-hidden="true"></span><span>Translating to ${reqMeta.nativeLabel} (${reqMeta.label})...</span>`;
+        this.dom.examLangFallbackNote.hidden = false;
+      } else if (loc.usedFallback) {
+        const reqMeta = getLanguageMeta(loc.requestedLang);
+        const actMeta = getLanguageMeta(loc.actualLang);
+        this.dom.examLangFallbackNote.classList.remove("is-translating");
+        this.dom.examLangFallbackNote.textContent = `${reqMeta.label} (${reqMeta.nativeLabel}) translation isn't added to this question yet — showing ${actMeta.label}.`;
+        this.dom.examLangFallbackNote.hidden = false;
+      } else {
+        this.dom.examLangFallbackNote.classList.remove("is-translating");
+        this.dom.examLangFallbackNote.hidden = true;
+        this.dom.examLangFallbackNote.textContent = "";
+      }
+    }
+
+    this.dom.examQuestionStem.setAttribute("lang", renderLang);
+    const hasDiVisual = renderQuestionVisuals(this.dom.examQuestionVisuals, question, renderLang);
+    this.dom.examQuestionStage?.classList.toggle("has-di-visual", hasDiVisual);
+    renderMathAwareText(this.dom.examQuestionStem, loc.prompt);
+
+    const options = loc.options || [];
+    this.dom.examOptionsList.innerHTML = "";
+    options.forEach((optText, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+
+      let optClasses = "option-card";
+      let badgeHtml = "";
+
+      if (isPracticeWaiting) {
+        optClasses += " is-sol-practice";
+      } else if (isPracticeChecked) {
+        optClasses += " is-sol-review";
+        const isCorrectOpt = idx === correctIndex;
+        const isPickedOpt = idx === reattempt.pickedIndex;
+        if (isCorrectOpt) {
+          optClasses += " is-sol-correct";
+          badgeHtml = isPickedOpt
+            ? `<span class="sol-opt-tag is-correct">&#10003; Correct &bull; Practice Pick</span>`
+            : `<span class="sol-opt-tag is-correct">&#10003; Correct Answer</span>`;
+        } else if (isPickedOpt) {
+          optClasses += " is-sol-wrong";
+          badgeHtml = `<span class="sol-opt-tag is-wrong">&#10005; Your Practice Pick</span>`;
+        }
+      } else {
+        optClasses += " is-sol-review";
+        const isCorrectOpt = idx === correctIndex;
+        const isUserOpt = idx === userSelectedIndex;
+        if (isCorrectOpt) {
+          optClasses += " is-sol-correct";
+          badgeHtml = isUserOpt
+            ? `<span class="sol-opt-tag is-correct">&#10003; Correct Answer &bull; Your Answer</span>`
+            : `<span class="sol-opt-tag is-correct">&#10003; Correct Answer</span>`;
+        } else if (isUserOpt) {
+          optClasses += " is-sol-wrong";
+          badgeHtml = `<span class="sol-opt-tag is-wrong">&#10005; Your Answer</span>`;
+        }
+      }
+
+      btn.className = optClasses;
+      btn.setAttribute("role", "radio");
+      btn.setAttribute(
+        "aria-checked",
+        String(
+          isPracticeChecked
+            ? idx === reattempt.pickedIndex
+            : isPracticeWaiting
+              ? false
+              : idx === userSelectedIndex
+        )
+      );
+      if (!isPracticeWaiting) {
+        btn.disabled = true;
+      }
+
+      btn.innerHTML = `
+        <span class="option-letter"><span class="opt-alpha">${OPTION_LETTERS[idx]}</span><span class="opt-num">${idx + 1}.</span></span>
+        <span class="option-text"></span>
+        ${badgeHtml}
+      `;
+      const optLabel = btn.querySelector(".option-text");
+      optLabel.setAttribute("lang", renderLang);
+      renderMathAwareText(optLabel, optText);
+
+      if (isPracticeWaiting) {
+        btn.addEventListener("click", () => {
+          if (!this.solutionSession) return;
+          this.solutionSession.reattempts.set(currentIndex, {
+            active: true,
+            pickedIndex: idx,
+            checked: true
+          });
+          playFeedbackTone(idx === correctIndex ? 760 : 380, 45);
+          this._renderSolutionQuestion(false);
+        });
+      }
+
+      this.dom.examOptionsList.appendChild(btn);
+    });
+
+    // Inline Explanation Card (hidden during unchecked single-question practice, visible otherwise)
+    if (this.dom.solExplanationCard) {
+      this.dom.solExplanationCard.hidden = isPracticeWaiting;
+    }
+    if (this.dom.solOfficialAttemptBadge) {
+      let attemptNote = "Your Exam Attempt: Unattempted";
+      let badgeTone = "is-neutral";
+      if (userSelectedIndex !== null && OPTION_LETTERS[userSelectedIndex]) {
+        const letter = OPTION_LETTERS[userSelectedIndex];
+        attemptNote =
+          officialOutcome === "correct"
+            ? `Your Exam Attempt: Option ${letter} (Correct)`
+            : `Your Exam Attempt: Option ${letter} (Incorrect)`;
+        badgeTone = officialOutcome === "correct" ? "is-correct" : "is-wrong";
+      }
+      this.dom.solOfficialAttemptBadge.textContent = attemptNote;
+      this.dom.solOfficialAttemptBadge.className = `sol-official-attempt-badge ${badgeTone}`;
+      this.dom.solOfficialAttemptBadge.hidden = false;
+    }
+    if (this.dom.solExplanationText) {
+      this.dom.solExplanationText.setAttribute("lang", renderLang);
+      const expStr = String(loc.explanation || "").trim();
+      renderMathAwareText(
+        this.dom.solExplanationText,
+        expStr || "Detailed explanation is not available for this question."
+      );
+    }
+
+    if (this.dom.solReattemptBtn) {
+      this.dom.solReattemptBtn.textContent = isPracticeWaiting
+        ? "Show Solution"
+        : isPracticeChecked
+          ? "Re-attempt Again"
+          : "Re-attempt Question";
+    }
+    if (this.dom.solPracticeHint) {
+      this.dom.solPracticeHint.hidden = !isPracticeWaiting;
+    }
+    if (this.dom.solPrevBtn) {
+      this.dom.solPrevBtn.disabled = currentIndex === 0;
+    }
+    if (this.dom.solNextBtn) {
+      this.dom.solNextBtn.disabled = currentIndex === items.length - 1;
+    }
+
+    if (loc.needsTranslation) {
+      const abortCtrl = new AbortController();
+      this._questionTranslateAbort = abortCtrl;
+      translateQuestionRuntime({
+        testId: test.id,
+        question,
+        targetLang: activeLang,
+        signal: abortCtrl.signal
+      }).then((res) => {
+        if (
+          renderToken !== this._questionRenderToken ||
+          !this.solutionSession ||
+          this.solutionSession.test.id !== test.id ||
+          this.solutionSession.currentIndex !== currentIndex ||
+          this.solutionSession.lang !== activeLang
+        ) {
+          return;
+        }
+        this.dom.examQuestionStem.classList.remove("is-translating");
+        if (res?.ok && res.prompt && Array.isArray(res.options)) {
+          this.dom.examQuestionStem.setAttribute("lang", activeLang);
+          renderMathAwareText(this.dom.examQuestionStem, res.prompt);
+          const optLabels = this.dom.examOptionsList.querySelectorAll(".option-text");
+          optLabels.forEach((lbl, idx) => {
+            if (res.options[idx] !== undefined) {
+              lbl.setAttribute("lang", activeLang);
+              renderMathAwareText(lbl, res.options[idx]);
+            }
+          });
+          if (this.dom.solExplanationText && res.explanation) {
+            this.dom.solExplanationText.setAttribute("lang", activeLang);
+            renderMathAwareText(this.dom.solExplanationText, res.explanation);
+          }
+          if (this.dom.examLangFallbackNote) {
+            this.dom.examLangFallbackNote.classList.remove("is-translating");
+            this.dom.examLangFallbackNote.hidden = true;
+            this.dom.examLangFallbackNote.textContent = "";
+          }
+        }
+      });
+    }
+
+    if (animate && this.dom.examQuestionStage) {
+      this.dom.examQuestionStage.classList.remove("slide-fade");
+      void this.dom.examQuestionStage.offsetWidth;
+      this.dom.examQuestionStage.classList.add("slide-fade");
+    }
+  }
+
+  _renderSolutionPalette() {
+    const sess = this.solutionSession;
+    if (!sess) return;
+    const { items, currentIndex } = sess;
+
+    const correctCount = items.filter((i) => i.officialOutcome === "correct").length;
+    const incorrectCount = items.filter((i) => i.officialOutcome === "incorrect").length;
+    const unattemptedCount = items.filter((i) => i.officialOutcome === "unattempted").length;
+
+    if (this.dom.paletteSummary) {
+      this.dom.paletteSummary.innerHTML = `
+        <div class="pal-stat-chip">
+          <span class="pal-chip-label"><span class="pal-swatch pal-sol-correct">${correctCount}</span><span>Correct</span></span>
+        </div>
+        <div class="pal-stat-chip">
+          <span class="pal-chip-label"><span class="pal-swatch pal-sol-incorrect">${incorrectCount}</span><span>Incorrect</span></span>
+        </div>
+        <div class="pal-stat-chip is-wide">
+          <span class="pal-chip-label"><span class="pal-swatch pal-sol-unattempted">${unattemptedCount}</span><span>Unattempted</span></span>
+        </div>
+      `;
+    }
+
+    if (this.dom.paletteGrid) {
+      this.dom.paletteGrid.innerHTML = "";
+      items.forEach((item, idx) => {
+        const statusCls = `pal-sol-${item.officialOutcome}`;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `pal-btn ${statusCls}${idx === currentIndex ? " current" : ""}`;
+        btn.textContent = String(idx + 1);
+        btn.setAttribute("aria-label", `Question ${idx + 1}: ${item.officialOutcome}`);
+        btn.addEventListener("click", () => {
+          this._jumpSolutionQuestion(idx);
+          if (!this._isInlinePaletteViewport()) {
+            this._togglePaletteDrawer(false);
+          }
+        });
+        this.dom.paletteGrid.appendChild(btn);
+      });
+    }
+
+    this._syncPaletteToggleUI();
   }
 }
