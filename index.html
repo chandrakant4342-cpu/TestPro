@@ -899,6 +899,10 @@
             Submit Test
           </button>
 
+          <button type="button" id="solBackToScorecardBtn" class="btn btn-outline btn-sm sol-back-btn" hidden>
+            &larr; Back to Scorecard
+          </button>
+
           <div id="sscHeaderCandidateChip" class="ssc-header-avatar-box" title="Candidate Profile">
             <span id="sscHeaderAvatar" class="chip-avatar">TP</span>
           </div>
@@ -976,6 +980,8 @@
               <span id="examQNumCircle" class="cbt-q-num-badge mono-num">1</span>
               <span id="examQCounter" class="q-counter mono-num">Question 1 of 10</span>
               <span id="examQMarks" class="marks-pill mono-num" hidden></span>
+              <span id="solSubjectTag" class="badge badge-soft sol-subject-tag" hidden></span>
+              <span id="solStatusBadge" class="badge sol-status-badge" hidden></span>
             </div>
             <div class="q-meta-right">
               <div id="railQuestionTools" class="cbt-question-tools">
@@ -1036,6 +1042,13 @@
               <p id="examQuestionStem" class="question-stem"></p>
             </div>
             <div id="examOptionsList" class="options-list" role="radiogroup" aria-label="Answer Options"></div>
+            <div id="solExplanationCard" class="sol-explanation-card" hidden>
+              <div class="sol-exp-head">
+                <span class="sol-exp-title">Explanation / Solution</span>
+                <span id="solOfficialAttemptBadge" class="sol-official-attempt-badge" hidden></span>
+              </div>
+              <div id="solExplanationText" class="explanation-text sol-explanation-text"></div>
+            </div>
           </div>
 
           <footer class="exam-footer">
@@ -1058,6 +1071,18 @@
                 data-requires-online="true">
                 Submit Test
               </button>
+            </div>
+            <div id="solFooterActions" class="sol-footer-actions" hidden>
+              <div class="sol-footer-left">
+                <button type="button" id="solReattemptBtn" class="btn btn-violet-soft sol-reattempt-btn">
+                  Re-attempt Question
+                </button>
+                <span id="solPracticeHint" class="sol-practice-hint" hidden>Pick any option below to check</span>
+              </div>
+              <div class="sol-footer-right">
+                <button type="button" id="solPrevBtn" class="btn btn-outline">Previous</button>
+                <button type="button" id="solNextBtn" class="btn btn-primary">Next</button>
+              </div>
             </div>
           </footer>
         </div>
@@ -1127,6 +1152,9 @@
             </div>
             <button type="button" id="drawerSubmitBtn" class="btn btn-primary btn-block"
               data-requires-online="true">Submit Test</button>
+            <button type="button" id="drawerBackToScorecardBtn" class="btn btn-outline btn-block sol-drawer-back-btn" hidden>
+              Back to Scorecard
+            </button>
           </div>
         </aside>
       </div>
