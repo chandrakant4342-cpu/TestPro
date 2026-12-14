@@ -1,4 +1,4 @@
-const CACHE_NAME = "testpro-pwa-v54";
+const CACHE_NAME = "testpro-pwa-v56";
 const APP_SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -16,7 +16,9 @@ const APP_SHELL_ASSETS = [
   "./js/app.js",
   "./icons/icon.svg",
   "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./icons/icon-512.png",
+  "./icons/ssc-exam.png",
+  "./icons/railway-exam.png"
 ];
 
 function isTestsRequest(url) {
