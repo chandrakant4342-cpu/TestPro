@@ -15,6 +15,7 @@
     "./data/railway/full-mock/railway-ntpc-cbt-1.json",
     "./data/railway/full-mock/ntpc-cbt1-full-mock-2.json",
     "./data/railway/full-mock/station-master-full-mock-1.json",
-    "./data/railway/full-mock/ntpc-cbt1-full-mock-3.json"
+    "./data/railway/full-mock/ntpc-cbt1-full-mock-3.json",
+    "./data/railway/full-mock/ntpc_full_mock_4_bilingual_100q.json"
   ]
 }
