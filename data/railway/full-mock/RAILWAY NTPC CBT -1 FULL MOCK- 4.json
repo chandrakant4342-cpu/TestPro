@@ -1,0 +1,2717 @@
+{
+  "test_title": "RAILWAY NTPC CBT -1 FULL MOCK- 4",
+  "exam": "RRB NTPC CBT-1",
+  "difficulty": "High / Tough (TCS Pattern)",
+  "total_questions": 100,
+  "total_marks": 100,
+  "duration_minutes": 90,
+  "negative_marking": 0.33,
+  "language": "Bilingual (English & Hindi)",
+  "sections": {
+    "General_Awareness": 40,
+    "Mathematics": 30,
+    "General_Intelligence_and_Reasoning": 30
+  },
+  "questions": [
+    {
+      "id": 1,
+      "section": "General Awareness",
+      "question_en": "Which Article of the Constitution of India empowers the President to consult the Supreme Court on a question of law or fact of public importance, and what is the nature of the opinion rendered?",
+      "question_hi": "भारत के संविधान का कौन सा अनुच्छेद राष्ट्रपति को सार्वजनिक महत्व के विधि या तथ्य के प्रश्न पर सर्वोच्च न्यायालय से परामर्श करने का अधिकार देता है, और दी गई राय की प्रकृति क्या होती है?",
+      "options": {
+        "A": {
+          "en": "Article 143; Binding on the President",
+          "hi": "अनुच्छेद 143; राष्ट्रपति पर बाध्यकारी"
+        },
+        "B": {
+          "en": "Article 143; Advisory and not binding on the President",
+          "hi": "अनुच्छेद 143; सलाहकारी और राष्ट्रपति पर बाध्यकारी नहीं"
+        },
+        "C": {
+          "en": "Article 131; Binding on both Parliament and President",
+          "hi": "अनुच्छेद 131; संसद और राष्ट्रपति दोनों पर बाध्यकारी"
+        },
+        "D": {
+          "en": "Article 142; Mandatory for executive enforcement",
+          "hi": "अनुच्छेद 142; कार्यकारी प्रवर्तन के लिए अनिवार्य"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "Under Article 143, the President can seek the advisory opinion of the Supreme Court. This opinion is purely advisory in nature and is not binding on the President.",
+      "explanation_hi": "अनुच्छेद 143 के तहत राष्ट्रपति सर्वोच्च न्यायालय की सलाहकार राय ले सकते हैं। यह राय विशुद्ध रूप से सलाहकारी प्रकृति की होती है और राष्ट्रपति पर बाध्यकारी नहीं होती है।"
+    },
+    {
+      "id": 2,
+      "section": "General Awareness",
+      "question_en": "In the context of Indian temple architecture, which of the following temples is a classic example of the Vesara style built under the Western Chalukyas?",
+      "question_hi": "भारतीय मंदिर वास्तुकला के संदर्भ में, निम्नलिखित में से कौन सा मंदिर पश्चिमी चालुक्यों के अधीन निर्मित वेसर शैली का एक उत्कृष्ट उदाहरण है?",
+      "options": {
+        "A": {
+          "en": "Kandariya Mahadeva Temple, Khajuraho",
+          "hi": "कंदरिया महादेव मंदिर, खजुराहो"
+        },
+        "B": {
+          "en": "Brihadisvara Temple, Thanjavur",
+          "hi": "बृहदीश्वर मंदिर, तंजावुर"
+        },
+        "C": {
+          "en": "Kasivisvesvara Temple, Lakkundi",
+          "hi": "काशीविश्वेश्वर मंदिर, लक्कुंडी"
+        },
+        "D": {
+          "en": "Lingaraja Temple, Bhubaneswar",
+          "hi": "लिंगराज मंदिर, भुवनेश्वर"
+        }
+      },
+      "correct_option": "C",
+      "explanation_en": "The Kasivisvesvara Temple at Lakkundi (Karnataka) was built by the Western Chalukyas in the Vesara style (a hybrid of Nagara and Dravida styles).",
+      "explanation_hi": "लक्कुंडी (कर्नाटक) स्थित काशीविश्वेश्वर मंदिर पश्चिमी चालुक्यों द्वारा वेसर शैली (नागर और द्रविड़ शैलियों का मिश्रण) में बनवाया गया था।"
+    },
+    {
+      "id": 3,
+      "section": "General Awareness",
+      "question_en": "If the Cash Reserve Ratio (CRR) is lowered by the Reserve Bank of India, what is its immediate impact on credit creation by commercial banks?",
+      "question_hi": "यदि भारतीय रिजर्व बैंक द्वारा नकद आरक्षित अनुपात (CRR) कम किया जाता है, तो वाणिज्यिक बैंकों द्वारा साख सृजन पर इसका तत्काल क्या प्रभाव पड़ता है?",
+      "options": {
+        "A": {
+          "en": "Credit creation decreases due to lower liquidity",
+          "hi": "कम तरलता के कारण साख सृजन घटता है"
+        },
+        "B": {
+          "en": "Credit creation increases as banks have higher loanable funds",
+          "hi": "साख सृजन बढ़ता है क्योंकि बैंकों के पास ऋण देने योग्य अधिक धन होता है"
+        },
+        "C": {
+          "en": "No impact on credit creation; only SLR affects it",
+          "hi": "साख सृजन पर कोई प्रभाव नहीं; केवल SLR इसे प्रभावित करता है"
+        },
+        "D": {
+          "en": "Money multiplier becomes zero",
+          "hi": "मुद्रा गुणक शून्य हो जाता है"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "Lowering CRR reduces the fraction of deposits banks must keep with RBI, increasing their excess reserves and expanding the money multiplier and credit creation.",
+      "explanation_hi": "CRR कम करने से बैंकों को RBI के पास कम नकदी रखनी पड़ती है, जिससे उनके पास ऋण देने योग्य अधिशेष राशि बढ़ती है और साख सृजन में वृद्धि होती है।"
+    },
+    {
+      "id": 4,
+      "section": "General Awareness",
+      "question_en": "Which of the following enzyme-substrate pairs is INCORRECTLY matched regarding human digestion?",
+      "question_hi": "मानव पाचन के संबंध में निम्नलिखित में से कौन सा एंजाइम-सब्सट्रेट युग्म गलत सुमेलित है?",
+      "options": {
+        "A": {
+          "en": "Steapsin – Emulsified fats",
+          "hi": "स्टीप्सिन – पायसीकृत वसा"
+        },
+        "B": {
+          "en": "Ptyalin – Cooked starch",
+          "hi": "टायलिन – पका हुआ स्टार्च"
+        },
+        "C": {
+          "en": "Rennin – Caseinogen (milk protein)",
+          "hi": "रेनिन – कैसिनोजेन (दूध प्रोटीन)"
+        },
+        "D": {
+          "en": "Pepsin – Maltose",
+          "hi": "पेप्सिन – माल्टोज"
+        }
+      },
+      "correct_option": "D",
+      "explanation_en": "Pepsin acts on proteins in the stomach to convert them into peptones and proteoses, whereas Maltase acts on maltose.",
+      "explanation_hi": "पेप्सिन आमाशय में प्रोटीन पर कार्य करके उन्हें पेप्टोन और प्रोटियोस में परिवर्तित करता है, जबकि माल्टेज माल्टोज पर कार्य करता है।"
+    },
+    {
+      "id": 5,
+      "section": "General Awareness",
+      "question_en": "Arrange the following geological/physiographic features of India from North to South: 1. Karewas 2. Bhabar 3. Malwa Plateau 4. Cardamom Hills",
+      "question_hi": "भारत की निम्नलिखित भूवैज्ञानिक/भौतिक विशेषताओं को उत्तर से दक्षिण के क्रम में व्यवस्थित करें: 1. करेवा 2. भाबर 3. मालवा पठार 4. इलायची की पहाड़ियाँ",
+      "options": {
+        "A": {
+          "en": "1 - 2 - 3 - 4",
+          "hi": "1 - 2 - 3 - 4"
+        },
+        "B": {
+          "en": "2 - 1 - 3 - 4",
+          "hi": "2 - 1 - 3 - 4"
+        },
+        "C": {
+          "en": "1 - 3 - 2 - 4",
+          "hi": "1 - 3 - 2 - 4"
+        },
+        "D": {
+          "en": "2 - 3 - 1 - 4",
+          "hi": "2 - 3 - 1 - 4"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Karewas (Kashmir Valley) -> Bhabar (foothills of Shiwaliks) -> Malwa Plateau (Central India) -> Cardamom Hills (Southernmost Western Ghats).",
+      "explanation_hi": "करेवा (कश्मीर घाटी) -> भाबर (शिवालिक की तलहटी) -> मालवा पठार (मध्य भारत) -> इलायची की पहाड़ियाँ (दक्षिणतम पश्चिमी घाट)।"
+    },
+    {
+      "id": 6,
+      "section": "General Awareness",
+      "question_en": "During the 1857 Revolt, who led the rebellion in Faizabad and was famously known as 'Danka Shah' by the British?",
+      "question_hi": "1857 के विद्रोह के दौरान फैजाबाद में विद्रोह का नेतृत्व किसने किया था और अंग्रेजों द्वारा उन्हें 'डंका शाह' के नाम से जाना जाता था?",
+      "options": {
+        "A": {
+          "en": "Bakht Khan",
+          "hi": "बख्त खान"
+        },
+        "B": {
+          "en": "Maulvi Ahmadullah Shah",
+          "hi": "मौलवी अहमदुल्लाह शाह"
+        },
+        "C": {
+          "en": "Khan Bahadur Khan",
+          "hi": "खान बहादुर खान"
+        },
+        "D": {
+          "en": "Azimullah Khan",
+          "hi": "अजीमुल्लाह खान"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "Maulvi Ahmadullah Shah led the revolt in Faizabad (Awadh) and was called 'Danka Shah' because he moved around with a drum (danka) beating to rally people.",
+      "explanation_hi": "मौलवी अहमदुल्लाह शाह ने फैजाबाद (अवध) में विद्रोह का नेतृत्व किया और लोगों को एकजुट करने के लिए डंका बजाते हुए चलने के कारण उन्हें 'डंका शाह' कहा जाता था।"
+    },
+    {
+      "id": 7,
+      "section": "General Awareness",
+      "question_en": "In computer networking, which protocol operates at the Transport Layer of the OSI model and provides connectionless, unreliable datagram delivery with minimal overhead?",
+      "question_hi": "कंप्यूटर नेटवर्किंग में, कौन सा प्रोटोकॉल OSI मॉडल की ट्रांसपोर्ट लेयर पर कार्य करता है और न्यूनतम ओवरहेड के साथ कनेक्शनरहित, अविश्वसनीय डेटाग्राम डिलीवरी प्रदान करता है?",
+      "options": {
+        "A": {
+          "en": "TCP (Transmission Control Protocol)",
+          "hi": "TCP (ट्रांसमिशन कंट्रोल प्रोटोकॉल)"
+        },
+        "B": {
+          "en": "UDP (User Datagram Protocol)",
+          "hi": "UDP (यूजर डेटाग्राम प्रोटोकॉल)"
+        },
+        "C": {
+          "en": "ICMP (Internet Control Message Protocol)",
+          "hi": "ICMP (इंटरनेट कंट्रोल मैसेज प्रोटोकॉल)"
+        },
+        "D": {
+          "en": "ARP (Address Resolution Protocol)",
+          "hi": "ARP (एड्रेस रेजोल्यूशन प्रोटोकॉल)"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "UDP is a Transport Layer protocol that sends datagrams without establishing a handshake or guaranteeing delivery, making it fast for streaming and gaming.",
+      "explanation_hi": "UDP एक ट्रांसपोर्ट लेयर प्रोटोकॉल है जो बिना हैंडशेक या डिलीवरी की गारंटी के डेटाग्राम भेजता है, जिससे यह स्ट्रीमिंग और गेमिंग के लिए तेज होता है।"
+    },
+    {
+      "id": 8,
+      "section": "General Awareness",
+      "question_en": "Which of the following chemical compounds is used in breathalyzer tests by traffic police, changing color from orange to green upon reaction with ethanol?",
+      "question_hi": "ट्रैफिक पुलिस द्वारा ब्रेथलाइज़र परीक्षणों में निम्नलिखित में से किस रासायनिक यौगिक का उपयोग किया जाता है, जो इथेनॉल के साथ अभिक्रिया करने पर नारंगी से हरे रंग में बदल जाता है?",
+      "options": {
+        "A": {
+          "en": "Potassium permanganate",
+          "hi": "पोटेशियम परमैंगनेट"
+        },
+        "B": {
+          "en": "Acidified potassium dichromate",
+          "hi": "अम्लीकृत पोटेशियम डाइक्रोमेट"
+        },
+        "C": {
+          "en": "Sodium thiosulfate",
+          "hi": "सोडियम थायोसल्फेट"
+        },
+        "D": {
+          "en": "Silver nitrate",
+          "hi": "सिल्वर नाइट्रेट"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "Acidified potassium dichromate (K2Cr2O7, orange) oxidizes ethanol to acetic acid and is itself reduced to chromium(III) sulfate (green).",
+      "explanation_hi": "अम्लीकृत पोटेशियम डाइक्रोमेट (K2Cr2O7, नारंगी) इथेनॉल को एसिटिक एसिड में ऑक्सीकृत करता है और स्वयं क्रोमियम (III) सल्फेट (हरा) में अपचयित हो जाता है।"
+    },
+    {
+      "id": 9,
+      "section": "General Awareness",
+      "question_en": "Which Five-Year Plan of India was terminated a year ahead of schedule by the Janata Party government, introducing the concept of 'Rolling Plan'?",
+      "question_hi": "जनता पार्टी सरकार द्वारा भारत की किस पंचवर्षीय योजना को निर्धारित समय से एक वर्ष पहले समाप्त कर दिया गया था और 'रोलिंग प्लान' की अवधारणा पेश की गई थी?",
+      "options": {
+        "A": {
+          "en": "Fourth Five-Year Plan",
+          "hi": "चौथी पंचवर्षीय योजना"
+        },
+        "B": {
+          "en": "Fifth Five-Year Plan",
+          "hi": "पाँचवीं पंचवर्षीय योजना"
+        },
+        "C": {
+          "en": "Sixth Five-Year Plan",
+          "hi": "छठी पंचवर्षीय योजना"
+        },
+        "D": {
+          "en": "Seventh Five-Year Plan",
+          "hi": "सातवीं पंचवर्षीय योजना"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "The Fifth Five-Year Plan (1974–1979) was terminated in 1978 by the Morarji Desai-led Janata Party government, which introduced the Rolling Plan (1978–1980).",
+      "explanation_hi": "पाँचवीं पंचवर्षीय योजना (1974-1979) को 1978 में मोरारजी देसाई के नेतृत्व वाली जनता पार्टी सरकार द्वारा समाप्त कर दिया गया था, जिसने रोलिंग प्लान (1978-1980) की शुरुआत की।"
+    },
+    {
+      "id": 10,
+      "section": "General Awareness",
+      "question_en": "The 'Kambala' traditional buffalo race is primarily associated with which state, and in which season is it traditionally held?",
+      "question_hi": "पारंपरिक भैंसा दौड़ 'कंबाला' मुख्य रूप से किस राज्य से जुड़ी है, और यह पारंपरिक रूप से किस मौसम में आयोजित की जाती है?",
+      "options": {
+        "A": {
+          "en": "Tamil Nadu; Summer",
+          "hi": "तमिलनाडु; ग्रीष्म ऋतु"
+        },
+        "B": {
+          "en": "Karnataka; Winter (post-monsoon paddy harvest)",
+          "hi": "कर्नाटक; शीत ऋतु (मानसून के बाद धान की कटाई)"
+        },
+        "C": {
+          "en": "Kerala; Spring",
+          "hi": "केरल; वसंत ऋतु"
+        },
+        "D": {
+          "en": "Andhra Pradesh; Monsoon",
+          "hi": "आंध्र प्रदेश; मानसून"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "Kambala is an annual buffalo race held in the coastal Tulu Nadu region of Karnataka during winter (November to March) after the monsoon paddy harvest.",
+      "explanation_hi": "कंबाला कर्नाटक के तटीय तुलु नाडु क्षेत्र में मानसून के बाद धान की कटाई के पश्चात शीत ऋतु (नवंबर से मार्च) के दौरान आयोजित की जाने वाली एक वार्षिक भैंसा दौड़ है।"
+    },
+    {
+      "id": 11,
+      "section": "General Awareness",
+      "question_en": "Consider the following statements regarding the 'PM Surya Ghar: Muft Bijli Yojana':\n1. It aims to provide free electricity up to 300 units every month to 1 crore households.\n2. It is implemented by the Ministry of Power.\nWhich of the statements given above is/are correct?",
+      "question_hi": "'पीएम सूर्य घर: मुफ्त बिजली योजना' के संबंध में निम्नलिखित कथनों पर विचार करें:\n1. इसका उद्देश्य 1 करोड़ घरों को हर महीने 300 यूनिट तक मुफ्त बिजली प्रदान करना है।\n2. इसे विद्युत मंत्रालय द्वारा कार्यान्वित किया जाता है।\nऊपर दिए गए कथनों में से कौन सा/से सही है/हैं?",
+      "options": {
+        "A": {
+          "en": "1 only",
+          "hi": "केवल 1"
+        },
+        "B": {
+          "en": "2 only",
+          "hi": "केवल 2"
+        },
+        "C": {
+          "en": "Both 1 and 2",
+          "hi": "1 और 2 दोनों"
+        },
+        "D": {
+          "en": "Neither 1 nor 2",
+          "hi": "न तो 1 और न ही 2"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Statement 1 is correct (up to 300 units free electricity per month for 1 crore households). Statement 2 is incorrect because the nodal ministry is the Ministry of New and Renewable Energy (MNRE).",
+      "explanation_hi": "कथन 1 सही है (1 करोड़ घरों के लिए प्रति माह 300 यूनिट तक मुफ्त बिजली)। कथन 2 गलत है क्योंकि इसका नोडल मंत्रालय नवीन और नवीकरणीय ऊर्जा मंत्रालय (MNRE) है।"
+    },
+    {
+      "id": 12,
+      "section": "General Awareness",
+      "question_en": "When a ray of light travels from an optically denser medium to an optically rarer medium at an angle of incidence greater than the critical angle, which phenomenon occurs?",
+      "question_hi": "जब प्रकाश की एक किरण क्रांतिक कोण से अधिक आपतन कोण पर प्रकाशिक रूप से सघन माध्यम से विरल माध्यम में जाती है, तो कौन सी घटना घटित होती है?",
+      "options": {
+        "A": {
+          "en": "Total Internal Reflection",
+          "hi": "पूर्ण आंतरिक परावर्तन"
+        },
+        "B": {
+          "en": "Diffraction",
+          "hi": "विवर्तन"
+        },
+        "C": {
+          "en": "Rayleigh Scattering",
+          "hi": "रेले प्रकीर्णन"
+        },
+        "D": {
+          "en": "Polarization",
+          "hi": "ध्रुवण"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Total Internal Reflection (TIR) occurs when light travels from a denser to a rarer medium and the angle of incidence exceeds the critical angle.",
+      "explanation_hi": "पूर्ण आंतरिक परावर्तन (TIR) तब होता है जब प्रकाश सघन माध्यम से विरल माध्यम में जाता है और आपतन कोण क्रांतिक कोण से अधिक हो जाता है।"
+    },
+    {
+      "id": 13,
+      "section": "General Awareness",
+      "question_en": "Who among the following Delhi Sultans established 'Diwan-i-Kohi' (Department of Agriculture) and introduced token currency of bronze/copper coins?",
+      "question_hi": "निम्नलिखित दिल्ली सुल्तानों में से किसने 'दीवान-ए-कोही' (कृषि विभाग) की स्थापना की और कांस्य/तांबे के सिक्कों की सांकेतिक मुद्रा शुरू की?",
+      "options": {
+        "A": {
+          "en": "Alauddin Khalji",
+          "hi": "अलाउद्दीन खिलजी"
+        },
+        "B": {
+          "en": "Muhammad bin Tughluq",
+          "hi": "मुहम्मद बिन तुगलक"
+        },
+        "C": {
+          "en": "Firoz Shah Tughlaq",
+          "hi": "फिरोज शाह तुगलक"
+        },
+        "D": {
+          "en": "Ghiyasuddin Balban",
+          "hi": "गियासुद्दीन बलबन"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "Muhammad bin Tughluq created Diwan-i-Amir-Kohi to improve agriculture and introduced token currency in 1329–30.",
+      "explanation_hi": "मुहम्मद बिन तुगलक ने कृषि में सुधार के लिए दीवान-ए-अमीर-कोही की स्थापना की और 1329-30 में सांकेतिक मुद्रा शुरू की।"
+    },
+    {
+      "id": 14,
+      "section": "General Awareness",
+      "question_en": "Which Schedule of the Indian Constitution deals with the allocation of seats in the Council of States (Rajya Sabha) to the States and Union Territories?",
+      "question_hi": "भारतीय संविधान की कौन सी अनुसूची राज्यों और केंद्र शासित प्रदेशों को राज्यों की परिषद (राज्यसभा) में सीटों के आवंटन से संबंधित है?",
+      "options": {
+        "A": {
+          "en": "Third Schedule",
+          "hi": "तीसरी अनुसूची"
+        },
+        "B": {
+          "en": "Fourth Schedule",
+          "hi": "चौथी अनुसूची"
+        },
+        "C": {
+          "en": "Seventh Schedule",
+          "hi": "सातवीं अनुसूची"
+        },
+        "D": {
+          "en": "Tenth Schedule",
+          "hi": "दसवीं अनुसूची"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "The Fourth Schedule of the Indian Constitution contains provisions as to the allocation of seats in the Council of States (Rajya Sabha).",
+      "explanation_hi": "भारतीय संविधान की चौथी अनुसूची में राज्यों की परिषद (राज्यसभा) में सीटों के आवंटन के संबंध में प्रावधान हैं।"
+    },
+    {
+      "id": 15,
+      "section": "General Awareness",
+      "question_en": "Which Strait separates the Andaman Islands from the Nicobar Islands in the Bay of Bengal?",
+      "question_hi": "बंगाल की खाड़ी में कौन सा जलडमरूमध्य/चैनल अंडमान द्वीप समूह को निकोबार द्वीप समूह से अलग करता है?",
+      "options": {
+        "A": {
+          "en": "Duncan Passage",
+          "hi": "डंकन पास"
+        },
+        "B": {
+          "en": "Ten Degree Channel",
+          "hi": "दस डिग्री चैनल"
+        },
+        "C": {
+          "en": "Nine Degree Channel",
+          "hi": "नौ डिग्री चैनल"
+        },
+        "D": {
+          "en": "Eight Degree Channel",
+          "hi": "आठ डिग्री चैनल"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "The Ten Degree Channel (along 10°N latitude) separates Little Andaman from Car Nicobar.",
+      "explanation_hi": "दस डिग्री चैनल (10° उत्तरी अक्षांश के साथ) लिटिल अंडमान को कार निकोबार से अलग करता है।"
+    },
+    {
+      "id": 16,
+      "section": "General Awareness",
+      "question_en": "In cellular respiration, the Krebs cycle (Citric Acid Cycle) takes place in which specific part of a eukaryotic cell?",
+      "question_hi": "कोशिकीय श्वसन में, क्रेब्स चक्र (साइट्रिक एसिड चक्र) एक यूकेरियोटिक कोशिका के किस विशिष्ट भाग में होता है?",
+      "options": {
+        "A": {
+          "en": "Cytoplasm (Cytosol)",
+          "hi": "कोशिकाद्रव्य (साइटोसोल)"
+        },
+        "B": {
+          "en": "Mitochondrial matrix",
+          "hi": "माइटोकॉन्ड्रियल मैट्रिक्स"
+        },
+        "C": {
+          "en": "Inner mitochondrial membrane",
+          "hi": "आंतरिक माइटोकॉन्ड्रियल झिल्ली"
+        },
+        "D": {
+          "en": "Endoplasmic reticulum",
+          "hi": "अंतर्द्रव्यी जालिका"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "Glycolysis occurs in the cytoplasm, the Krebs cycle occurs in the mitochondrial matrix, and the Electron Transport Chain (ETC) occurs on the inner mitochondrial membrane.",
+      "explanation_hi": "ग्लाइकोलाइसिस कोशिकाद्रव्य में होता है, क्रेब्स चक्र माइटोकॉन्ड्रियल मैट्रिक्स में होता है, और इलेक्ट्रॉन परिवहन श्रृंखला (ETC) आंतरिक माइटोकॉन्ड्रियल झिल्ली पर होती है।"
+    },
+    {
+      "id": 17,
+      "section": "General Awareness",
+      "question_en": "Who authored the famous Sanskrit drama 'Mudrarakshasa', which narrates the ascent of King Chandragupta Maurya to power in India?",
+      "question_hi": "प्रसिद्ध संस्कृत नाटक 'मुद्राराक्षस' की रचना किसने की थी, जिसमें भारत में राजा चंद्रगुप्त मौर्य के सत्ता में आने का वर्णन है?",
+      "options": {
+        "A": {
+          "en": "Vishakhadatta",
+          "hi": "विशाखदत्त"
+        },
+        "B": {
+          "en": "Shudraka",
+          "hi": "शूद्रक"
+        },
+        "C": {
+          "en": "Bhasa",
+          "hi": "भास"
+        },
+        "D": {
+          "en": "Kalidasa",
+          "hi": "कालिदास"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Mudrarakshasa is a historical play in Sanskrit by Vishakhadatta that narrates the ascent of Chandragupta Maurya with the help of Chanakya.",
+      "explanation_hi": "मुद्राराक्षस विशाखदत्त द्वारा रचित संस्कृत का एक ऐतिहासिक नाटक है जो चाणक्य की सहायता से चंद्रगुप्त मौर्य के उत्थान का वर्णन करता है।"
+    },
+    {
+      "id": 18,
+      "section": "General Awareness",
+      "question_en": "Which international organization publishes the 'World Economic Outlook' report twice a year?",
+      "question_hi": "कौन सा अंतर्राष्ट्रीय संगठन वर्ष में दो बार 'वर्ल्ड इकोनॉमिक आउटलुक' रिपोर्ट प्रकाशित करता है?",
+      "options": {
+        "A": {
+          "en": "World Bank",
+          "hi": "विश्व बैंक"
+        },
+        "B": {
+          "en": "International Monetary Fund (IMF)",
+          "hi": "अंतर्राष्ट्रीय मुद्रा कोष (IMF)"
+        },
+        "C": {
+          "en": "World Economic Forum (WEF)",
+          "hi": "विश्व आर्थिक मंच (WEF)"
+        },
+        "D": {
+          "en": "United Nations Conference on Trade and Development (UNCTAD)",
+          "hi": "व्यापार और विकास पर संयुक्त राष्ट्र सम्मेलन (UNCTAD)"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "The World Economic Outlook (WEO) is a survey conducted and published twice a year (April and October) by the International Monetary Fund (IMF).",
+      "explanation_hi": "वर्ल्ड इकोनॉमिक आउटलुक (WEO) अंतर्राष्ट्रीय मुद्रा कोष (IMF) द्वारा वर्ष में दो बार (अप्रैल और अक्टूबर) आयोजित और प्रकाशित किया जाने वाला एक सर्वेक्षण है।"
+    },
+    {
+      "id": 19,
+      "section": "General Awareness",
+      "question_en": "Which of the following is an example of a 'Non-volatile' primary memory that can be electrically erased and reprogrammed in blocks?",
+      "question_hi": "निम्नलिखित में से कौन सी एक 'नॉन-वोलेटाइल' प्राइमरी मेमोरी का उदाहरण है जिसे विद्युत रूप से मिटाया और ब्लॉकों में पुनः प्रोग्राम किया जा सकता है?",
+      "options": {
+        "A": {
+          "en": "SRAM",
+          "hi": "SRAM"
+        },
+        "B": {
+          "en": "DRAM",
+          "hi": "DRAM"
+        },
+        "C": {
+          "en": "EEPROM / Flash Memory",
+          "hi": "EEPROM / फ्लैश मेमोरी"
+        },
+        "D": {
+          "en": "CPU Register",
+          "hi": "सीपीयू रजिस्टर"
+        }
+      },
+      "correct_option": "C",
+      "explanation_en": "EEPROM (Electrically Erasable Programmable Read-Only Memory) and Flash memory are non-volatile and can be erased and reprogrammed electrically.",
+      "explanation_hi": "EEPROM (इलेक्ट्रिकली इरेजेबल प्रोग्रामेबल रीड-ओनली मेमोरी) और फ्लैश मेमोरी नॉन-वोलेटाइल होती हैं और इन्हें विद्युत रूप से मिटाया और पुनः प्रोग्राम किया जा सकता है।"
+    },
+    {
+      "id": 20,
+      "section": "General Awareness",
+      "question_en": "Match the following Classical Dances with their respective states:\n1. Sattriya - a. Kerala\n2. Mohiniyattam - b. Assam\n3. Kuchipudi - c. Odisha\n4. Odissi - d. Andhra Pradesh",
+      "question_hi": "निम्नलिखित शास्त्रीय नृत्यों का उनके संबंधित राज्यों से मिलान करें:\n1. सत्रिया - a. केरल\n2. मोहिनीअट्टम - b. असम\n3. कुचिपुड़ी - c. ओडिशा\n4. ओडिसी - d. आंध्र प्रदेश",
+      "options": {
+        "A": {
+          "en": "1-b, 2-a, 3-d, 4-c",
+          "hi": "1-b, 2-a, 3-d, 4-c"
+        },
+        "B": {
+          "en": "1-a, 2-b, 3-d, 4-c",
+          "hi": "1-a, 2-b, 3-d, 4-c"
+        },
+        "C": {
+          "en": "1-b, 2-d, 3-a, 4-c",
+          "hi": "1-b, 2-d, 3-a, 4-c"
+        },
+        "D": {
+          "en": "1-c, 2-a, 3-d, 4-b",
+          "hi": "1-c, 2-a, 3-d, 4-b"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Sattriya belongs to Assam, Mohiniyattam to Kerala, Kuchipudi to Andhra Pradesh, and Odissi to Odisha.",
+      "explanation_hi": "सत्रिया असम से, मोहिनीअट्टम केरल से, कुचिपुड़ी आंध्र प्रदेश से और ओडिसी ओडिशा से संबंधित है।"
+    },
+    {
+      "id": 21,
+      "section": "General Awareness",
+      "question_en": "Which Indian Biosphere Reserve is the first to be included in UNESCO's World Network of Biosphere Reserves in the year 2000?",
+      "question_hi": "वर्ष 2000 में यूनेस्को के बायोस्फीयर रिजर्व के विश्व नेटवर्क में शामिल होने वाला भारत का पहला बायोस्फीयर रिजर्व कौन सा है?",
+      "options": {
+        "A": {
+          "en": "Sundarbans",
+          "hi": "सुंदरबन"
+        },
+        "B": {
+          "en": "Gulf of Mannar",
+          "hi": "मन्नार की खाड़ी"
+        },
+        "C": {
+          "en": "Nilgiri",
+          "hi": "नीलगिरि"
+        },
+        "D": {
+          "en": "Nanda Devi",
+          "hi": "नंदा देवी"
+        }
+      },
+      "correct_option": "C",
+      "explanation_en": "The Nilgiri Biosphere Reserve (established in 1986) was the first biosphere reserve from India to be included in UNESCO's Man and the Biosphere (MAB) programme in 2000.",
+      "explanation_hi": "नीलगिरि बायोस्फीयर रिजर्व (1986 में स्थापित) 2000 में यूनेस्को के मैन एंड द बायोस्फीयर (MAB) कार्यक्रम में शामिल होने वाला भारत का पहला बायोस्फीयर रिजर्व था।"
+    },
+    {
+      "id": 22,
+      "section": "General Awareness",
+      "question_en": "What is the dimensional formula of Coefficient of Viscosity (η)?",
+      "question_hi": "श्यानता गुणांक (η) का विमीय सूत्र क्या है?",
+      "options": {
+        "A": {
+          "en": "[M L⁻¹ T⁻¹]",
+          "hi": "[M L⁻¹ T⁻¹]"
+        },
+        "B": {
+          "en": "[M L⁻¹ T⁻²]",
+          "hi": "[M L⁻¹ T⁻²]"
+        },
+        "C": {
+          "en": "[M L² T⁻²]",
+          "hi": "[M L² T⁻²]"
+        },
+        "D": {
+          "en": "[M⁰ L² T⁻¹]",
+          "hi": "[M⁰ L² T⁻¹]"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "From Newton's formula F = η A (dv/dx), η = F / (A * dv/dx) = [M L T⁻²] / ([L²] * [T⁻¹]) = [M L⁻¹ T⁻¹].",
+      "explanation_hi": "न्यूटन के सूत्र F = η A (dv/dx) से, η = F / (A * dv/dx) = [M L T⁻²] / ([L²] * [T⁻¹]) = [M L⁻¹ T⁻¹]।"
+    },
+    {
+      "id": 23,
+      "section": "General Awareness",
+      "question_en": "Who was the first Indian to win an individual Olympic medal in independent India, and in which event did he achieve this feat?",
+      "question_hi": "स्वतंत्र भारत में व्यक्तिगत ओलंपिक पदक जीतने वाले पहले भारतीय कौन थे, और उन्होंने किस स्पर्धा में यह उपलब्धि हासिल की थी?",
+      "options": {
+        "A": {
+          "en": "Khashaba Dadasaheb Jadhav; Wrestling (1952 Helsinki)",
+          "hi": "खाशाबा दादासाहेब जाधव; कुश्ती (1952 हेलसिंकी)"
+        },
+        "B": {
+          "en": "Leander Paes; Tennis (1996 Atlanta)",
+          "hi": "लिएंडर पेस; टेनिस (1996 अटलांटा)"
+        },
+        "C": {
+          "en": "Karnam Malleswari; Weightlifting (2000 Sydney)",
+          "hi": "कर्णम मल्लेश्वरी; भारोत्तोलन (2000 सिडनी)"
+        },
+        "D": {
+          "en": "Milkha Singh; Athletics (1960 Rome)",
+          "hi": "मिल्खा सिंह; एथलेटिक्स (1960 रोम)"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "K.D. Jadhav won a bronze medal in freestyle wrestling at the 1952 Summer Olympics in Helsinki, becoming independent India's first individual Olympic medalist.",
+      "explanation_hi": "के.डी. जाधव ने 1952 में हेलसिंकी में आयोजित ग्रीष्मकालीन ओलंपिक में फ्रीस्टाइल कुश्ती में कांस्य पदक जीता और स्वतंत्र भारत के पहले व्यक्तिगत ओलंपिक पदक विजेता बने।"
+    },
+    {
+      "id": 24,
+      "section": "General Awareness",
+      "question_en": "Which Constitutional Amendment Act reduced the voting age in India from 21 years to 18 years for Lok Sabha and State Legislative Assembly elections?",
+      "question_hi": "किस संविधान संशोधन अधिनियम ने भारत में लोकसभा और राज्य विधानसभा चुनावों के लिए मतदान की आयु 21 वर्ष से घटाकर 18 वर्ष कर दी?",
+      "options": {
+        "A": {
+          "en": "42nd Amendment Act, 1976",
+          "hi": "42वाँ संशोधन अधिनियम, 1976"
+        },
+        "B": {
+          "en": "44th Amendment Act, 1978",
+          "hi": "44वाँ संशोधन अधिनियम, 1978"
+        },
+        "C": {
+          "en": "61st Amendment Act, 1988",
+          "hi": "61वाँ संशोधन अधिनियम, 1988"
+        },
+        "D": {
+          "en": "73rd Amendment Act, 1992",
+          "hi": "73वाँ संशोधन अधिनियम, 1992"
+        }
+      },
+      "correct_option": "C",
+      "explanation_en": "The 61st Constitutional Amendment Act, 1988 amended Article 326 to lower the voting age from 21 to 18 years (came into effect in March 1989).",
+      "explanation_hi": "61वें संविधान संशोधन अधिनियम, 1988 ने अनुच्छेद 326 में संशोधन करके मतदान की आयु 21 वर्ष से घटाकर 18 वर्ष कर दी (मार्च 1989 में लागू हुआ)।"
+    },
+    {
+      "id": 25,
+      "section": "General Awareness",
+      "question_en": "Which of the following is the correct order of the planets in our solar system in decreasing order of their average density?",
+      "question_hi": "हमारे सौर मंडल के ग्रहों का उनके औसत घनत्व के घटते क्रम में सही क्रम निम्नलिखित में से कौन सा है?",
+      "options": {
+        "A": {
+          "en": "Earth > Mercury > Venus > Mars",
+          "hi": "पृथ्वी > बुध > शुक्र > मंगल"
+        },
+        "B": {
+          "en": "Jupiter > Saturn > Uranus > Neptune",
+          "hi": "बृहस्पति > शनि > अरुण > वरुण"
+        },
+        "C": {
+          "en": "Mercury > Earth > Venus > Saturn",
+          "hi": "बुध > पृथ्वी > शुक्र > शनि"
+        },
+        "D": {
+          "en": "Earth > Venus > Mercury > Jupiter",
+          "hi": "पृथ्वी > शुक्र > बुध > बृहस्पति"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Earth has the highest average density (~5.51 g/cm³), followed by Mercury (~5.43 g/cm³), Venus (~5.24 g/cm³), and Mars (~3.93 g/cm³). Saturn has the lowest (~0.687 g/cm³).",
+      "explanation_hi": "पृथ्वी का औसत घनत्व सबसे अधिक (~5.51 g/cm³) है, इसके बाद बुध (~5.43 g/cm³), शुक्र (~5.24 g/cm³) और मंगल (~3.93 g/cm³) का स्थान है। शनि का घनत्व सबसे कम (~0.687 g/cm³) है।"
+    },
+    {
+      "id": 26,
+      "section": "General Awareness",
+      "question_en": "In the context of Indian National Movement, who founded the 'Anushilan Samiti' in Calcutta in 1902?",
+      "question_hi": "भारतीय राष्ट्रीय आंदोलन के संदर्भ में, 1902 में कलकत्ता में 'अनुशीलन समिति' की स्थापना किसने की थी?",
+      "options": {
+        "A": {
+          "en": "Pramathanath Mitra",
+          "hi": "प्रमथनाथ मित्र"
+        },
+        "B": {
+          "en": "Rash Behari Bose",
+          "hi": "रास बिहारी बोस"
+        },
+        "C": {
+          "en": "Sachindra Nath Sanyal",
+          "hi": "शचींद्र नाथ सान्याल"
+        },
+        "D": {
+          "en": "Surya Sen",
+          "hi": "सूर्य सेन"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Anushilan Samiti was founded in Calcutta in March 1902 by Pramathanath Mitra (along with Satish Chandra Basu, Jatindranath Banerjee, and Barindra Kumar Ghosh).",
+      "explanation_hi": "अनुशीलन समिति की स्थापना मार्च 1902 में कलकत्ता में प्रमथनाथ मित्र (सतीश चंद्र बसु, जतींद्रनाथ बनर्जी और बारींद्र कुमार घोष के साथ) द्वारा की गई थी।"
+    },
+    {
+      "id": 27,
+      "section": "General Awareness",
+      "question_en": "Which Indian space mission successfully demonstrated Space Docking Experiment (SpaDeX) capabilities by ISRO, making India the fourth nation to master space docking?",
+      "question_hi": "इसरो के किस भारतीय अंतरिक्ष मिशन ने स्पेस डॉकिंग एक्सपेरिमेंट (SpaDeX) क्षमताओं का सफलतापूर्वक प्रदर्शन किया, जिससे भारत अंतरिक्ष डॉकिंग में महारत हासिल करने वाला चौथा देश बन गया?",
+      "options": {
+        "A": {
+          "en": "PSLV-C60 / SpaDeX",
+          "hi": "PSLV-C60 / SpaDeX"
+        },
+        "B": {
+          "en": "GSLV-F14 / INSAT-3DS",
+          "hi": "GSLV-F14 / INSAT-3DS"
+        },
+        "C": {
+          "en": "LVM3-M4 / Chandrayaan-3",
+          "hi": "LVM3-M4 / चंद्रयान-3"
+        },
+        "D": {
+          "en": "SSLV-D3 / EOS-08",
+          "hi": "SSLV-D3 / EOS-08"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "ISRO launched the SpaDeX mission aboard PSLV-C60 (with SDX01 Chaser and SDX02 Target satellites) and successfully docked them in January 2025, joining the US, Russia, and China.",
+      "explanation_hi": "इसरो ने PSLV-C60 के माध्यम से SpaDeX मिशन (SDX01 चेज़र और SDX02 टारगेट उपग्रहों के साथ) लॉन्च किया और जनवरी 2025 में उन्हें सफलतापूर्वक डॉक किया, जिससे भारत अमेरिका, रूस और चीन के बाद चौथा देश बन गया।"
+    },
+    {
+      "id": 28,
+      "section": "General Awareness",
+      "question_en": "What is the chemical name of 'Oil of Vitriol', and why is it called the 'King of Chemicals'?",
+      "question_hi": "'ऑयल ऑफ विट्रियल' का रासायनिक नाम क्या है, और इसे 'रसायनों का राजा' क्यों कहा जाता है?",
+      "options": {
+        "A": {
+          "en": "Hydrochloric acid; due to its presence in gastric juice",
+          "hi": "हाइड्रोक्लोरिक एसिड; जठर रस में इसकी उपस्थिति के कारण"
+        },
+        "B": {
+          "en": "Sulfuric acid; due to its wide industrial applications",
+          "hi": "सल्फ्यूरिक एसिड; इसके व्यापक औद्योगिक अनुप्रयोगों के कारण"
+        },
+        "C": {
+          "en": "Nitric acid; due to its use in explosives",
+          "hi": "नाइट्रिक एसिड; विस्फोटकों में इसके उपयोग के कारण"
+        },
+        "D": {
+          "en": "Acetic acid; due to its organic synthesis role",
+          "hi": "एसिटिक एसिड; इसके कार्बनिक संश्लेषण भूमिका के कारण"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "Sulfuric acid (H2SO4) is historically known as Oil of Vitriol and is called the King of Chemicals because of its vast industrial applications across fertilizers, batteries, and chemical manufacturing.",
+      "explanation_hi": "सल्फ्यूरिक एसिड (H2SO4) को ऐतिहासिक रूप से ऑयल ऑफ विट्रियल के रूप में जाना जाता है और उर्वरकों, बैटरी और रासायनिक विनिर्माण में इसके व्यापक औद्योगिक अनुप्रयोगों के कारण इसे रसायनों का राजा कहा जाता है।"
+    },
+    {
+      "id": 29,
+      "section": "General Awareness",
+      "question_en": "Which of the following writs issued by the Supreme Court or High Courts literally means 'by what authority or warrant'?",
+      "question_hi": "सर्वोच्च न्यायालय या उच्च न्यायालयों द्वारा जारी निम्नलिखित में से किस रिट का शाब्दिक अर्थ 'किस अधिकार या वारंट से' है?",
+      "options": {
+        "A": {
+          "en": "Mandamus",
+          "hi": "परमादेश (Mandamus)"
+        },
+        "B": {
+          "en": "Certiorari",
+          "hi": "उत्प्रेषण (Certiorari)"
+        },
+        "C": {
+          "en": "Quo-Warranto",
+          "hi": "अधिकार पृच्छा (Quo-Warranto)"
+        },
+        "D": {
+          "en": "Prohibition",
+          "hi": "प्रतिषेध (Prohibition)"
+        }
+      },
+      "correct_option": "C",
+      "explanation_en": "Quo-Warranto literally means 'by what authority or warrant'. It is issued to enquire into the legality of a claim of a person to a public office.",
+      "explanation_hi": "अधिकार पृच्छा (Quo-Warranto) का शाब्दिक अर्थ 'किस अधिकार या वारंट से' है। यह किसी सार्वजनिक पद पर किसी व्यक्ति के दावे की वैधता की जांच करने के लिए जारी किया जाता है।"
+    },
+    {
+      "id": 30,
+      "section": "General Awareness",
+      "question_en": "Which of the following rivers is an antecedent river that originates near Lake Mansarovar in Tibet and enters India through Shipki La pass?",
+      "question_hi": "निम्नलिखित में से कौन सी एक पूर्ववर्ती नदी है जो तिब्बत में मानसरोवर झील के पास से निकलती है और शिपकी ला दर्रे से होकर भारत में प्रवेश करती है?",
+      "options": {
+        "A": {
+          "en": "Ravi",
+          "hi": "रावी"
+        },
+        "B": {
+          "en": "Beas",
+          "hi": "ब्यास"
+        },
+        "C": {
+          "en": "Sutlej",
+          "hi": "सतलुज"
+        },
+        "D": {
+          "en": "Chenab",
+          "hi": "चिनाब"
+        }
+      },
+      "correct_option": "C",
+      "explanation_en": "The Sutlej river originates from Rakshastal near Lake Mansarovar in Tibet (known there as Langqen Zangbo) and enters India via Shipki La in Himachal Pradesh.",
+      "explanation_hi": "सतलुज नदी तिब्बत में मानसरोवर झील के पास राक्षसताल से निकलती है (वहाँ इसे लांगचेन खंबाब के नाम से जाना जाता है) और हिमाचल प्रदेश में शिपकी ला के माध्यम से भारत में प्रवेश करती है।"
+    },
+    {
+      "id": 31,
+      "section": "General Awareness",
+      "question_en": "In economics, what does the 'Lorenz Curve' graphically represent?",
+      "question_hi": "अर्थशास्त्र में, 'लॉरेंज वक्र' (Lorenz Curve) ग्राफिक रूप से क्या दर्शाता है?",
+      "options": {
+        "A": {
+          "en": "Relationship between inflation and unemployment",
+          "hi": "मुद्रास्फीति और बेरोजगारी के बीच संबंध"
+        },
+        "B": {
+          "en": "Inequality in the distribution of income or wealth",
+          "hi": "आय या धन के वितरण में असमानता"
+        },
+        "C": {
+          "en": "Relationship between tax rates and tax revenue",
+          "hi": "कर दरों और कर राजस्व के बीच संबंध"
+        },
+        "D": {
+          "en": "Economic growth versus environmental degradation",
+          "hi": "आर्थिक विकास बनाम पर्यावरणीय क्षरण"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "The Lorenz curve is a graphical representation of income or wealth inequality developed by Max O. Lorenz in 1905. The Gini coefficient is derived from it.",
+      "explanation_hi": "लॉरेंज वक्र 1905 में मैक्स ओ. लॉरेंज द्वारा विकसित आय या धन असमानता का एक ग्राफिक प्रतिनिधित्व है। गिनी गुणांक इसी से प्राप्त होता है।"
+    },
+    {
+      "id": 32,
+      "section": "General Awareness",
+      "question_en": "Which deficiency disease is caused by the lack of Vitamin B3 (Niacin), characterized by the '3 Ds': Dermatitis, Diarrhea, and Dementia?",
+      "question_hi": "विटामिन B3 (नियासिन) की कमी से कौन सा हीनताजन्य रोग होता है, जिसकी विशेषता '3 Ds' है: डर्मेटाइटिस (त्वचाशोथ), डायरिया (दस्त) और डिमेंशिया (मनोभ्रंश)?",
+      "options": {
+        "A": {
+          "en": "Beriberi",
+          "hi": "बेरीबेरी"
+        },
+        "B": {
+          "en": "Pellagra",
+          "hi": "पेलाग्रा"
+        },
+        "C": {
+          "en": "Pernicious anemia",
+          "hi": "पर्निशियस एनीमिया"
+        },
+        "D": {
+          "en": "Osteomalacia",
+          "hi": "ऑस्टियोमलेशिया"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "Pellagra is caused by a severe deficiency of Niacin (Vitamin B3) and manifests classically as dermatitis, diarrhea, and dementia.",
+      "explanation_hi": "पेलाग्रा नियासिन (विटामिन B3) की गंभीर कमी के कारण होता है और इसके मुख्य लक्षण डर्मेटाइटिस, डायरिया और डिमेंशिया हैं।"
+    },
+    {
+      "id": 33,
+      "section": "General Awareness",
+      "question_en": "Who among the following was the Viceroy of India when the 'Ilbert Bill' controversy erupted in 1883?",
+      "question_hi": "1883 में जब 'इल्बर्ट बिल' विवाद भड़का था, तब भारत के वायसराय निम्नलिखित में से कौन थे?",
+      "options": {
+        "A": {
+          "en": "Lord Lytton",
+          "hi": "लॉर्ड लिटन"
+        },
+        "B": {
+          "en": "Lord Ripon",
+          "hi": "लॉर्ड रिपन"
+        },
+        "C": {
+          "en": "Lord Dufferin",
+          "hi": "लॉर्ड डफरिन"
+        },
+        "D": {
+          "en": "Lord Curzon",
+          "hi": "लॉर्ड कर्जन"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "Lord Ripon introduced the Ilbert Bill in 1883 (drafted by Sir Courtenay Ilbert) to allow Indian judges to try British/European offenders, sparking fierce opposition from Europeans.",
+      "explanation_hi": "लॉर्ड रिपन ने 1883 में इल्बर्ट बिल (सर कर्टेने इल्बर्ट द्वारा तैयार) पेश किया ताकि भारतीय न्यायाधीश ब्रिटिश/यूरोपीय अपराधियों के मुकदमों की सुनवाई कर सकें, जिसका यूरोपीय लोगों ने कड़ा विरोध किया।"
+    },
+    {
+      "id": 34,
+      "section": "General Awareness",
+      "question_en": "In MS Excel, which function is used to look up a value in the leftmost column of a table and return a value in the same row from a specified column?",
+      "question_hi": "MS Excel में, किसी तालिका के सबसे बाएं कॉलम में एक मान देखने और एक निर्दिष्ट कॉलम से उसी पंक्ति में एक मान लौटाने के लिए किस फ़ंक्शन का उपयोग किया जाता है?",
+      "options": {
+        "A": {
+          "en": "HLOOKUP",
+          "hi": "HLOOKUP"
+        },
+        "B": {
+          "en": "VLOOKUP",
+          "hi": "VLOOKUP"
+        },
+        "C": {
+          "en": "CONCATENATE",
+          "hi": "CONCATENATE"
+        },
+        "D": {
+          "en": "COUNTIFS",
+          "hi": "COUNTIFS"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "VLOOKUP (Vertical Lookup) searches for a value in the first (leftmost) column of a table array and returns a corresponding value from another column in the same row.",
+      "explanation_hi": "VLOOKUP (वर्टिकल लुकअप) टेबल ऐरे के पहले (सबसे बाएं) कॉलम में एक मान खोजता है और उसी पंक्ति के किसी अन्य कॉलम से संबंधित मान लौटाता है।"
+    },
+    {
+      "id": 35,
+      "section": "General Awareness",
+      "question_en": "Which Indian state is home to the 'Keibul Lamjao National Park', the only floating national park in the world, famous for the endangered Sangai deer?",
+      "question_hi": "दुनिया का एकमात्र तैरता हुआ राष्ट्रीय उद्यान 'कीबुल लामजाओ राष्ट्रीय उद्यान', जो लुप्तप्राय संगाई हिरण के लिए प्रसिद्ध है, भारत के किस राज्य में स्थित है?",
+      "options": {
+        "A": {
+          "en": "Mizoram",
+          "hi": "मिजोरम"
+        },
+        "B": {
+          "en": "Manipur",
+          "hi": "मणिपुर"
+        },
+        "C": {
+          "en": "Tripura",
+          "hi": "त्रिपुरा"
+        },
+        "D": {
+          "en": "Meghalaya",
+          "hi": "मेघालय"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "Keibul Lamjao National Park is located on Loktak Lake in Bishnupur district of Manipur, characterized by floating biomass called 'phumdis'.",
+      "explanation_hi": "कीबुल लामजाओ राष्ट्रीय उद्यान मणिपुर के बिष्णुपुर जिले में लोकटक झील पर स्थित है, जिसकी विशेषता 'फुमदी' नामक तैरता हुआ जैव द्रव्यमान है।"
+    },
+    {
+      "id": 36,
+      "section": "General Awareness",
+      "question_en": "Which of the following is NOT a fundamental duty listed under Article 51A of the Constitution of India?",
+      "question_hi": "निम्नलिखित में से कौन सा भारत के संविधान के अनुच्छेद 51A के तहत सूचीबद्ध मौलिक कर्तव्य नहीं है?",
+      "options": {
+        "A": {
+          "en": "To safeguard public property and to abjure violence",
+          "hi": "सार्वजनिक संपत्ति की सुरक्षा करना और हिंसा से दूर रहना"
+        },
+        "B": {
+          "en": "To develop the scientific temper, humanism and the spirit of inquiry",
+          "hi": "वैज्ञानिक दृष्टिकोण, मानववाद और ज्ञानार्जन की भावना का विकास करना"
+        },
+        "C": {
+          "en": "To pay taxes regularly and honestly to the state",
+          "hi": "राज्य को नियमित और ईमानदारी से करों का भुगतान करना"
+        },
+        "D": {
+          "en": "To defend the country and render national service when called upon",
+          "hi": "देश की रक्षा करना और आह्वान किए जाने पर राष्ट्र की सेवा करना"
+        }
+      },
+      "correct_option": "C",
+      "explanation_en": "Paying taxes is a legal obligation, not one of the 11 Fundamental Duties enumerated under Article 51A of the Indian Constitution (although the Swaran Singh Committee had suggested it).",
+      "explanation_hi": "करों का भुगतान करना एक कानूनी दायित्व है, न कि भारतीय संविधान के अनुच्छेद 51A के तहत सूचीबद्ध 11 मौलिक कर्तव्यों में से एक (हालाँकि स्वर्ण सिंह समिति ने इसका सुझाव दिया था)।"
+    },
+    {
+      "id": 37,
+      "section": "General Awareness",
+      "question_en": "In the periodic table, which group of elements is known as 'Chalcogens' (ore-forming elements)?",
+      "question_hi": "आवर्त सारणी में, तत्वों के किस समूह को 'चाल्कोजन' (अयस्क बनाने वाले तत्व) के रूप में जाना जाता है?",
+      "options": {
+        "A": {
+          "en": "Group 15",
+          "hi": "समूह 15"
+        },
+        "B": {
+          "en": "Group 16",
+          "hi": "समूह 16"
+        },
+        "C": {
+          "en": "Group 17",
+          "hi": "समूह 17"
+        },
+        "D": {
+          "en": "Group 18",
+          "hi": "समूह 18"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "Group 16 elements (Oxygen, Sulfur, Selenium, Tellurium, Polonium) are called Chalcogens. Group 15 are Pnictogens and Group 17 are Halogens.",
+      "explanation_hi": "समूह 16 के तत्वों (ऑक्सीजन, सल्फर, सेलेनियम, टेल्यूरियम, पोलोनियम) को चाल्कोजन कहा जाता है। समूह 15 निक्टोजन और समूह 17 हैलोजन हैं।"
+    },
+    {
+      "id": 38,
+      "section": "General Awareness",
+      "question_en": "Who won the prestigious Dadasaheb Phalke Award (for the year 2022, presented at the 70th National Film Awards)?",
+      "question_hi": "70वें राष्ट्रीय फिल्म पुरस्कारों में प्रतिष्ठित दादासाहेब फाल्के पुरस्कार (वर्ष 2022 के लिए) किसने जीता?",
+      "options": {
+        "A": {
+          "en": "Waheeda Rehman",
+          "hi": "वहीदा रहमान"
+        },
+        "B": {
+          "en": "Mithun Chakraborty",
+          "hi": "मिथुन चक्रवर्ती"
+        },
+        "C": {
+          "en": "Asha Parekh",
+          "hi": "आशा पारेख"
+        },
+        "D": {
+          "en": "Rajinikanth",
+          "hi": "रजनीकांत"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "Veteran actor Mithun Chakraborty was conferred the Dadasaheb Phalke Lifetime Achievement Award at the 70th National Film Awards ceremony in October 2024.",
+      "explanation_hi": "दिग्गज अभिनेता मिथुन चक्रवर्ती को अक्टूबर 2024 में 70वें राष्ट्रीय फिल्म पुरस्कार समारोह में दादासाहेब फाल्के लाइफटाइम अचीवमेंट पुरस्कार से सम्मानित किया गया।"
+    },
+    {
+      "id": 39,
+      "section": "General Awareness",
+      "question_en": "Which battle fought in 1565 led to the decisive defeat and eventual decline of the Vijayanagara Empire?",
+      "question_hi": "1565 में लड़े गए किस युद्ध के कारण विजयनगर साम्राज्य की निर्णायक हार हुई और अंततः उसका पतन हो गया?",
+      "options": {
+        "A": {
+          "en": "Battle of Talikota (Rakshasi-Tangadi)",
+          "hi": "तालीकोटा का युद्ध (राक्षसी-तांगड़ी)"
+        },
+        "B": {
+          "en": "Battle of Raichur",
+          "hi": "रायचूर का युद्ध"
+        },
+        "C": {
+          "en": "Battle of Khanwa",
+          "hi": "खानवा का युद्ध"
+        },
+        "D": {
+          "en": "Battle of Haldighati",
+          "hi": "हल्दीघाटी का युद्ध"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "The Battle of Talikota (January 23, 1565) was fought between the Vijayanagara Empire (led by Aliya Rama Raya) and an alliance of the Deccan Sultanates.",
+      "explanation_hi": "तालीकोटा का युद्ध (23 जनवरी 1565) विजयनगर साम्राज्य (अलिया राम राय के नेतृत्व में) और दक्कन सल्तनत के गठबंधन के बीच लड़ा गया था।"
+    },
+    {
+      "id": 40,
+      "section": "General Awareness",
+      "question_en": "What is the SI unit of magnetic flux density (magnetic field strength B)?",
+      "question_hi": "चुंबकीय फ्लक्स घनत्व (चुंबकीय क्षेत्र की तीव्रता B) की SI इकाई क्या है?",
+      "options": {
+        "A": {
+          "en": "Weber",
+          "hi": "वेबर"
+        },
+        "B": {
+          "en": "Tesla",
+          "hi": "टेस्ला"
+        },
+        "C": {
+          "en": "Henry",
+          "hi": "हेनरी"
+        },
+        "D": {
+          "en": "Oersted",
+          "hi": "ओर्स्टेड"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "Tesla (T) is the SI unit of magnetic flux density (1 T = 1 Weber/m²). Weber is the unit of magnetic flux, and Henry is the unit of inductance.",
+      "explanation_hi": "टेस्ला (T) चुंबकीय फ्लक्स घनत्व की SI इकाई है (1 T = 1 वेबर/मी²)। वेबर चुंबकीय फ्लक्स की इकाई है, और हेनरी प्रेरकत्व की इकाई है।"
+    },
+    {
+      "id": 41,
+      "section": "Mathematics",
+      "question_en": "If x + 1/x = 5, find the value of (x⁵ + 1/x⁵).",
+      "question_hi": "यदि x + 1/x = 5 है, तो (x⁵ + 1/x⁵) का मान ज्ञात कीजिए।",
+      "options": {
+        "A": {
+          "en": "2525",
+          "hi": "2525"
+        },
+        "B": {
+          "en": "2530",
+          "hi": "2530"
+        },
+        "C": {
+          "en": "2520",
+          "hi": "2520"
+        },
+        "D": {
+          "en": "2515",
+          "hi": "2515"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "x² + 1/x² = 5² - 2 = 23. x³ + 1/x³ = 5³ - 3(5) = 110. Then x⁵ + 1/x⁵ = (x² + 1/x²)(x³ + 1/x³) - (x + 1/x) = 23 × 110 - 5 = 2530 - 5 = 2525.",
+      "explanation_hi": "x² + 1/x² = 5² - 2 = 23. x³ + 1/x³ = 5³ - 3(5) = 110. फिर x⁵ + 1/x⁵ = (x² + 1/x²)(x³ + 1/x³) - (x + 1/x) = 23 × 110 - 5 = 2530 - 5 = 2525."
+    },
+    {
+      "id": 42,
+      "section": "Mathematics",
+      "question_en": "A shopkeeper marks his goods 40% above the cost price and allows a discount of 25% on the marked price. Furthermore, he uses a faulty weight of 840 grams instead of 1 kg while selling. Find his actual net profit percentage.",
+      "question_hi": "एक दुकानदार अपने माल पर क्रय मूल्य से 40% अधिक मूल्य अंकित करता है और अंकित मूल्य पर 25% की छूट देता है। इसके अलावा, वह बेचते समय 1 किग्रा के बजाय 840 ग्राम के दोषपूर्ण बाट का उपयोग करता है। उसका वास्तविक शुद्ध लाभ प्रतिशत ज्ञात कीजिए।",
+      "options": {
+        "A": {
+          "en": "20%",
+          "hi": "20%"
+        },
+        "B": {
+          "en": "25%",
+          "hi": "25%"
+        },
+        "C": {
+          "en": "18.5%",
+          "hi": "18.5%"
+        },
+        "D": {
+          "en": "30%",
+          "hi": "30%"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "Let CP of 1000g = ₹1000 (₹1/g). MP = 1400. SP after 25% discount = 1400 × 0.75 = ₹1050. Actual CP of 840g sold = ₹840. Profit = 1050 - 840 = 210. Profit % = (210/840) × 100 = 25%.",
+      "explanation_hi": "माना 1000 ग्राम का क्रय मूल्य = ₹1000 (₹1/ग्राम)। अंकित मूल्य = 1400। 25% छूट के बाद विक्रय मूल्य = 1400 × 0.75 = ₹1050। बेचे गए 840 ग्राम का वास्तविक क्रय मूल्य = ₹840। लाभ = 1050 - 840 = 210। लाभ % = (210/840) × 100 = 25%।"
+    },
+    {
+      "id": 43,
+      "section": "Mathematics",
+      "question_en": "What is the remainder when (7³⁸ + 5³⁸) is divided by 74?",
+      "question_hi": "जब (7³⁸ + 5³⁸) को 74 से विभाजित किया जाता है, तो शेषफल क्या होगा?",
+      "options": {
+        "A": {
+          "en": "0",
+          "hi": "0"
+        },
+        "B": {
+          "en": "2",
+          "hi": "2"
+        },
+        "C": {
+          "en": "12",
+          "hi": "12"
+        },
+        "D": {
+          "en": "37",
+          "hi": "37"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "7³⁸ + 5³⁸ = (7²)¹⁹ + (5²)¹⁹ = 49¹⁹ + 25¹⁹. Since the exponent 19 is odd, (aⁿ + bⁿ) is always divisible by (a + b). Here a + b = 49 + 25 = 74. Hence remainder is 0.",
+      "explanation_hi": "7³⁸ + 5³⁸ = (7²)¹⁹ + (5²)¹⁹ = 49¹⁹ + 25¹⁹। चूंकि घात 19 विषम है, (aⁿ + bⁿ) हमेशा (a + b) से विभाज्य होता है। यहाँ a + b = 49 + 25 = 74 है। अतः शेषफल 0 होगा।"
+    },
+    {
+      "id": 44,
+      "section": "Mathematics",
+      "question_en": "A sum of ₹16,000 is invested at 20% per annum compound interest for 1 year and 6 months, compounded half-yearly. What is the compound interest earned?",
+      "question_hi": "₹16,000 की राशि को 20% वार्षिक चक्रवृद्धि ब्याज की दर से 1 वर्ष और 6 महीने के लिए निवेश किया जाता है, जिसमें ब्याज अर्धवार्षिक रूप से संयोजित होता है। अर्जित चक्रवृद्धि ब्याज कितना है?",
+      "options": {
+        "A": {
+          "en": "₹5,296",
+          "hi": "₹5,296"
+        },
+        "B": {
+          "en": "₹5,120",
+          "hi": "₹5,120"
+        },
+        "C": {
+          "en": "₹4,960",
+          "hi": "₹4,960"
+        },
+        "D": {
+          "en": "₹5,344",
+          "hi": "₹5,344"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Half-yearly rate = 20%/2 = 10%. Time = 1.5 years = 3 half-years. Amount = 16000 × (1.1)³ = 16000 × 1.331 = ₹21,296. CI = 21296 - 16000 = ₹5,296.",
+      "explanation_hi": "अर्धवार्षिक दर = 20%/2 = 10%। समय = 1.5 वर्ष = 3 छमाही। मिश्रधन = 16000 × (1.1)³ = 16000 × 1.331 = ₹21,296। चक्रवृद्धि ब्याज = 21296 - 16000 = ₹5,296।"
+    },
+    {
+      "id": 45,
+      "section": "Mathematics",
+      "question_en": "In a triangle ABC, D and E are points on sides AB and AC respectively such that DE is parallel to BC. If AD : DB = 3 : 4 and the area of trapezium BDEC is 80 cm², find the area of triangle ADE.",
+      "question_hi": "एक त्रिभुज ABC में, D और E क्रमशः भुजाओं AB और AC पर इस प्रकार बिंदु हैं कि DE, BC के समानांतर है। यदि AD : DB = 3 : 4 है और समलंब चतुर्भुज BDEC का क्षेत्रफल 80 सेमी² है, तो त्रिभुज ADE का क्षेत्रफल ज्ञात कीजिए।",
+      "options": {
+        "A": {
+          "en": "18 cm²",
+          "hi": "18 सेमी²"
+        },
+        "B": {
+          "en": "24 cm²",
+          "hi": "24 सेमी²"
+        },
+        "C": {
+          "en": "36 cm²",
+          "hi": "36 सेमी²"
+        },
+        "D": {
+          "en": "45 cm²",
+          "hi": "45 सेमी²"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "AD/AB = 3/(3+4) = 3/7. Since ΔADE ~ ΔABC, Area(ΔADE)/Area(ΔABC) = (3/7)² = 9/49. Area(trapezium BDEC) = 49 - 9 = 40 units. Given 40 units = 80 cm² => 1 unit = 2 cm². Area(ΔADE) = 9 × 2 = 18 cm².",
+      "explanation_hi": "AD/AB = 3/(3+4) = 3/7। चूंकि ΔADE ~ ΔABC, क्षेत्रफल(ΔADE)/क्षेत्रफल(ΔABC) = (3/7)² = 9/49। समलंब BDEC का क्षेत्रफल = 49 - 9 = 40 इकाई। दिया है 40 इकाई = 80 सेमी² => 1 इकाई = 2 सेमी²। क्षेत्रफल(ΔADE) = 9 × 2 = 18 सेमी²।"
+    },
+    {
+      "id": 46,
+      "section": "Mathematics",
+      "question_en": "If sec θ + tan θ = 4, then find the value of sin θ + cos θ.",
+      "question_hi": "यदि sec θ + tan θ = 4 है, तो sin θ + cos θ का मान ज्ञात कीजिए।",
+      "options": {
+        "A": {
+          "en": "23/17",
+          "hi": "23/17"
+        },
+        "B": {
+          "en": "15/17",
+          "hi": "15/17"
+        },
+        "C": {
+          "en": "8/17",
+          "hi": "8/17"
+        },
+        "D": {
+          "en": "25/17",
+          "hi": "25/17"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "sec θ + tan θ = 4 => sec θ - tan θ = 1/4. Adding both: 2 sec θ = 17/4 => sec θ = 17/8 => cos θ = 8/17. Thus sin θ = √(1 - 64/289) = 15/17. Therefore, sin θ + cos θ = 15/17 + 8/17 = 23/17.",
+      "explanation_hi": "sec θ + tan θ = 4 => sec θ - tan θ = 1/4। दोनों को जोड़ने पर: 2 sec θ = 17/4 => sec θ = 17/8 => cos θ = 8/17। अतः sin θ = 15/17। इसलिए, sin θ + cos θ = 15/17 + 8/17 = 23/17।"
+    },
+    {
+      "id": 47,
+      "section": "Mathematics",
+      "question_en": "Pipes A and B can fill a tank in 15 hours and 20 hours respectively, while Pipe C can empty the full tank in 30 hours. All three pipes are opened together for 5 hours, after which Pipe C is closed. In how many total hours will the tank be completely filled?",
+      "question_hi": "पाइप A और B एक टंकी को क्रमशः 15 घंटे और 20 घंटे में भर सकते हैं, जबकि पाइप C पूरी टंकी को 30 घंटे में खाली कर सकता है। तीनों पाइपों को एक साथ 5 घंटे के लिए खोला जाता है, जिसके बाद पाइप C को बंद कर दिया जाता है। टंकी कुल कितने घंटे में पूरी भर जाएगी?",
+      "options": {
+        "A": {
+          "en": "9 hours",
+          "hi": "9 घंटे"
+        },
+        "B": {
+          "en": "10 hours",
+          "hi": "10 घंटे"
+        },
+        "C": {
+          "en": "11 hours",
+          "hi": "11 घंटे"
+        },
+        "D": {
+          "en": "12 hours",
+          "hi": "12 घंटे"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "Let capacity = LCM(15, 20, 30) = 60 units. Efficiencies: A = +4, B = +3, C = -2. In first 5 hours, work done = (4 + 3 - 2) × 5 = 25 units. Remaining = 60 - 25 = 35 units. A and B together fill 4 + 3 = 7 units/hr. Additional time = 35/7 = 5 hours. Total time = 5 + 5 = 10 hours.",
+      "explanation_hi": "माना टंकी की क्षमता = LCM(15, 20, 30) = 60 इकाई। कार्यक्षमता: A = +4, B = +3, C = -2। पहले 5 घंटों में किया गया कार्य = (4 + 3 - 2) × 5 = 25 इकाई। शेष = 60 - 25 = 35 इकाई। A और B मिलकर 7 इकाई/घंटा भरते हैं। अतिरिक्त समय = 35/7 = 5 घंटे। कुल समय = 5 + 5 = 10 घंटे।"
+    },
+    {
+      "id": 48,
+      "section": "Mathematics",
+      "question_en": "A solid metallic sphere of radius 6 cm is melted and recast into small right circular cones, each of radius 2 cm and height 3 cm. How many such cones can be formed?",
+      "question_hi": "6 सेमी त्रिज्या वाले एक ठोस धातु के गोले को पिघलाकर छोटे लंब वृत्तीय शंकुओं में ढाला जाता है, जिनमें से प्रत्येक की त्रिज्या 2 सेमी और ऊँचाई 3 सेमी है। ऐसे कितने शंकु बनाए जा सकते हैं?",
+      "options": {
+        "A": {
+          "en": "54",
+          "hi": "54"
+        },
+        "B": {
+          "en": "72",
+          "hi": "72"
+        },
+        "C": {
+          "en": "36",
+          "hi": "36"
+        },
+        "D": {
+          "en": "64",
+          "hi": "64"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "Volume of sphere = (4/3)πR³ = (4/3)π(6³) = 288π cm³. Volume of one cone = (1/3)πr²h = (1/3)π(2²)(3) = 4π cm³. Number of cones = 288π / 4π = 72.",
+      "explanation_hi": "गोले का आयतन = (4/3)πR³ = (4/3)π(6³) = 288π सेमी³। एक शंकु का आयतन = (1/3)πr²h = (1/3)π(2²)(3) = 4π सेमी³। शंकुओं की संख्या = 288π / 4π = 72।"
+    },
+    {
+      "id": 49,
+      "section": "Mathematics",
+      "question_en": "The mean of 15 observations is 28. Later it was discovered that two observations were wrongly recorded as 23 and 31 instead of their correct values 38 and 46. Find the correct mean.",
+      "question_hi": "15 प्रेक्षणों का माध्य 28 है। बाद में यह पता चला कि दो प्रेक्षणों को उनके सही मानों 38 और 46 के स्थान पर गलती से 23 और 31 दर्ज कर लिया गया था। सही माध्य ज्ञात कीजिए।",
+      "options": {
+        "A": {
+          "en": "29.5",
+          "hi": "29.5"
+        },
+        "B": {
+          "en": "30",
+          "hi": "30"
+        },
+        "C": {
+          "en": "30.5",
+          "hi": "30.5"
+        },
+        "D": {
+          "en": "29",
+          "hi": "29"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "Net difference = (38 + 46) - (23 + 31) = 84 - 54 = +30. Increase in mean = +30 / 15 = +2. Correct mean = 28 + 2 = 30.",
+      "explanation_hi": "शुद्ध अंतर = (38 + 46) - (23 + 31) = 84 - 54 = +30। माध्य में वृद्धि = +30 / 15 = +2। सही माध्य = 28 + 2 = 30।"
+    },
+    {
+      "id": 50,
+      "section": "Mathematics",
+      "question_en": "A train travelling at 72 km/h crosses a platform of length 240 m in 22 seconds. How much time will the same train take to cross a man running at 18 km/h in the opposite direction?",
+      "question_hi": "72 किमी/घंटा की गति से चल रही एक ट्रेन 240 मीटर लंबे प्लेटफॉर्म को 22 सेकंड में पार करती है। वही ट्रेन विपरीत दिशा में 18 किमी/घंटा की गति से दौड़ रहे एक व्यक्ति को पार करने में कितना समय लेगी?",
+      "options": {
+        "A": {
+          "en": "8 seconds",
+          "hi": "8 सेकंड"
+        },
+        "B": {
+          "en": "10 seconds",
+          "hi": "10 सेकंड"
+        },
+        "C": {
+          "en": "12 seconds",
+          "hi": "12 सेकंड"
+        },
+        "D": {
+          "en": "9 seconds",
+          "hi": "9 सेकंड"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Speed of train = 72 × (5/18) = 20 m/s. Length of train L: (L + 240) / 20 = 22 => L + 240 = 440 => L = 200 m. Relative speed with man in opposite direction = 72 + 18 = 90 km/h = 25 m/s. Time = 200 / 25 = 8 seconds.",
+      "explanation_hi": "ट्रेन की गति = 72 × (5/18) = 20 मी/सेकंड। ट्रेन की लंबाई L: (L + 240) / 20 = 22 => L = 200 मीटर। विपरीत दिशा में व्यक्ति के साथ सापेक्ष गति = 72 + 18 = 90 किमी/घंटा = 25 मी/सेकंड। समय = 200 / 25 = 8 सेकंड।"
+    },
+    {
+      "id": 51,
+      "section": "Mathematics",
+      "question_en": "Find the sum of all 3-digit numbers which leave a remainder of 3 when divided by 7.",
+      "question_hi": "उन सभी 3-अंकीय संख्याओं का योग ज्ञात कीजिए जिन्हें 7 से विभाजित करने पर शेषफल 3 बचता है।",
+      "options": {
+        "A": {
+          "en": "70821",
+          "hi": "70821"
+        },
+        "B": {
+          "en": "70560",
+          "hi": "70560"
+        },
+        "C": {
+          "en": "69840",
+          "hi": "69840"
+        },
+        "D": {
+          "en": "71024",
+          "hi": "71024"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "First 3-digit number = 101 (7×14 + 3). Last 3-digit number = 997 (7×142 + 3). Number of terms n = (997 - 101)/7 + 1 = 128 + 1 = 129. Sum = (129/2) × (101 + 997) = 129 × 549 = 70821.",
+      "explanation_hi": "पहली 3-अंकीय संख्या = 101 (7×14 + 3)। अंतिम 3-अंकीय संख्या = 997 (7×142 + 3)। पदों की संख्या n = (997 - 101)/7 + 1 = 128 + 1 = 129। योग = (129/2) × (101 + 997) = 129 × 549 = 70821।"
+    },
+    {
+      "id": 52,
+      "section": "Mathematics",
+      "question_en": "In a circle with centre O, AB is a chord of length 16 cm. If the perpendicular distance from O to chord AB is 6 cm, what is the length of a tangent drawn from an external point P to the circle, given OP = 26 cm?",
+      "question_hi": "केंद्र O वाले एक वृत्त में, AB 16 सेमी लंबाई की एक जीवा है। यदि O से जीवा AB की लंबवत दूरी 6 सेमी है, तो एक बाहरी बिंदु P से वृत्त पर खींची गई स्पर्श रेखा की लंबाई क्या होगी, यदि OP = 26 सेमी है?",
+      "options": {
+        "A": {
+          "en": "24 cm",
+          "hi": "24 सेमी"
+        },
+        "B": {
+          "en": "22 cm",
+          "hi": "22 सेमी"
+        },
+        "C": {
+          "en": "25 cm",
+          "hi": "25 सेमी"
+        },
+        "D": {
+          "en": "20 cm",
+          "hi": "20 सेमी"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Radius r = √((16/2)² + 6²) = √(8² + 6²) = 10 cm. Length of tangent PT = √(OP² - r²) = √(26² - 10²) = √(676 - 100) = √576 = 24 cm.",
+      "explanation_hi": "त्रिज्या r = √((16/2)² + 6²) = √(8² + 6²) = 10 सेमी। स्पर्श रेखा की लंबाई PT = √(OP² - r²) = √(26² - 10²) = √(676 - 100) = √576 = 24 सेमी।"
+    },
+    {
+      "id": 53,
+      "section": "Mathematics",
+      "question_en": "A vessel contains 80 litres of pure milk. 16 litres of milk is taken out and replaced with water. This process is repeated two more times (total 3 times). Find the quantity of milk left in the vessel.",
+      "question_hi": "एक बर्तन में 80 लीटर शुद्ध दूध है। 16 लीटर दूध निकालकर उसकी जगह पानी भर दिया जाता है। यह प्रक्रिया दो बार और (कुल 3 बार) दोहराई जाती है। बर्तन में बचे दूध की मात्रा ज्ञात कीजिए।",
+      "options": {
+        "A": {
+          "en": "40.96 litres",
+          "hi": "40.96 लीटर"
+        },
+        "B": {
+          "en": "51.20 litres",
+          "hi": "51.20 लीटर"
+        },
+        "C": {
+          "en": "38.40 litres",
+          "hi": "38.40 लीटर"
+        },
+        "D": {
+          "en": "42.50 litres",
+          "hi": "42.50 लीटर"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Milk left = 80 × (1 - 16/80)³ = 80 × (4/5)³ = 80 × (64/125) = 5120 / 125 = 40.96 litres.",
+      "explanation_hi": "शेष दूध = 80 × (1 - 16/80)³ = 80 × (4/5)³ = 80 × (64/125) = 5120 / 125 = 40.96 लीटर।"
+    },
+    {
+      "id": 54,
+      "section": "Mathematics",
+      "question_en": "If a + b + c = 9 and ab + bc + ca = 23, find the value of a³ + b³ + c³ - 3abc.",
+      "question_hi": "यदि a + b + c = 9 और ab + bc + ca = 23 है, तो a³ + b³ + c³ - 3abc का मान ज्ञात कीजिए।",
+      "options": {
+        "A": {
+          "en": "108",
+          "hi": "108"
+        },
+        "B": {
+          "en": "126",
+          "hi": "126"
+        },
+        "C": {
+          "en": "99",
+          "hi": "99"
+        },
+        "D": {
+          "en": "117",
+          "hi": "117"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "a³ + b³ + c³ - 3abc = (a + b + c)[(a + b + c)² - 3(ab + bc + ca)] = 9 × [9² - 3(23)] = 9 × [81 - 69] = 9 × 12 = 108.",
+      "explanation_hi": "a³ + b³ + c³ - 3abc = (a + b + c)[(a + b + c)² - 3(ab + bc + ca)] = 9 × [9² - 3(23)] = 9 × [81 - 69] = 9 × 12 = 108।"
+    },
+    {
+      "id": 55,
+      "section": "Mathematics",
+      "question_en": "The angle of elevation of the top of an unfinished tower at a point 120 m away from its base is 30°. How much higher must the tower be raised so that its angle of elevation at the same point becomes 60°?",
+      "question_hi": "एक अधूरी मीनार के आधार से 120 मीटर दूर एक बिंदु से उसके शीर्ष का उन्नयन कोण 30° है। मीनार को कितना और ऊँचा उठाया जाना चाहिए ताकि उसी बिंदु पर उसका उन्नयन कोण 60° हो जाए?",
+      "options": {
+        "A": {
+          "en": "80√3 m",
+          "hi": "80√3 मीटर"
+        },
+        "B": {
+          "en": "40√3 m",
+          "hi": "40√3 मीटर"
+        },
+        "C": {
+          "en": "120√3 m",
+          "hi": "120√3 मीटर"
+        },
+        "D": {
+          "en": "60√3 m",
+          "hi": "60√3 मीटर"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Initial height h1 = 120 × tan 30° = 120/√3 = 40√3 m. Required height h2 = 120 × tan 60° = 120√3 m. Increase in height = 120√3 - 40√3 = 80√3 m.",
+      "explanation_hi": "प्रारंभिक ऊँचाई h1 = 120 × tan 30° = 120/√3 = 40√3 मीटर। आवश्यक ऊँचाई h2 = 120 × tan 60° = 120√3 मीटर। ऊँचाई में वृद्धि = 120√3 - 40√3 = 80√3 मीटर।"
+    },
+    {
+      "id": 56,
+      "section": "Mathematics",
+      "question_en": "A can complete a piece of work in 24 days, B in 30 days, and C in 40 days. They started the work together, but C left 4 days before the completion of the work and B left 3 days before the completion of the work. In how many days was the total work completed?",
+      "question_hi": "A एक कार्य को 24 दिनों में, B 30 दिनों में और C 40 दिनों में पूरा कर सकता है। उन्होंने एक साथ कार्य शुरू किया, लेकिन C ने कार्य पूरा होने से 4 दिन पहले कार्य छोड़ दिया और B ने कार्य पूरा होने से 3 दिन पहले कार्य छोड़ दिया। कुल कार्य कितने दिनों में पूरा हुआ?",
+      "options": {
+        "A": {
+          "en": "11 days",
+          "hi": "11 दिन"
+        },
+        "B": {
+          "en": "12 days",
+          "hi": "12 दिन"
+        },
+        "C": {
+          "en": "10 days",
+          "hi": "10 दिन"
+        },
+        "D": {
+          "en": "13 days",
+          "hi": "13 दिन"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "Total work = LCM(24, 30, 40) = 120 units. Efficiencies: A = 5, B = 4, C = 3. Adding C's 4 days (12 units) and B's 3 days (12 units), total adjusted work = 120 + 12 + 12 = 144 units. Combined efficiency = 5 + 4 + 3 = 12 units/day. Total days = 144 / 12 = 12 days.",
+      "explanation_hi": "कुल कार्य = LCM(24, 30, 40) = 120 इकाई। कार्यक्षमता: A = 5, B = 4, C = 3। C के 4 दिन (12 इकाई) और B के 3 दिन (12 इकाई) का कार्य जोड़ने पर कुल कार्य = 120 + 12 + 12 = 144 इकाई। संयुक्त कार्यक्षमता = 12 इकाई/दिन। कुल दिन = 144 / 12 = 12 दिन।"
+    },
+    {
+      "id": 57,
+      "section": "Mathematics",
+      "question_en": "Find the number of trailing zeros at the end of the product: 1! × 2! × 3! × 4! × ... × 30!",
+      "question_hi": "गुणनफल: 1! × 2! × 3! × 4! × ... × 30! के अंत में शून्यों (trailing zeros) की संख्या ज्ञात कीजिए।",
+      "options": {
+        "A": {
+          "en": "87",
+          "hi": "87"
+        },
+        "B": {
+          "en": "85",
+          "hi": "85"
+        },
+        "C": {
+          "en": "92",
+          "hi": "92"
+        },
+        "D": {
+          "en": "80",
+          "hi": "80"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Count powers of 5 in each factorial: 5! to 9! (5×1 = 5), 10! to 14! (5×2 = 10), 15! to 19! (5×3 = 15), 20! to 24! (5×4 = 20), 25! to 29! (5×6 = 30, as 25 contributes two 5s), and 30! (7). Total = 5 + 10 + 15 + 20 + 30 + 7 = 87.",
+      "explanation_hi": "प्रत्येक फैक्टोरियल में 5 की घात गिनें: 5! से 9! (5×1 = 5), 10! से 14! (5×2 = 10), 15! से 19! (5×3 = 15), 20! से 24! (5×4 = 20), 25! से 29! (5×6 = 30, क्योंकि 25 में दो 5 होते हैं), और 30! (7)। कुल = 5 + 10 + 15 + 20 + 30 + 7 = 87।"
+    },
+    {
+      "id": 58,
+      "section": "Mathematics",
+      "question_en": "If the roots of the quadratic equation (k - 2)x² - 2(k - 1)x + (k + 1) = 0 are real and equal, find the value of k.",
+      "question_hi": "यदि द्विघात समीकरण (k - 2)x² - 2(k - 1)x + (k + 1) = 0 के मूल वास्तविक और समान हैं, तो k का मान ज्ञात कीजिए।",
+      "options": {
+        "A": {
+          "en": "3",
+          "hi": "3"
+        },
+        "B": {
+          "en": "4",
+          "hi": "4"
+        },
+        "C": {
+          "en": "2",
+          "hi": "2"
+        },
+        "D": {
+          "en": "5",
+          "hi": "5"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "For equal roots, Discriminant D = b² - 4ac = 0 => [-2(k - 1)]² - 4(k - 2)(k + 1) = 0 => 4(k² - 2k + 1) - 4(k² - k - 2) = 0 => -2k + 1 + k + 2 = 0 => -k + 3 = 0 => k = 3.",
+      "explanation_hi": "समान मूलों के लिए, विविक्तकर D = b² - 4ac = 0 => [-2(k - 1)]² - 4(k - 2)(k + 1) = 0 => 4(k² - 2k + 1) - 4(k² - k - 2) = 0 => -k + 3 = 0 => k = 3।"
+    },
+    {
+      "id": 59,
+      "section": "Mathematics",
+      "question_en": "A boat goes 30 km upstream and 44 km downstream in 10 hours. In 13 hours, it can go 40 km upstream and 55 km downstream. Find the speed of the stream.",
+      "question_hi": "एक नाव 10 घंटे में धारा के प्रतिकूल 30 किमी और धारा के अनुकूल 44 किमी जाती है। 13 घंटे में वह धारा के प्रतिकूल 40 किमी और धारा के अनुकूल 55 किमी जा सकती है। धारा की गति ज्ञात कीजिए।",
+      "options": {
+        "A": {
+          "en": "3 km/h",
+          "hi": "3 किमी/घंटा"
+        },
+        "B": {
+          "en": "4 km/h",
+          "hi": "4 किमी/घंटा"
+        },
+        "C": {
+          "en": "5 km/h",
+          "hi": "5 किमी/घंटा"
+        },
+        "D": {
+          "en": "2 km/h",
+          "hi": "2 किमी/घंटा"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Let upstream speed = u and downstream speed = v. 30/u + 44/v = 10 and 40/u + 55/v = 13. By inspection (HCF of 44 & 55 is 11): v = 11 km/h => 44/11 = 4 hrs => 30/u = 6 => u = 5 km/h. Stream speed = (v - u)/2 = (11 - 5)/2 = 3 km/h.",
+      "explanation_hi": "माना प्रतिकूल गति = u और अनुकूल गति = v। 30/u + 44/v = 10 और 40/u + 55/v = 13। v = 11 किमी/घंटा और u = 5 किमी/घंटा रखने पर दोनों समीकरण संतुष्ट होते हैं। धारा की गति = (11 - 5)/2 = 3 किमी/घंटा।"
+    },
+    {
+      "id": 60,
+      "section": "Mathematics",
+      "question_en": "The ratio of the incomes of A and B is 5 : 4 and the ratio of their expenditures is 3 : 2. If each saves ₹4,000 at the end of the year, find the income of A.",
+      "question_hi": "A और B की आय का अनुपात 5 : 4 है और उनके व्यय का अनुपात 3 : 2 है। यदि प्रत्येक वर्ष के अंत में ₹4,000 बचाता है, तो A की आय ज्ञात कीजिए।",
+      "options": {
+        "A": {
+          "en": "₹10,000",
+          "hi": "₹10,000"
+        },
+        "B": {
+          "en": "₹8,000",
+          "hi": "₹8,000"
+        },
+        "C": {
+          "en": "₹12,000",
+          "hi": "₹12,000"
+        },
+        "D": {
+          "en": "₹15,000",
+          "hi": "₹15,000"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Difference between income ratio (5-3=2) and expenditure ratio (4-2=2) is equal (2 units). Given 2 units = ₹4,000 => 1 unit = ₹2,000. Income of A = 5 × 2000 = ₹10,000.",
+      "explanation_hi": "आय और व्यय के अनुपातों का अंतर समान है: (5 - 3) = 2 इकाई और (4 - 2) = 2 इकाई। दिया है 2 इकाई = ₹4,000 => 1 इकाई = ₹2,000। A की आय = 5 × 2000 = ₹10,000।"
+    },
+    {
+      "id": 61,
+      "section": "Mathematics",
+      "question_en": "Find the value of: [1/(1×4) + 1/(4×7) + 1/(7×10) + ... + 1/(28×31)]",
+      "question_hi": "[1/(1×4) + 1/(4×7) + 1/(7×10) + ... + 1/(28×31)] का मान ज्ञात कीजिए।",
+      "options": {
+        "A": {
+          "en": "10/31",
+          "hi": "10/31"
+        },
+        "B": {
+          "en": "30/31",
+          "hi": "30/31"
+        },
+        "C": {
+          "en": "9/31",
+          "hi": "9/31"
+        },
+        "D": {
+          "en": "11/31",
+          "hi": "11/31"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Using telescoping series formula: (1/d) × [1/First - 1/Last] = (1/3) × [1/1 - 1/31] = (1/3) × (30/31) = 10/31.",
+      "explanation_hi": "श्रेणी सूत्र का उपयोग करते हुए: (1/अंतर) × [1/प्रथम - 1/अंतिम] = (1/3) × [1/1 - 1/31] = (1/3) × (30/31) = 10/31।"
+    },
+    {
+      "id": 62,
+      "section": "Mathematics",
+      "question_en": "The diagonal of a cube is 8√3 cm. Find its total surface area.",
+      "question_hi": "एक घन का विकर्ण 8√3 सेमी है। इसका कुल पृष्ठीय क्षेत्रफल ज्ञात कीजिए।",
+      "options": {
+        "A": {
+          "en": "384 cm²",
+          "hi": "384 सेमी²"
+        },
+        "B": {
+          "en": "512 cm²",
+          "hi": "512 सेमी²"
+        },
+        "C": {
+          "en": "256 cm²",
+          "hi": "256 सेमी²"
+        },
+        "D": {
+          "en": "324 cm²",
+          "hi": "324 सेमी²"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Diagonal of cube = a√3 = 8√3 => side a = 8 cm. Total surface area = 6a² = 6 × 64 = 384 cm².",
+      "explanation_hi": "घन का विकर्ण = a√3 = 8√3 => भुजा a = 8 सेमी। कुल पृष्ठीय क्षेत्रफल = 6a² = 6 × 64 = 384 सेमी²।"
+    },
+    {
+      "id": 63,
+      "section": "Mathematics",
+      "question_en": "In an election between two candidates, 10% of the voters did not cast their votes and 10% of the votes polled were declared invalid. The winning candidate got 54% of the valid votes and won by a majority of 1,620 votes. Find the total number of voters enrolled on the voter list.",
+      "question_hi": "दो उम्मीदवारों के बीच एक चुनाव में, 10% मतदाताओं ने अपना वोट नहीं डाला और डाले गए वोटों में से 10% अवैध घोषित कर दिए गए। जीतने वाले उम्मीदवार को वैध वोटों का 54% प्राप्त हुआ और वह 1,620 वोटों के बहुमत से जीत गया। मतदाता सूची में नामांकित मतदाताओं की कुल संख्या ज्ञात कीजिए।",
+      "options": {
+        "A": {
+          "en": "25,000",
+          "hi": "25,000"
+        },
+        "B": {
+          "en": "20,000",
+          "hi": "20,000"
+        },
+        "C": {
+          "en": "30,000",
+          "hi": "30,000"
+        },
+        "D": {
+          "en": "22,500",
+          "hi": "22,500"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Let total voters = V. Votes polled = 0.9V. Valid votes = 0.9 × 0.9V = 0.81V. Winner got 54%, loser got 46%, margin = 8% of valid votes. So 0.08 × 0.81V = 1620 => 0.0648V = 1620 => V = 1620 / 0.0648 = 25,000.",
+      "explanation_hi": "माना कुल मतदाता = V। डाले गए वोट = 0.9V। वैध वोट = 0.81V। जीत का अंतर = वैध वोटों का (54% - 46%) = 8%। अतः 0.08 × 0.81V = 1620 => V = 25,000।"
+    },
+    {
+      "id": 64,
+      "section": "Mathematics",
+      "question_en": "If sin A + sin² A = 1, then find the value of cos¹² A + 3 cos¹⁰ A + 3 cos⁸ A + cos⁶ A - 1.",
+      "question_hi": "यदि sin A + sin² A = 1 है, तो cos¹² A + 3 cos¹⁰ A + 3 cos⁸ A + cos⁶ A - 1 का मान ज्ञात कीजिए।",
+      "options": {
+        "A": {
+          "en": "0",
+          "hi": "0"
+        },
+        "B": {
+          "en": "1",
+          "hi": "1"
+        },
+        "C": {
+          "en": "-1",
+          "hi": "-1"
+        },
+        "D": {
+          "en": "2",
+          "hi": "2"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "sin A = 1 - sin² A = cos² A. Now cos¹² A + 3 cos¹⁰ A + 3 cos⁸ A + cos⁶ A = (cos⁴ A + cos² A)³ = (sin² A + sin A)³ = 1³ = 1. Subtracting 1 gives 1 - 1 = 0.",
+      "explanation_hi": "sin A = 1 - sin² A = cos² A। अब cos¹² A + 3 cos¹⁰ A + 3 cos⁸ A + cos⁶ A = (cos⁴ A + cos² A)³ = (sin² A + sin A)³ = 1³ = 1। 1 घटाने पर 1 - 1 = 0 प्राप्त होता है।"
+    },
+    {
+      "id": 65,
+      "section": "Mathematics",
+      "question_en": "The HCF and LCM of two numbers are 13 and 455 respectively. If one of the numbers lies between 75 and 125, find that number.",
+      "question_hi": "दो संख्याओं का HCF और LCM क्रमशः 13 और 455 है। यदि उनमें से एक संख्या 75 और 125 के बीच स्थित है, तो वह संख्या ज्ञात कीजिए।",
+      "options": {
+        "A": {
+          "en": "91",
+          "hi": "91"
+        },
+        "B": {
+          "en": "78",
+          "hi": "78"
+        },
+        "C": {
+          "en": "104",
+          "hi": "104"
+        },
+        "D": {
+          "en": "117",
+          "hi": "117"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Let the numbers be 13x and 13y where x, y are coprime. 13xy = 455 => xy = 35. Possible coprime pairs (x, y) = (1, 35) or (5, 7). For (5, 7), numbers are 13×5 = 65 and 13×7 = 91. Since 91 lies between 75 and 125, the answer is 91.",
+      "explanation_hi": "माना संख्याएँ 13x और 13y हैं जहाँ x, y सह-अभाज्य हैं। 13xy = 455 => xy = 35। संभावित युग्म (5, 7) के लिए संख्याएँ 65 और 91 हैं। चूंकि 91, 75 और 125 के बीच है, उत्तर 91 है।"
+    },
+    {
+      "id": 66,
+      "section": "Mathematics",
+      "question_en": "A sum of money becomes 3 times itself in 8 years at simple interest. In how many years will it become 7 times itself at the same rate of simple interest?",
+      "question_hi": "एक धनराशि साधारण ब्याज पर 8 वर्षों में स्वयं की 3 गुना हो जाती है। समान साधारण ब्याज दर पर यह कितने वर्षों में स्वयं की 7 गुना हो जाएगी?",
+      "options": {
+        "A": {
+          "en": "24 years",
+          "hi": "24 वर्ष"
+        },
+        "B": {
+          "en": "21 years",
+          "hi": "21 वर्ष"
+        },
+        "C": {
+          "en": "28 years",
+          "hi": "28 वर्ष"
+        },
+        "D": {
+          "en": "18 years",
+          "hi": "18 वर्ष"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Using (n1 - 1)/t1 = (n2 - 1)/t2 => (3 - 1)/8 = (7 - 1)/t2 => 2/8 = 6/t2 => t2 = 24 years.",
+      "explanation_hi": "सूत्र (n1 - 1)/t1 = (n2 - 1)/t2 का उपयोग करने पर => (3 - 1)/8 = (7 - 1)/t2 => 2/8 = 6/t2 => t2 = 24 वर्ष।"
+    },
+    {
+      "id": 67,
+      "section": "Mathematics",
+      "question_en": "Data Interpretation: In a company of 1,200 employees, 35% work in IT, 25% in HR, 20% in Finance, and the rest in Marketing. If the male-to-female ratio in IT is 4 : 3 and in Marketing is 3 : 2, find the difference between the number of males in IT and females in Marketing.",
+      "question_hi": "डेटा व्याख्या: 1,200 कर्मचारियों वाली एक कंपनी में, 35% IT में, 25% HR में, 20% वित्त (Finance) में और शेष विपणन (Marketing) में काम करते हैं। यदि IT में पुरुष-से-महिला अनुपात 4 : 3 है और विपणन में 3 : 2 है, तो IT में पुरुषों की संख्या और विपणन में महिलाओं की संख्या के बीच अंतर ज्ञात कीजिए।",
+      "options": {
+        "A": {
+          "en": "144",
+          "hi": "144"
+        },
+        "B": {
+          "en": "132",
+          "hi": "132"
+        },
+        "C": {
+          "en": "156",
+          "hi": "156"
+        },
+        "D": {
+          "en": "120",
+          "hi": "120"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "IT employees = 35% of 1200 = 420. Males in IT = (4/7) × 420 = 240. Marketing % = 100 - (35+25+20) = 20% = 240 employees. Females in Marketing = (2/5) × 240 = 96. Difference = 240 - 96 = 144.",
+      "explanation_hi": "IT कर्मचारी = 1200 का 35% = 420। IT में पुरुष = (4/7) × 420 = 240। मार्केटिंग % = 20% = 240 कर्मचारी। मार्केटिंग में महिलाएँ = (2/5) × 240 = 96। अंतर = 240 - 96 = 144।"
+    },
+    {
+      "id": 68,
+      "section": "Mathematics",
+      "question_en": "Data Interpretation: The exports (in ₹ crores) of a firm from 2021 to 2025 were 450, 540, 675, 810, and 972 respectively. In which year was the percentage growth in exports over the previous year the highest?",
+      "question_hi": "डेटा व्याख्या: 2021 से 2025 तक एक फर्म का निर्यात (₹ करोड़ में) क्रमशः 450, 540, 675, 810 और 972 था। किस वर्ष पिछले वर्ष की तुलना में निर्यात में प्रतिशत वृद्धि सबसे अधिक थी?",
+      "options": {
+        "A": {
+          "en": "2022",
+          "hi": "2022"
+        },
+        "B": {
+          "en": "2023",
+          "hi": "2023"
+        },
+        "C": {
+          "en": "2024",
+          "hi": "2024"
+        },
+        "D": {
+          "en": "2025",
+          "hi": "2025"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "2022 growth = (540-450)/450 = 90/450 = 20%. 2023 growth = (675-540)/540 = 135/540 = 25%. 2024 growth = (810-675)/675 = 135/675 = 20%. 2025 growth = (972-810)/810 = 162/810 = 20%. Highest in 2023 (25%).",
+      "explanation_hi": "2022 वृद्धि = 90/450 = 20%। 2023 वृद्धि = 135/540 = 25%। 2024 वृद्धि = 135/675 = 20%। 2025 वृद्धि = 162/810 = 20%। 2023 में सर्वाधिक (25%)।"
+    },
+    {
+      "id": 69,
+      "section": "Mathematics",
+      "question_en": "If the mode of a distribution is 45 and its median is 39, find its mean using the empirical relationship.",
+      "question_hi": "यदि किसी बंटन का बहुलक (mode) 45 है और इसकी माध्यिका (median) 39 है, तो आनुभविक संबंध का उपयोग करके इसका माध्य (mean) ज्ञात कीजिए।",
+      "options": {
+        "A": {
+          "en": "36",
+          "hi": "36"
+        },
+        "B": {
+          "en": "41",
+          "hi": "41"
+        },
+        "C": {
+          "en": "37.5",
+          "hi": "37.5"
+        },
+        "D": {
+          "en": "42",
+          "hi": "42"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Mode = 3 Median - 2 Mean => 45 = 3(39) - 2 Mean => 45 = 117 - 2 Mean => 2 Mean = 72 => Mean = 36.",
+      "explanation_hi": "बहुलक = 3 माध्यिका - 2 माध्य => 45 = 3(39) - 2 माध्य => 45 = 117 - 2 माध्य => 2 माध्य = 72 => माध्य = 36।"
+    },
+    {
+      "id": 70,
+      "section": "Mathematics",
+      "question_en": "Two chords AB and CD of a circle intersect each other internally at point P. If AP = 6 cm, PB = 4 cm, and CP = 3 cm, find the length of CD.",
+      "question_hi": "एक वृत्त की दो जीवाएँ AB और CD एक दूसरे को आंतरिक रूप से बिंदु P पर प्रतिच्छेद करती हैं। यदि AP = 6 सेमी, PB = 4 सेमी, और CP = 3 सेमी है, तो CD की लंबाई ज्ञात कीजिए।",
+      "options": {
+        "A": {
+          "en": "11 cm",
+          "hi": "11 सेमी"
+        },
+        "B": {
+          "en": "8 cm",
+          "hi": "8 सेमी"
+        },
+        "C": {
+          "en": "12 cm",
+          "hi": "12 सेमी"
+        },
+        "D": {
+          "en": "9 cm",
+          "hi": "9 सेमी"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "By intersecting chords theorem: AP × PB = CP × PD => 6 × 4 = 3 × PD => PD = 8 cm. Therefore, CD = CP + PD = 3 + 8 = 11 cm.",
+      "explanation_hi": "प्रतिच्छेदी जीवा प्रमेय द्वारा: AP × PB = CP × PD => 6 × 4 = 3 × PD => PD = 8 सेमी। इसलिए, CD = CP + PD = 3 + 8 = 11 सेमी।"
+    },
+    {
+      "id": 71,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "Eight friends P, Q, R, S, T, U, V, and W are sitting around a circular table facing the centre, not necessarily in the same order. P sits third to the right of R. Only two people sit between P and T. Q sits second to the left of T. V is an immediate neighbour of neither R nor P. W sits second to the right of V. U does not sit adjacent to P. Who sits immediately to the left of S?",
+      "question_hi": "आठ मित्र P, Q, R, S, T, U, V, और W केंद्र की ओर मुख करके एक वृत्ताकार मेज के चारों ओर बैठे हैं, लेकिन जरूरी नहीं कि इसी क्रम में हों। P, R के दाएं तीसरे स्थान पर बैठा है। P और T के बीच केवल दो व्यक्ति बैठे हैं। Q, T के बाएं दूसरे स्थान पर बैठा है। V न तो R का और न ही P का निकटतम पड़ोसी है। W, V के दाएं दूसरे स्थान पर बैठा है। U, P के बगल में नहीं बैठा है। S के ठीक बाएं कौन बैठा है?",
+      "options": {
+        "A": {
+          "en": "P",
+          "hi": "P"
+        },
+        "B": {
+          "en": "V",
+          "hi": "V"
+        },
+        "C": {
+          "en": "W",
+          "hi": "W"
+        },
+        "D": {
+          "en": "R",
+          "hi": "R"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Let positions clockwise be 1 to 8. R=1 -> P=4 (3rd right). Two between P(4) & T -> T=7 or T=1 (impossible as R=1), so T=7. Q is 2nd left of T(7) -> Q=5. V is not adjacent to R(1) [so V≠2,8] and not adjacent to P(4) [so V≠3,5]. Available for V: 6. W is 2nd right of V(6) -> W=8. U is not adjacent to P(4) [so U≠3], hence U=2. Remaining position 3 is S. Clockwise order: 1:R, 2:U, 3:S, 4:P, 5:Q, 6:V, 7:T, 8:W. Immediate left of S(3) (clockwise) is P(4).",
+      "explanation_hi": "दक्षिणावर्त क्रम 1 से 8 मानें: 1:R, 2:U, 3:S, 4:P, 5:Q, 6:V, 7:T, 8:W। केंद्र की ओर मुख होने पर S (स्थान 3) के ठीक बाएं (दक्षिणावर्त) P (स्थान 4) बैठा है।"
+    },
+    {
+      "id": 72,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "Statements:\nOnly a few Poets are Writers.\nNo Writer is an Editor.\nAll Editors are Critics.\nConclusions:\nI. Some Poets are not Editors.\nII. All Poets can never be Writers.\nIII. Some Critics are not Writers.",
+      "question_hi": "कथन:\nकेवल कुछ कवि (Poets) लेखक (Writers) हैं।\nकोई भी लेखक संपादक (Editor) नहीं है।\nसभी संपादक आलोचक (Critics) हैं।\nनिष्कर्ष:\nI. कुछ कवि संपादक नहीं हैं।\nII. सभी कवि कभी भी लेखक नहीं हो सकते।\nIII. कुछ आलोचक लेखक नहीं हैं।",
+      "options": {
+        "A": {
+          "en": "All I, II, and III follow",
+          "hi": "सभी I, II और III अनुसरण करते हैं"
+        },
+        "B": {
+          "en": "Only I and II follow",
+          "hi": "केवल I और II अनुसरण करते हैं"
+        },
+        "C": {
+          "en": "Only II and III follow",
+          "hi": "केवल II और III अनुसरण करते हैं"
+        },
+        "D": {
+          "en": "Only I and III follow",
+          "hi": "केवल I और III अनुसरण करते हैं"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "I follows: The part of Poets that are Writers cannot be Editors. II follows: 'Only a few' implies Some + Some Not, so all Poets can never be Writers. III follows: The part of Critics that are Editors cannot be Writers.",
+      "explanation_hi": "I अनुसरण करता है: कवियों का वह हिस्सा जो लेखक हैं, संपादक नहीं हो सकता। II अनुसरण करता है: 'केवल कुछ' का अर्थ है कुछ + कुछ नहीं, इसलिए सभी कवि कभी लेखक नहीं हो सकते। III अनुसरण करता है: आलोचकों का वह हिस्सा जो संपादक हैं, लेखक नहीं हो सकता।"
+    },
+    {
+      "id": 73,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "Find the missing number in the following series:\n14, 15, 32, 99, 400, ?",
+      "question_hi": "निम्नलिखित श्रृंखला में लुप्त संख्या ज्ञात कीजिए:\n14, 15, 32, 99, 400, ?",
+      "options": {
+        "A": {
+          "en": "2005",
+          "hi": "2005"
+        },
+        "B": {
+          "en": "2000",
+          "hi": "2000"
+        },
+        "C": {
+          "en": "1995",
+          "hi": "1995"
+        },
+        "D": {
+          "en": "2010",
+          "hi": "2010"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Pattern: 14×1 + 1 = 15; 15×2 + 2 = 32; 32×3 + 3 = 99; 99×4 + 4 = 400; 400×5 + 5 = 2005.",
+      "explanation_hi": "पैटर्न: 14×1 + 1 = 15; 15×2 + 2 = 32; 32×3 + 3 = 99; 99×4 + 4 = 400; 400×5 + 5 = 2005।"
+    },
+    {
+      "id": 74,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "In a certain code language, 'BRIGHT' is coded as '122' and 'FLOWER' is coded as '152'. How will 'PLANET' be coded in that language?",
+      "question_hi": "एक निश्चित कूट भाषा में, 'BRIGHT' को '122' और 'FLOWER' को '152' के रूप में कूटबद्ध किया जाता है। उसी भाषा में 'PLANET' को कैसे कूटबद्ध किया जाएगा?",
+      "options": {
+        "A": {
+          "en": "130",
+          "hi": "130"
+        },
+        "B": {
+          "en": "136",
+          "hi": "136"
+        },
+        "C": {
+          "en": "128",
+          "hi": "128"
+        },
+        "D": {
+          "en": "134",
+          "hi": "134"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Sum of positional values × 2 - number of letters: BRIGHT = (2+18+9+7+8+20)×2 - 6 = 64×2 - 6 = 122. FLOWER = (6+12+15+23+5+18)×2 - 6 = 79×2 - 6 = 152. PLANET = (16+12+1+14+5+20)×2 - 6 = 68×2 - 6 = 130.",
+      "explanation_hi": "स्थानीय मानों का योग × 2 - अक्षरों की संख्या: BRIGHT = 64×2 - 6 = 122; FLOWER = 79×2 - 6 = 152; PLANET = 68×2 - 6 = 130।"
+    },
+    {
+      "id": 75,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "Seven boxes A, B, C, D, E, F, and G are kept one above the other in a stack. Box D is kept at the bottommost position. Only three boxes are kept between C and D. Box A is kept immediately above C. Only two boxes are kept between A and B. Box E is kept immediately below B. Box G is kept at one of the positions below C. Which box is kept at the topmost position?",
+      "question_hi": "सात बक्से A, B, C, D, E, F, और G एक ढेर में एक के ऊपर एक रखे गए हैं। बक्सा D सबसे निचले स्थान पर रखा गया है। C और D के बीच केवल तीन बक्से रखे गए हैं। बक्सा A, C के ठीक ऊपर रखा गया है। A और B के बीच केवल दो बक्से रखे गए हैं। बक्सा E, B के ठीक नीचे रखा गया है। बक्सा G, C के नीचे किसी एक स्थान पर रखा गया है। सबसे ऊपरी स्थान पर कौन सा बक्सा रखा गया है?",
+      "options": {
+        "A": {
+          "en": "F",
+          "hi": "F"
+        },
+        "B": {
+          "en": "A",
+          "hi": "A"
+        },
+        "C": {
+          "en": "G",
+          "hi": "G"
+        },
+        "D": {
+          "en": "B",
+          "hi": "B"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "From top (1) to bottom (7): D = 7. Three boxes between C and D => C = 3. A immediately above C => A = 2. Two boxes between A(2) and B => B = 5. E immediately below B => E = 6. G is below C(3) => G = 4. Remaining box F is at position 1 (topmost).",
+      "explanation_hi": "ऊपर (1) से नीचे (7) का क्रम: 1:F, 2:A, 3:C, 4:G, 5:B, 6:E, 7:D। अतः सबसे ऊपरी स्थान पर F रखा गया है।"
+    },
+    {
+      "id": 76,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "Select the option that is related to the third number in the same way as the second number is related to the first number and the sixth number is related to the fifth number:\n14 : 210 :: 18 : ? :: 11 : 132",
+      "question_hi": "उस विकल्प का चयन करें जो तीसरी संख्या से उसी प्रकार संबंधित है जिस प्रकार दूसरी संख्या पहली संख्या से संबंधित है और छठी संख्या पाँचवीं संख्या से संबंधित है:\n14 : 210 :: 18 : ? :: 11 : 132",
+      "options": {
+        "A": {
+          "en": "342",
+          "hi": "342"
+        },
+        "B": {
+          "en": "324",
+          "hi": "324"
+        },
+        "C": {
+          "en": "360",
+          "hi": "360"
+        },
+        "D": {
+          "en": "306",
+          "hi": "306"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Pattern: n : n(n + 1). 14 × 15 = 210; 11 × 12 = 132. Similarly, 18 × 19 = 342.",
+      "explanation_hi": "पैटर्न: n : n(n + 1)। 14 × 15 = 210; 11 × 12 = 132। इसी प्रकार, 18 × 19 = 342।"
+    },
+    {
+      "id": 77,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "Pointing to a photograph of a man, Ananya said, 'His mother's only daughter is my mother.' How is Ananya related to that man?",
+      "question_hi": "एक पुरुष की तस्वीर की ओर इशारा करते हुए अनन्या ने कहा, 'उसकी माँ की इकलौती बेटी मेरी माँ है।' अनन्या उस पुरुष से किस प्रकार संबंधित है?",
+      "options": {
+        "A": {
+          "en": "Niece",
+          "hi": "भांजी (Niece)"
+        },
+        "B": {
+          "en": "Daughter",
+          "hi": "पुत्री"
+        },
+        "C": {
+          "en": "Sister",
+          "hi": "बहन"
+        },
+        "D": {
+          "en": "Granddaughter",
+          "hi": "पोती"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "The man's mother's only daughter is the man's sister. Since the man's sister is Ananya's mother, Ananya is the man's niece.",
+      "explanation_hi": "पुरुष की माँ की इकलौती बेटी उस पुरुष की बहन है। चूंकि पुरुष की बहन अनन्या की माँ है, इसलिए अनन्या उस पुरुष की भांजी (Niece) है।"
+    },
+    {
+      "id": 78,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "What will be the angle between the hour hand and the minute hand of a clock at 4:40 PM?",
+      "question_hi": "शाम 4:40 बजे घड़ी की घंटे की सुई और मिनट की सुई के बीच का कोण कितना होगा?",
+      "options": {
+        "A": {
+          "en": "100°",
+          "hi": "100°"
+        },
+        "B": {
+          "en": "110°",
+          "hi": "110°"
+        },
+        "C": {
+          "en": "95°",
+          "hi": "95°"
+        },
+        "D": {
+          "en": "105°",
+          "hi": "105°"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Angle = |30H - (11/2)M| = |30(4) - (11/2)(40)| = |120 - 220| = 100°.",
+      "explanation_hi": "कोण = |30H - (11/2)M| = |30(4) - (11/2)(40)| = |120 - 220| = 100°।"
+    },
+    {
+      "id": 79,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "If 15th August 2026 is a Saturday, what day of the week was 15th August 2019?",
+      "question_hi": "यदि 15 अगस्त 2026 को शनिवार है, तो 15 अगस्त 2019 को सप्ताह का कौन सा दिन था?",
+      "options": {
+        "A": {
+          "en": "Thursday",
+          "hi": "गुरुवार"
+        },
+        "B": {
+          "en": "Friday",
+          "hi": "शुक्रवार"
+        },
+        "C": {
+          "en": "Wednesday",
+          "hi": "बुधवार"
+        },
+        "D": {
+          "en": "Sunday",
+          "hi": "रविवार"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "From 2019 to 2026 there are 7 years, including 2 leap years (2020 and 2024). Total odd days = 7 + 2 = 9 ≡ 2 odd days. Going backwards from Saturday by 2 days gives Thursday.",
+      "explanation_hi": "2019 से 2026 तक 7 वर्ष हैं, जिनमें 2 लीप वर्ष (2020 और 2024) शामिल हैं। कुल विषम दिन = 7 + 2 = 9 ≡ 2 विषम दिन। शनिवार से 2 दिन पीछे जाने पर गुरुवार प्राप्त होता है।"
+    },
+    {
+      "id": 80,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "Statement:\nDue to severe air pollution in the metropolitan city, the local administration has ordered the closure of all primary schools for one week and banned construction activities.\nAssumptions:\nI. Closing schools and halting construction will help reduce children's exposure and curb particulate matter levels.\nII. Parents will be able to take care of their primary school children at home during this one-week closure.",
+      "question_hi": "कथन:\nमहानगर में गंभीर वायु प्रदूषण के कारण, स्थानीय प्रशासन ने सभी प्राथमिक विद्यालयों को एक सप्ताह के लिए बंद करने का आदेश दिया है और निर्माण गतिविधियों पर प्रतिबंध लगा दिया है।\nपूर्वधारणाएं:\nI. स्कूलों को बंद करने और निर्माण रोकने से बच्चों के प्रदूषण के संपर्क में आने को कम करने और पार्टिकुलेट मैटर के स्तर को नियंत्रित करने में मदद मिलेगी।\nII. माता-पिता इस एक सप्ताह की बंदी के दौरान घर पर अपने प्राथमिक विद्यालय के बच्चों की देखभाल करने में सक्षम होंगे।",
+      "options": {
+        "A": {
+          "en": "Both I and II are implicit",
+          "hi": "I और II दोनों अंतर्निहित हैं"
+        },
+        "B": {
+          "en": "Only I is implicit",
+          "hi": "केवल I अंतर्निहित है"
+        },
+        "C": {
+          "en": "Only II is implicit",
+          "hi": "केवल II अंतर्निहित है"
+        },
+        "D": {
+          "en": "Neither I nor II is implicit",
+          "hi": "न तो I और न ही II अंतर्निहित है"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Both assumptions are valid and implicit behind the administrative order: halting construction curbs pollution while closing schools protects children assuming families manage them at home.",
+      "explanation_hi": "प्रशासनिक आदेश के पीछे दोनों पूर्वधारणाएं अंतर्निहित हैं: निर्माण रोकने से प्रदूषण कम होता है जबकि स्कूल बंद करने से बच्चों की सुरक्षा होती है यह मानते हुए कि परिवार घर पर उनकी देखभाल करेंगे।"
+    },
+    {
+      "id": 81,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "A person starts walking from Point X towards North for 12 m to reach Point Y. He then turns right and walks 15 m to reach Point Z. From Point Z, he turns right and walks 20 m to reach Point W. Finally, he turns right and walks 9 m to reach Point V. What is the shortest distance between Point X and Point V?",
+      "question_hi": "एक व्यक्ति बिंदु X से उत्तर की ओर 12 मीटर चलना शुरू करता है और बिंदु Y पर पहुँचता है। फिर वह दाएं मुड़ता है और बिंदु Z पर पहुँचने के लिए 15 मीटर चलता है। बिंदु Z से, वह दाएं मुड़ता है और बिंदु W पर पहुँचने के लिए 20 मीटर चलता है। अंत में, वह दाएं मुड़ता है और बिंदु V पर पहुँचने के लिए 9 मीटर चलता है। बिंदु X और बिंदु V के बीच की न्यूनतम दूरी क्या है?",
+      "options": {
+        "A": {
+          "en": "10 m",
+          "hi": "10 मीटर"
+        },
+        "B": {
+          "en": "12 m",
+          "hi": "12 मीटर"
+        },
+        "C": {
+          "en": "8 m",
+          "hi": "8 मीटर"
+        },
+        "D": {
+          "en": "14 m",
+          "hi": "14 मीटर"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Taking X = (0,0): Y = (0,12), Z = (15,12), W = (15, -8), V = (6, -8). Distance XV = √((6-0)² + (-8-0)²) = √(36 + 64) = √100 = 10 m.",
+      "explanation_hi": "X = (0,0) लेने पर: Y = (0,12), Z = (15,12), W = (15, -8), V = (6, -8)। दूरी XV = √((6-0)² + (-8-0)²) = √(36 + 64) = √100 = 10 मीटर।"
+    },
+    {
+      "id": 82,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "Select the letter-cluster from among the given options that can replace the question mark (?) in the following series:\nDKR, FNU, HQX, JTA, ?",
+      "question_hi": "दिए गए विकल्पों में से उस अक्षर-समूह का चयन करें जो निम्नलिखित श्रृंखला में प्रश्नवाचक चिह्न (?) को प्रतिस्थापित कर सकता है:\nDKR, FNU, HQX, JTA, ?",
+      "options": {
+        "A": {
+          "en": "LWD",
+          "hi": "LWD"
+        },
+        "B": {
+          "en": "LVD",
+          "hi": "LVD"
+        },
+        "C": {
+          "en": "MWD",
+          "hi": "MWD"
+        },
+        "D": {
+          "en": "LWC",
+          "hi": "LWC"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "1st letter: +2 (D, F, H, J, L). 2nd letter: +3 (K, N, Q, T, W). 3rd letter: +3 (R, U, X, A, D). Thus, LWD.",
+      "explanation_hi": "पहला अक्षर: +2 (D, F, H, J, L)। दूसरा अक्षर: +3 (K, N, Q, T, W)। तीसरा अक्षर: +3 (R, U, X, A, D)। अतः LWD।"
+    },
+    {
+      "id": 83,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "In a row of 46 students facing North, Rohan is 16th from the left end and Priya is 19th from the right end. If Karan sits exactly midway between Rohan and Priya, what is Karan's position from the left end?",
+      "question_hi": "उत्तर की ओर मुख किए 46 छात्रों की एक पंक्ति में, रोहन बाएं छोर से 16वें स्थान पर है और प्रिया दाएं छोर से 19वें स्थान पर है। यदि करण, रोहन और प्रिया के ठीक बीच में बैठा है, तो बाएं छोर से करण का स्थान क्या है?",
+      "options": {
+        "A": {
+          "en": "21st",
+          "hi": "21वाँ"
+        },
+        "B": {
+          "en": "22nd",
+          "hi": "22वाँ"
+        },
+        "C": {
+          "en": "20th",
+          "hi": "20वाँ"
+        },
+        "D": {
+          "en": "23rd",
+          "hi": "23वाँ"
+        }
+      },
+      "correct_option": "B",
+      "explanation_en": "Priya's position from the left end = 46 - 19 + 1 = 28th. Rohan is 16th from the left. Karan is exactly midway = (16 + 28) / 2 = 22nd from the left end.",
+      "explanation_hi": "बाएं छोर से प्रिया का स्थान = 46 - 19 + 1 = 28वाँ। रोहन बाएं से 16वाँ है। करण ठीक बीच में है = (16 + 28) / 2 = बाएं छोर से 22वाँ।"
+    },
+    {
+      "id": 84,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "Select the number-pair in which the two numbers share the same relationship as that shared by the given pair:\n(19, 380)",
+      "question_hi": "उस संख्या-युग्म का चयन करें जिसमें दो संख्याएँ वही संबंध साझा करती हैं जो दिए गए युग्म द्वारा साझा किया गया है:\n(19, 380)",
+      "options": {
+        "A": {
+          "en": "(23, 552)",
+          "hi": "(23, 552)"
+        },
+        "B": {
+          "en": "(17, 289)",
+          "hi": "(17, 289)"
+        },
+        "C": {
+          "en": "(21, 420)",
+          "hi": "(21, 420)"
+        },
+        "D": {
+          "en": "(15, 210)",
+          "hi": "(15, 210)"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "19² + 19 = 361 + 19 = 380. Similarly, 23² + 23 = 529 + 23 = 552.",
+      "explanation_hi": "19² + 19 = 361 + 19 = 380। इसी प्रकार, 23² + 23 = 529 + 23 = 552।"
+    },
+    {
+      "id": 85,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "If 'A + B' means 'A is the father of B', 'A - B' means 'A is the mother of B', 'A × B' means 'A is the brother of B', and 'A ÷ B' means 'A is the sister of B', then how is P related to T in the expression 'P × Q - R + S ÷ T'?",
+      "question_hi": "यदि 'A + B' का अर्थ 'A, B का पिता है', 'A - B' का अर्थ 'A, B की माता है', 'A × B' का अर्थ 'A, B का भाई है', और 'A ÷ B' का अर्थ 'A, B की बहन है', तो व्यंजक 'P × Q - R + S ÷ T' में P, T से किस प्रकार संबंधित है?",
+      "options": {
+        "A": {
+          "en": "Paternal Granduncle (Father's maternal uncle)",
+          "hi": "पिता के मामा (Granduncle)"
+        },
+        "B": {
+          "en": "Maternal Uncle",
+          "hi": "मामा"
+        },
+        "C": {
+          "en": "Paternal Grandfather",
+          "hi": "दादा"
+        },
+        "D": {
+          "en": "Father",
+          "hi": "पिता"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "S ÷ T => S is sister of T. R + S => R is father of S (and T). Q - R => Q is mother of R (paternal grandmother of T). P × Q => P is brother of Q (paternal granduncle / father's maternal uncle of T).",
+      "explanation_hi": "S ÷ T => S, T की बहन है। R + S => R, S (और T) का पिता है। Q - R => Q, R की माता है (T की दादी)। P × Q => P, Q का भाई है (T के पिता के मामा / Granduncle)।"
+    },
+    {
+      "id": 86,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "Four letter-clusters have been given, out of which three are alike in some manner and one is different. Select the one that is different.",
+      "question_hi": "चार अक्षर-समूह दिए गए हैं, जिनमें से तीन किसी न किसी रूप में एक जैसे हैं और एक भिन्न है। उस भिन्न अक्षर-समूह का चयन करें।",
+      "options": {
+        "A": {
+          "en": "AZBY",
+          "hi": "AZBY"
+        },
+        "B": {
+          "en": "CXDW",
+          "hi": "CXDW"
+        },
+        "C": {
+          "en": "EVFU",
+          "hi": "EVFU"
+        },
+        "D": {
+          "en": "GTHP",
+          "hi": "GTHP"
+        }
+      },
+      "correct_option": "D",
+      "explanation_en": "In AZBY, CXDW, EVFU, both pairs are opposite letters (A-Z, B-Y; C-X, D-W; E-V, F-U). In GTHP, G-T are opposite, but H is opposite to S, not P.",
+      "explanation_hi": "AZBY, CXDW, EVFU में दोनों युग्म विपरीत अक्षर हैं (A-Z, B-Y; C-X, D-W; E-V, F-U)। GTHP में G-T विपरीत हैं, लेकिन H का विपरीत S होता है, P नहीं।"
+    },
+    {
+      "id": 87,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "Which two signs should be interchanged to make the following equation mathematically correct?\n48 ÷ 6 - 12 × 3 + 15 = 29",
+      "question_hi": "निम्नलिखित समीकरण को गणितीय रूप से सही बनाने के लिए किन दो चिह्नों को आपस में बदला जाना चाहिए?\n48 ÷ 6 - 12 × 3 + 15 = 29",
+      "options": {
+        "A": {
+          "en": "+ and -",
+          "hi": "+ और -"
+        },
+        "B": {
+          "en": "÷ and ×",
+          "hi": "÷ और ×"
+        },
+        "C": {
+          "en": "+ and ×",
+          "hi": "+ और ×"
+        },
+        "D": {
+          "en": "- and ×",
+          "hi": "- और ×"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Interchanging + and -: 48 ÷ 6 + 12 × 3 - 15 = 8 + 36 - 15 = 44 - 15 = 29.",
+      "explanation_hi": "+ और - को आपस में बदलने पर: 48 ÷ 6 + 12 × 3 - 15 = 8 + 36 - 15 = 44 - 15 = 29।"
+    },
+    {
+      "id": 88,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "A cube of side 5 cm is painted red on all its faces and then cut into smaller cubes of side 1 cm each. How many smaller cubes have exactly two faces painted?",
+      "question_hi": "5 सेमी भुजा वाले एक घन के सभी फलकों को लाल रंग से रंगा जाता है और फिर इसे 1 सेमी भुजा वाले छोटे घनों में काटा जाता है। ऐसे कितने छोटे घन हैं जिनके ठीक दो फलक रंगे हुए हैं?",
+      "options": {
+        "A": {
+          "en": "36",
+          "hi": "36"
+        },
+        "B": {
+          "en": "54",
+          "hi": "54"
+        },
+        "C": {
+          "en": "27",
+          "hi": "27"
+        },
+        "D": {
+          "en": "48",
+          "hi": "48"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Here n = 5/1 = 5. Number of smaller cubes with exactly two faces painted = 12(n - 2) = 12(5 - 2) = 12 × 3 = 36.",
+      "explanation_hi": "यहाँ n = 5/1 = 5। ठीक दो फलक रंगे हुए छोटे घनों की संख्या = 12(n - 2) = 12(5 - 2) = 12 × 3 = 36।"
+    },
+    {
+      "id": 89,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "Find the missing number in the given matrix:\nRow 1:  7   9   130\nRow 2:  6   8   100\nRow 3:  5   12   ?",
+      "question_hi": "दिए गए मैट्रिक्स में लुप्त संख्या ज्ञात कीजिए:\nपंक्ति 1:  7   9   130\nपंक्ति 2:  6   8   100\nपंक्ति 3:  5   12   ?",
+      "options": {
+        "A": {
+          "en": "169",
+          "hi": "169"
+        },
+        "B": {
+          "en": "144",
+          "hi": "144"
+        },
+        "C": {
+          "en": "156",
+          "hi": "156"
+        },
+        "D": {
+          "en": "196",
+          "hi": "196"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Pattern: Col1² + Col2² = Col3. Row 1: 7² + 9² = 49 + 81 = 130. Row 2: 6² + 8² = 36 + 64 = 100. Row 3: 5² + 12² = 25 + 144 = 169.",
+      "explanation_hi": "पैटर्न: कॉलम1² + कॉलम2² = कॉलम3। पंक्ति 1: 7² + 9² = 130। पंक्ति 2: 6² + 8² = 100। पंक्ति 3: 5² + 12² = 25 + 144 = 169।"
+    },
+    {
+      "id": 90,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "Six persons K, L, M, N, O, and P are comparing their weights. K is heavier than only two persons. M is heavier than P but lighter than L. O is lighter than N but heavier than L. Who is the second heaviest person among them?",
+      "question_hi": "छह व्यक्ति K, L, M, N, O, और P अपने वजन की तुलना कर रहे हैं। K केवल दो व्यक्तियों से भारी है। M, P से भारी है लेकिन L से हल्का है। O, N से हल्का है लेकिन L से भारी है। उनमें से दूसरा सबसे भारी व्यक्ति कौन है?",
+      "options": {
+        "A": {
+          "en": "O",
+          "hi": "O"
+        },
+        "B": {
+          "en": "L",
+          "hi": "L"
+        },
+        "C": {
+          "en": "N",
+          "hi": "N"
+        },
+        "D": {
+          "en": "M",
+          "hi": "M"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "K is heavier than only two persons => K is 4th heaviest (_ > _ > _ > K > _ > _). Also N > O > L > M > P. Fitting K at 4th position gives: N > O > L > K > M > P. Thus, the second heaviest person is O.",
+      "explanation_hi": "K केवल दो व्यक्तियों से भारी है => K चौथा सबसे भारी है। साथ ही N > O > L > M > P। क्रम: N > O > L > K > M > P। अतः दूसरा सबसे भारी व्यक्ति O है।"
+    },
+    {
+      "id": 91,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "Select the Venn diagram that best illustrates the relationship between the following classes:\nDoctors, Surgeons, Cardiologists",
+      "question_hi": "उस वेन आरेख का चयन करें जो निम्नलिखित वर्गों के बीच संबंध को सबसे अच्छी तरह दर्शाता है:\nडॉक्टर (Doctors), सर्जन (Surgeons), कार्डियोलॉजिस्ट (Cardiologists)",
+      "options": {
+        "A": {
+          "en": "One large outer circle (Doctors) containing two intersecting inner circles (Surgeons and Cardiologists)",
+          "hi": "एक बड़ा बाहरी वृत्त (डॉक्टर) जिसके भीतर दो परस्पर प्रतिच्छेदी वृत्त (सर्जन और कार्डियोलॉजिस्ट) हैं"
+        },
+        "B": {
+          "en": "Three concentric circles",
+          "hi": "तीन संकेंद्रित वृत्त"
+        },
+        "C": {
+          "en": "Three completely separate circles",
+          "hi": "तीन पूरी तरह से अलग-अलग वृत्त"
+        },
+        "D": {
+          "en": "Two intersecting circles completely separate from the third circle",
+          "hi": "दो प्रतिच्छेदी वृत्त तीसरे वृत्त से पूरी तरह अलग"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "All Surgeons and all Cardiologists are Doctors, and some Cardiologists can also be Cardiac Surgeons (overlapping inner circles inside the outer circle of Doctors).",
+      "explanation_hi": "सभी सर्जन और सभी कार्डियोलॉजिस्ट डॉक्टर होते हैं, और कुछ कार्डियोलॉजिस्ट कार्डियक सर्जन भी हो सकते हैं (डॉक्टरों के बाहरी वृत्त के अंदर दो अतिव्यापी वृत्त)।"
+    },
+    {
+      "id": 92,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "How many triangles are there in a pentagram (a regular 5-pointed star drawn with 5 straight intersecting lines)?",
+      "question_hi": "एक पेंटाग्राम (5 सीधी प्रतिच्छेदी रेखाओं से बने एक नियमित 5-नुकीले तारे) में कुल कितने त्रिभुज होते हैं?",
+      "options": {
+        "A": {
+          "en": "10",
+          "hi": "10"
+        },
+        "B": {
+          "en": "8",
+          "hi": "8"
+        },
+        "C": {
+          "en": "12",
+          "hi": "12"
+        },
+        "D": {
+          "en": "5",
+          "hi": "5"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "A regular 5-pointed star has 5 outer small triangles (at the 5 points) plus 5 larger triangles formed by combining each vertex with the inner pentagon, totaling 10 triangles.",
+      "explanation_hi": "एक नियमित 5-नुकीले तारे में 5 बाहरी छोटे त्रिभुज (5 कोनों पर) और प्रत्येक शीर्ष को आंतरिक पंचभुज के साथ मिलाकर बनने वाले 5 बड़े त्रिभुज होते हैं, कुल मिलाकर 10 त्रिभुज होते हैं।"
+    },
+    {
+      "id": 93,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "Read the given statement and decide which of the suggested courses of action logically follow(s).\nStatement: Many commuters are crossing the railway tracks illegally at a busy suburban station instead of using the foot overbridge, resulting in frequent accidents.\nCourses of Action:\nI. Railway authorities should install high fencing between the platforms and deploy RPF personnel to penalize trespassers.\nII. All suburban trains passing through that station should be permanently cancelled.",
+      "question_hi": "दिए गए कथन को पढ़ें और निर्णय लें कि सुझाई गई कार्यवाहियों में से कौन सी तार्किक रूप से अनुसरण करती है/हैं।\nकथन: एक व्यस्त उपनगरीय स्टेशन पर कई यात्री फुट ओवरब्रिज का उपयोग करने के बजाय अवैध रूप से रेलवे ट्रैक पार कर रहे हैं, जिसके परिणामस्वरूप बार-बार दुर्घटनाएं हो रही हैं।\nकार्यवाहियाँ:\nI. रेलवे अधिकारियों को प्लेटफार्मों के बीच ऊंची बाड़ लगानी चाहिए और अतिक्रमणकारियों पर जुर्माना लगाने के लिए RPF कर्मियों को तैनात करना चाहिए।\nII. उस स्टेशन से गुजरने वाली सभी उपनगरीय ट्रेनों को स्थायी रूप से रद्द कर दिया जाना चाहिए।",
+      "options": {
+        "A": {
+          "en": "Only I follows",
+          "hi": "केवल I अनुसरण करता है"
+        },
+        "B": {
+          "en": "Only II follows",
+          "hi": "केवल II अनुसरण करता है"
+        },
+        "C": {
+          "en": "Both I and II follow",
+          "hi": "I और II दोनों अनुसरण करते हैं"
+        },
+        "D": {
+          "en": "Neither I nor II follows",
+          "hi": "न तो I और न ही II अनुसरण करता है"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Course of action I is practical and directly addresses trespassing. Course of action II is extreme and disrupts essential public transport.",
+      "explanation_hi": "कार्यवाही I व्यावहारिक है और सीधे अतिक्रमण को रोकती है। कार्यवाही II अतिवादी है और आवश्यक सार्वजनिक परिवहन को बाधित करती है।"
+    },
+    {
+      "id": 94,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "In a certain code language, 'sky is clear blue' is written as 'ja ki mo pe', 'clear water flows fast' is written as 'mo tu la ri', and 'blue water looks deep' is written as 'pe la su no'. What is the code for 'looks'?",
+      "question_hi": "एक निश्चित कूट भाषा में, 'sky is clear blue' को 'ja ki mo pe', 'clear water flows fast' को 'mo tu la ri', और 'blue water looks deep' को 'pe la su no' लिखा जाता है। 'looks' के लिए कूट क्या है?",
+      "options": {
+        "A": {
+          "en": "Either 'su' or 'no'",
+          "hi": "या तो 'su' या 'no'"
+        },
+        "B": {
+          "en": "pe",
+          "hi": "pe"
+        },
+        "C": {
+          "en": "la",
+          "hi": "la"
+        },
+        "D": {
+          "en": "mo",
+          "hi": "mo"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "From 1st & 3rd: 'blue' = 'pe'. From 2nd & 3rd: 'water' = 'la'. In 'blue water looks deep' ('pe la su no'), 'looks' and 'deep' correspond to 'su' or 'no'.",
+      "explanation_hi": "पहले और तीसरे से: 'blue' = 'pe'। दूसरे और तीसरे से: 'water' = 'la'। 'blue water looks deep' ('pe la su no') में 'looks' के लिए कूट या तो 'su' या 'no' होगा।"
+    },
+    {
+      "id": 95,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "Select the option that is related to the third word in the same way as the second word is related to the first word:\nMycology : Fungi :: Bryology : ?",
+      "question_hi": "उस विकल्प का चयन करें जो तीसरे शब्द से उसी प्रकार संबंधित है जिस प्रकार दूसरा शब्द पहले शब्द से संबंधित है:\nमाइकोलॉजी (Mycology) : कवक (Fungi) :: ब्रायोलॉजी (Bryology) : ?",
+      "options": {
+        "A": {
+          "en": "Mosses and Liverworts",
+          "hi": "मॉस और लिवरवर्ट्स"
+        },
+        "B": {
+          "en": "Algae",
+          "hi": "शैवाल (Algae)"
+        },
+        "C": {
+          "en": "Ferns",
+          "hi": "फर्न (Ferns)"
+        },
+        "D": {
+          "en": "Lichens",
+          "hi": "लाइकेन (Lichens)"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Mycology is the scientific study of Fungi; Bryology is the branch of botany concerned with the scientific study of bryophytes (mosses, liverworts, and hornworts).",
+      "explanation_hi": "माइकोलॉजी कवक का वैज्ञानिक अध्ययन है; ब्रायोलॉजी वनस्पति विज्ञान की वह शाखा है जो ब्रायोफाइट्स (मॉस, लिवरवर्ट्स) के वैज्ञानिक अध्ययन से संबंधित है।"
+    },
+    {
+      "id": 96,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "Question: On which floor of a 5-storey building (numbered 1 to 5 from bottom to top) does Rohit live?\nStatements:\nI. Rohit lives on an even-numbered floor, immediately below Sumit.\nII. Neither Sumit nor Rohit lives on the 4th floor.",
+      "question_hi": "प्रश्न: 5-मंजिला इमारत (नीचे से ऊपर तक 1 से 5 क्रमांकित) की किस मंजिल पर रोहित रहता है?\nकथन:\nI. रोहित एक सम संख्या वाली मंजिल पर, सुमित के ठीक नीचे रहता है।\nII. न तो सुमित और न ही रोहित चौथी मंजिल पर रहता है।",
+      "options": {
+        "A": {
+          "en": "Data in both statements I and II together are necessary to answer the question",
+          "hi": "प्रश्न का उत्तर देने के लिए कथन I और II दोनों का डेटा एक साथ आवश्यक है"
+        },
+        "B": {
+          "en": "Data in statement I alone is sufficient",
+          "hi": "अकेले कथन I का डेटा पर्याप्त है"
+        },
+        "C": {
+          "en": "Data in statement II alone is sufficient",
+          "hi": "अकेले कथन II का डेटा पर्याप्त है"
+        },
+        "D": {
+          "en": "Data in both statements I and II together are not sufficient",
+          "hi": "कथन I और II दोनों का डेटा एक साथ पर्याप्त नहीं है"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "From I, even floors are 2 and 4, so Rohit can be on 2 (Sumit on 3) or 4 (Sumit on 5). From II, Rohit is not on 4. Combining both, Rohit lives on the 2nd floor.",
+      "explanation_hi": "I से सम मंजिलें 2 और 4 हैं, इसलिए रोहित 2 या 4 पर हो सकता है। II से रोहित 4 पर नहीं है। दोनों को मिलाने पर रोहित दूसरी मंजिल पर रहता है।"
+    },
+    {
+      "id": 97,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "Find the wrong term in the following number series:\n12, 13, 28, 87, 352, 1765, 10590",
+      "question_hi": "निम्नलिखित संख्या श्रृंखला में गलत पद ज्ञात कीजिए:\n12, 13, 28, 87, 352, 1765, 10590",
+      "options": {
+        "A": {
+          "en": "10590",
+          "hi": "10590"
+        },
+        "B": {
+          "en": "1765",
+          "hi": "1765"
+        },
+        "C": {
+          "en": "352",
+          "hi": "352"
+        },
+        "D": {
+          "en": "87",
+          "hi": "87"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "12×1 + 1 = 13; 13×2 + 2 = 28; 28×3 + 3 = 87; 87×4 + 4 = 352; 352×5 + 5 = 1765; 1765×6 + 6 = 10596 (not 10590).",
+      "explanation_hi": "12×1 + 1 = 13; 13×2 + 2 = 28; 28×3 + 3 = 87; 87×4 + 4 = 352; 352×5 + 5 = 1765; 1765×6 + 6 = 10596 होना चाहिए (10590 गलत है)।"
+    },
+    {
+      "id": 98,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "Three different positions of the same dice are shown below (described by visible faces):\nPosition 1: Top = 3, Front = 5, Right = 1\nPosition 2: Top = 3, Front = 2, Right = 4\nPosition 3: Top = 6, Front = 5, Right = 4\nWhich number is on the face opposite to the face showing '3'?",
+      "question_hi": "एक ही पासे की तीन अलग-अलग स्थितियाँ नीचे दर्शाई गई हैं (दृश्य फलकों द्वारा वर्णित):\nस्थिति 1: ऊपर = 3, सामने = 5, दाएं = 1\nस्थिति 2: ऊपर = 3, सामने = 2, दाएं = 4\nस्थिति 3: ऊपर = 6, सामने = 5, दाएं = 4\n'3' दर्शाने वाले फलक के विपरीत फलक पर कौन सी संख्या है?",
+      "options": {
+        "A": {
+          "en": "6",
+          "hi": "6"
+        },
+        "B": {
+          "en": "4",
+          "hi": "4"
+        },
+        "C": {
+          "en": "2",
+          "hi": "2"
+        },
+        "D": {
+          "en": "5",
+          "hi": "5"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "From Positions 1 and 2, '3' is adjacent to 5, 1, 2, and 4. The only remaining number on a standard 1–6 dice that is not adjacent to 3 is 6. Hence, 6 is opposite to 3.",
+      "explanation_hi": "स्थिति 1 और 2 से, '3' के आसन्न फलकों पर 5, 1, 2 और 4 हैं। मानक 1-6 पासे में एकमात्र शेष संख्या 6 है। अतः 3 के विपरीत 6 है।"
+    },
+    {
+      "id": 99,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "Select the set in which the numbers are related in the same way as are the numbers of the following sets:\n(12, 16, 20)\n(9, 12, 15)",
+      "question_hi": "उस समुच्चय का चयन करें जिसमें संख्याएँ उसी प्रकार संबंधित हैं जिस प्रकार निम्नलिखित समुच्चयों की संख्याएँ संबंधित हैं:\n(12, 16, 20)\n(9, 12, 15)",
+      "options": {
+        "A": {
+          "en": "(15, 20, 25)",
+          "hi": "(15, 20, 25)"
+        },
+        "B": {
+          "en": "(14, 18, 22)",
+          "hi": "(14, 18, 22)"
+        },
+        "C": {
+          "en": "(10, 24, 28)",
+          "hi": "(10, 24, 28)"
+        },
+        "D": {
+          "en": "(8, 15, 19)",
+          "hi": "(8, 15, 19)"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "Both sets are Pythagorean triplets in the 3:4:5 ratio: 12² + 16² = 20² and 9² + 12² = 15². Similarly, 15² + 20² = 225 + 400 = 625 = 25².",
+      "explanation_hi": "दोनों समुच्चय 3:4:5 अनुपात में पाइथागोरस त्रिक हैं: 12² + 16² = 20² और 9² + 12² = 15²। इसी प्रकार, 15² + 20² = 25²।"
+    },
+    {
+      "id": 100,
+      "section": "General Intelligence and Reasoning",
+      "question_en": "If in the word 'CONSOLIDATE', all the vowels are replaced by their immediately preceding letter in the English alphabet and all the consonants are replaced by their immediately succeeding letter, and then all the letters are arranged in alphabetical order from left to right, which letter will be 6th from the left end?",
+      "question_hi": "यदि शब्द 'CONSOLIDATE' में, सभी स्वरों को अंग्रेजी वर्णमाला में उनके ठीक पहले वाले अक्षर से बदल दिया जाए और सभी व्यंजनों को उनके ठीक बाद वाले अक्षर से बदल दिया जाए, और फिर सभी अक्षरों को बाएं से दाएं वर्णानुक्रम में व्यवस्थित किया जाए, तो बाएं छोर से 6वाँ अक्षर कौन सा होगा?",
+      "options": {
+        "A": {
+          "en": "N",
+          "hi": "N"
+        },
+        "B": {
+          "en": "M",
+          "hi": "M"
+        },
+        "C": {
+          "en": "P",
+          "hi": "P"
+        },
+        "D": {
+          "en": "H",
+          "hi": "H"
+        }
+      },
+      "correct_option": "A",
+      "explanation_en": "CONSOLIDATE -> Vowels (O, O, I, A, E) -1 => (N, N, H, Z, D). Consonants (C, N, S, L, D, T) +1 => (D, O, T, M, E, U). Letters: D, N, O, T, N, M, H, E, Z, U, D. Sorted alphabetically: D, D, E, H, M, N, N, O, T, U, Z. The 6th letter from the left is N.",
+      "explanation_hi": "CONSOLIDATE -> स्वर (O, O, I, A, E) -1 => (N, N, H, Z, D) और व्यंजन (C, N, S, L, D, T) +1 => (D, O, T, M, E, U)। वर्णानुक्रम में व्यवस्थित करने पर: D, D, E, H, M, N, N, O, T, U, Z। बाएं से 6वाँ अक्षर N है।"
+    }
+  ]
+}
