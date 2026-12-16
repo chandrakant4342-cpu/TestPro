@@ -829,7 +829,8 @@
           </div>
 
           <div id="railTimerWrap" class="cbt-timer-wrap mono-num" aria-live="polite">
-            <span class="cbt-timer-label">Time Left</span>
+            <span id="railTimerSectionTag" class="cbt-timer-sec-tag" hidden>PART-A</span>
+            <span id="railTimerLabel" class="cbt-timer-label">Time Left</span>
             <span class="cbt-hms-boxes">
               <span id="railTimerH" class="cbt-hms-box">00</span>
               <span class="cbt-hms-colon">:</span>
@@ -919,6 +920,11 @@
           <button type="button" id="sscInstructionsBtn" class="ssc-sub-link-btn">INSTRUCTIONS</button>
           <button type="button" id="sscSummaryBtn" class="ssc-sub-link-btn">OVERALL TEST SUMMARY</button>
         </div>
+      </div>
+
+      <div id="sscSectionTabsBar" class="ssc-section-tabs-bar" aria-label="Test Sections" hidden>
+        <div id="sscSectionTabsList" class="ssc-section-tabs-list"></div>
+        <div id="sscSectionProgressBadge" class="ssc-section-progress-badge mono-num" hidden>Section 1 of 4</div>
       </div>
 
       <div id="examWorkspace" class="exam-workspace">
@@ -1067,6 +1073,9 @@
               <button type="button" id="saveNextBtn" class="btn btn-primary">
                 Save &amp; Next
               </button>
+              <button type="button" id="sscSubmitSectionBtn" class="btn btn-amber ssc-submit-section-btn" hidden>
+                Submit Section
+              </button>
               <button type="button" id="sscFooterSubmitBtn" class="btn btn-emerald ssc-footer-submit"
                 data-requires-online="true">
                 Submit Test
@@ -1150,6 +1159,7 @@
               <button type="button" id="railQuestionPaperBtn" class="btn btn-outline btn-sm">Question Paper</button>
               <button type="button" id="railInstructionsBtn" class="btn btn-outline btn-sm">Instructions</button>
             </div>
+            <button type="button" id="drawerSubmitSectionBtn" class="btn btn-amber btn-block" hidden>Submit Section</button>
             <button type="button" id="drawerSubmitBtn" class="btn btn-primary btn-block"
               data-requires-online="true">Submit Test</button>
             <button type="button" id="drawerBackToScorecardBtn" class="btn btn-outline btn-block sol-drawer-back-btn" hidden>
@@ -1835,7 +1845,7 @@
   <div id="submitModal" class="modal-overlay" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
       <h3 id="submitModalTitle">Submit Mock Test?</h3>
-      <p class="muted-text">Review your question summary before finalizing your scorecard.</p>
+      <p id="submitModalDesc" class="muted-text">Review your question summary before finalizing your scorecard.</p>
       <div id="submitSummaryGrid" class="submit-summary-grid"></div>
       <div class="modal-actions">
         <button type="button" id="cancelSubmitBtn" class="btn btn-outline">Resume Test</button>
