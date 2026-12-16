@@ -8746,6 +8746,199 @@ body.is-ssc-cbt.is-solution-cbt #viewExam[data-solution-mode="true"] .sol-back-b
   }
 }
 
+/* --------------------------------------------------------------------------
+ * Strict Sectional Timer UI (SSC CGL Full Mock, etc.)
+ * ------------------------------------------------------------------------ */
+.btn-amber {
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  color: #FFFFFF;
+  border: 0;
+  font-weight: 700;
+}
+.btn-amber:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+body.is-ssc-cbt .ssc-footer-submit[hidden],
+.ssc-submit-section-btn[hidden],
+.ssc-section-tabs-bar[hidden],
+.cbt-timer-sec-tag[hidden],
+.ssc-section-progress-badge[hidden],
+#drawerSubmitSectionBtn[hidden],
+#drawerSubmitBtn[hidden],
+#viewExam[data-solution-mode="true"] .ssc-section-tabs-bar,
+#viewExam[data-solution-mode="true"] .ssc-submit-section-btn,
+#viewExam[data-solution-mode="true"] .cbt-timer-sec-tag,
+#viewExam[data-solution-mode="true"] #drawerSubmitSectionBtn {
+  display: none !important;
+}
+
+.cbt-timer-sec-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(37, 99, 235, 0.14);
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.ssc-section-tabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ssc-section-tabs-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.ssc-section-tabs-list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ssc-sec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--well);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.ssc-sec-pill.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.24);
+}
+
+.ssc-sec-pill.is-locked,
+.ssc-sec-pill.is-submitted {
+  opacity: 0.72;
+  cursor: not-allowed;
+  background: var(--well);
+  color: var(--text-muted);
+}
+
+.ssc-sec-pill.is-submitted {
+  border-color: rgba(16, 185, 129, 0.35);
+  color: var(--emerald);
+}
+
+.ssc-sec-pill-lock {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.ssc-section-progress-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--soft-tint);
+  border: 1px solid var(--blue-border);
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ssc-sec-status-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ssc-sec-status-tag.is-active {
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--primary);
+}
+.ssc-sec-status-tag.is-submitted {
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--emerald);
+}
+.ssc-sec-status-tag.is-locked {
+  background: var(--well);
+  color: var(--text-muted);
+}
+
+@media (max-width: 1023.98px) {
+  body.is-ssc-cbt .cbt-timer-sec-tag {
+    background: rgba(56, 189, 248, 0.18);
+    color: #7DD3FC;
+  }
+  .ssc-section-tabs-bar {
+    padding: 6px 12px;
+    background: #1E293B;
+    border-bottom-color: rgba(148, 163, 184, 0.22);
+  }
+  .ssc-sec-pill {
+    min-height: 30px;
+    padding: 3px 9px;
+    font-size: 0.72rem;
+    background: rgba(15, 23, 42, 0.65);
+    border-color: rgba(148, 163, 184, 0.28);
+    color: #CBD5E1;
+  }
+  .ssc-sec-pill.is-active {
+    background: #2563EB;
+    border-color: #3B82F6;
+    color: #FFFFFF;
+  }
+  .ssc-sec-pill.is-submitted {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(16, 185, 129, 0.35);
+    color: #6EE7B7;
+  }
+  .ssc-section-progress-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  body.is-ssc-cbt .ssc-submit-section-btn {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  body.is-ssc-cbt .ssc-submit-section-btn {
+    order: 4;
+    min-height: 44px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mg-enter {
     opacity: 1 !important;
