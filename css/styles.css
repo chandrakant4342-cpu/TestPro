@@ -8408,27 +8408,29 @@ body.is-ssc-cbt .option-text {
   .sc-mixer-actions .btn { width: 100%; min-height: 42px; }
 }
 
-/* Active-Test Anti-Copy & Selection Guard (strictly scoped to active test question/option/explanation area) */
-#viewExam[data-test-active="true"] #examQuestionStage,
-#viewExam[data-test-active="true"] #examQuestionStage *,
-#viewExam[data-test-active="true"] .cbt-q-prompt-card,
-#viewExam[data-test-active="true"] .cbt-q-prompt-card *,
-#viewExam[data-test-active="true"] .question-stem,
-#viewExam[data-test-active="true"] .di-visual-wrap,
-#viewExam[data-test-active="true"] .di-visual-wrap *,
-#viewExam[data-test-active="true"] .options-list,
-#viewExam[data-test-active="true"] .options-list *,
-#viewExam[data-test-active="true"] .option-card,
-#viewExam[data-test-active="true"] .solution-explanation {
+/* Active-Test, View Solutions & Re-attempt Anti-Copy / Selection Guard */
+:is(#viewExam[data-test-active="true"], #viewExam[data-solution-mode="true"], #viewExam[data-reattempt-active="true"]) #examQuestionStage,
+:is(#viewExam[data-test-active="true"], #viewExam[data-solution-mode="true"], #viewExam[data-reattempt-active="true"]) #examQuestionStage *,
+:is(#viewExam[data-test-active="true"], #viewExam[data-solution-mode="true"], #viewExam[data-reattempt-active="true"]) .cbt-q-prompt-card,
+:is(#viewExam[data-test-active="true"], #viewExam[data-solution-mode="true"], #viewExam[data-reattempt-active="true"]) .cbt-q-prompt-card *,
+:is(#viewExam[data-test-active="true"], #viewExam[data-solution-mode="true"], #viewExam[data-reattempt-active="true"]) .question-stem,
+:is(#viewExam[data-test-active="true"], #viewExam[data-solution-mode="true"], #viewExam[data-reattempt-active="true"]) .di-visual-wrap,
+:is(#viewExam[data-test-active="true"], #viewExam[data-solution-mode="true"], #viewExam[data-reattempt-active="true"]) .di-visual-wrap *,
+:is(#viewExam[data-test-active="true"], #viewExam[data-solution-mode="true"], #viewExam[data-reattempt-active="true"]) .options-list,
+:is(#viewExam[data-test-active="true"], #viewExam[data-solution-mode="true"], #viewExam[data-reattempt-active="true"]) .options-list *,
+:is(#viewExam[data-test-active="true"], #viewExam[data-solution-mode="true"], #viewExam[data-reattempt-active="true"]) .option-card,
+:is(#viewExam[data-test-active="true"], #viewExam[data-solution-mode="true"], #viewExam[data-reattempt-active="true"]) .sol-explanation-card,
+:is(#viewExam[data-test-active="true"], #viewExam[data-solution-mode="true"], #viewExam[data-reattempt-active="true"]) .sol-explanation-text,
+:is(#viewExam[data-test-active="true"], #viewExam[data-solution-mode="true"], #viewExam[data-reattempt-active="true"]) .solution-explanation {
   -webkit-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
 }
-#viewExam[data-test-active="true"] input,
-#viewExam[data-test-active="true"] textarea,
-#viewExam[data-test-active="true"] select {
+:is(#viewExam[data-test-active="true"], #viewExam[data-solution-mode="true"], #viewExam[data-reattempt-active="true"]) input,
+:is(#viewExam[data-test-active="true"], #viewExam[data-solution-mode="true"], #viewExam[data-reattempt-active="true"]) textarea,
+:is(#viewExam[data-test-active="true"], #viewExam[data-solution-mode="true"], #viewExam[data-reattempt-active="true"]) select {
   -webkit-user-select: text;
   -moz-user-select: text;
   -ms-user-select: text;
