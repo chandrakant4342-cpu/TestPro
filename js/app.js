@@ -160,20 +160,78 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
     rawSet.durationMinutes ?? defaults.defaultDurationMinutes ?? sectionMeta.marking?.durationMinutes ?? 20
   );
 
-  const rawQuestions = Array.isArray(rawSet.questions) ? rawSet.questions : [];
+  let rawQuestions = Array.isArray(rawSet.questions) ? rawSet.questions : [];
+  let normalizedSections = null;
+  if (Array.isArray(rawSet.sections) && rawSet.sections.length > 0) {
+    let cursor = 0;
+    const flattened = [];
+    normalizedSections = rawSet.sections.map((sec, sIdx) => {
+      const secQs = Array.isArray(sec.questions) ? sec.questions : [];
+      const count = Number.isFinite(Number(sec.questionCount)) ? Number(sec.questionCount) : secQs.length;
+      const startIndex = Number.isFinite(Number(sec.startIndex)) ? Number(sec.startIndex) : cursor;
+      const endIndex = Number.isFinite(Number(sec.endIndex))
+        ? Number(sec.endIndex)
+        : Math.max(startIndex, startIndex + count - 1);
+      if (!rawQuestions.length && secQs.length) {
+        secQs.forEach((sq) => {
+          const optsList = Array.isArray(sq.options) ? sq.options : [];
+          const resolvedIdx =
+            sq.correctIndex ??
+            sq.answer ??
+            (sq.correctOption !== undefined && optsList.length
+              ? Math.max(0, optsList.indexOf(String(sq.correctOption)))
+              : 0);
+          flattened.push({
+            ...sq,
+            id: sq.id ?? sq.qNo ?? flattened.length + 1,
+            section: sq.section || sec.sectionName,
+            subject: sq.subject || sec.sectionName,
+            question_en: sq.question_en ?? sq.question ?? "",
+            options_en: Array.isArray(sq.options_en) ? sq.options_en : optsList,
+            explanation_en: sq.explanation_en ?? sq.explanation ?? "",
+            correctIndex: resolvedIdx
+          });
+        });
+      }
+      cursor = endIndex + 1;
+      return {
+        sectionId: String(sec.sectionId || `SEC_${sIdx + 1}`),
+        partLabel: String(sec.partLabel || `PART-${String.fromCharCode(65 + sIdx)}`),
+        sectionName: String(sec.sectionName || `Section ${sIdx + 1}`),
+        questionCount: count || Math.max(0, endIndex - startIndex + 1),
+        maxMarks: Number(sec.maxMarks || (count || Math.max(0, endIndex - startIndex + 1)) * positiveMarks),
+        timerSeconds: Number(sec.timerSeconds || rawSet.sectionalTimerRule?.durationSecondsPerSection || 900),
+        strictTimer: sec.strictTimer !== false,
+        lockAfterTimeout: sec.lockAfterTimeout !== false,
+        allowRevisitAfterSubmit: Boolean(sec.allowRevisitAfterSubmit),
+        startIndex,
+        endIndex
+      };
+    });
+    if (!rawQuestions.length && flattened.length) {
+      rawQuestions = flattened;
+    }
+  }
   const langList = getSupportedLanguages();
   const questions = rawQuestions.map((q, idx) => {
-    const qEn = q.question_en ?? q.en?.prompt ?? q.en?.question ?? "";
+    const qEn = q.question_en ?? q.question ?? q.en?.prompt ?? q.en?.question ?? "";
     const qHi = q.question_hi ?? q.hi?.prompt ?? q.hi?.question ?? qEn;
-    const optsEn = Array.isArray(q.options_en) ? q.options_en : Array.isArray(q.en?.options) ? q.en.options : [];
+    const optsEn = Array.isArray(q.options_en)
+      ? q.options_en
+      : Array.isArray(q.options)
+        ? q.options
+        : Array.isArray(q.en?.options)
+          ? q.en.options
+          : [];
     const optsHi = Array.isArray(q.options_hi)
       ? q.options_hi
       : Array.isArray(q.hi?.options)
         ? q.hi.options
         : optsEn;
-    const expEn = q.explanation_en ?? q.explanation?.en ?? "";
-    const expHi = q.explanation_hi ?? q.explanation?.hi ?? expEn;
-    const correctIdx = Number(q.correctIndex ?? q.answer ?? 0);
+    const expEn = q.explanation_en ?? (typeof q.explanation === "string" ? q.explanation : q.explanation?.en) ?? "";
+    const expHi = q.explanation_hi ?? (typeof q.explanation === "object" ? q.explanation?.hi : undefined) ?? expEn;
+    const rawCorrectOpt = q.correctOption !== undefined ? optsEn.indexOf(String(q.correctOption)) : -1;
+    const correctIdx = Number(q.correctIndex ?? q.answer ?? (rawCorrectOpt >= 0 ? rawCorrectOpt : 0));
 
     const translations = {};
     const extraLangFields = {};
@@ -257,6 +315,8 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
     durationMinutes: Number.isFinite(durationMinutes) && durationMinutes > 0 ? durationMinutes : 20,
     positiveMarks: Number.isFinite(positiveMarks) ? positiveMarks : defaultPos,
     negativeMarks: Number.isFinite(negativeMarks) ? negativeMarks : defaultNeg,
+    ...(normalizedSections ? { sections: normalizedSections } : {}),
+    ...(rawSet.sectionalTimerRule ? { sectionalTimerRule: rawSet.sectionalTimerRule } : {}),
     questions
   };
 }
