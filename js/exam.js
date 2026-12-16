@@ -2464,7 +2464,7 @@ export class ExamEngine {
     document.body.classList.remove("is-railway-cbt", "is-ssc-cbt");
   }
 
-  _setActiveTestCopyProtection(enabled) {
+  _setActiveTestCopyProtection(enabled, { mode = "exam" } = {}) {
     const examRoot = this.dom.viewExam;
     if (!examRoot) return;
 
@@ -2477,10 +2477,15 @@ export class ExamEngine {
 
     if (!enabled) {
       examRoot.removeAttribute("data-test-active");
+      examRoot.removeAttribute("data-reattempt-active");
       return;
     }
 
-    examRoot.setAttribute("data-test-active", "true");
+    if (mode === "exam") {
+      examRoot.setAttribute("data-test-active", "true");
+    } else {
+      examRoot.removeAttribute("data-test-active");
+    }
 
     const isEditableTarget = (el) => {
       if (!el || typeof el !== "object") return false;
@@ -2495,7 +2500,7 @@ export class ExamEngine {
       const el = getEventEl(node);
       return Boolean(
         el?.closest?.(
-          "#examQuestionStage, .cbt-q-prompt-card, .question-stem, .di-visual-wrap, .options-list, .option-card, .solution-explanation"
+          "#examQuestionStage, .cbt-q-prompt-card, .question-stem, .di-visual-wrap, .options-list, .option-card, .sol-explanation-card, .sol-explanation-text, .solution-explanation"
         )
       );
     };
@@ -2575,7 +2580,7 @@ export class ExamEngine {
 
   _exitPausedToTestHub() {
     if (document.fullscreenElement) {
-      document.exitFullscreen?.().catch(() => {});
+      document.exitFullscreen?.().catch(() => { });
     }
     this.abortSession({ clearActivePointer: true });
     this.onNavigateView("dashboard", { preferHistoryBack: false });
@@ -4240,7 +4245,6 @@ export class ExamEngine {
     }
 
     this._stopTimer();
-    this._setActiveTestCopyProtection(false);
     const { isRailway, isSsc } = this._applyCbtLayoutMode(test);
     const safeResponses = Array.isArray(attempt.responses) ? attempt.responses : [];
 
@@ -4289,6 +4293,7 @@ export class ExamEngine {
     }
 
     this._syncSolutionUiMode(true);
+    this._setActiveTestCopyProtection(true, { mode: "solution" });
     const savedHidden = this._readInlinePalettePref();
     this.dom.examWorkspace?.classList.toggle(
       "is-palette-collapsed",
@@ -4309,6 +4314,11 @@ export class ExamEngine {
     this._questionTranslateAbort?.abort();
     this._questionTranslateAbort = null;
     this.solutionSession = null;
+    if (!this.session) {
+      this._setActiveTestCopyProtection(false);
+    } else if (this.dom.viewExam) {
+      this.dom.viewExam.removeAttribute("data-reattempt-active");
+    }
     this._syncSolutionUiMode(false);
     this.dom.questionPaletteDrawer?.classList.remove("open");
     this.dom.paletteBackdrop?.classList.remove("open");
@@ -4361,6 +4371,14 @@ export class ExamEngine {
     const isReattemptActive = Boolean(reattempt?.active);
     const isPracticeWaiting = Boolean(isReattemptActive && !reattempt.checked);
     const isPracticeChecked = Boolean(isReattemptActive && reattempt.checked);
+
+    if (this.dom.viewExam) {
+      if (isReattemptActive) {
+        this.dom.viewExam.setAttribute("data-reattempt-active", "true");
+      } else {
+        this.dom.viewExam.removeAttribute("data-reattempt-active");
+      }
+    }
 
     if (this.dom.examQNumCircle) {
       this.dom.examQNumCircle.textContent = String(currentIndex + 1);
