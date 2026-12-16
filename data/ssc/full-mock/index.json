@@ -1,0 +1,17 @@
+{
+  "exam": "SSC",
+  "section": "ssc",
+  "group": "full-mock",
+  "subSection": "full-mock",
+  "subject": "FULL MOCK",
+  "marking": {
+    "correct": 2,
+    "wrong": -0.5,
+    "unattempted": 0
+  },
+  "defaultDurationMinutes": 60,
+  "sets": [],
+  "setFiles": [
+    "./data/ssc/full-mock/ssc-cgl-tier-1-full-mock-1.json"
+  ]
+}
