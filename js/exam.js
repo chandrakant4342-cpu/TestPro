@@ -1253,6 +1253,8 @@ export class ExamEngine {
       examTimerBox: document.getElementById("examTimerBox"),
       examTimerText: document.getElementById("examTimerText"),
       railTimerWrap: document.getElementById("railTimerWrap"),
+      railTimerSectionTag: document.getElementById("railTimerSectionTag"),
+      railTimerLabel: document.getElementById("railTimerLabel"),
       railTimerH: document.getElementById("railTimerH"),
       railTimerM: document.getElementById("railTimerM"),
       railTimerS: document.getElementById("railTimerS"),
@@ -1272,6 +1274,7 @@ export class ExamEngine {
       mobilePaletteBadge: document.getElementById("mobilePaletteBadge"),
       examSubmitBtn: document.getElementById("examSubmitBtn"),
       solBackToScorecardBtn: document.getElementById("solBackToScorecardBtn"),
+      sscSubmitSectionBtn: document.getElementById("sscSubmitSectionBtn"),
       sscFooterSubmitBtn: document.getElementById("sscFooterSubmitBtn"),
       sscCenterTestTitle: document.getElementById("sscCenterTestTitle"),
       sscCenterCandidateName: document.getElementById("sscCenterCandidateName"),
@@ -1285,6 +1288,9 @@ export class ExamEngine {
       sscSymbolsBtn: document.getElementById("sscSymbolsBtn"),
       sscInstructionsBtn: document.getElementById("sscInstructionsBtn"),
       sscSummaryBtn: document.getElementById("sscSummaryBtn"),
+      sscSectionTabsBar: document.getElementById("sscSectionTabsBar"),
+      sscSectionTabsList: document.getElementById("sscSectionTabsList"),
+      sscSectionProgressBadge: document.getElementById("sscSectionProgressBadge"),
       railSectionBar: document.getElementById("railSectionBar"),
       railActiveSectionTab: document.getElementById("railActiveSectionTab"),
       examQNumCircle: document.getElementById("examQNumCircle"),
@@ -1331,11 +1337,14 @@ export class ExamEngine {
       paletteGrid: document.getElementById("paletteGrid"),
       railQuestionPaperBtn: document.getElementById("railQuestionPaperBtn"),
       railInstructionsBtn: document.getElementById("railInstructionsBtn"),
+      drawerSubmitSectionBtn: document.getElementById("drawerSubmitSectionBtn"),
       drawerSubmitBtn: document.getElementById("drawerSubmitBtn"),
       drawerBackToScorecardBtn: document.getElementById("drawerBackToScorecardBtn"),
 
       // Submit modal
       submitModal: document.getElementById("submitModal"),
+      submitModalTitle: document.getElementById("submitModalTitle"),
+      submitModalDesc: document.getElementById("submitModalDesc"),
       submitSummaryGrid: document.getElementById("submitSummaryGrid"),
       cancelSubmitBtn: document.getElementById("cancelSubmitBtn"),
       confirmSubmitBtn: document.getElementById("confirmSubmitBtn"),
@@ -1598,15 +1607,29 @@ export class ExamEngine {
       this._togglePaletteDrawer(false, { syncHistory: false, persistPref: false });
       this._openSubmitModal({ replaceOverlay: wasDrawerOpen });
     };
+    const openSectionSubmit = () => {
+      const wasDrawerOpen = this.dom.questionPaletteDrawer.classList.contains("open");
+      this._togglePaletteDrawer(false, { syncHistory: false, persistPref: false });
+      this._openSubmitSectionModal({ replaceOverlay: wasDrawerOpen });
+    };
     this.dom.examSubmitBtn.addEventListener("click", openSubmit);
     this.dom.drawerSubmitBtn.addEventListener("click", openSubmit);
     this.dom.sscFooterSubmitBtn?.addEventListener("click", openSubmit);
+    this.dom.sscSubmitSectionBtn?.addEventListener("click", openSectionSubmit);
+    this.dom.drawerSubmitSectionBtn?.addEventListener("click", openSectionSubmit);
     this.dom.cancelSubmitBtn.addEventListener("click", () => {
       if (this.onOverlayChange?.("submit", false)) return;
       this.dom.submitModal.hidden = true;
     });
     this.dom.confirmSubmitBtn.addEventListener("click", async () => {
       if (this.dom.confirmSubmitBtn.disabled) return;
+      if (this._pendingSubmitMode === "section") {
+        this._pendingSubmitMode = "test";
+        this.dom.submitModal.hidden = true;
+        this.onOverlayChange?.("submit", false);
+        this._advanceToNextSection({ auto: false });
+        return;
+      }
       this.dom.confirmSubmitBtn.disabled = true;
       try {
         const ok = await requireOnlineForTest("submit your test", { onNotify: this.onNotify });
@@ -1784,10 +1807,16 @@ export class ExamEngine {
       <div class="instr-spec-box"><span>Mode</span><strong>CBT Mock</strong></div>
     `;
 
+    const hasStrictSections = Boolean(test.sectionalTimerRule?.strictSectionalTimer && Array.isArray(test.sections) && test.sections.length > 1);
+    const secDuration = Math.round(Number(test.sectionalTimerRule?.durationSecondsPerSection || 900) / 60);
     this.dom.instrRulesList.innerHTML = `
       <li>Select one option per question and click <strong>Save &amp; Next</strong> to record your response.</li>
       <li>Switch anytime between <strong>English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Kannada, and Punjabi</strong> (regional sets fall back safely to English/Hindi when unavailable).</li>
-      <li>The countdown timer runs continuously and automatically submits your test when it reaches <strong>00:00</strong>.</li>
+      ${
+        hasStrictSections
+          ? `<li><strong>Strict Sectional Timer:</strong> This test has <strong>${test.sections.length} sequential sections</strong> with a dedicated <strong>${secDuration}-minute</strong> timer per section. Submitted or expired sections lock immediately with no revisit, and the timer auto-advances when each ${secDuration}:00 reaches <strong>00:00</strong>.</li>`
+          : `<li>The countdown timer runs continuously and automatically submits your test when it reaches <strong>00:00</strong>.</li>`
+      }
       <li>Use <strong>Mark for Review &amp; Next</strong> to flag questions you want to revisit before final submission.</li>
     `;
 
@@ -1955,6 +1984,14 @@ export class ExamEngine {
         selectedLang: lang,
         totalSeconds,
         remainingSeconds: Math.max(0, Math.floor(remainingSeconds)),
+        elapsedSeconds: Math.max(0, Math.floor(this.session.elapsedSeconds || 0)),
+        sectionalState: this.session.sectional
+          ? {
+              currentSectionIndex: this.session.sectional.currentSectionIndex,
+              sectionRemainingSeconds: Math.max(0, Math.floor(this.session.sectional.sectionRemainingSeconds)),
+              lockedSections: [...this.session.sectional.lockedSections]
+            }
+          : null,
         isPaused: Boolean(isPaused),
         startedAt: startedAt || savedAt,
         savedAt,
@@ -2076,11 +2113,265 @@ export class ExamEngine {
     );
   }
 
+  _buildRuntimeSections(test) {
+    if (!test || !test.sectionalTimerRule?.strictSectionalTimer || !Array.isArray(test.sections) || test.sections.length < 2) {
+      return null;
+    }
+    const defaultTimerSec = Math.max(1, Number(test.sectionalTimerRule?.durationSecondsPerSection || 900));
+    let cursor = 0;
+    const totalQ = Array.isArray(test.questions) ? test.questions.length : 0;
+    const sections = test.sections.map((sec, i) => {
+      const count = Number.isFinite(Number(sec.questionCount)) ? Number(sec.questionCount) : 25;
+      const startIndex = Number.isFinite(Number(sec.startIndex)) ? Math.max(0, Number(sec.startIndex)) : cursor;
+      const endIndex = Number.isFinite(Number(sec.endIndex))
+        ? Math.min(Math.max(0, totalQ - 1), Number(sec.endIndex))
+        : Math.min(Math.max(0, totalQ - 1), Math.max(startIndex, startIndex + count - 1));
+      cursor = endIndex + 1;
+      return {
+        sectionIndex: i,
+        sectionId: String(sec.sectionId || `SEC_${i + 1}`),
+        partLabel: String(sec.partLabel || `PART-${String.fromCharCode(65 + i)}`),
+        sectionName: String(sec.sectionName || `Section ${i + 1}`),
+        startIndex,
+        endIndex,
+        timerSeconds: Math.max(1, Number(sec.timerSeconds || defaultTimerSec)),
+        lockAfterTimeout: sec.lockAfterTimeout !== false && test.sectionalTimerRule?.lockAfterTimeout !== false,
+        allowRevisitAfterSubmit: Boolean(sec.allowRevisitAfterSubmit && test.sectionalTimerRule?.allowRevisitAfterSubmit)
+      };
+    });
+    return {
+      rule: test.sectionalTimerRule,
+      sections,
+      totalSections: sections.length,
+      currentSectionIndex: 0,
+      sectionRemainingSeconds: sections[0].timerSeconds,
+      lockedSections: []
+    };
+  }
+
+  _getActiveSectionBounds() {
+    if (this.session?.sectional) {
+      const { sections, currentSectionIndex } = this.session.sectional;
+      const active = sections[currentSectionIndex] || sections[0];
+      return {
+        startIndex: active.startIndex,
+        endIndex: active.endIndex,
+        section: active
+      };
+    }
+    const total = Array.isArray(this.session?.test?.questions) ? this.session.test.questions.length : 0;
+    return {
+      startIndex: 0,
+      endIndex: Math.max(0, total - 1),
+      section: null
+    };
+  }
+
+  _syncSectionalUI() {
+    const sess = this.session;
+    const sectional = sess?.sectional || null;
+    if (!sess || !sectional) {
+      if (this.dom.sscSectionTabsBar) this.dom.sscSectionTabsBar.hidden = true;
+      if (this.dom.sscSectionProgressBadge) this.dom.sscSectionProgressBadge.hidden = true;
+      if (this.dom.railTimerSectionTag) this.dom.railTimerSectionTag.hidden = true;
+      if (this.dom.railTimerLabel) this.dom.railTimerLabel.textContent = "Time Left";
+      if (this.dom.sscSubmitSectionBtn) this.dom.sscSubmitSectionBtn.hidden = true;
+      if (this.dom.drawerSubmitSectionBtn) this.dom.drawerSubmitSectionBtn.hidden = true;
+      if (this.dom.sscFooterSubmitBtn) this.dom.sscFooterSubmitBtn.hidden = !sess?.isSsc;
+      if (this.dom.drawerSubmitBtn) this.dom.drawerSubmitBtn.hidden = false;
+      return;
+    }
+
+    const { sections, currentSectionIndex, lockedSections } = sectional;
+    const activeSec = sections[currentSectionIndex] || sections[0];
+    const hasNextSection = currentSectionIndex < sections.length - 1;
+
+    if (this.dom.railTimerSectionTag) {
+      this.dom.railTimerSectionTag.textContent = activeSec.partLabel;
+      this.dom.railTimerSectionTag.hidden = false;
+    }
+    if (this.dom.railTimerLabel) {
+      this.dom.railTimerLabel.textContent = "Section Time Left";
+    }
+    if (this.dom.sscPartBadge) {
+      this.dom.sscPartBadge.textContent = activeSec.partLabel;
+    }
+    if (this.dom.sscPartSectionName) {
+      this.dom.sscPartSectionName.textContent = activeSec.sectionName;
+    }
+    if (this.dom.sscAnalysisTitle) {
+      this.dom.sscAnalysisTitle.textContent = "Sectional Analysis";
+    }
+    if (this.dom.railPaletteSectionName) {
+      this.dom.railPaletteSectionName.textContent = `${activeSec.partLabel}: ${activeSec.sectionName}`;
+    }
+    if (this.dom.railActiveSectionTab) {
+      this.dom.railActiveSectionTab.textContent = activeSec.sectionName;
+    }
+    if (this.dom.sscSectionProgressBadge) {
+      this.dom.sscSectionProgressBadge.textContent = `Section ${currentSectionIndex + 1} of ${sections.length}`;
+      this.dom.sscSectionProgressBadge.hidden = false;
+    }
+    if (this.dom.sscSectionTabsBar && this.dom.sscSectionTabsList) {
+      this.dom.sscSectionTabsBar.hidden = false;
+      this.dom.sscSectionTabsList.innerHTML = "";
+      sections.forEach((sec, idx) => {
+        const isActive = idx === currentSectionIndex;
+        const isSubmitted = lockedSections.includes(idx) || idx < currentSectionIndex;
+        const isLockedFuture = !isActive && !isSubmitted;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `ssc-sec-pill${isActive ? " is-active" : isSubmitted ? " is-submitted" : " is-locked"}`;
+        btn.setAttribute("aria-current", isActive ? "step" : "false");
+        btn.setAttribute("aria-disabled", String(!isActive));
+        btn.dataset.sectionIndex = String(idx);
+        const lockSvg = !isActive
+          ? `<svg class="ssc-sec-pill-lock" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5.2C5.5 3.8 6.6 2.8 8 2.8C9.4 2.8 10.5 3.8 10.5 5.2V7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`
+          : "";
+        btn.innerHTML = `${lockSvg}<span>${sec.partLabel}: ${sec.sectionName}</span>`;
+        btn.addEventListener("click", () => {
+          if (isActive) return;
+          this.onNotify?.(
+            isSubmitted
+              ? `${sec.sectionName} is already submitted and locked.`
+              : `${sec.sectionName} is locked until previous sections are completed.`
+          );
+        });
+        this.dom.sscSectionTabsList.appendChild(btn);
+      });
+    }
+
+    if (this.dom.sscSubmitSectionBtn) {
+      this.dom.sscSubmitSectionBtn.hidden = !hasNextSection;
+    }
+    if (this.dom.drawerSubmitSectionBtn) {
+      this.dom.drawerSubmitSectionBtn.hidden = !hasNextSection;
+    }
+    if (this.dom.sscFooterSubmitBtn) {
+      this.dom.sscFooterSubmitBtn.hidden = hasNextSection || !sess.isSsc;
+    }
+    if (this.dom.drawerSubmitBtn) {
+      this.dom.drawerSubmitBtn.hidden = hasNextSection;
+    }
+  }
+
+  _advanceToNextSection({ auto = false } = {}) {
+    if (!this.session || !this.session.sectional) return;
+    const sectional = this.session.sectional;
+    const prevIdx = sectional.currentSectionIndex;
+    const prevSec = sectional.sections[prevIdx];
+    this._recordElapsedForCurrent();
+
+    if (!sectional.lockedSections.includes(prevIdx)) {
+      sectional.lockedSections.push(prevIdx);
+    }
+
+    const nextIdx = prevIdx + 1;
+    if (nextIdx >= sectional.sections.length) {
+      sectional.sectionRemainingSeconds = 0;
+      this.finishExam(true);
+      return;
+    }
+
+    const nextSec = sectional.sections[nextIdx];
+    sectional.currentSectionIndex = nextIdx;
+    sectional.sectionRemainingSeconds = nextSec.timerSeconds;
+    this.session.remainingSeconds = sectional.sections
+      .slice(nextIdx)
+      .reduce((acc, s) => acc + s.timerSeconds, 0);
+    this.session.currentIndex = nextSec.startIndex;
+    if (this.session.states[nextSec.startIndex]) {
+      this.session.states[nextSec.startIndex].visited = true;
+    }
+    this.session.lastTickAt = Date.now();
+    this.dom.submitModal.hidden = true;
+    this._setPausedState(false);
+    this._togglePaletteDrawer(false, { syncHistory: false, persistPref: false });
+    this._updateTimerDisplay();
+    this._syncSectionalUI();
+    this._renderExamQuestion(true);
+    this._renderPalette();
+    this._syncPaletteToggleUI();
+    this._persistDraft({ setActivePointer: true });
+
+    const mins = Math.round(nextSec.timerSeconds / 60);
+    this.onNotify?.(
+      auto
+        ? `Time's up for ${prevSec.sectionName}! Moved to ${nextSec.sectionName} (${mins}:00).`
+        : `${prevSec.sectionName} submitted & locked. Started ${nextSec.sectionName} (${mins}:00).`
+    );
+  }
+
+  _openSubmitSectionModal({ syncHistory = true, replaceOverlay = false } = {}) {
+    if (!this.session || !this.session.sectional) return;
+    const sectional = this.session.sectional;
+    const activeSec = sectional.sections[sectional.currentSectionIndex];
+    const nextSec = sectional.sections[sectional.currentSectionIndex + 1];
+    if (!nextSec) {
+      this._openSubmitModal({ syncHistory, replaceOverlay });
+      return;
+    }
+    const bounds = this._getActiveSectionBounds();
+    const counts = this._getPaletteCounts(bounds);
+    const nextMins = Math.round(nextSec.timerSeconds / 60);
+    this._pendingSubmitMode = "section";
+    if (this.dom.submitModalTitle) {
+      this.dom.submitModalTitle.textContent = `Submit ${activeSec.partLabel}: ${activeSec.sectionName}?`;
+    }
+    if (this.dom.submitModalDesc) {
+      this.dom.submitModalDesc.textContent = `Once submitted, ${activeSec.sectionName} will be locked with no revisit. You will proceed directly to ${nextSec.partLabel}: ${nextSec.sectionName} (${nextMins}:00).`;
+    }
+    if (this.dom.confirmSubmitBtn) {
+      this.dom.confirmSubmitBtn.textContent = "Confirm & Next Section";
+    }
+    this.dom.submitSummaryGrid.innerHTML = `
+      <div class="metric-box"><span>Answered</span><strong>${counts.answered + counts["answered-marked"]}</strong></div>
+      <div class="metric-box"><span>Not Answered</span><strong>${counts["not-answered"]}</strong></div>
+      <div class="metric-box"><span>Marked for Review</span><strong>${counts.marked + counts["answered-marked"]}</strong></div>
+      <div class="metric-box"><span>Not Visited</span><strong>${counts["not-visited"]}</strong></div>
+    `;
+    this.dom.submitModal.hidden = false;
+    if (syncHistory) {
+      this.onOverlayChange?.("submit", true, { replaceOverlay });
+    }
+  }
+
   _openSscSummaryModal() {
     if (!this.session || !this.onOpenInfoModal) return;
-    const counts = this._getPaletteCounts();
-    const secName = String(this.session.test.subject || this.session.test.folder || "PART-A").trim();
     const total = this.session.test.questions.length;
+    let rowsHtml = "";
+    if (this.session.sectional) {
+      const { sections, currentSectionIndex, lockedSections } = this.session.sectional;
+      rowsHtml = sections
+        .map((sec, idx) => {
+          const secCounts = this._getPaletteCounts({ startIndex: sec.startIndex, endIndex: sec.endIndex });
+          const isActive = idx === currentSectionIndex;
+          const isSubmitted = lockedSections.includes(idx) || idx < currentSectionIndex;
+          const statusLabel = isActive ? "Active" : isSubmitted ? "Submitted 🔒" : "Locked 🔒";
+          return `
+            <tr>
+              <td><strong>${sec.partLabel}: ${sec.sectionName}</strong> <span class="ssc-sec-status-tag ${isActive ? "is-active" : isSubmitted ? "is-submitted" : "is-locked"}">${statusLabel}</span></td>
+              <td class="mono-num">${secCounts.answered + secCounts["answered-marked"]}</td>
+              <td class="mono-num">${secCounts["not-answered"]}</td>
+              <td class="mono-num">${secCounts.marked + secCounts["answered-marked"]}</td>
+              <td class="mono-num">${secCounts["not-visited"]}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    } else {
+      const counts = this._getPaletteCounts();
+      const secName = String(this.session.test.subject || this.session.test.folder || "PART-A").trim();
+      rowsHtml = `
+        <tr>
+          <td><strong>${secName}</strong></td>
+          <td class="mono-num">${counts.answered + counts["answered-marked"]}</td>
+          <td class="mono-num">${counts["not-answered"]}</td>
+          <td class="mono-num">${counts.marked + counts["answered-marked"]}</td>
+          <td class="mono-num">${counts["not-visited"]}</td>
+        </tr>
+      `;
+    }
     this.onOpenInfoModal(
       `${this.session.test.title} — Overall Test Summary`,
       `<div class="ssc-summary-modal">
@@ -2095,18 +2386,10 @@ export class ExamEngine {
               <th>Not Visited</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td><strong>${secName}</strong></td>
-              <td class="mono-num">${counts.answered + counts["answered-marked"]}</td>
-              <td class="mono-num">${counts["not-answered"]}</td>
-              <td class="mono-num">${counts.marked + counts["answered-marked"]}</td>
-              <td class="mono-num">${counts["not-visited"]}</td>
-            </tr>
-          </tbody>
+          <tbody>${rowsHtml}</tbody>
         </table>
         <div style="margin-top:14px; display:flex; justify-content:flex-end;">
-          <button type="button" data-ssc-summary-qp="true" class="btn btn-outline btn-sm">View Full Question Paper</button>
+          <button type="button" data-ssc-summary-qp="true" class="btn btn-outline btn-sm">View Question Paper</button>
         </div>
       </div>`
     );
@@ -2186,8 +2469,11 @@ export class ExamEngine {
     if (!this.session || !this.onOpenInfoModal) return;
     this._togglePaletteDrawer(false, { syncHistory: false, persistPref: false });
     const lang = CONFIG.features.enableBilingual ? this.session.lang : "en";
+    const bounds = this._getActiveSectionBounds();
     const itemsHtml = this.session.test.questions
-      .map((q, idx) => {
+      .slice(bounds.startIndex, bounds.endIndex + 1)
+      .map((q, offset) => {
+        const idx = bounds.startIndex + offset;
         const loc = getLocalizedQuestionData(q, lang, { testId: this.session.test.id });
         const promptText = loc.prompt || "";
         const st = this.session.states[idx];
@@ -2277,7 +2563,10 @@ export class ExamEngine {
       this._syncSolutionUiMode(false);
     }
     const rules = getTestRules(test);
-    const totalSeconds = rules.durationMinutes * 60;
+    const sectional = this._buildRuntimeSections(test);
+    const totalSeconds = sectional
+      ? sectional.sections.reduce((acc, sec) => acc + sec.timerSeconds, 0)
+      : rules.durationMinutes * 60;
     const { isRailway, isSsc } = this._applyCbtLayoutMode(test);
 
     this.session = {
@@ -2286,21 +2575,24 @@ export class ExamEngine {
       isSsc,
       test,
       rules,
+      sectional,
       lang: CONFIG.features.enableBilingual ? normalizeLanguageCode(lang) : "en",
-      currentIndex: 0,
+      currentIndex: sectional ? sectional.sections[0].startIndex : 0,
       totalSeconds,
       remainingSeconds: totalSeconds,
+      elapsedSeconds: 0,
       isPaused: false,
       startedAt: Date.now(),
       lastTickAt: Date.now(),
       states: test.questions.map((_, idx) => ({
         selectedIndex: null,
-        visited: idx === 0,
+        visited: idx === (sectional ? sectional.sections[0].startIndex : 0),
         marked: false,
         timeSpentSeconds: 0
       }))
     };
 
+    this._pendingSubmitMode = "test";
     this._tickSaveCounter = 0;
     this.dom.examBrandBadge.textContent = CONFIG.branding.appName;
     this.dom.examTestTitle.textContent = test.title;
@@ -2317,6 +2609,7 @@ export class ExamEngine {
     this.dom.questionPaletteDrawer?.classList.remove("open");
     this.dom.paletteBackdrop?.classList.remove("open");
     this._setPausedState(false);
+    this._syncSectionalUI();
     this._updateTimerDisplay();
     this._renderExamQuestion(true);
     this._renderPalette();
@@ -2342,9 +2635,14 @@ export class ExamEngine {
       this._syncSolutionUiMode(false);
     }
     const rules = getTestRules(test);
-    const totalSeconds = Number(draft.totalSeconds) > 0 ? Number(draft.totalSeconds) : rules.durationMinutes * 60;
+    const sectional = this._buildRuntimeSections(test);
+    const totalSeconds = sectional
+      ? sectional.sections.reduce((acc, sec) => acc + sec.timerSeconds, 0)
+      : Number(draft.totalSeconds) > 0
+        ? Number(draft.totalSeconds)
+        : rules.durationMinutes * 60;
     const qCount = test.questions.length;
-    const currentIndex = Math.max(0, Math.min(qCount - 1, Number(draft.currentQuestionIndex) || 0));
+    let currentIndex = Math.max(0, Math.min(qCount - 1, Number(draft.currentQuestionIndex) || 0));
 
     const states = test.questions.map((q, idx) => {
       const saved = draft.states?.[idx];
@@ -2363,13 +2661,67 @@ export class ExamEngine {
     let remainingSeconds = Number(draft.remainingSeconds);
     if (!Number.isFinite(remainingSeconds)) remainingSeconds = totalSeconds;
     remainingSeconds = Math.max(0, Math.min(totalSeconds, Math.floor(remainingSeconds)));
+    let elapsedSeconds = Math.max(0, Number(draft.elapsedSeconds || 0));
 
     const isPaused = Boolean(draft.isPaused);
-    if (!isPaused && Number.isFinite(Number(draft.savedAt))) {
+    let sectionalAllExpired = false;
+    if (sectional) {
+      const savedSecState = draft.sectionalState || {};
+      let secIdx = Math.max(0, Math.min(sectional.sections.length - 1, Number(savedSecState.currentSectionIndex ?? 0)));
+      const lockedSet = new Set(Array.isArray(savedSecState.lockedSections) ? savedSecState.lockedSections.map(Number) : []);
+      for (let i = 0; i < secIdx; i += 1) lockedSet.add(i);
+      let secRem = Number(savedSecState.sectionRemainingSeconds);
+      if (!Number.isFinite(secRem)) {
+        secRem = sectional.sections[secIdx].timerSeconds;
+      }
+      secRem = Math.max(0, Math.min(sectional.sections[secIdx].timerSeconds, Math.floor(secRem)));
+
+      if (!isPaused && Number.isFinite(Number(draft.savedAt))) {
+        let away = Math.max(0, Math.floor((Date.now() - Number(draft.savedAt)) / 1000));
+        if (away > 0) {
+          if (states[currentIndex]) {
+            states[currentIndex].timeSpentSeconds += Math.min(secRem, away);
+          }
+          while (away > 0 && secIdx < sectional.sections.length) {
+            if (away < secRem) {
+              secRem -= away;
+              elapsedSeconds += away;
+              away = 0;
+            } else {
+              away -= secRem;
+              elapsedSeconds += secRem;
+              lockedSet.add(secIdx);
+              secIdx += 1;
+              if (secIdx < sectional.sections.length) {
+                secRem = sectional.sections[secIdx].timerSeconds;
+                currentIndex = sectional.sections[secIdx].startIndex;
+              } else {
+                secRem = 0;
+                sectionalAllExpired = true;
+              }
+            }
+          }
+        }
+      }
+
+      if (sectionalAllExpired) {
+        secIdx = sectional.sections.length - 1;
+      }
+      const activeSec = sectional.sections[secIdx];
+      currentIndex = Math.max(activeSec.startIndex, Math.min(activeSec.endIndex, currentIndex));
+      if (states[currentIndex]) states[currentIndex].visited = true;
+      sectional.currentSectionIndex = secIdx;
+      sectional.sectionRemainingSeconds = secRem;
+      sectional.lockedSections = Array.from(lockedSet).sort((a, b) => a - b);
+      remainingSeconds = sectionalAllExpired
+        ? 0
+        : secRem + sectional.sections.slice(secIdx + 1).reduce((acc, s) => acc + s.timerSeconds, 0);
+    } else if (!isPaused && Number.isFinite(Number(draft.savedAt))) {
       const elapsedWhileAway = Math.max(0, Math.floor((Date.now() - Number(draft.savedAt)) / 1000));
       if (elapsedWhileAway > 0) {
         const deducted = Math.min(remainingSeconds, elapsedWhileAway);
         remainingSeconds = Math.max(0, remainingSeconds - deducted);
+        elapsedSeconds += deducted;
         if (states[currentIndex]) {
           states[currentIndex].timeSpentSeconds += deducted;
         }
@@ -2384,16 +2736,19 @@ export class ExamEngine {
       isSsc,
       test,
       rules,
+      sectional,
       lang: CONFIG.features.enableBilingual ? savedLang : "en",
       currentIndex,
       totalSeconds,
       remainingSeconds,
+      elapsedSeconds: Math.min(totalSeconds, elapsedSeconds),
       isPaused,
       startedAt: Number(draft.startedAt) || Date.now(),
       lastTickAt: Date.now(),
       states
     };
 
+    this._pendingSubmitMode = "test";
     this._tickSaveCounter = 0;
     this.dom.examBrandBadge.textContent = CONFIG.branding.appName;
     this.dom.examTestTitle.textContent = test.title;
@@ -2410,6 +2765,7 @@ export class ExamEngine {
     this.dom.questionPaletteDrawer?.classList.remove("open");
     this.dom.paletteBackdrop?.classList.remove("open");
     this._setPausedState(isPaused);
+    this._syncSectionalUI();
     this._updateTimerDisplay();
     this._renderExamQuestion(false);
     this._renderPalette();
@@ -2420,7 +2776,7 @@ export class ExamEngine {
     this.onNavigateView("exam", { historyMode, testId: test.id });
     document.documentElement.classList.remove("tp-resuming-exam");
 
-    if (remainingSeconds <= 0) {
+    if (remainingSeconds <= 0 || sectionalAllExpired) {
       window.setTimeout(() => this.finishExam(true), 60);
       return;
     }
@@ -2450,7 +2806,9 @@ export class ExamEngine {
     }
     this._stopTimer();
     this.pendingAutoSubmit = false;
+    this._pendingSubmitMode = "test";
     this.session = null;
+    this._syncSectionalUI();
     this._setActiveTestCopyProtection(false);
     document.body.classList.remove("is-railway-cbt", "is-ssc-cbt");
     if (this.dom.viewExam) {
@@ -2605,12 +2963,26 @@ export class ExamEngine {
   _tickTimer() {
     if (!this.session || this.session.isPaused) return;
     this.session.remainingSeconds -= 1;
+    this.session.elapsedSeconds = Number(this.session.elapsedSeconds || 0) + 1;
+    if (this.session.sectional) {
+      this.session.sectional.sectionRemainingSeconds = Math.max(
+        0,
+        Number(this.session.sectional.sectionRemainingSeconds || 0) - 1
+      );
+    }
     this._updateTimerDisplay();
 
     this._tickSaveCounter += 1;
     if (this._tickSaveCounter >= 2) {
       this._tickSaveCounter = 0;
       this._persistDraft();
+    }
+
+    if (this.session.sectional) {
+      if (this.session.sectional.sectionRemainingSeconds <= 0) {
+        this._advanceToNextSection({ auto: true });
+      }
+      return;
     }
 
     if (this.session.remainingSeconds <= 0) {
@@ -2630,7 +3002,9 @@ export class ExamEngine {
 
   _updateTimerDisplay() {
     if (!this.session) return;
-    const rem = Math.max(0, Number(this.session.remainingSeconds || 0));
+    const rem = this.session.sectional
+      ? Math.max(0, Number(this.session.sectional.sectionRemainingSeconds || 0))
+      : Math.max(0, Number(this.session.remainingSeconds || 0));
     this.dom.examTimerText.textContent = formatTimeMMSS(rem);
 
     const hours = Math.floor(rem / 3600);
@@ -2663,7 +3037,7 @@ export class ExamEngine {
     return "not-answered";
   }
 
-  _getPaletteCounts() {
+  _getPaletteCounts(bounds = null) {
     const counts = {
       answered: 0,
       "not-answered": 0,
@@ -2671,9 +3045,14 @@ export class ExamEngine {
       "answered-marked": 0,
       "not-visited": 0
     };
-    this.session.states.forEach((st) => {
-      counts[this._classifyState(st)] += 1;
-    });
+    const states = this.session?.states || [];
+    const start = bounds ? Math.max(0, bounds.startIndex) : 0;
+    const end = bounds ? Math.min(states.length - 1, bounds.endIndex) : states.length - 1;
+    for (let i = start; i <= end; i += 1) {
+      if (states[i]) {
+        counts[this._classifyState(states[i])] += 1;
+      }
+    }
     return counts;
   }
 
@@ -2829,8 +3208,9 @@ export class ExamEngine {
       });
     }
 
-    this.dom.prevQuestionBtn.disabled = currentIndex === 0;
-    const isLast = currentIndex === test.questions.length - 1;
+    const bounds = this._getActiveSectionBounds();
+    this.dom.prevQuestionBtn.disabled = currentIndex <= bounds.startIndex;
+    const isLast = currentIndex >= bounds.endIndex;
     this.dom.saveNextBtn.textContent = isLast ? "Save Response" : "Save & Next";
 
     if (animate) {
@@ -2858,7 +3238,8 @@ export class ExamEngine {
 
   _renderPalette() {
     if (!this.session) return;
-    const counts = this._getPaletteCounts();
+    const bounds = this._getActiveSectionBounds();
+    const counts = this._getPaletteCounts(bounds);
 
     if (this.session.isRailway || this.session.isSsc) {
       this.dom.paletteSummary.innerHTML = `
@@ -2888,22 +3269,45 @@ export class ExamEngine {
     }
 
     if (this.dom.sscAnalysisBody && this.session.isSsc) {
-      const secName = String(this.session.test.part || this.session.test.subject || this.session.test.folder || "PART-A").trim();
-      const reviewTotal = counts.marked + counts["answered-marked"];
-      const ansTotal = counts.answered + counts["answered-marked"];
-      this.dom.sscAnalysisBody.innerHTML = `
-        <tr>
-          <td title="${secName}"><strong>${secName}</strong></td>
-          <td class="mono-num ssc-td-ans">${ansTotal}</td>
-          <td class="mono-num ssc-td-na">${counts["not-answered"]}</td>
-          <td class="mono-num ssc-td-rev">${reviewTotal}</td>
-          <td class="mono-num ssc-td-nv">${counts["not-visited"]}</td>
-        </tr>
-      `;
+      if (this.session.sectional) {
+        const { sections, currentSectionIndex, lockedSections } = this.session.sectional;
+        this.dom.sscAnalysisBody.innerHTML = sections
+          .map((sec, idx) => {
+            const sc = this._getPaletteCounts({ startIndex: sec.startIndex, endIndex: sec.endIndex });
+            const isActive = idx === currentSectionIndex;
+            const isSub = lockedSections.includes(idx) || idx < currentSectionIndex;
+            const badge = isActive ? "Active" : isSub ? "Done" : "🔒";
+            return `
+              <tr class="${isActive ? "is-active-row" : ""}">
+                <td title="${sec.sectionName}"><strong>${sec.partLabel}</strong> <span class="ssc-sec-status-tag ${isActive ? "is-active" : isSub ? "is-submitted" : "is-locked"}">${badge}</span></td>
+                <td class="mono-num ssc-td-ans">${sc.answered + sc["answered-marked"]}</td>
+                <td class="mono-num ssc-td-na">${sc["not-answered"]}</td>
+                <td class="mono-num ssc-td-rev">${sc.marked + sc["answered-marked"]}</td>
+                <td class="mono-num ssc-td-nv">${sc["not-visited"]}</td>
+              </tr>
+            `;
+          })
+          .join("");
+      } else {
+        const secName = String(this.session.test.part || this.session.test.subject || this.session.test.folder || "PART-A").trim();
+        const reviewTotal = counts.marked + counts["answered-marked"];
+        const ansTotal = counts.answered + counts["answered-marked"];
+        this.dom.sscAnalysisBody.innerHTML = `
+          <tr>
+            <td title="${secName}"><strong>${secName}</strong></td>
+            <td class="mono-num ssc-td-ans">${ansTotal}</td>
+            <td class="mono-num ssc-td-na">${counts["not-answered"]}</td>
+            <td class="mono-num ssc-td-rev">${reviewTotal}</td>
+            <td class="mono-num ssc-td-nv">${counts["not-visited"]}</td>
+          </tr>
+        `;
+      }
     }
 
     this.dom.paletteGrid.innerHTML = "";
-    this.session.states.forEach((st, idx) => {
+    for (let idx = bounds.startIndex; idx <= bounds.endIndex; idx += 1) {
+      const st = this.session.states[idx];
+      if (!st) continue;
       const statusClass = `pal-${this._classifyState(st)}`;
       const btn = document.createElement("button");
       btn.type = "button";
@@ -2917,13 +3321,20 @@ export class ExamEngine {
         }
       });
       this.dom.paletteGrid.appendChild(btn);
-    });
+    }
     this._syncPaletteToggleUI();
   }
 
   _jumpToQuestion(index) {
     if (!this.session || this.session.isPaused) return;
     if (index < 0 || index >= this.session.test.questions.length) return;
+    const bounds = this._getActiveSectionBounds();
+    if (index < bounds.startIndex || index > bounds.endIndex) {
+      this.onNotify?.(
+        `Section is locked. Navigate only within ${bounds.section?.sectionName || "the active section"}.`
+      );
+      return;
+    }
     this._recordElapsedForCurrent();
     this.session.currentIndex = index;
     this.session.states[index].visited = true;
@@ -2934,7 +3345,10 @@ export class ExamEngine {
 
   _goToRelative(delta) {
     if (!this.session || this.session.isPaused) return;
-    this._jumpToQuestion(this.session.currentIndex + delta);
+    const bounds = this._getActiveSectionBounds();
+    const target = this.session.currentIndex + delta;
+    if (target < bounds.startIndex || target > bounds.endIndex) return;
+    this._jumpToQuestion(target);
   }
 
   _clearCurrentResponse() {
@@ -2952,12 +3366,21 @@ export class ExamEngine {
     const st = this.session.states[this.session.currentIndex];
     st.marked = false;
     playFeedbackTone(720, 40);
-    if (this.session.currentIndex < this.session.test.questions.length - 1) {
+    const bounds = this._getActiveSectionBounds();
+    if (this.session.currentIndex < bounds.endIndex) {
       this._jumpToQuestion(this.session.currentIndex + 1);
     } else {
       this._renderPalette();
       this._persistDraft();
-      this.onNotify("Response saved. Ready to submit when finished.");
+      const hasNextSection = Boolean(
+        this.session.sectional &&
+          this.session.sectional.currentSectionIndex < this.session.sectional.sections.length - 1
+      );
+      this.onNotify(
+        hasNextSection
+          ? "Response saved. Last question of this section — click Submit Section when ready."
+          : "Response saved. Ready to submit when finished."
+      );
     }
   }
 
@@ -2966,7 +3389,8 @@ export class ExamEngine {
     const st = this.session.states[this.session.currentIndex];
     st.marked = true;
     playFeedbackTone(480, 40);
-    if (this.session.currentIndex < this.session.test.questions.length - 1) {
+    const bounds = this._getActiveSectionBounds();
+    if (this.session.currentIndex < bounds.endIndex) {
       this._jumpToQuestion(this.session.currentIndex + 1);
     } else {
       this._renderPalette();
@@ -3039,9 +3463,11 @@ export class ExamEngine {
         const solved = this.solutionSession.items.filter((i) => i.officialOutcome !== "unattempted").length;
         this.dom.mobilePaletteBadge.textContent = `${solved}/${this.solutionSession.items.length}`;
       } else if (this.session) {
-        const counts = this._getPaletteCounts();
+        const bounds = this._getActiveSectionBounds();
+        const counts = this._getPaletteCounts(bounds);
         const answered = counts.answered + counts["answered-marked"];
-        this.dom.mobilePaletteBadge.textContent = `${answered}/${this.session.test.questions.length}`;
+        const secTotal = bounds.endIndex - bounds.startIndex + 1;
+        this.dom.mobilePaletteBadge.textContent = `${answered}/${secTotal}`;
       }
     }
   }
@@ -3072,6 +3498,16 @@ export class ExamEngine {
 
   _openSubmitModal({ syncHistory = true, replaceOverlay = false } = {}) {
     if (!this.session) return;
+    this._pendingSubmitMode = "test";
+    if (this.dom.submitModalTitle) {
+      this.dom.submitModalTitle.textContent = "Submit Mock Test?";
+    }
+    if (this.dom.submitModalDesc) {
+      this.dom.submitModalDesc.textContent = "Review your question summary before finalizing your scorecard.";
+    }
+    if (this.dom.confirmSubmitBtn) {
+      this.dom.confirmSubmitBtn.textContent = "Confirm & Submit";
+    }
     const counts = this._getPaletteCounts();
     this.dom.submitSummaryGrid.innerHTML = `
       <div class="metric-box"><span>Answered</span><strong>${counts.answered + counts["answered-marked"]}</strong></div>
@@ -3105,8 +3541,10 @@ export class ExamEngine {
     this.dom.submitModal.hidden = true;
     this._togglePaletteDrawer(false, { persistPref: false });
 
-    const { test, rules, states, totalSeconds, remainingSeconds, lang } = this.session;
-    const totalTimeTaken = Math.max(1, totalSeconds - Math.max(0, remainingSeconds));
+    const { test, rules, states, totalSeconds, remainingSeconds, elapsedSeconds, sectional, lang } = this.session;
+    const totalTimeTaken = sectional
+      ? Math.max(1, Number(elapsedSeconds || totalSeconds - Math.max(0, remainingSeconds)))
+      : Math.max(1, totalSeconds - Math.max(0, remainingSeconds));
 
     const rawResponses = test.questions.map((q, idx) => {
       const st = states[idx];
@@ -3148,6 +3586,7 @@ export class ExamEngine {
     const completedTest = test;
     this._clearDraft(completedTest.id);
     this.session = null;
+    this._syncSectionalUI();
     this._setActiveTestCopyProtection(false);
     document.body.classList.remove("is-railway-cbt", "is-ssc-cbt");
     if (this.dom.viewExam) {
@@ -4222,6 +4661,13 @@ export class ExamEngine {
     if (this.dom.railQuestionPaperBtn) this.dom.railQuestionPaperBtn.hidden = enabled;
     if (this.dom.railInstructionsBtn) this.dom.railInstructionsBtn.hidden = enabled;
     if (this.dom.sscFooterSubmitBtn) this.dom.sscFooterSubmitBtn.hidden = enabled;
+    if (enabled) {
+      if (this.dom.sscSubmitSectionBtn) this.dom.sscSubmitSectionBtn.hidden = true;
+      if (this.dom.drawerSubmitSectionBtn) this.dom.drawerSubmitSectionBtn.hidden = true;
+      if (this.dom.sscSectionTabsBar) this.dom.sscSectionTabsBar.hidden = true;
+      if (this.dom.sscSectionProgressBadge) this.dom.sscSectionProgressBadge.hidden = true;
+      if (this.dom.railTimerSectionTag) this.dom.railTimerSectionTag.hidden = true;
+    }
 
     if (!enabled) {
       if (this.dom.solSubjectTag) this.dom.solSubjectTag.hidden = true;
