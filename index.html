@@ -9,6 +9,17 @@
   <meta name="description"
     content="Smart GK & Competitive Exam Mock Test Platform — Bilingual PWA with instant analytics and Google Cloud sync." />
   <title>TestPro</title>
+  <script>
+    (function () {
+      try {
+        var p = String(window.location.pathname || "");
+        var m = p.match(/^\/((?:solutions|analytics|exam|instructions)\/.+)$/i);
+        if (m && !window.location.hash) {
+          window.history.replaceState(null, "", "/" + (window.location.search || "") + "#" + m[1].replace(/\/+$/, ""));
+        }
+      } catch (e) { }
+    })();
+  </script>
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
@@ -47,13 +58,24 @@
         var owner = syncUid || "guest";
         var draftFound = null;
         var hash = String(window.location.hash || "").replace(/^#\/?/, "");
+        var pathClean = String(window.location.pathname || "").replace(/^\/+|\/+$/g, "");
+        var activeRoute = hash || pathClean;
+        var hasReviewRoute = /^(solutions?|analytics)\//i.test(activeRoute);
+        var hasReviewCtx = false;
+        try {
+          var rcRaw = sessionStorage.getItem("testpro_review_ctx_v1");
+          if (rcRaw) {
+            var rc = JSON.parse(rcRaw);
+            hasReviewCtx = Boolean(rc && rc.testId && (rc.mode === "solutions" || rc.mode === "analytics"));
+          }
+        } catch (e) { }
         if (hash.indexOf("exam/") === 0) {
           var tid = decodeURIComponent(hash.slice(5).split("/")[0] || "");
           var normKey = tid.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || "default_test";
           var directRaw = localStorage.getItem("testpro_exam_draft_v1::" + owner + "::" + normKey);
           if (directRaw) draftFound = JSON.parse(directRaw);
         }
-        if (!draftFound) {
+        if (!draftFound && !hasReviewRoute) {
           var ptrRaw = localStorage.getItem("testpro_active_exam_v1::" + owner);
           if (ptrRaw) {
             var ptr = JSON.parse(ptrRaw);
@@ -63,7 +85,7 @@
             }
           }
         }
-        if (draftFound && draftFound.submitted === false && Array.isArray(draftFound.states)) {
+        if ((draftFound && draftFound.submitted === false && Array.isArray(draftFound.states)) || (hasReviewRoute && (syncUid || hasReviewCtx))) {
           document.documentElement.classList.add("tp-resuming-exam");
         } else if (typeof navigator !== "undefined" && navigator.onLine === false) {
           document.documentElement.classList.add("tp-offline-screen");
@@ -78,6 +100,7 @@
           }
         }
         if (
+          !hasReviewRoute &&
           !document.documentElement.classList.contains("tp-resuming-exam") &&
           !document.documentElement.classList.contains("tp-offline-screen") &&
           !document.documentElement.classList.contains("tp-fast-unlocked")
