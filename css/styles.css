@@ -3988,7 +3988,10 @@ body.is-ssc-cbt .cbt-palette-user {
   border-bottom: 1px solid var(--border);
 }
 
-body.is-ssc-cbt .ssc-analysis-wrap {
+.ssc-analysis-wrap[hidden] {
+  display: none !important;
+}
+body.is-ssc-cbt .ssc-analysis-wrap:not([hidden]) {
   display: block;
   padding: 10px 14px;
   border-bottom: 1px solid var(--blue-border);
@@ -6508,7 +6511,7 @@ body.is-offline [data-requires-online="true"] {
     font-size: 0.68rem;
     border-radius: 5px;
   }
-  body.is-ssc-cbt .ssc-analysis-wrap {
+  body.is-ssc-cbt .ssc-analysis-wrap:not([hidden]) {
     padding: 6px 12px;
     flex-shrink: 0;
   }
