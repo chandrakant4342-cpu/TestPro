@@ -522,6 +522,43 @@ export function getTestRules(test) {
   };
 }
 
+export const SCHEDULE_LOCK_ICON_SVG = `<svg viewBox="0 0 20 20" fill="none" class="lock-inline-icon" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 9V6.5a3.5 3.5 0 1 1 7 0V9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="13" r="1.1" fill="currentColor"/></svg>`;
+
+export function getTestScheduleLockState(testOrId, nowMs = Date.now()) {
+  const rawId =
+    typeof testOrId === "string"
+      ? testOrId
+      : String(testOrId?.id || testOrId?.test_id || "").trim();
+  const cfgEntry = rawId && CONFIG.scheduledTests ? CONFIG.scheduledTests[rawId] : null;
+  const objLiveAt =
+    typeof testOrId === "object" && testOrId
+      ? testOrId.liveAt || testOrId.live_at || testOrId.scheduledLiveAt || testOrId.unlockAt
+      : null;
+  const liveAt = String(cfgEntry?.liveAt || objLiveAt || "").trim();
+  if (!liveAt) {
+    return { isScheduled: false, isLocked: false, liveAt: null, unlockMs: 0, remainingMs: 0, message: "" };
+  }
+  const unlockMs = Date.parse(liveAt);
+  if (!Number.isFinite(unlockMs)) {
+    return { isScheduled: false, isLocked: false, liveAt, unlockMs: 0, remainingMs: 0, message: "" };
+  }
+  const refNow = Number.isFinite(Number(nowMs)) ? Number(nowMs) : Date.now();
+  const remainingMs = Math.max(0, unlockMs - refNow);
+  const message = String(
+    cfgEntry?.message ||
+      (typeof testOrId === "object" ? testOrId?.lockMessage || testOrId?.scheduleMessage : "") ||
+      "Will live on 21 December 8:00 AM"
+  ).trim();
+  return {
+    isScheduled: true,
+    isLocked: refNow < unlockMs,
+    liveAt,
+    unlockMs,
+    remainingMs,
+    message
+  };
+}
+
 export function getSupportedLanguages() {
   return Array.isArray(CONFIG.languages) && CONFIG.languages.length
     ? CONFIG.languages
@@ -1859,6 +1896,11 @@ export class ExamEngine {
    * Module B: Pre-Test Instructions & Language Setup
    * --------------------------------------------------------------------- */
   openInstructions(test, { historyMode = "push" } = {}) {
+    const lockState = getTestScheduleLockState(test);
+    if (lockState.isLocked) {
+      this._notifyScheduledLock(test, lockState);
+      return false;
+    }
     this.pendingTest = test;
     const existingDraft = this.loadDraft(test.id);
     this.selectedLang = normalizeLanguageCode(CONFIG.features.defaultLanguage || "en");
@@ -2650,10 +2692,34 @@ export class ExamEngine {
     });
   }
 
+  _notifyScheduledLock(test, lockState) {
+    this._stopTimer();
+    this.onNotify?.(lockState.message);
+    this.onOpenInfoModal?.(
+      "Scheduled Mock Locked",
+      `<div class="scheduled-lock-dialog">
+        <span class="scheduled-lock-dialog-icon" aria-hidden="true">${SCHEDULE_LOCK_ICON_SVG}</span>
+        <div>
+          <strong>${String(test?.title || "This Mock Test")}</strong>
+          <p class="muted-text" style="margin:4px 0 0;">${lockState.message}</p>
+        </div>
+      </div>`
+    );
+    if (this.dom.viewExam && !this.dom.viewExam.hidden) {
+      this.abortSession({ clearActivePointer: false });
+    }
+    this.onNavigateView?.("dashboard", { historyMode: "replace" });
+  }
+
   /* -----------------------------------------------------------------------
    * Module C: Exam Simulation Interface
    * --------------------------------------------------------------------- */
   startExam(test, lang = "en", { historyMode = "push" } = {}) {
+    const lockState = getTestScheduleLockState(test);
+    if (lockState.isLocked) {
+      this._notifyScheduledLock(test, lockState);
+      return false;
+    }
     this._stopTimer();
     if (this.solutionSession) {
       this.closeSolutionViewer({ navigate: false });
@@ -2721,6 +2787,11 @@ export class ExamEngine {
   }
 
   resumeExamFromDraft(test, draft, { historyMode = "replace" } = {}) {
+    const lockState = getTestScheduleLockState(test);
+    if (lockState.isLocked) {
+      this._notifyScheduledLock(test, lockState);
+      return false;
+    }
     if (!test || !draft || draft.submitted !== false) {
       this.startExam(test, this.selectedLang, { historyMode });
       return;
