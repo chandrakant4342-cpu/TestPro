@@ -1,4 +1,4 @@
-const CACHE_NAME = "testpro-pwa-v74";
+const CACHE_NAME = "testpro-pwa-v75";
 const APP_SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -123,13 +123,15 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first for app shell HTML/CSS/JS so UI updates apply immediately when online
+  // Network-first (no-store) for app shell HTML/CSS/JS so stale cache never triggers false "No Internet"
   if (url.origin === self.location.origin) {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: "no-store" })
         .then((response) => {
           if (request.mode === "navigate" && response && response.status === 404) {
-            return caches.match("./index.html", { ignoreSearch: true }).then((cachedShell) => cachedShell || response);
+            return caches.match("./index.html", { ignoreSearch: true }).then((cachedShell) =>
+              cachedShell || fetch("./index.html", { cache: "no-store" }).catch(() => response)
+            );
           }
           if (response && response.ok) {
             const copy = response.clone();
