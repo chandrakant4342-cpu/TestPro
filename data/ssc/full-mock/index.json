@@ -12,6 +12,7 @@
   "defaultDurationMinutes": 60,
   "sets": [],
   "setFiles": [
-    "./data/ssc/full-mock/ssc-cgl-tier-1-full-mock-1.json"
+    "./data/ssc/full-mock/ssc-cgl-tier-1-full-mock-1.json",
+    "./data/ssc/full-mock/ssc-cgl-tier-1-full-mock-2.json"
   ]
 }
