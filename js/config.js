@@ -276,7 +276,9 @@ export const CONFIG = {
       liveAt: "2026-12-21T08:00:00+05:30",
       message: "Will live on 21 December 8:00 AM"
     }
-  }
+  },
+
+  fallbackAttemptCounts: {}
 };
 
 export const firebaseConfig = CONFIG.firebase;
