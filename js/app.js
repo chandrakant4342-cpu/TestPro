@@ -117,11 +117,15 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
   if (!rawSet || (!rawSet.id && !rawSet.test_id)) return null;
 
   const sourcePath = String(defaults.sourcePath || rawSet._sourcePath || "").trim().toLowerCase();
-  const pathSectionHint = sourcePath.includes("/railway/")
-    ? "railway"
-    : sourcePath.includes("/ssc/")
-      ? "ssc"
-      : "";
+  const pathSectionHint = sourcePath.includes("/state-exams/")
+    ? "state-exams"
+    : sourcePath.includes("/railway/")
+      ? "railway"
+      : sourcePath.includes("/ssc/")
+        ? "ssc"
+        : "";
+  const stateFolderMatch = sourcePath.match(/\/state-exams\/([^/]+)\//i);
+  const pathExamFolderHint = stateFolderMatch ? stateFolderMatch[1].toLowerCase() : "";
   const pathSubHint = sourcePath.includes("/full-mock/")
     ? "full-mock"
     : sourcePath.includes("/sectional/")
@@ -137,14 +141,26 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
   const rawSec = String(rawSet.section || "").trim().toLowerCase();
   const rawExam = String(rawSet.exam || rawSet.examCategory || rawSet.examType || rawSet.category || "").trim().toLowerCase();
   const isRailwayByMeta = /\b(railway|rrb|rrc|ntpc|station\s*master|group\s*d|alp|technician)\b/i.test(`${rawSec} ${rawExam}`);
+  const isStateByMeta = /\b(state[\s_-]*exams?|up[\s_-]*police|upsi|upprpb|upsssc)\b/i.test(`${rawSec} ${rawExam}`);
   const isSscByMeta = /\b(ssc|cgl|chsl|mts|cpo|steno)\b/i.test(`${rawSec} ${rawExam}`);
   const resolvedSecInput =
     defaults.section ||
     pathSectionHint ||
-    (rawSec === "ssc" || rawSec === "railway" ? rawSec : "") ||
-    (isRailwayByMeta ? "railway" : isSscByMeta ? "ssc" : "ssc");
+    (rawSec === "ssc" || rawSec === "railway" || rawSec === "state-exams" ? rawSec : "") ||
+    (isRailwayByMeta ? "railway" : isStateByMeta ? "state-exams" : isSscByMeta ? "ssc" : "ssc");
   const sectionMeta = getSectionMeta(resolvedSecInput);
   const sectionId = sectionMeta.id;
+  const examFolder = String(
+    rawSet.examFolder ||
+    rawSet.parentFolder ||
+    defaults.examFolder ||
+    pathExamFolderHint ||
+    (sectionId === "state-exams" && /\b(up[\s_-]*police|upsi|upprpb)\b/i.test(`${rawExam} ${rawSet.folder || ""} ${rawSet.category || ""} ${rawSet.title || ""}`)
+      ? "up-police"
+      : "")
+  )
+    .trim()
+    .toLowerCase();
 
   const rawSub = String(
     rawSet.subSection || defaults.subSection || pathSubHint || rawSet.folder || rawSet.subject || "sectional-test"
@@ -349,6 +365,7 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
     id: String(rawSet.id || rawSet.test_id),
     title: String(rawSet.title || rawSet.test_title || rawSet.id || rawSet.test_id),
     section: sectionId,
+    ...(examFolder ? { examFolder } : {}),
     category: rawSet.category || sectionMeta.label,
     group,
     subSection,
@@ -371,6 +388,7 @@ export class TestProApp {
     this._loadedTestFilePaths = new Set();
     this.testsLoaded = false;
     this.activeSectionId = (CONFIG.sections && CONFIG.sections[0]?.id) || "ssc";
+    this.activeExamFolderId = null;
     this.activeSubSectionId = "sectional-test";
     this.currentView = "dashboard";
     this.hubTab = "history";
@@ -1168,17 +1186,17 @@ export class TestProApp {
       initialRoutePre.view === "solutions" || initialRoutePre.view === "analytics"
         ? initialRoutePre
         : (() => {
-            if (initialRoutePre.view === "exam" || initialRoutePre.view === "instructions" || initialRoutePre.view === "myAnalytics") {
-              return null;
-            }
-            const rawHash = String(window.location.hash || "").trim();
-            if (rawHash && rawHash !== "#" && rawHash !== "#landing") return null;
-            const ctx = this.examEngine?.readReviewContext?.();
-            if (ctx && ctx.testId && (ctx.mode === "solutions" || ctx.mode === "analytics")) {
-              return { view: ctx.mode, testId: ctx.testId, attemptId: ctx.attemptId || null };
-            }
+          if (initialRoutePre.view === "exam" || initialRoutePre.view === "instructions" || initialRoutePre.view === "myAnalytics") {
             return null;
-          })();
+          }
+          const rawHash = String(window.location.hash || "").trim();
+          if (rawHash && rawHash !== "#" && rawHash !== "#landing") return null;
+          const ctx = this.examEngine?.readReviewContext?.();
+          if (ctx && ctx.testId && (ctx.mode === "solutions" || ctx.mode === "analytics")) {
+            return { view: ctx.mode, testId: ctx.testId, attemptId: ctx.attemptId || null };
+          }
+          return null;
+        })();
 
     if (reviewRouteCandidate?.testId) {
       const reviewCtx =
@@ -1192,9 +1210,9 @@ export class TestProApp {
         this.examEngine.loadCachedTestSnapshot(reviewRouteCandidate.testId, "guest");
       const cachedAtt =
         reviewCtx?.attempt &&
-        Array.isArray(reviewCtx.attempt.responses) &&
-        (!reviewRouteCandidate.attemptId ||
-          String(reviewCtx.attempt.attemptId || reviewCtx.attempt.id || "") === String(reviewRouteCandidate.attemptId))
+          Array.isArray(reviewCtx.attempt.responses) &&
+          (!reviewRouteCandidate.attemptId ||
+            String(reviewCtx.attempt.attemptId || reviewCtx.attempt.id || "") === String(reviewRouteCandidate.attemptId))
           ? reviewCtx.attempt
           : authService.getAttemptByIdOrTest?.(reviewRouteCandidate.attemptId, reviewRouteCandidate.testId) || null;
 
@@ -1234,7 +1252,7 @@ export class TestProApp {
           this._syncLandingGate();
         }
         this._syncOfflineScreenState(isAppOnline());
-        this._loadTests().catch(() => {});
+        this._loadTests().catch(() => { });
         authInitPromise
           .then(() => (authService.isReady ? attachProfileAuth() : null))
           .catch((err) => {
@@ -1431,8 +1449,13 @@ export class TestProApp {
         this._loadSubjectFolderSets("railway", "full-mock"),
         this._loadSubjectFolderSets("ssc", "sectional-test"),
         this._loadSubjectFolderSets("railway", "sectional-test"),
+        this._loadSubjectFolderSets("state-exams", "sectional-test"),
+        this._loadSubjectFolderSets("state-exams", "full-mock"),
         this._loadSubjectFolderSets(this.activeSectionId, this.activeSubSectionId)
       ]);
+      if (!this.activeExamFolderId) {
+        this.activeExamFolderId = this._defaultExamFolderForSection(this.activeSectionId);
+      }
       const activeTestId = this.examEngine?.session?.test?.id;
       if (activeTestId) {
         const freshTest = this.tests.find((t) => t.id === activeTestId);
@@ -2091,9 +2114,9 @@ export class TestProApp {
       const test = targetState.testId ? this.tests.find((t) => t.id === targetState.testId) : null;
       const attempt =
         this.examEngine.activeAnalyticsAttempt &&
-        this.examEngine.activeAnalyticsAttempt.testId === targetState.testId &&
-        (!targetState.attemptId ||
-          String(this.examEngine.activeAnalyticsAttempt.attemptId || "") === String(targetState.attemptId))
+          this.examEngine.activeAnalyticsAttempt.testId === targetState.testId &&
+          (!targetState.attemptId ||
+            String(this.examEngine.activeAnalyticsAttempt.attemptId || "") === String(targetState.attemptId))
           ? this.examEngine.activeAnalyticsAttempt
           : authService.getAttemptByIdOrTest?.(targetState.attemptId, targetState.testId) || null;
       if (test && attempt) {
@@ -2353,7 +2376,8 @@ export class TestProApp {
 
     const tagPresets = {
       ssc: ["CGL", "CHSL", "MTS", "CPO", "GD", "Steno", "JE"],
-      railway: ["RRB NTPC", "Group D", "ALP", "JE", "RPF"]
+      railway: ["RRB NTPC", "Group D", "ALP", "JE", "RPF"],
+      "state-exams": ["UP Police", "UPSI", "Constable", "UPSSSC"]
     };
 
     sections.forEach((sec) => {
@@ -2373,8 +2397,14 @@ export class TestProApp {
       const emblemHtml = sec.iconPng
         ? `<img src="${sec.iconPng}" alt="${sec.fullTitle || `${sec.label} Exams`}" class="exam-cat-emblem-img" />`
         : sec.logoSvg;
+      const emblemToneClass =
+        sec.id === "railway"
+          ? "is-railway"
+          : sec.id === "state-exams"
+            ? "is-state-exams"
+            : "is-ssc";
       card.innerHTML = `
-        <span class="exam-cat-emblem ${sec.id === "railway" ? "is-railway" : "is-ssc"}">${emblemHtml}</span>
+        <span class="exam-cat-emblem ${emblemToneClass}">${emblemHtml}</span>
         <span class="exam-cat-body">
           <strong class="exam-cat-title"></strong>
           <span class="exam-cat-tags">${tags.map((t, idx) => `<span class="exam-tag tone-${idx % 6}">${t}</span>`).join("")}</span>
@@ -2406,6 +2436,11 @@ export class TestProApp {
     if (!target || this.activeSectionId === target.id) return;
 
     this.activeSectionId = target.id;
+    this.activeExamFolderId = this._defaultExamFolderForSection(target.id);
+    if (!this._findSubSectionMeta(target.id, this.activeSubSectionId, true)) {
+      const fallbackSub = this._findSubSectionMeta(target.id, "sectional-test", true) || this._findSubSectionMeta(target.id, "", false);
+      this.activeSubSectionId = fallbackSub?.id || "sectional-test";
+    }
     this._renderSectionTabs();
     this._renderActiveSectionBanner();
     this._renderSubSectionFolders();
@@ -2424,14 +2459,68 @@ export class TestProApp {
     }
   }
 
+  _getExamFoldersForSection(sectionId) {
+    const rows = this._getSectionFoldersStructure(sectionId);
+    const folders = [];
+    rows.forEach((row) => {
+      if (String(row.group || "").toLowerCase() === "exam-folder" && Array.isArray(row.folders)) {
+        folders.push(...row.folders);
+      }
+    });
+    return folders;
+  }
+
+  _defaultExamFolderForSection(sectionId) {
+    const folders = this._getExamFoldersForSection(sectionId);
+    return folders.length > 0 ? folders[0].id : null;
+  }
+
+  selectExamFolder(examFolderId) {
+    const folders = this._getExamFoldersForSection(this.activeSectionId);
+    const match = folders.find((f) => f.id.toLowerCase() === String(examFolderId || "").trim().toLowerCase());
+    if (!match) return;
+    this.activeExamFolderId = match.id;
+    this._renderSubSectionFolders();
+    this._renderTestsGrid(true);
+  }
+
   _getSectionFoldersStructure(sectionId) {
     const fromData = this.sectionStructures?.[String(sectionId || "").toLowerCase()];
     if (Array.isArray(fromData) && fromData.length) return fromData;
+    if (String(sectionId || "").toLowerCase() === "state-exams") {
+      return [
+        {
+          rowLabel: "State Exam Folders",
+          group: "exam-folder",
+          folders: [
+            {
+              id: "up-police",
+              label: "UP Police",
+              parent: "state-exams",
+              group: "exam-folder",
+              iconPng: "./icons/up-police.png"
+            }
+          ]
+        },
+        {
+          rowLabel: null,
+          group: "sectional",
+          folders: [{ id: "sectional-test", label: "Sectional Test", parent: "up-police", group: "sectional" }]
+        },
+        {
+          rowLabel: null,
+          group: "full-mock",
+          folders: [{ id: "full-mock", label: "FULL MOCK", parent: "up-police", group: "full-mock" }]
+        }
+      ];
+    }
     return Array.isArray(CONFIG.sectionFolders) ? CONFIG.sectionFolders : [];
   }
 
   _findSubSectionMeta(sectionId, subId, strict = false) {
-    const rows = this._getSectionFoldersStructure(sectionId);
+    const rows = this._getSectionFoldersStructure(sectionId).filter(
+      (r) => String(r.group || "").toLowerCase() !== "exam-folder"
+    );
     const normalized = String(subId || "").trim().toLowerCase();
     for (const row of rows) {
       const match = (row.folders || []).find((f) => f.id.toLowerCase() === normalized);
@@ -2439,15 +2528,18 @@ export class TestProApp {
     }
     if (strict) return null;
     for (const row of rows) {
-      if (row.folders?.length) return row.folders[row.folders.length - 1];
+      if (row.folders?.length) return row.folders[0];
     }
     return { id: "sectional-test", label: "Sectional Test", group: "sectional" };
   }
 
-  _getSubjectIndexUrl(sectionId, subSectionId) {
+  _getSubjectIndexUrl(sectionId, subSectionId, examFolderId = this.activeExamFolderId) {
     const sec = String(sectionId || "").trim().toLowerCase();
     const sub = String(subSectionId || "sectional-test").trim().toLowerCase();
+    const folder = String(examFolderId || this._defaultExamFolderForSection(sec) || "").trim().toLowerCase();
+    const scopedKey = folder ? `${folder}::${sub}` : "";
     return (
+      (scopedKey && (this.subjectIndexes?.[sec]?.[scopedKey] || CONFIG.data?.subjectIndexPaths?.[sec]?.[scopedKey])) ||
       this.subjectIndexes?.[sec]?.[sub] ||
       CONFIG.data?.subjectIndexPaths?.[sec]?.[sub] ||
       null
@@ -2500,6 +2592,7 @@ export class TestProApp {
 
         const defaults = {
           section: secKey,
+          ...(folderMeta?.parent ? { examFolder: folderMeta.parent } : this._defaultExamFolderForSection(secKey) ? { examFolder: this._defaultExamFolderForSection(secKey) } : {}),
           group: payload.group || folderMeta?.group,
           subSection: subKey,
           marking: payload.marking,
@@ -2578,9 +2671,22 @@ export class TestProApp {
     );
   }
 
-  _getTestsForFolder(sectionId, subSectionId) {
+  _getTestsForExamFolder(sectionId, examFolderId) {
+    const folderKey = String(examFolderId || "").trim().toLowerCase();
+    const secTests = this._getTestsForSection(sectionId);
+    if (!folderKey) return secTests;
+    return secTests.filter(
+      (t) => String(t.examFolder || t.parentFolder || "").trim().toLowerCase() === folderKey
+    );
+  }
+
+  _getTestsForFolder(sectionId, subSectionId, examFolderId = this.activeExamFolderId) {
     const folderKey = String(subSectionId || "sectional-test").trim().toLowerCase();
-    return this._getTestsForSection(sectionId).filter(
+    const hasExamFolders = this._getExamFoldersForSection(sectionId).length > 0;
+    const pool = hasExamFolders
+      ? this._getTestsForExamFolder(sectionId, examFolderId || this._defaultExamFolderForSection(sectionId))
+      : this._getTestsForSection(sectionId);
+    return pool.filter(
       (t) => String(t.subSection || "sectional-test").trim().toLowerCase() === folderKey
     );
   }
@@ -2624,7 +2730,16 @@ export class TestProApp {
     if (!container) return;
 
     const rows = this._getSectionFoldersStructure(this.activeSectionId);
+    const examFolders = this._getExamFoldersForSection(this.activeSectionId);
+    if (examFolders.length > 0 && !examFolders.some((f) => f.id === this.activeExamFolderId)) {
+      this.activeExamFolderId = examFolders[0].id;
+    } else if (examFolders.length === 0) {
+      this.activeExamFolderId = null;
+    }
     const sectionTests = this._getTestsForSection(this.activeSectionId);
+    const scopedSectionTests = examFolders.length > 0
+      ? this._getTestsForExamFolder(this.activeSectionId, this.activeExamFolderId)
+      : sectionTests;
     container.dataset.section = this.activeSectionId;
     container.innerHTML = "";
 
@@ -2634,6 +2749,17 @@ export class TestProApp {
     subjectHeader.className = "folder-section-title";
     subjectHeader.textContent = "GK / General Knowledge & Science Subjects";
     subjectRowEl.appendChild(subjectHeader);
+
+    const examFolderRowEl = document.createElement("div");
+    examFolderRowEl.className = "folder-row folder-row-exam-folders";
+    const examFolderHeader = document.createElement("span");
+    examFolderHeader.className = "folder-section-title";
+    const examFolderHeaderText = rows.find((r) => String(r.group || "").toLowerCase() === "exam-folder")?.rowLabel || "State Exam Folders";
+    examFolderHeader.textContent = examFolderHeaderText;
+    examFolderRowEl.appendChild(examFolderHeader);
+    const examFolderChips = document.createElement("div");
+    examFolderChips.className = "folder-chips";
+    examFolderChips.setAttribute("role", "tablist");
 
     const subjectChips = document.createElement("div");
     subjectChips.className = "folder-chips";
@@ -2657,10 +2783,34 @@ export class TestProApp {
 
     rows.forEach((row) => {
       const grp = String(row.group || "gk").toLowerCase();
+      if (grp === "exam-folder") {
+        (row.folders || []).forEach((folder) => {
+          const count = this._getTestsForExamFolder(this.activeSectionId, folder.id).length;
+          const isActive = folder.id === this.activeExamFolderId;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `folder-chip is-exam-folder tone-exam-folder${isActive ? " active" : ""}`;
+          btn.dataset.examFolderId = folder.id;
+          btn.dataset.parentSection = folder.parent || this.activeSectionId;
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-selected", String(isActive));
+          const iconHtml = folder.iconPng
+            ? `<img src="${folder.iconPng}" alt="${folder.label}" class="folder-chip-icon-img" />`
+            : this._folderIconForId(folder.id);
+          btn.innerHTML = `${iconHtml}<span class="folder-chip-title"></span><span class="folder-chip-count mono-num">${count}</span>`;
+          btn.querySelector(".folder-chip-title").textContent = folder.label;
+          btn.addEventListener("click", () => {
+            this.selectExamFolder(folder.id);
+          });
+          examFolderChips.appendChild(btn);
+        });
+        return;
+      }
+
       const targetChips = grp === "sectional" || grp === "full-mock" ? formatChips : subjectChips;
 
       (row.folders || []).forEach((folder) => {
-        const count = sectionTests.filter(
+        const count = scopedSectionTests.filter(
           (t) => String(t.subSection || "sectional-test").trim().toLowerCase() === folder.id.toLowerCase()
         ).length;
         const isActive = folder.id === this.activeSubSectionId;
@@ -2682,6 +2832,10 @@ export class TestProApp {
       });
     });
 
+    if (examFolderChips.childElementCount > 0) {
+      examFolderRowEl.appendChild(examFolderChips);
+      container.appendChild(examFolderRowEl);
+    }
     if (subjectChips.childElementCount > 0) {
       subjectRowEl.appendChild(subjectChips);
       container.appendChild(subjectRowEl);
@@ -2864,11 +3018,17 @@ export class TestProApp {
       : basePool;
 
     const activeMeta = getSectionMeta(this.activeSectionId);
+    const activeExamFolder = this._getExamFoldersForSection(this.activeSectionId).find(
+      (f) => f.id === this.activeExamFolderId
+    );
     const activeSubMeta = this._findSubSectionMeta(this.activeSectionId, this.activeSubSectionId);
+    const folderLabelChain = activeExamFolder
+      ? `${activeMeta.label} • ${activeExamFolder.label} • ${activeSubMeta.label}`
+      : `${activeMeta.label} • ${activeSubMeta.label}`;
     if (this.dom.testsCountLabel) {
       this.dom.testsCountLabel.textContent = queryNorm
         ? `${filtered.length} matching ${activeMeta.label} ${filtered.length === 1 ? "Test" : "Tests"}`
-        : `${filtered.length} ${activeMeta.label} • ${activeSubMeta.label} ${filtered.length === 1 ? "Test" : "Tests"}`;
+        : `${filtered.length} ${folderLabelChain} ${filtered.length === 1 ? "Test" : "Tests"}`;
     }
     this.dom.testsGrid.innerHTML = "";
 
@@ -2882,7 +3042,7 @@ export class TestProApp {
         `
         : `
           <div class="surface-card folder-empty-state" style="padding:32px; grid-column:1/-1; text-align:center;">
-            <strong>No mock tests in "${activeMeta.label} — ${activeSubMeta.label}" yet.</strong>
+            <strong>No mock tests in "${activeExamFolder ? `${activeMeta.label} — ${activeExamFolder.label} (${activeSubMeta.label})` : `${activeMeta.label} — ${activeSubMeta.label}`}" yet.</strong>
             <p class="muted-text" style="margin-top:6px;">This folder is ready and currently empty. Select another subject filter above or add test sets to show them here.</p>
           </div>
         `;
@@ -2904,7 +3064,12 @@ export class TestProApp {
       card.dataset.cat = section.id;
       card.style.setProperty("--stagger", String(idx));
 
-      const primaryBtnClass = section.id === "railway" ? "btn-railway" : "btn-primary";
+      const primaryBtnClass =
+        section.id === "railway"
+          ? "btn-railway"
+          : section.id === "state-exams"
+            ? "btn-state-exams"
+            : "btn-primary";
       const latestMetrics = latestAttempt ? calculateAttemptMetrics(latestAttempt, test) : null;
       const bestMetrics = bestAttempt ? calculateAttemptMetrics(bestAttempt, test) : null;
 
