@@ -274,6 +274,13 @@ export const CONFIG = {
     mergeGuestOnLogin: true,
     guestStorageKey: "testpro_guest_data_v1",
     userCachePrefix: "testpro_user_cache_v1_"
+  },
+
+  scheduledTests: {
+    "up-police-selection-mock-1": {
+      liveAt: "2026-12-21T08:00:00+05:30",
+      message: "Will live on 21 December 8:00 AM"
+    }
   }
 };
 
