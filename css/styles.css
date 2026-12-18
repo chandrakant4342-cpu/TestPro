@@ -11681,6 +11681,92 @@ body.is-ssc-cbt .ssc-footer-submit[hidden],
   }
 }
 
+/* Scheduled Mock Lock UI */
+.lock-inline-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.test-card.is-scheduled-locked {
+  border-color: rgba(217, 119, 6, 0.38);
+  background: linear-gradient(180deg, var(--surface) 0%, rgba(254, 243, 199, 0.22) 100%);
+}
+
+[data-theme="dark"] .test-card.is-scheduled-locked {
+  border-color: rgba(245, 158, 11, 0.36);
+  background: linear-gradient(180deg, var(--surface) 0%, rgba(245, 158, 11, 0.08) 100%);
+}
+
+.badge-locked {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(217, 119, 6, 0.14);
+  color: #B45309;
+  border: 1px solid rgba(217, 119, 6, 0.32);
+}
+
+[data-theme="dark"] .badge-locked {
+  background: rgba(245, 158, 11, 0.18);
+  color: #FCD34D;
+  border-color: rgba(251, 191, 36, 0.34);
+}
+
+.test-lock-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #B45309;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+[data-theme="dark"] .test-lock-note {
+  color: #FCD34D;
+}
+
+.btn.btn-locked,
+.btn.btn-locked:disabled {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--well);
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border);
+  opacity: 0.88;
+  cursor: not-allowed;
+  box-shadow: none;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.scheduled-lock-dialog {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.scheduled-lock-dialog-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(217, 119, 6, 0.14);
+  color: #B45309;
+}
+
+.scheduled-lock-dialog-icon .lock-inline-icon {
+  width: 20px;
+  height: 20px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mg-enter {
     opacity: 1 !important;
