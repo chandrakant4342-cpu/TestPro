@@ -1,4 +1,4 @@
-const CACHE_NAME = "testpro-pwa-v71";
+const CACHE_NAME = "testpro-pwa-v72";
 const APP_SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -10,6 +10,7 @@ const APP_SHELL_ASSETS = [
   "./js/landing-gate.js",
   "./js/online-only.js",
   "./js/translator.js",
+  "./js/doubt-solver.js",
   "./js/pdf-report.js",
   "./js/scorecard.js",
   "./js/exam.js",
