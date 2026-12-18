@@ -167,11 +167,18 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
     const flattened = [];
     normalizedSections = rawSet.sections.map((sec, sIdx) => {
       const secQs = Array.isArray(sec.questions) ? sec.questions : [];
+      const secLabel = String(sec.sectionName || sec.name || `Section ${sIdx + 1}`);
       const count = Number.isFinite(Number(sec.questionCount)) ? Number(sec.questionCount) : secQs.length;
-      const startIndex = Number.isFinite(Number(sec.startIndex)) ? Number(sec.startIndex) : cursor;
+      const startIndex = Number.isFinite(Number(sec.startIndex))
+        ? Number(sec.startIndex)
+        : Number.isFinite(Number(sec.startQuestion))
+          ? Math.max(0, Number(sec.startQuestion) - 1)
+          : cursor;
       const endIndex = Number.isFinite(Number(sec.endIndex))
         ? Number(sec.endIndex)
-        : Math.max(startIndex, startIndex + count - 1);
+        : Number.isFinite(Number(sec.endQuestion))
+          ? Math.max(startIndex, Number(sec.endQuestion) - 1)
+          : Math.max(startIndex, startIndex + count - 1);
       if (!rawQuestions.length && secQs.length) {
         secQs.forEach((sq) => {
           const optsList = Array.isArray(sq.options) ? sq.options : [];
@@ -184,8 +191,8 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
           flattened.push({
             ...sq,
             id: sq.id ?? sq.qNo ?? flattened.length + 1,
-            section: sq.section || sec.sectionName,
-            subject: sq.subject || sec.sectionName,
+            section: sq.section || secLabel,
+            subject: sq.subject || secLabel,
             question_en: sq.question_en ?? sq.question ?? "",
             options_en: Array.isArray(sq.options_en) ? sq.options_en : optsList,
             explanation_en: sq.explanation_en ?? sq.explanation ?? "",
@@ -197,7 +204,7 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
       return {
         sectionId: String(sec.sectionId || `SEC_${sIdx + 1}`),
         partLabel: String(sec.partLabel || `PART-${String.fromCharCode(65 + sIdx)}`),
-        sectionName: String(sec.sectionName || `Section ${sIdx + 1}`),
+        sectionName: secLabel,
         questionCount: count || Math.max(0, endIndex - startIndex + 1),
         maxMarks: Number(sec.maxMarks || (count || Math.max(0, endIndex - startIndex + 1)) * positiveMarks),
         timerSeconds: Number(sec.timerSeconds || rawSet.sectionalTimerRule?.durationSecondsPerSection || 900),
