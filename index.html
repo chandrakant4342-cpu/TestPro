@@ -59,16 +59,22 @@
         var draftFound = null;
         var hash = String(window.location.hash || "").replace(/^#\/?/, "");
         var pathClean = String(window.location.pathname || "").replace(/^\/+|\/+$/g, "");
-        var activeRoute = hash || pathClean;
-        var hasReviewRoute = /^(solutions?|analytics)\//i.test(activeRoute);
+        var searchStr = String(window.location.search || "");
+        var searchViewMatch = searchStr.match(/[?&]view=(solutions?|analytics)\b/i);
+        var activeRoute = hash || pathClean || (searchViewMatch ? searchViewMatch[1] + "/" : "");
+        var hasReviewRoute = /^(solutions?|analytics)(\/|$)/i.test(activeRoute);
+        var hasExplicitOtherRoute = /^(exam|instructions|dashboard|hub|landing)(\/|$)/i.test(hash || pathClean);
         var hasReviewCtx = false;
         try {
-          var rcRaw = sessionStorage.getItem("testpro_review_ctx_v1");
+          var rcRaw = sessionStorage.getItem("testpro_review_ctx_v1") || localStorage.getItem("testpro_review_ctx_v1");
           if (rcRaw) {
             var rc = JSON.parse(rcRaw);
             hasReviewCtx = Boolean(rc && rc.testId && (rc.mode === "solutions" || rc.mode === "analytics"));
           }
         } catch (e) { }
+        if (!hasReviewRoute && !hasExplicitOtherRoute && hasReviewCtx && (!hash || hash === "landing")) {
+          hasReviewRoute = true;
+        }
         if (hash.indexOf("exam/") === 0) {
           var tid = decodeURIComponent(hash.slice(5).split("/")[0] || "");
           var normKey = tid.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || "default_test";
