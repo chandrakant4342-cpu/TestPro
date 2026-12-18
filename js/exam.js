@@ -15,8 +15,12 @@ import {
   buildScorecardPdfFilename,
   detectExamMode,
   distributeMixedQuestions,
-  getSubjectVisualMeta
+  getSubjectVisualMeta,
+  hasNoNegativeMarking,
+  isUpPoliceTest
 } from "./scorecard.js";
+
+export { hasNoNegativeMarking, isUpPoliceTest };
 import {
   getCachedTranslation,
   isAutoTranslatableLang,
@@ -35,7 +39,10 @@ export function calculateAttemptMetrics(attempt, test) {
   const safeQuestions = Array.isArray(test?.questions) ? test.questions : [];
   const rules = test ? getTestRules(test) : CONFIG.markingDefaults;
   const positiveMarks = Number(rules.positiveMarks ?? CONFIG.markingDefaults.positiveMarks ?? 2);
-  const negativeMarks = Number(rules.negativeMarks ?? CONFIG.markingDefaults.negativeMarks ?? 0.5);
+  const negativeMarks =
+    rules.negative_marking_enabled === false
+      ? 0
+      : Number(rules.negativeMarks ?? CONFIG.markingDefaults.negativeMarks ?? 0.5);
   const totalQuestions = safeQuestions.length || Math.max(0, Number(attempt?.totalQuestions) || 0);
 
   let correct = 0;
@@ -494,12 +501,22 @@ export function getSectionMeta(sectionOrCategory) {
 }
 
 export function getTestRules(test) {
-  const section = getSectionMeta(test.section || test.category);
+  const section = getSectionMeta(test?.section || test?.category);
   const secMarking = section?.marking || {};
+  const noNeg = hasNoNegativeMarking(test);
+  const positiveMarks = test?.positiveMarks ?? secMarking.positiveMarks ?? CONFIG.markingDefaults.positiveMarks;
+  const rawNeg =
+    test?.negativeMarks ??
+    test?.negative_marking ??
+    secMarking.negativeMarks ??
+    CONFIG.markingDefaults.negativeMarks;
+  const negativeMarks = noNeg ? 0 : Math.abs(Number(rawNeg));
   return {
-    durationMinutes: test.durationMinutes ?? secMarking.durationMinutes ?? CONFIG.markingDefaults.durationMinutes,
-    positiveMarks: test.positiveMarks ?? secMarking.positiveMarks ?? CONFIG.markingDefaults.positiveMarks,
-    negativeMarks: test.negativeMarks ?? secMarking.negativeMarks ?? CONFIG.markingDefaults.negativeMarks
+    durationMinutes: test?.durationMinutes ?? secMarking.durationMinutes ?? CONFIG.markingDefaults.durationMinutes,
+    positiveMarks,
+    negativeMarks,
+    negative_marking: noNeg ? 0 : negativeMarks,
+    negative_marking_enabled: !noNeg
   };
 }
 
@@ -1833,9 +1850,11 @@ export class ExamEngine {
       <div class="instr-spec-box"><span>Mode</span><strong>CBT Mock</strong></div>
     `;
 
+    const noNeg = rules.negative_marking_enabled === false || Number(rules.negativeMarks) === 0;
     const hasStrictSections = Boolean(test.sectionalTimerRule?.strictSectionalTimer && Array.isArray(test.sections) && test.sections.length > 1);
     const secDuration = Math.round(Number(test.sectionalTimerRule?.durationSecondsPerSection || 900) / 60);
     this.dom.instrRulesList.innerHTML = `
+      <li><strong>Marking Scheme:</strong> <strong>+${formatMarks(rules.positiveMarks)}</strong> for each correct answer &bull; ${noNeg ? "<strong>No Negative Marking (0)</strong> for wrong answers." : `<strong>-${formatMarks(rules.negativeMarks)}</strong> deducted for each wrong answer.`}</li>
       <li>Select one option per question and click <strong>Save &amp; Next</strong> to record your response.</li>
       <li>Switch anytime between <strong>English, Hindi, Marathi, Gujarati, Bengali, Tamil, Telugu, Kannada, and Punjabi</strong> (regional sets fall back safely to English/Hindi when unavailable).</li>
       ${
@@ -2472,7 +2491,8 @@ export class ExamEngine {
         this.dom.railMarkPos.textContent = `+${Number(rules.positiveMarks).toFixed(1)}`;
       }
       if (this.dom.railMarkNeg) {
-        this.dom.railMarkNeg.textContent = `-${Number(rules.negativeMarks).toFixed(2)}`;
+        const noNeg = rules.negative_marking_enabled === false || Number(rules.negativeMarks) === 0;
+        this.dom.railMarkNeg.textContent = noNeg ? "0" : `-${Number(rules.negativeMarks).toFixed(2)}`;
       }
       if (this.dom.railLangLabel) {
         this.dom.railLangLabel.textContent = isSsc ? "Select Language" : "View in";
@@ -2565,11 +2585,12 @@ export class ExamEngine {
     if (!this.session || !this.onOpenInfoModal) return;
     this._togglePaletteDrawer(false, { syncHistory: false, persistPref: false });
     const { test, rules } = this.session;
+    const noNeg = rules.negative_marking_enabled === false || Number(rules.negativeMarks) === 0;
     this.onOpenInfoModal(
       `${test.title} — Instructions`,
       `<ul class="rules-list">
         <li>Total Questions: <strong>${test.questions.length}</strong> &bull; Duration: <strong>${rules.durationMinutes} minutes</strong>.</li>
-        <li>Marking Scheme: <strong>+${formatMarks(rules.positiveMarks)}</strong> for each correct answer and <strong>-${formatMarks(rules.negativeMarks)}</strong> for each wrong answer.</li>
+        <li>Marking Scheme: <strong>+${formatMarks(rules.positiveMarks)}</strong> for each correct answer and ${noNeg ? "<strong>No Negative Marking (0)</strong>" : `<strong>-${formatMarks(rules.negativeMarks)}</strong>`} for each wrong answer.</li>
         <li>Use <strong>Save &amp; Next</strong> to save your answer and advance to the next question.</li>
         <li>Use <strong>Mark for Review &amp; Next</strong> to flag questions you wish to revisit before submitting.</li>
         <li>Click <strong>Clear Response</strong> to remove the selected option for the current question.</li>
@@ -3769,10 +3790,11 @@ export class ExamEngine {
     if (this.dom.anBreadcrumbTestTitle) {
       this.dom.anBreadcrumbTestTitle.textContent = testTitle;
     }
+    const noNegRule = rules.negative_marking_enabled === false || Number(rules.negativeMarks) === 0;
     if (this.dom.anExamSubtitle) {
       const rawSub = String(test.subject || test.subSection || "Mock Test").trim();
       const subName = localizeAnalyticsSubjectLabel(rawSub, lang);
-      this.dom.anExamSubtitle.textContent = `${secMeta.label} • ${subName} • ${copy.mockTest}`;
+      this.dom.anExamSubtitle.textContent = `${secMeta.label} • ${subName} • ${copy.mockTest}${noNegRule ? " • No Negative Marking (0)" : ""}`;
     }
     this.dom.analyticsTestTitle.textContent = testTitle;
     const dt = attempt.submittedAt ? new Date(attempt.submittedAt) : null;
@@ -3905,6 +3927,9 @@ export class ExamEngine {
         examMode: mode,
         positiveMarks: Number.isFinite(pos) ? pos : undefined,
         negativeMarks: Number.isFinite(neg) ? neg : undefined,
+        examFolder: this.activeAnalyticsTest?.examFolder || "",
+        exam: this.activeAnalyticsTest?.exam || "",
+        title: this.activeAnalyticsTest?.title || "",
         cutOffPercent: Number.isFinite(cutoff) && cutoff >= 0 ? cutoff : 40
       });
       this._renderOfficialScorecard();
@@ -3946,7 +3971,11 @@ export class ExamEngine {
 
     const isRailway = model.examMode === "railway";
     if (this.dom.scStructureTag) {
-      this.dom.scStructureTag.textContent = isRailway ? "Railway CBT (+1 / -0.33)" : "SSC CBT (+2 / -0.5)";
+      this.dom.scStructureTag.textContent = model.negative_marking_enabled === false
+        ? `${model.isUpPolice ? "UP Police CBT" : "No Negative CBT"} (+${formatMarks(model.positiveMarks)} • No Negative Marking (0))`
+        : isRailway
+          ? "Railway CBT (+1 / -0.33)"
+          : "SSC CBT (+2 / -0.5)";
     }
     if (this.dom.scExamHeaderTitle) {
       this.dom.scExamHeaderTitle.textContent = `EXAM: ${String(model.testTitle || "").toUpperCase()}`;
@@ -4320,7 +4349,12 @@ export class ExamEngine {
         status: model.status,
         cutOffScore: model.cutOffScore,
         benchmarks: model.benchmarks,
-        sections
+        sections,
+        positiveMarks: model.positiveMarks ?? rules.positiveMarks,
+        negativeMarks: model.negativeMarks ?? rules.negativeMarks,
+        negative_marking: model.negative_marking ?? rules.negative_marking,
+        negative_marking_enabled: model.negative_marking_enabled ?? rules.negative_marking_enabled,
+        isUpPolice: model.isUpPolice || isUpPoliceTest(test)
       });
       if (this.dom.scPostDownloadBar) {
         this.dom.scPostDownloadBar.hidden = false;
@@ -4361,7 +4395,12 @@ export class ExamEngine {
     if (this.dom.scMixedInput) this.dom.scMixedInput.value = "";
     const scRules = getTestRules(test);
     if (this.dom.scPosMarksInput) this.dom.scPosMarksInput.value = String(scRules.positiveMarks ?? (this._scorecardModeOverride === "railway" ? 1 : 2));
-    if (this.dom.scNegMarksInput) this.dom.scNegMarksInput.value = String(scRules.negativeMarks ?? (this._scorecardModeOverride === "railway" ? 0.33 : 0.5));
+    if (this.dom.scNegMarksInput) {
+      this.dom.scNegMarksInput.value =
+        scRules.negative_marking_enabled === false
+          ? "0"
+          : String(scRules.negativeMarks ?? (this._scorecardModeOverride === "railway" ? 0.33 : 0.5));
+    }
     if (this.dom.anSearchInput) this.dom.anSearchInput.value = "";
     this._syncAnalyticsLangControls();
 
