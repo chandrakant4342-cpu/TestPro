@@ -42,15 +42,26 @@
 
       try {
         var syncUid = null;
-        for (var i = 0; i < localStorage.length; i++) {
-          var k = localStorage.key(i);
-          if (k && k.indexOf("firebase:authUser:") === 0) {
-            var rawUser = localStorage.getItem(k);
-            if (rawUser && rawUser !== "null") {
-              var parsedUser = JSON.parse(rawUser);
-              if (parsedUser && parsedUser.uid) {
-                syncUid = parsedUser.uid;
-                break;
+        try {
+          var mirrorRaw = localStorage.getItem("testpro_auth_session_v1");
+          if (mirrorRaw) {
+            var mirrorParsed = JSON.parse(mirrorRaw);
+            if (mirrorParsed && mirrorParsed.uid) {
+              syncUid = mirrorParsed.uid;
+            }
+          }
+        } catch (e) { }
+        if (!syncUid) {
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf("firebase:authUser:") === 0) {
+              var rawUser = localStorage.getItem(k);
+              if (rawUser && rawUser !== "null") {
+                var parsedUser = JSON.parse(rawUser);
+                if (parsedUser && parsedUser.uid) {
+                  syncUid = parsedUser.uid;
+                  break;
+                }
               }
             }
           }
