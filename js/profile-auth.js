@@ -494,10 +494,17 @@ export async function initGoogleAuthWithProfile({
   };
 
   const unsubAuth = authService.onAuthChange((authState) => {
+    if (!authState?.isReady) return;
     handleAuthState(authState).catch((err) => {
       console.warn("[TestPro Profile] Auth state handler error:", err?.message || err);
     });
   });
+  // Wait for initial Firebase/local auth state hydration before allowing any landing/dashboard redirect
+  if (typeof authService.waitUntilReady === "function" && !authService.getAuthState()?.isReady) {
+    await authService.waitUntilReady().catch((err) => {
+      console.warn("[TestPro Profile] Auth hydration wait notice:", err?.message || err);
+    });
+  }
   await handleAuthState(authService.getAuthState());
 
   const triggerGoogleLogin = async () => {
