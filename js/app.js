@@ -2291,9 +2291,6 @@ export class TestProApp {
       viewName === "analytics" ||
       (viewName === "dashboard" && this._isUnlocked());
 
-    if (viewName !== "exam" && viewName !== "solutions" && viewName !== "analytics") {
-      this.examEngine?.doubtSolver?.updateContext({ view: viewName, test: null, question: null });
-    }
     if (viewName !== "analytics") {
       this._setAnDrawerOpen?.(false);
     }
