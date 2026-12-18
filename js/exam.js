@@ -602,10 +602,12 @@ function readRawTranslationForLang(question, code) {
 }
 
 export function getLocalizedQuestionData(question, requestedLang = "en", { testId = "" } = {}) {
+  const isRailwayId = /\b(railway|rrb|rrc|ntpc|station[-_ ]?master)\b/i.test(String(testId || ""));
   const isStrictEnglishSection = Boolean(
-    question?.englishOnly ||
-      (String(testId || "") === "ssc-cgl-tier-1-full-mock-2" &&
-        /english comprehension/i.test(String(question?.section || question?.subject || "")))
+    !isRailwayId &&
+      (question?.englishOnly ||
+        (String(testId || "") === "ssc-cgl-tier-1-full-mock-2" &&
+          /english comprehension/i.test(String(question?.section || question?.subject || ""))))
   );
   if (isStrictEnglishSection) {
     const enOnly = readRawTranslationForLang(question, "en");
@@ -2141,7 +2143,13 @@ export class ExamEngine {
   }
 
   _buildRuntimeSections(test) {
-    if (!test || !test.sectionalTimerRule?.strictSectionalTimer || !Array.isArray(test.sections) || test.sections.length < 2) {
+    if (
+      !test ||
+      this._isRailwayTest(test) ||
+      !test.sectionalTimerRule?.strictSectionalTimer ||
+      !Array.isArray(test.sections) ||
+      test.sections.length < 2
+    ) {
       return null;
     }
     const defaultTimerSec = Math.max(1, Number(test.sectionalTimerRule?.durationSecondsPerSection || 900));
@@ -4933,6 +4941,17 @@ export class ExamEngine {
   }
 
   _buildSolutionSections(test, items) {
+    // Keep Railway mocks & mixed sets in their standard unified flow (no SSC-style section splitting/locks)
+    if (this._isRailwayTest(test) || test?.isMixed) {
+      return [
+        {
+          sectionIndex: 0,
+          partLabel: test?.part || "FULL MOCK",
+          sectionName: String(test?.subject || test?.title || "All Questions"),
+          indices: items.map((_, i) => i)
+        }
+      ];
+    }
     const groups = new Map();
     const orderKeys = [];
     const normKey = (s) =>
