@@ -1,4 +1,4 @@
-const CACHE_NAME = "testpro-pwa-v69";
+const CACHE_NAME = "testpro-pwa-v70";
 const APP_SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -19,6 +19,7 @@ const APP_SHELL_ASSETS = [
   "./icons/icon-512.png",
   "./icons/ssc-exam.png",
   "./icons/railway-exam.png",
+  "./icons/state-exams-emblem.png",
   "./icons/up-police.png"
 ];
 
