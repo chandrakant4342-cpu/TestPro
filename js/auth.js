@@ -10,6 +10,7 @@ import { reportOffline } from "./online-only.js";
 
 const LEADERBOARD_TOP_LIMIT = 50;
 const LEADERBOARD_CACHE_TTL_MS = 60 * 1000;
+const AUTH_SESSION_MIRROR_KEY = "testpro_auth_session_v1";
 
 const DEFAULT_STORE = () => ({
   attempts: [],
@@ -90,6 +91,18 @@ class AuthSyncService {
 
   _readPersistedUserSync() {
     try {
+      const mirrorRaw = localStorage.getItem(AUTH_SESSION_MIRROR_KEY);
+      if (mirrorRaw && mirrorRaw !== "null") {
+        const parsedMirror = JSON.parse(mirrorRaw);
+        if (parsedMirror && parsedMirror.uid) {
+          return {
+            uid: parsedMirror.uid,
+            displayName: parsedMirror.displayName || "TestPro Learner",
+            email: parsedMirror.email || "",
+            photoURL: parsedMirror.photoURL || ""
+          };
+        }
+      }
       for (let i = 0; i < localStorage.length; i += 1) {
         const k = localStorage.key(i);
         if (k && k.startsWith("firebase:authUser:")) {
@@ -111,6 +124,27 @@ class AuthSyncService {
       // Ignore storage access restrictions
     }
     return null;
+  }
+
+  _writePersistedUserMirror(userObj) {
+    try {
+      if (userObj && userObj.uid) {
+        localStorage.setItem(
+          AUTH_SESSION_MIRROR_KEY,
+          JSON.stringify({
+            uid: userObj.uid,
+            displayName: userObj.displayName || "TestPro Learner",
+            email: userObj.email || "",
+            photoURL: userObj.photoURL || "",
+            updatedAt: Date.now()
+          })
+        );
+      } else {
+        localStorage.removeItem(AUTH_SESSION_MIRROR_KEY);
+      }
+    } catch {
+      // Ignore storage access restrictions
+    }
   }
 
   async waitUntilReady() {
@@ -157,7 +191,22 @@ class AuthSyncService {
         ? appMod.getApps()[0]
         : appMod.initializeApp(fbCfg);
 
-      this._auth = authMod.getAuth(app);
+      if (typeof authMod.initializeAuth === "function" && authMod.browserLocalPersistence) {
+        try {
+          const persistences = [authMod.browserLocalPersistence];
+          if (authMod.indexedDBLocalPersistence) persistences.push(authMod.indexedDBLocalPersistence);
+          this._auth = authMod.initializeAuth(app, {
+            persistence: persistences,
+            ...(authMod.browserPopupRedirectResolver
+              ? { popupRedirectResolver: authMod.browserPopupRedirectResolver }
+              : {})
+          });
+        } catch {
+          this._auth = authMod.getAuth(app);
+        }
+      } else {
+        this._auth = authMod.getAuth(app);
+      }
       if (typeof authMod.setPersistence === "function" && authMod.browserLocalPersistence) {
         await authMod.setPersistence(this._auth, authMod.browserLocalPersistence).catch((err) => {
           console.warn("[TestPro Auth] Persistence setup notice:", err?.message || err);
@@ -280,6 +329,8 @@ class AuthSyncService {
   }
 
   async signOutUser() {
+    this._explicitSignOut = true;
+    this._writePersistedUserMirror(null);
     if (this._auth && this._fb) {
       await this._fb.authMod.signOut(this._auth);
     } else {
@@ -480,6 +531,14 @@ class AuthSyncService {
     this._leaderboardCache.clear();
 
     if (!firebaseUser) {
+      // Never wipe persisted session on transient null emission if auth isn't ready or offline unless explicitly signed out
+      if (!this._explicitSignOut && this._offlineInitError && this.user?.uid) {
+        console.warn("[TestPro Auth] Preserving cached user during offline/transient null.");
+        this._notify();
+        return;
+      }
+      this._explicitSignOut = false;
+      this._writePersistedUserMirror(null);
       this.user = null;
       this._profileFullName = "";
       this.store = this._readLocal(CONFIG.authSettings.guestStorageKey);
@@ -487,12 +546,14 @@ class AuthSyncService {
       return;
     }
 
+    this._explicitSignOut = false;
     this.user = {
       uid: firebaseUser.uid,
       displayName: firebaseUser.displayName || "TestPro Learner",
       email: firebaseUser.email || "",
       photoURL: firebaseUser.photoURL || ""
     };
+    this._writePersistedUserMirror(this.user);
 
     const userCacheKey = `${CONFIG.authSettings.userCachePrefix}${this.user.uid}`;
     this.store = this._readLocal(userCacheKey);
