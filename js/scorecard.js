@@ -40,6 +40,52 @@ const GA_RE =
 
 const RAILWAY_MODE_RE = /\b(railway|rrb|rrc|ntpc|station\s*master|group\s*d|alp|technician)\b/i;
 const SSC_MODE_RE = /\b(ssc|cgl|chsl|mts|cpo|gd|steno)\b/i;
+const UP_POLICE_RE = /\b(up[\s_-]*police|upsi|upprpb|up[\s_-]*constable)\b/i;
+
+export function isUpPoliceTest(testOrMeta) {
+  if (!testOrMeta || typeof testOrMeta !== "object") {
+    return typeof testOrMeta === "string" ? UP_POLICE_RE.test(testOrMeta) : false;
+  }
+  const folderKey = String(
+    testOrMeta.examFolder || testOrMeta.parentFolder || testOrMeta.folder || ""
+  )
+    .trim()
+    .toLowerCase();
+  if (folderKey === "up-police") return true;
+  const sourcePath = String(testOrMeta._sourcePath || testOrMeta.sourcePath || "").toLowerCase();
+  if (sourcePath.includes("/up-police/")) return true;
+  const combined = [
+    testOrMeta.examCategory,
+    testOrMeta.examType,
+    testOrMeta.exam,
+    testOrMeta.category,
+    testOrMeta.targetFolder,
+    testOrMeta.examLabel,
+    testOrMeta.testTitle,
+    testOrMeta.title,
+    testOrMeta.test_title
+  ]
+    .filter(Boolean)
+    .join(" ");
+  return UP_POLICE_RE.test(combined);
+}
+
+export function hasNoNegativeMarking(testOrMeta) {
+  if (!testOrMeta) return false;
+  if (typeof testOrMeta === "string") return UP_POLICE_RE.test(testOrMeta);
+  if (testOrMeta.negative_marking_enabled === false || testOrMeta.negativeMarkingEnabled === false) {
+    return true;
+  }
+  if (
+    testOrMeta.negative_marking !== undefined &&
+    testOrMeta.negative_marking !== null &&
+    testOrMeta.negative_marking !== "" &&
+    Number(testOrMeta.negative_marking) === 0
+  ) {
+    return true;
+  }
+  return isUpPoliceTest(testOrMeta);
+}
 
 export function detectExamMode(testOrHint) {
   if (typeof testOrHint === "string") {
@@ -338,20 +384,36 @@ export function distributeMixedQuestions(
     examMode = "railway",
     positiveMarks = null,
     negativeMarks = null,
+    negative_marking_enabled = undefined,
+    negative_marking = undefined,
+    examFolder = "",
+    exam = "",
+    title = "",
+    testTitle = "",
     cutOffPercent = 40,
     totalTimeSeconds = null,
     isFullMock = null
   } = {}
 ) {
   const mode = detectExamMode(examMode);
+  const noNeg = hasNoNegativeMarking({
+    examMode,
+    negative_marking_enabled,
+    negative_marking,
+    examFolder,
+    exam,
+    title,
+    testTitle
+  });
   const pos =
     positiveMarks !== null && positiveMarks !== undefined && Number.isFinite(Number(positiveMarks))
       ? Number(positiveMarks)
       : mode === "railway"
         ? 1
         : 2;
-  const neg =
-    negativeMarks !== null && negativeMarks !== undefined && Number.isFinite(Number(negativeMarks))
+  const neg = noNeg
+    ? 0
+    : negativeMarks !== null && negativeMarks !== undefined && Number.isFinite(Number(negativeMarks))
       ? Math.abs(Number(negativeMarks))
       : mode === "railway"
         ? 0.33
@@ -400,9 +462,13 @@ export function distributeMixedQuestions(
     }
     const b = bucketMap.get(subject);
     const status = normalizeStatus(rawItem?.status, rawItem);
-    const itemMarks =
+    const rawItemMarks =
       rawItem?.marks !== undefined && rawItem?.marks !== null && Number.isFinite(Number(rawItem.marks))
         ? Number(rawItem.marks)
+        : null;
+    const itemMarks =
+      rawItemMarks !== null
+        ? (noNeg && rawItemMarks < 0 ? 0 : rawItemMarks)
         : status === "correct"
           ? pos
           : status === "incorrect"
@@ -472,6 +538,8 @@ export function distributeMixedQuestions(
     examMode: mode,
     positiveMarks: pos,
     negativeMarks: neg,
+    negative_marking: neg,
+    negative_marking_enabled: !noNeg,
     sections,
     totalQuestions,
     correct: totalCorrect,
@@ -503,12 +571,20 @@ export function buildOfficialScorecardModel({
   negativeMarks = null
 } = {}) {
   const mode = detectExamMode(examModeOverride || test || attempt);
+  const upPoliceFlag = isUpPoliceTest(test) || isUpPoliceTest(attempt);
+  const noNeg =
+    upPoliceFlag ||
+    hasNoNegativeMarking(test) ||
+    hasNoNegativeMarking(attempt) ||
+    hasNoNegativeMarking(distributedOverride) ||
+    hasNoNegativeMarking({ negativeMarks });
   const pos =
     positiveMarks !== null && positiveMarks !== undefined
       ? Number(positiveMarks)
       : Number(test?.positiveMarks ?? test?.marking?.correct ?? (mode === "railway" ? 1 : 2));
-  const neg =
-    negativeMarks !== null && negativeMarks !== undefined
+  const neg = noNeg
+    ? 0
+    : negativeMarks !== null && negativeMarks !== undefined
       ? Math.abs(Number(negativeMarks))
       : Math.abs(Number(test?.negativeMarks ?? test?.marking?.wrong ?? (mode === "railway" ? 0.33 : 0.5)));
 
@@ -552,6 +628,11 @@ export function buildOfficialScorecardModel({
       examMode: mode,
       positiveMarks: pos,
       negativeMarks: neg,
+      negative_marking: neg,
+      negative_marking_enabled: !noNeg,
+      examFolder: test?.examFolder || attempt?.examFolder || "",
+      exam: test?.exam || attempt?.exam || "",
+      title: test?.title || attempt?.testTitle || "",
       totalTimeSeconds: attempt?.timeTakenSeconds ?? 0,
       isFullMock: fullMockFlag
     });
@@ -588,9 +669,13 @@ export function buildOfficialScorecardModel({
 
   return {
     ...distributed,
+    negative_marking: neg,
+    negative_marking_enabled: !noNeg,
+    isUpPolice: upPoliceFlag,
+    markingSchemeLabel: noNeg ? `+${pos} • No Negative Marking (0)` : `+${pos} / -${neg}`,
     candidateName: String(candidateName || "Candidate").trim() || "Candidate",
-    examLabel: mode === "railway" ? "RAILWAY RRB CBT" : "SSC CGL / CHSL CBT",
-    testTitle: test?.title || attempt?.testTitle || (mode === "railway" ? "Railway Mock Test" : "SSC Mock Test"),
+    examLabel: upPoliceFlag ? "STATE EXAMS • UP POLICE CBT" : mode === "railway" ? "RAILWAY RRB CBT" : "SSC CGL / CHSL CBT",
+    testTitle: test?.title || attempt?.testTitle || (upPoliceFlag ? "UP Police Mock Test" : mode === "railway" ? "Railway Mock Test" : "SSC Mock Test"),
     attemptId: String(attempt?.attemptId || "CUSTOM").slice(-8).toUpperCase(),
     submittedAt: attempt?.submittedAt || new Date().toISOString(),
     rankNum,
