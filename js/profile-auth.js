@@ -371,10 +371,15 @@ export async function initGoogleAuthWithProfile({
       : null;
 
     if (!activeUser) {
+      if (!authState?.isReady || authService._offlineInitError) {
+        console.warn("[TestPro Profile] Skipping auth clear while auth is unhydrated/offline.");
+        return;
+      }
       activeProfile = null;
       activeProfileComplete = false;
       hideProfileModal();
       try {
+        console.warn("[TestPro RedirectTrace] profile-auth onAuthUserChanged(null) -> no active Firebase user");
         if (onAuthUserChanged) onAuthUserChanged(null, null);
       } catch (err) {
         console.warn("[TestPro Profile] Auth clear callback notice:", err?.message || err);
@@ -452,6 +457,13 @@ export async function initGoogleAuthWithProfile({
 
         if (unlockedFromCache && !serverConfirmed) {
           // Transient offline/timeout: keep the verified localStorage profile active
+          return;
+        }
+        if (!fetchOk || !serverConfirmed) {
+          console.warn("[TestPro Profile] Skipping profile reset while Firestore profile check is incomplete.", {
+            fetchOk,
+            serverConfirmed
+          });
           return;
         }
 
