@@ -139,7 +139,7 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
             ? "current-affairs"
             : "";
 
-  const rawSec = String(rawSet.section || "").trim().toLowerCase();
+  const rawSec = String(rawSet.parent_category || rawSet.section || "").trim().toLowerCase();
   const rawExam = String(rawSet.exam || rawSet.examCategory || rawSet.examType || rawSet.category || "").trim().toLowerCase();
   const isRailwayByMeta = /\b(railway|rrb|rrc|ntpc|station\s*master|group\s*d|alp|technician)\b/i.test(`${rawSec} ${rawExam}`);
   const isStateByMeta = /\b(state[\s_-]*exams?|up[\s_-]*police|upsi|upprpb|upsssc)\b/i.test(`${rawSec} ${rawExam}`);
@@ -156,7 +156,7 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
     rawSet.parentFolder ||
     defaults.examFolder ||
     pathExamFolderHint ||
-    (sectionId === "state-exams" && /\b(up[\s_-]*police|upsi|upprpb)\b/i.test(`${rawExam} ${rawSet.folder || ""} ${rawSet.category || ""} ${rawSet.title || ""}`)
+    (sectionId === "state-exams" && /\b(up[\s_-]*police|upsi|upprpb)\b/i.test(`${rawExam} ${rawSet.folder || ""} ${rawSet.category || ""} ${rawSet.title || rawSet.test_title || ""}`)
       ? "up-police"
       : "")
   )
@@ -164,7 +164,7 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
     .toLowerCase();
 
   const rawSub = String(
-    rawSet.subSection || defaults.subSection || pathSubHint || rawSet.folder || rawSet.subject || "sectional-test"
+    rawSet.subSection || rawSet.subfolder || defaults.subSection || pathSubHint || rawSet.folder || rawSet.subject || "sectional-test"
   )
     .trim()
     .toLowerCase();
@@ -208,12 +208,12 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
     : Math.abs(
         defaults.marking?.wrong ?? defaults.negativeMarks ?? sectionMeta.marking?.negativeMarks ?? 0.5
       );
-  const positiveMarks = Number(rawSet.positiveMarks ?? rawSet.marking?.correct ?? defaultPos);
+  const positiveMarks = Number(rawSet.positiveMarks ?? rawSet.positive_marking ?? rawSet.marking?.correct ?? defaultPos);
   const negativeMarks = noNegMarking
     ? 0
     : Math.abs(Number(rawSet.negativeMarks ?? rawSet.negative_marking ?? rawSet.marking?.wrong ?? defaultNeg));
   const durationMinutes = Number(
-    rawSet.durationMinutes ?? defaults.defaultDurationMinutes ?? sectionMeta.marking?.durationMinutes ?? 20
+    rawSet.durationMinutes ?? rawSet.duration_minutes ?? defaults.defaultDurationMinutes ?? sectionMeta.marking?.durationMinutes ?? 20
   );
 
   let rawQuestions = Array.isArray(rawSet.questions) ? rawSet.questions : [];
@@ -224,17 +224,28 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
     normalizedSections = rawSet.sections.map((sec, sIdx) => {
       const secQs = Array.isArray(sec.questions) ? sec.questions : [];
       const secLabel = String(sec.sectionName || sec.name || `Section ${sIdx + 1}`);
-      const count = Number.isFinite(Number(sec.questionCount)) ? Number(sec.questionCount) : secQs.length;
+      const hasRange = Array.isArray(sec.question_range) && sec.question_range.length >= 2;
+      const rangeStart = hasRange ? Math.max(0, Number(sec.question_range[0]) - 1) : null;
+      const rangeEnd = hasRange ? Math.max(rangeStart, Number(sec.question_range[1]) - 1) : null;
+      const count = Number.isFinite(Number(sec.questionCount ?? sec.question_count))
+        ? Number(sec.questionCount ?? sec.question_count)
+        : hasRange
+          ? Math.max(0, rangeEnd - rangeStart + 1)
+          : secQs.length;
       const startIndex = Number.isFinite(Number(sec.startIndex))
         ? Number(sec.startIndex)
-        : Number.isFinite(Number(sec.startQuestion))
-          ? Math.max(0, Number(sec.startQuestion) - 1)
-          : cursor;
+        : hasRange
+          ? rangeStart
+          : Number.isFinite(Number(sec.startQuestion))
+            ? Math.max(0, Number(sec.startQuestion) - 1)
+            : cursor;
       const endIndex = Number.isFinite(Number(sec.endIndex))
         ? Number(sec.endIndex)
-        : Number.isFinite(Number(sec.endQuestion))
-          ? Math.max(startIndex, Number(sec.endQuestion) - 1)
-          : Math.max(startIndex, startIndex + count - 1);
+        : hasRange
+          ? rangeEnd
+          : Number.isFinite(Number(sec.endQuestion))
+            ? Math.max(startIndex, Number(sec.endQuestion) - 1)
+            : Math.max(startIndex, startIndex + count - 1);
       if (!rawQuestions.length && secQs.length) {
         secQs.forEach((sq) => {
           const optsList = Array.isArray(sq.options) ? sq.options : [];
@@ -279,22 +290,48 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
   const questions = rawQuestions.map((q, idx) => {
     const qEn = q.question_en ?? q.question ?? q.en?.prompt ?? q.en?.question ?? "";
     const qHi = q.question_hi ?? q.hi?.prompt ?? q.hi?.question ?? qEn;
+    const optMap =
+      q.options && !Array.isArray(q.options) && typeof q.options === "object" ? q.options : null;
+    const optKeys = optMap
+      ? ["A", "B", "C", "D"].filter((k) => k in optMap).concat(
+          Object.keys(optMap).filter((k) => !["A", "B", "C", "D"].includes(k))
+        )
+      : [];
+    const mapLangOpts = (prefLang) =>
+      optKeys.map((k) => {
+        const entry = optMap[k];
+        if (entry && typeof entry === "object") {
+          return String(entry[prefLang] ?? entry.en ?? entry.hi ?? "");
+        }
+        return String(entry ?? "");
+      });
     const optsEn = Array.isArray(q.options_en)
       ? q.options_en
       : Array.isArray(q.options)
         ? q.options
-        : Array.isArray(q.en?.options)
-          ? q.en.options
-          : [];
+        : optMap
+          ? mapLangOpts("en")
+          : Array.isArray(q.en?.options)
+            ? q.en.options
+            : [];
     const optsHi = Array.isArray(q.options_hi)
       ? q.options_hi
-      : Array.isArray(q.hi?.options)
-        ? q.hi.options
-        : optsEn;
+      : optMap
+        ? mapLangOpts("hi")
+        : Array.isArray(q.hi?.options)
+          ? q.hi.options
+          : optsEn;
     const expEn = q.explanation_en ?? (typeof q.explanation === "string" ? q.explanation : q.explanation?.en) ?? "";
     const expHi = q.explanation_hi ?? (typeof q.explanation === "object" ? q.explanation?.hi : undefined) ?? expEn;
+    const letterKey = String(q.correct_option ?? q.correctOptionKey ?? "").trim().toUpperCase();
+    const letterIdx =
+      letterKey && optKeys.length > 0
+        ? optKeys.indexOf(letterKey)
+        : ["A", "B", "C", "D"].indexOf(letterKey);
     const rawCorrectOpt = q.correctOption !== undefined ? optsEn.indexOf(String(q.correctOption)) : -1;
-    const correctIdx = Number(q.correctIndex ?? q.answer ?? (rawCorrectOpt >= 0 ? rawCorrectOpt : 0));
+    const correctIdx = Number(
+      q.correctIndex ?? q.answer ?? (letterIdx >= 0 ? letterIdx : rawCorrectOpt >= 0 ? rawCorrectOpt : 0)
+    );
 
     const translations = {};
     const extraLangFields = {};
@@ -309,11 +346,13 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
       const resolvedPrompt = flatQ ?? nested?.prompt ?? nested?.question ?? trans?.prompt ?? trans?.question;
       const resolvedOpts = Array.isArray(flatO)
         ? flatO
-        : Array.isArray(nested?.options)
-          ? nested.options
-          : Array.isArray(trans?.options)
-            ? trans.options
-            : null;
+        : optMap && (code === "en" || code === "hi")
+          ? mapLangOpts(code)
+          : Array.isArray(nested?.options)
+            ? nested.options
+            : Array.isArray(trans?.options)
+              ? trans.options
+              : null;
       const resolvedExp = flatE ?? expMapVal ?? nested?.explanation ?? trans?.explanation;
 
       if (resolvedPrompt !== undefined || (resolvedOpts && resolvedOpts.length) || resolvedExp !== undefined) {
@@ -335,19 +374,33 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
       q.englishOnly ||
       (String(rawSet.id || "") === "ssc-cgl-tier-1-full-mock-2" && /english comprehension/i.test(qSection))
     );
+    const secLangRule = String(rawSet.section_languages?.[qSection] || "").trim().toLowerCase();
+    const isHindiOnly = Boolean(
+      !isEnglishOnly &&
+      (q.hindiOnly ||
+        String(q.language_lock || "").trim().toLowerCase() === "hi" ||
+        secLangRule === "hi" ||
+        secLangRule === "hi_only" ||
+        (rawSet.language_mode === "mixed_hi_section_lock" && /general hindi|सामान्य हिंदी/i.test(qSection)))
+    );
     const normalizedQuestion = {
       id: q.id ?? idx + 1,
       section: qSection,
       ...(isEnglishOnly ? { englishOnly: true } : {}),
-      question_en: String(qEn),
+      ...(isHindiOnly ? { hindiOnly: true, language_lock: "hi" } : {}),
+      question_en: isHindiOnly ? String(qHi) : String(qEn),
       question_hi: isEnglishOnly ? String(qEn) : String(qHi),
-      options_en: optsEn.map((o) => String(o)),
+      options_en: (isHindiOnly ? optsHi : optsEn).map((o) => String(o)),
       options_hi: (isEnglishOnly ? optsEn : optsHi).map((o) => String(o)),
       correctIndex: Number.isFinite(correctIdx) ? correctIdx : 0,
-      explanation_en: String(expEn),
+      explanation_en: isHindiOnly ? String(expHi) : String(expEn),
       explanation_hi: isEnglishOnly ? String(expEn) : String(expHi),
-      ...(isEnglishOnly ? {} : extraLangFields),
-      translations: isEnglishOnly && translations.en ? { en: translations.en } : translations
+      ...(isEnglishOnly || isHindiOnly ? {} : extraLangFields),
+      translations: isEnglishOnly && translations.en
+        ? { en: translations.en }
+        : isHindiOnly && translations.hi
+          ? { hi: translations.hi }
+          : translations
     };
     if (q.diTable && typeof q.diTable === "object") {
       normalizedQuestion.diTable = q.diTable;
