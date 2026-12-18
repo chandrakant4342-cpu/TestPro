@@ -37,6 +37,19 @@ import {
   syncSegmentedSlider
 } from "./exam.js";
 
+const ATTEMPT_USERS_ICON_SVG = `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 9.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM13.5 8.5a2.5 2.5 0 1 0 0-5M2.5 16.5c0-2.5 2.2-4.2 5-4.2s5 1.7 5 4.2M13 12.6c2.1.3 4 1.6 4 3.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+export function formatCompactAttemptCount(rawCount) {
+  const n = Math.max(0, Math.floor(Number(rawCount) || 0));
+  if (n >= 1000) {
+    const kVal = n / 1000;
+    const shortVal = kVal >= 100 ? Math.round(kVal).toString() : Number(kVal.toFixed(1)).toString();
+    return `${shortVal}k attempts`;
+  }
+  const formatted = new Intl.NumberFormat("en-IN").format(n);
+  return `${formatted} ${n === 1 ? "attempt" : "attempts"}`;
+}
+
 function deriveAutoDiVisual(promptEn = "", section = "") {
   const text = String(promptEn || "").trim();
   const sec = String(section || "").toLowerCase();
@@ -3212,6 +3225,7 @@ export class TestProApp {
         : `${filtered.length} ${folderLabelChain} ${filtered.length === 1 ? "Test" : "Tests"}`;
     }
     this.dom.testsGrid.innerHTML = "";
+    const pendingAttemptBadges = [];
 
     if (!filtered.length) {
       this.dom.testsGrid.innerHTML = queryNorm
@@ -3254,6 +3268,8 @@ export class TestProApp {
       const latestMetrics = latestAttempt ? calculateAttemptMetrics(latestAttempt, test) : null;
       const bestMetrics = bestAttempt ? calculateAttemptMetrics(bestAttempt, test) : null;
       const lockState = getTestScheduleLockState(test);
+      const initialAttemptCount = authService.getCachedTestAttemptCount(test);
+      const attemptBadgeLabel = formatCompactAttemptCount(initialAttemptCount);
 
       let statusPillHtml = `<span class="badge badge-sky">Free Test</span><span class="badge badge-amber">Unattempted</span>`;
       let statusMetaHtml = `<span>All tests free &amp; unlocked &bull; 9 Languages</span>`;
@@ -3280,6 +3296,7 @@ export class TestProApp {
         : "";
 
       card.innerHTML = `
+        <span class="test-attempt-badge mono-num" data-attempt-count-badge="${test.id}" title="${new Intl.NumberFormat("en-IN").format(initialAttemptCount)} total attempts" aria-label="${attemptBadgeLabel}">${ATTEMPT_USERS_ICON_SVG}<span class="test-attempt-badge-text">${attemptBadgeLabel}</span></span>
         <div class="test-card-main">
           <div class="test-card-head">
             <h3 class="test-title"></h3>
@@ -3363,10 +3380,36 @@ export class TestProApp {
         actions.appendChild(startBtn);
       }
 
+      const badgeEl = card.querySelector("[data-attempt-count-badge]");
+      if (badgeEl) {
+        pendingAttemptBadges.push({ test, badgeEl });
+      }
       this.dom.testsGrid.appendChild(card);
     });
 
+    this._hydrateCardAttemptCounts(pendingAttemptBadges);
     refreshOnlineButtons();
+  }
+
+  _hydrateCardAttemptCounts(entries) {
+    if (!Array.isArray(entries) || !entries.length) return;
+    if (typeof authService.fetchTestAttemptCount !== "function") return;
+    const renderToken = (this._cardCountToken = (this._cardCountToken || 0) + 1);
+    entries.forEach(({ test, badgeEl }) => {
+      authService
+        .fetchTestAttemptCount(test)
+        .then((liveCount) => {
+          if (renderToken !== this._cardCountToken) return;
+          const label = formatCompactAttemptCount(liveCount);
+          const textEl = badgeEl.querySelector?.(".test-attempt-badge-text");
+          if (textEl) {
+            textEl.textContent = label;
+          }
+          badgeEl.setAttribute?.("aria-label", label);
+          badgeEl.title = `${new Intl.NumberFormat("en-IN").format(Math.max(0, Math.floor(Number(liveCount) || 0)))} total attempts`;
+        })
+        .catch(() => {});
+    });
   }
 
   _renderAuthSlot(authState) {
