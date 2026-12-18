@@ -2027,6 +2027,9 @@ export class ExamEngine {
       if (clean.startsWith("exam/")) {
         const rawTid = decodeURIComponent(clean.slice(5).split("/")[0] || "");
         if (rawTid) {
+          if (getTestScheduleLockState(rawTid).isLocked) {
+            return null;
+          }
           const directDraft = this.loadDraft(rawTid, ownerId);
           if (directDraft) {
             return { testId: rawTid, draft: directDraft, ownerId };
@@ -2035,6 +2038,10 @@ export class ExamEngine {
       }
       const ptr = this.getActiveDraftRef(ownerId);
       if (ptr?.testId) {
+        if (getTestScheduleLockState(ptr.testId).isLocked) {
+          localStorage.removeItem(this._getActiveDraftPtrKey(ownerId));
+          return null;
+        }
         const activeDraft = this.loadDraft(ptr.testId, ownerId);
         if (activeDraft) {
           return { testId: ptr.testId, draft: activeDraft, ownerId };
@@ -2076,6 +2083,10 @@ export class ExamEngine {
       if (!raw) return null;
       const ptr = JSON.parse(raw);
       if (!ptr || !ptr.testId) return null;
+      if (getTestScheduleLockState(ptr.testId).isLocked) {
+        localStorage.removeItem(this._getActiveDraftPtrKey(ownerId));
+        return null;
+      }
       const draft = this.loadDraft(ptr.testId, ownerId);
       if (!draft) {
         localStorage.removeItem(this._getActiveDraftPtrKey(ownerId));
