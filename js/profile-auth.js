@@ -36,7 +36,10 @@ function normalizeCloudProfile(raw, activeUser = null) {
 
 function isProfileComplete(profile) {
   if (!profile) return false;
-  const validExam = profile.targetExam === "ssc" || profile.targetExam === "railway";
+  const validExam =
+    profile.targetExam === "ssc" ||
+    profile.targetExam === "railway" ||
+    profile.targetExam === "state-exams";
   return Boolean(profile.fullName && profile.state && validExam);
 }
 
@@ -176,6 +179,7 @@ export async function initGoogleAuthWithProfile({
     const val = String(examId || "").trim().toLowerCase();
     if (val === "ssc") return "SSC";
     if (val === "railway") return "Railway";
+    if (val === "state-exams") return "State Exams";
     return examId ? String(examId).toUpperCase() : "-";
   };
 
