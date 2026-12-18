@@ -1085,6 +1085,9 @@ export class TestProApp {
   }
 
   async bootstrap() {
+    if (this.dom.infoModal) {
+      this.dom.infoModal.hidden = true;
+    }
     this._registerServiceWorker();
     this._renderSectionTabs();
     this._renderActiveSectionBanner();
@@ -1224,7 +1227,17 @@ export class TestProApp {
     const mountResumedExam = (targetTest, resumeDraft) => {
       const lockState = getTestScheduleLockState(targetTest);
       if (lockState.isLocked) {
-        this._handleLockedTestAccess(targetTest, lockState);
+        try {
+          const owner = resumeDraft?.uid || authService.getAuthState()?.user?.uid || "guest";
+          localStorage.removeItem(`testpro_active_exam_v1::${owner}`);
+        } catch {
+          // Ignore storage cleanup error
+        }
+        this._handleLockedTestAccess(targetTest, lockState, {
+          showModal: false,
+          showToastMsg: false,
+          preserveCurrentSection: true
+        });
         return;
       }
       if (resumeDraft.section && resumeDraft.section !== this.activeSectionId) {
@@ -1896,13 +1909,12 @@ export class TestProApp {
       const directLock = getTestScheduleLockState(preResolved || initial.testId);
       if (directLock.isLocked) {
         if (!unlocked) {
-          const msg = this._formatLockedTestRedirectToast(preResolved || initial.testId, directLock);
           this._syncHistory({ view: "landing", testId: null, attemptId: null, overlay: null }, "replace");
-          this.showToast(msg);
           return;
         }
         this._handleLockedTestAccess(preResolved || initial.testId, directLock, {
           showModal: false,
+          showToastMsg: false,
           preserveCurrentSection: true
         });
         return;
@@ -1932,6 +1944,7 @@ export class TestProApp {
       const lockedObj = this.tests.find((t) => t.id === resumeTargetId) || resumeTargetId;
       this._handleLockedTestAccess(lockedObj, getTestScheduleLockState(lockedObj), {
         showModal: false,
+        showToastMsg: false,
         preserveCurrentSection: true
       });
       return;
@@ -2003,6 +2016,7 @@ export class TestProApp {
       if (instrLock.isLocked) {
         this._handleLockedTestAccess(test || initial.testId, instrLock, {
           showModal: false,
+          showToastMsg: false,
           preserveCurrentSection: true
         });
         return;
@@ -2228,13 +2242,14 @@ export class TestProApp {
       if (targetState.subSection && targetState.subSection !== this.activeSubSectionId) {
         this.selectSubSection(targetState.subSection, { historyMode: "none" });
       }
-      this.navigateView("dashboard", { historyMode: targetState.isFallbackRedirect ? "replace" : "none" });
+      this.navigateView("dashboard", { historyMode: "none" });
     } else if (view === "instructions") {
       const test = targetState.testId ? this.tests.find((t) => t.id === targetState.testId) : null;
       const instrLock = targetState.testId ? getTestScheduleLockState(test || targetState.testId) : null;
       if (instrLock?.isLocked) {
         this._handleLockedTestAccess(test || targetState.testId, instrLock, {
           showModal: false,
+          showToastMsg: false,
           preserveCurrentSection: true
         });
         return;
@@ -2250,6 +2265,7 @@ export class TestProApp {
       if (examLock?.isLocked) {
         this._handleLockedTestAccess(test || targetState.testId, examLock, {
           showModal: false,
+          showToastMsg: false,
           preserveCurrentSection: true
         });
         return;
@@ -3165,7 +3181,11 @@ export class TestProApp {
     return `${resolvedTitle}: ${msg}`;
   }
 
-  _handleLockedTestAccess(testOrId, existingLockState = null, { showModal = true, preserveCurrentSection = false } = {}) {
+  _handleLockedTestAccess(
+    testOrId,
+    existingLockState = null,
+    { showModal = false, showToastMsg = false, preserveCurrentSection = false } = {}
+  ) {
     const testId =
       typeof testOrId === "string"
         ? testOrId
@@ -3198,8 +3218,10 @@ export class TestProApp {
       },
       "replace"
     );
-    const toastMessage = this._formatLockedTestRedirectToast(resolvedTest || testId, lockState);
-    this.showToast(toastMessage);
+    if (showToastMsg) {
+      const toastMessage = this._formatLockedTestRedirectToast(resolvedTest || testId, lockState);
+      this.showToast(toastMessage);
+    }
     if (showModal) {
       this.openInfoModal(
         "Scheduled Mock Locked",
@@ -3371,6 +3393,14 @@ export class TestProApp {
         lockedBtn.setAttribute("aria-disabled", "true");
         lockedBtn.innerHTML = `${SCHEDULE_LOCK_ICON_SVG}<span>${lockState.message}</span>`;
         actions.appendChild(lockedBtn);
+
+        card.addEventListener("click", () => {
+          this._handleLockedTestAccess(test, lockState, {
+            showModal: true,
+            showToastMsg: false,
+            preserveCurrentSection: true
+          });
+        });
       } else if (activeDraft) {
         const resumeBtn = document.createElement("button");
         resumeBtn.type = "button";
