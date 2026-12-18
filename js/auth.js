@@ -68,6 +68,8 @@ class AuthSyncService {
     this._syncToken = 0;
     this._profileFullName = "";
     this._leaderboardCache = new Map();
+    this._attemptCountCache = new Map();
+    this._attemptCountInFlight = new Map();
 
     // Pre-hydrate synchronously from browserLocalPersistence so cached UI renders immediately
     const fbCfg = CONFIG.firebase || {};
@@ -764,6 +766,7 @@ class AuthSyncService {
     this.store.updatedAt = new Date().toISOString();
     this._writeLocal(this._currentCacheKey(), this.store);
     this._leaderboardCache.delete(normalizeTestKey(normalized.testId));
+    this._attemptCountCache.delete(normalizeTestKey(normalized.testId));
 
     if (!this.isReady && this._initPromise) {
       await this._initPromise.catch(() => {});
@@ -1126,6 +1129,121 @@ class AuthSyncService {
       isBelowTop50,
       currentUserEntry
     };
+  }
+
+  getFallbackTestAttemptCount(testOrId) {
+    const isObj = Boolean(testOrId && typeof testOrId === "object");
+    const testId = isObj ? String(testOrId.id || testOrId.test_id || "").trim() : String(testOrId || "").trim();
+    const docRaw = isObj ? (testOrId.attemptCount ?? testOrId.attempts) : undefined;
+    const docNum = Number(docRaw);
+    const hasDocNum = docRaw !== undefined && docRaw !== null && docRaw !== "" && Number.isFinite(docNum) && docNum >= 0;
+    const cfgFallback = Number(
+      (testId && CONFIG.fallbackAttemptCounts?.[testId]) ??
+        (isObj ? testOrId.fallbackAttemptCount : undefined) ??
+        0
+    );
+    const fallbackBase = hasDocNum
+      ? Math.floor(docNum)
+      : Number.isFinite(cfgFallback) && cfgFallback >= 0
+        ? Math.floor(cfgFallback)
+        : 0;
+    const hasLocalAttempt = testId ? Boolean(this.getLatestAttempt(testId)) : false;
+    return Math.max(fallbackBase, hasLocalAttempt ? 1 : 0);
+  }
+
+  getCachedTestAttemptCount(testOrId) {
+    const isObj = Boolean(testOrId && typeof testOrId === "object");
+    const testId = isObj ? String(testOrId.id || testOrId.test_id || "").trim() : String(testOrId || "").trim();
+    if (!testId) return 0;
+    const normalizedKey = normalizeTestKey(testId);
+    const now = Date.now();
+
+    const lbCached = this._leaderboardCache.get(normalizedKey);
+    if (lbCached && now - lbCached.fetchedAt < LEADERBOARD_CACHE_TTL_MS) {
+      return Math.max(Number(lbCached.totalParticipants) || 0, this.getFallbackTestAttemptCount(testOrId));
+    }
+
+    const cntCached = this._attemptCountCache.get(normalizedKey);
+    if (cntCached && now - cntCached.fetchedAt < LEADERBOARD_CACHE_TTL_MS) {
+      return Math.max(Number(cntCached.count) || 0, this.getFallbackTestAttemptCount(testOrId));
+    }
+
+    return this.getFallbackTestAttemptCount(testOrId);
+  }
+
+  async fetchTestAttemptCount(testOrId, { forceRefresh = false } = {}) {
+    const isObj = Boolean(testOrId && typeof testOrId === "object");
+    const testId = isObj ? String(testOrId.id || testOrId.test_id || "").trim() : String(testOrId || "").trim();
+    if (!testId) return 0;
+
+    const fallback = this.getFallbackTestAttemptCount(testOrId);
+    const normalizedKey = normalizeTestKey(testId);
+    const now = Date.now();
+
+    if (!forceRefresh) {
+      const lbCached = this._leaderboardCache.get(normalizedKey);
+      if (lbCached && now - lbCached.fetchedAt < LEADERBOARD_CACHE_TTL_MS) {
+        return Math.max(Number(lbCached.totalParticipants) || 0, fallback);
+      }
+      const cntCached = this._attemptCountCache.get(normalizedKey);
+      if (cntCached && now - cntCached.fetchedAt < LEADERBOARD_CACHE_TTL_MS) {
+        return Math.max(Number(cntCached.count) || 0, fallback);
+      }
+      if (this._attemptCountInFlight.has(normalizedKey)) {
+        return this._attemptCountInFlight.get(normalizedKey);
+      }
+    }
+
+    const loadPromise = (async () => {
+      if (!this.isReady && this._initPromise) {
+        await this._initPromise.catch(() => {});
+      }
+      if (!this._db || !this._fb) {
+        return fallback;
+      }
+
+      const { collection, doc, getDoc, getCountFromServer } = this._fb.fsMod;
+      const rankingsCol = CONFIG.authSettings.firestoreTestRankingsCollection || "testRankings";
+      const participantsCol = collection(this._db, rankingsCol, normalizedKey, "participants");
+      let liveCount = 0;
+
+      try {
+        if (typeof getCountFromServer === "function") {
+          const countSnap = await withTimeout(
+            getCountFromServer(participantsCol),
+            4500,
+            "Test attempt count"
+          );
+          const n = Number(countSnap?.data?.()?.count);
+          if (Number.isFinite(n) && n >= 0) {
+            liveCount = Math.floor(n);
+          }
+        } else {
+          const parentSnap = await withTimeout(
+            getDoc(doc(this._db, rankingsCol, normalizedKey)),
+            4500,
+            "Test attempt doc"
+          );
+          const d = parentSnap?.data?.() || {};
+          const n = Number(d.attemptCount ?? d.attempts ?? 0);
+          if (Number.isFinite(n) && n >= 0) {
+            liveCount = Math.floor(n);
+          }
+        }
+      } catch (err) {
+        console.warn("[TestPro] Attempt count lookup skipped:", err?.message || err);
+        return fallback;
+      }
+
+      const resolved = Math.max(liveCount, fallback);
+      this._attemptCountCache.set(normalizedKey, { count: resolved, fetchedAt: Date.now() });
+      return resolved;
+    })().finally(() => {
+      this._attemptCountInFlight.delete(normalizedKey);
+    });
+
+    this._attemptCountInFlight.set(normalizedKey, loadPromise);
+    return loadPromise;
   }
 
   getAttempts() {
