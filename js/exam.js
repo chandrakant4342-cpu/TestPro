@@ -28,6 +28,7 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * 50; // r=50 -> 314.159
 const DRAFT_STORAGE_PREFIX = "testpro_exam_draft_v1::";
 const ACTIVE_DRAFT_PTR_PREFIX = "testpro_active_exam_v1::";
 const TEST_SNAPSHOT_PREFIX = "testpro_active_test_snap_v1::";
+const REVIEW_CTX_STORAGE_KEY = "testpro_review_ctx_v1";
 const PALETTE_HIDDEN_KEY = "testpro_cbt_palette_hidden_v1";
 
 export function calculateAttemptMetrics(attempt, test) {
@@ -1535,6 +1536,7 @@ export class ExamEngine {
         this.solutionSession.lang = normalizedLang;
         this.analyticsLang = normalizedLang;
         this._renderSolutionQuestion(false);
+        this._persistReviewContext("solutions");
         return;
       }
       if (!this.session || this.session.isPaused) return;
@@ -2059,18 +2061,21 @@ export class ExamEngine {
 
   _saveTestSnapshot(test, ownerId = this._draftOwnerId()) {
     if (!test || !test.id) return;
-    try {
-      sessionStorage.setItem(this._getTestSnapshotKey(test.id, ownerId), JSON.stringify(test));
-    } catch {
-      // Ignore storage quota restrictions
-    }
+    const owner = ownerId || "guest";
+    const key = this._getTestSnapshotKey(test.id, owner);
+    const json = JSON.stringify(test);
+    try { sessionStorage.setItem(key, json); } catch { /* ignore */ }
+    try { localStorage.setItem(key, json); } catch { /* ignore */ }
   }
 
   loadCachedTestSnapshot(testId, ownerOverride = null) {
     if (!testId) return null;
     try {
       const ownerId = ownerOverride || this._draftOwnerId();
-      const raw = sessionStorage.getItem(this._getTestSnapshotKey(testId, ownerId));
+      const key = this._getTestSnapshotKey(testId, ownerId);
+      const raw =
+        (typeof sessionStorage !== "undefined" ? sessionStorage.getItem(key) : null) ||
+        (typeof localStorage !== "undefined" ? localStorage.getItem(key) : null);
       if (!raw) return null;
       const parsed = JSON.parse(raw);
       return parsed && parsed.id === testId && Array.isArray(parsed.questions) ? parsed : null;
@@ -4152,6 +4157,77 @@ export class ExamEngine {
     }
   }
 
+  _persistReviewContext(mode = "analytics") {
+    try {
+      const uid = this._draftOwnerId();
+      let payload = null;
+      if (mode === "solutions" && this.solutionSession) {
+        const { attempt, test, activeSectionIndex, currentIndex, lang } = this.solutionSession;
+        this._saveTestSnapshot(test, uid);
+        payload = {
+          mode: "solutions",
+          uid,
+          testId: test?.id || "",
+          attemptId: attempt?.attemptId || attempt?.id || "",
+          sectionIndex: Number(activeSectionIndex || 0),
+          currentIndex: Number(currentIndex || 0),
+          lang: normalizeLanguageCode(lang || "en"),
+          attempt: attempt || null,
+          updatedAt: Date.now()
+        };
+      } else if (this.activeAnalyticsAttempt && this.activeAnalyticsTest) {
+        this._saveTestSnapshot(this.activeAnalyticsTest, uid);
+        payload = {
+          mode: mode === "solutions" ? "solutions" : "analytics",
+          uid,
+          testId: this.activeAnalyticsTest.id,
+          attemptId: this.activeAnalyticsAttempt.attemptId || this.activeAnalyticsAttempt.id || "",
+          sectionIndex: 0,
+          currentIndex: 0,
+          lang: normalizeLanguageCode(this.analyticsLang || "en"),
+          attempt: this.activeAnalyticsAttempt,
+          updatedAt: Date.now()
+        };
+      }
+      if (payload) {
+        const serialized = JSON.stringify(payload);
+        try { sessionStorage.setItem(REVIEW_CTX_STORAGE_KEY, serialized); } catch { /* ignore */ }
+        try { localStorage.setItem(REVIEW_CTX_STORAGE_KEY, serialized); } catch { /* ignore */ }
+      }
+    } catch {
+      // Ignore storage restrictions
+    }
+  }
+
+  readReviewContext({ testId = null, attemptId = null } = {}) {
+    try {
+      const raw =
+        (typeof sessionStorage !== "undefined" ? sessionStorage.getItem(REVIEW_CTX_STORAGE_KEY) : null) ||
+        (typeof localStorage !== "undefined" ? localStorage.getItem(REVIEW_CTX_STORAGE_KEY) : null);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return null;
+      const curUid = this._draftOwnerId();
+      if (parsed.uid && curUid && parsed.uid !== "guest" && curUid !== "guest" && parsed.uid !== curUid) {
+        return null;
+      }
+      if (testId && parsed.testId && String(parsed.testId) !== String(testId)) {
+        return null;
+      }
+      if (attemptId && parsed.attemptId && String(parsed.attemptId) !== String(attemptId)) {
+        return null;
+      }
+      return parsed;
+    } catch {
+      return null;
+    }
+  }
+
+  clearReviewContext() {
+    try { sessionStorage.removeItem(REVIEW_CTX_STORAGE_KEY); } catch { /* ignore */ }
+    try { localStorage.removeItem(REVIEW_CTX_STORAGE_KEY); } catch { /* ignore */ }
+  }
+
   setAnalyticsLanguage(langCode) {
     const nextLang = normalizeLanguageCode(langCode);
     this.analyticsLang = nextLang;
@@ -4159,6 +4235,9 @@ export class ExamEngine {
     if (this.solutionSession) {
       this.solutionSession.lang = nextLang;
       this._renderSolutionQuestion(false);
+      this._persistReviewContext("solutions");
+    } else {
+      this._persistReviewContext("analytics");
     }
     if (!this.activeAnalyticsAttempt || !this.activeAnalyticsTest) return;
     try {
@@ -4315,7 +4394,12 @@ export class ExamEngine {
         this.dom.solutionsList.innerHTML = `<div class="surface-card solution-card"><p class="muted-text">Unable to render solutions for this attempt.</p></div>`;
       }
     } finally {
-      this.onNavigateView("analytics", { historyMode, testId: test.id });
+      this._persistReviewContext("analytics");
+      this.onNavigateView("analytics", {
+        historyMode,
+        testId: test.id,
+        attemptId: attempt?.attemptId || attempt?.id || null
+      });
     }
   }
 
@@ -4742,12 +4826,18 @@ export class ExamEngine {
     }
   }
 
-  openSolutionViewer(attempt = this.activeAnalyticsAttempt, test = this.activeAnalyticsTest, { historyMode = "push", initialIndex = 0 } = {}) {
+  openSolutionViewer(
+    attempt = this.activeAnalyticsAttempt,
+    test = this.activeAnalyticsTest,
+    { historyMode = "push", initialIndex = 0, initialSectionIndex = null, initialLang = null } = {}
+  ) {
     if (!attempt || !test || !Array.isArray(test.questions) || !test.questions.length) {
       this.dom.analyticsSolutionsSection?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
 
+    this.activeAnalyticsAttempt = attempt;
+    this.activeAnalyticsTest = test;
     this._stopTimer();
     const { isRailway, isSsc } = this._applyCbtLayoutMode(test);
     const safeResponses = Array.isArray(attempt.responses) ? attempt.responses : [];
@@ -4776,10 +4866,23 @@ export class ExamEngine {
     });
 
     const sections = this._buildSolutionSections(test, items);
-    const startIdx = Math.max(0, Math.min(items.length - 1, Number(initialIndex) || 0));
-    const initialSecIdx = Math.max(
-      0,
-      sections.findIndex((sec) => sec.indices.includes(startIdx))
+    let activeSecIdx =
+      initialSectionIndex !== null &&
+      Number.isInteger(Number(initialSectionIndex)) &&
+      sections[Number(initialSectionIndex)]
+        ? Number(initialSectionIndex)
+        : -1;
+    let startIdx = Math.max(0, Math.min(items.length - 1, Number(initialIndex) || 0));
+    if (activeSecIdx < 0) {
+      activeSecIdx = Math.max(
+        0,
+        sections.findIndex((sec) => sec.indices.includes(startIdx))
+      );
+    } else if (!sections[activeSecIdx].indices.includes(startIdx)) {
+      startIdx = sections[activeSecIdx].indices[0] ?? 0;
+    }
+    const resolvedLang = normalizeLanguageCode(
+      initialLang || this.analyticsLang || attempt.language || CONFIG.features.defaultLanguage || "en"
     );
 
     this.solutionSession = {
@@ -4788,10 +4891,10 @@ export class ExamEngine {
       isRailway,
       isSsc,
       rules: getTestRules(test),
-      lang: normalizeLanguageCode(this.analyticsLang || attempt.language || CONFIG.features.defaultLanguage || "en"),
+      lang: resolvedLang,
       items,
       sections,
-      activeSectionIndex: initialSecIdx,
+      activeSectionIndex: activeSecIdx,
       currentIndex: startIdx,
       reattempts: new Map()
     };
@@ -4821,7 +4924,12 @@ export class ExamEngine {
     this._renderSolutionQuestion(true);
     this._renderSolutionPalette();
     this._syncPaletteToggleUI();
-    this.onNavigateView("exam", { historyMode, testId: test.id });
+    this._persistReviewContext("solutions");
+    this.onNavigateView("solutions", {
+      historyMode,
+      testId: test.id,
+      attemptId: attempt.attemptId || attempt.id || null
+    });
   }
 
   _buildSolutionSections(test, items) {
@@ -4919,6 +5027,7 @@ export class ExamEngine {
     this._syncSolutionSectionTabs();
     this._renderSolutionQuestion(true);
     this._renderSolutionPalette();
+    this._persistReviewContext("solutions");
   }
 
   _goToSolutionRelative(delta) {
@@ -4993,8 +5102,10 @@ export class ExamEngine {
 
     if (navigate) {
       if (this.activeAnalyticsAttempt && this.activeAnalyticsTest) {
+        this._persistReviewContext("analytics");
         this.showAnalytics(this.activeAnalyticsAttempt, this.activeAnalyticsTest, { historyMode: "replace" });
       } else {
+        this.clearReviewContext();
         this.onNavigateView("dashboard", { historyMode: "replace" });
       }
     }
@@ -5011,6 +5122,7 @@ export class ExamEngine {
     this.solutionSession.currentIndex = index;
     this._renderSolutionQuestion(true);
     this._renderSolutionPalette();
+    this._persistReviewContext("solutions");
   }
 
   _toggleSingleQuestionReattempt() {
