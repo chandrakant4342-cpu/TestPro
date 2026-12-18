@@ -28,6 +28,7 @@ import {
   getSectionMeta,
   getSupportedLanguages,
   getTestRules,
+  hasNoNegativeMarking,
   normalizeLanguageCode,
   renderLeaderboardRows,
   renderMathAwareText,
@@ -193,12 +194,24 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
           ? "full-mock"
           : "gk");
 
+  const noNegMarking = hasNoNegativeMarking({
+    ...rawSet,
+    section: sectionId,
+    examFolder,
+    sourcePath,
+    negative_marking_enabled: rawSet.negative_marking_enabled ?? defaults.negative_marking_enabled,
+    negative_marking: rawSet.negative_marking ?? defaults.negative_marking
+  });
   const defaultPos = defaults.marking?.correct ?? defaults.positiveMarks ?? sectionMeta.marking?.positiveMarks ?? 2;
-  const defaultNeg = Math.abs(
-    defaults.marking?.wrong ?? defaults.negativeMarks ?? sectionMeta.marking?.negativeMarks ?? 0.5
-  );
+  const defaultNeg = noNegMarking
+    ? 0
+    : Math.abs(
+        defaults.marking?.wrong ?? defaults.negativeMarks ?? sectionMeta.marking?.negativeMarks ?? 0.5
+      );
   const positiveMarks = Number(rawSet.positiveMarks ?? rawSet.marking?.correct ?? defaultPos);
-  const negativeMarks = Math.abs(Number(rawSet.negativeMarks ?? rawSet.marking?.wrong ?? defaultNeg));
+  const negativeMarks = noNegMarking
+    ? 0
+    : Math.abs(Number(rawSet.negativeMarks ?? rawSet.negative_marking ?? rawSet.marking?.wrong ?? defaultNeg));
   const durationMinutes = Number(
     rawSet.durationMinutes ?? defaults.defaultDurationMinutes ?? sectionMeta.marking?.durationMinutes ?? 20
   );
@@ -371,7 +384,9 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
     subSection,
     durationMinutes: Number.isFinite(durationMinutes) && durationMinutes > 0 ? durationMinutes : 20,
     positiveMarks: Number.isFinite(positiveMarks) ? positiveMarks : defaultPos,
-    negativeMarks: Number.isFinite(negativeMarks) ? negativeMarks : defaultNeg,
+    negativeMarks: noNegMarking ? 0 : (Number.isFinite(negativeMarks) ? negativeMarks : defaultNeg),
+    negative_marking: noNegMarking ? 0 : (Number.isFinite(negativeMarks) ? negativeMarks : defaultNeg),
+    negative_marking_enabled: !noNegMarking,
     ...(normalizedSections ? { sections: normalizedSections } : {}),
     ...(rawSet.sectionalTimerRule ? { sectionalTimerRule: rawSet.sectionalTimerRule } : {}),
     questions
