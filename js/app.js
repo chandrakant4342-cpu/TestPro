@@ -221,8 +221,8 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
   const defaultNeg = noNegMarking
     ? 0
     : Math.abs(
-        defaults.marking?.wrong ?? defaults.negativeMarks ?? sectionMeta.marking?.negativeMarks ?? 0.5
-      );
+      defaults.marking?.wrong ?? defaults.negativeMarks ?? sectionMeta.marking?.negativeMarks ?? 0.5
+    );
   const positiveMarks = Number(rawSet.positiveMarks ?? rawSet.positive_marking ?? rawSet.marking?.correct ?? defaultPos);
   const negativeMarks = noNegMarking
     ? 0
@@ -309,8 +309,8 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
       q.options && !Array.isArray(q.options) && typeof q.options === "object" ? q.options : null;
     const optKeys = optMap
       ? ["A", "B", "C", "D"].filter((k) => k in optMap).concat(
-          Object.keys(optMap).filter((k) => !["A", "B", "C", "D"].includes(k))
-        )
+        Object.keys(optMap).filter((k) => !["A", "B", "C", "D"].includes(k))
+      )
       : [];
     const mapLangOpts = (prefLang) =>
       optKeys.map((k) => {
@@ -459,24 +459,6 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
     ...(rawSet.sectionalTimerRule ? { sectionalTimerRule: rawSet.sectionalTimerRule } : {}),
     questions
   };
-}
-
-function getAppBasePath() {
-  try {
-    const urlStr = typeof import.meta?.url === "string" ? import.meta.url : "";
-    if (urlStr.startsWith("http:") || urlStr.startsWith("https:")) {
-      const base = new URL("../", urlStr).pathname || "/";
-      return base.endsWith("/") ? base : `${base}/`;
-    }
-    const host = typeof window !== "undefined" ? String(window.location?.hostname || "").toLowerCase() : "";
-    if (host.endsWith(".github.io")) {
-      const seg = String(window.location?.pathname || "/").replace(/^\/+/, "").split("/")[0];
-      if (seg) return `/${seg}/`;
-    }
-  } catch {
-    // Fallback to root
-  }
-  return "/";
 }
 
 export class TestProApp {
@@ -1479,26 +1461,11 @@ export class TestProApp {
   }
 
   _registerServiceWorker() {
-    if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
-
-    if (CONFIG.features?.enableServiceWorker === false) {
-      // Unregister stale PWA service workers and clear old caches so cached shells never trigger false "No Internet"
-      navigator.serviceWorker
-        .getRegistrations?.()
-        .then((regs) => Promise.all((regs || []).map((r) => r.unregister().catch(() => false))))
-        .catch(() => {});
-      if (typeof caches !== "undefined" && typeof caches.keys === "function") {
-        caches
-          .keys()
-          .then((keys) => Promise.all((keys || []).map((k) => caches.delete(k).catch(() => false))))
-          .catch(() => {});
-      }
-      return;
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch((err) => {
+        console.warn("[TestPro SW] Registration skipped:", err?.message || err);
+      });
     }
-
-    navigator.serviceWorker.register("./sw.js").catch((err) => {
-      console.warn("[TestPro SW] Registration skipped:", err?.message || err);
-    });
   }
 
   async _loadTests() {
@@ -1601,9 +1568,7 @@ export class TestProApp {
           <p class="muted-text" style="margin-top:6px;">Active internet connection is required to load tests from <code>${CONFIG.data.testsUrl}</code>.</p>
         </div>
       `;
-      if (typeof navigator !== "undefined" && navigator.onLine === false) {
-        reportOffline();
-      }
+      reportOffline();
     }
   }
 
@@ -1688,25 +1653,12 @@ export class TestProApp {
     return `#dashboard/${sec}/${sub}`;
   }
 
-  _getAppBasePath() {
-    return getAppBasePath();
-  }
-
   _parseHash(hashStr) {
     let rawRoute = String(hashStr || "").replace(/^#\/?/, "").trim();
-    let parsedFromPath = false;
     if (!rawRoute && typeof window !== "undefined") {
-      const appBase = this._getAppBasePath();
-      let cleanPath = String(window.location.pathname || "/");
-      if (appBase !== "/" && cleanPath.toLowerCase().startsWith(appBase.toLowerCase())) {
-        cleanPath = cleanPath.slice(appBase.length);
-      } else if (appBase !== "/" && cleanPath.toLowerCase() === appBase.slice(0, -1).toLowerCase()) {
-        cleanPath = "";
-      }
-      cleanPath = cleanPath.replace(/^\/+|\/+$/g, "");
-      if (cleanPath && cleanPath !== "index.html") {
+      const cleanPath = String(window.location.pathname || "").replace(/^\/+|\/+$/g, "");
+      if (cleanPath && cleanPath !== "index.html" && /^(solutions|analytics|exam|instructions|dashboard|hub)\b/i.test(cleanPath)) {
         rawRoute = cleanPath;
-        parsedFromPath = true;
       }
     }
     const [seg, arg, arg2] = rawRoute.split("/");
@@ -1721,16 +1673,6 @@ export class TestProApp {
     if (!rawRoute && qTestId && (qView === "solutions" || qView === "solution" || qView === "analytics")) {
       return {
         view: qView === "analytics" ? "analytics" : "solutions",
-        section: this.activeSectionId,
-        testId: qTestId,
-        attemptId: qAttemptId,
-        hubTab: "history",
-        overlay: null
-      };
-    }
-    if (!rawRoute && qTestId) {
-      return {
-        view: qView === "exam" ? "exam" : "instructions",
         section: this.activeSectionId,
         testId: qTestId,
         attemptId: qAttemptId,
@@ -1808,34 +1750,7 @@ export class TestProApp {
       const tab = allowedTabs.includes(decodedArg) ? decodedArg : "history";
       return { view: "myAnalytics", section: this.activeSectionId, testId: null, attemptId: null, hubTab: tab, overlay: null };
     }
-    // Direct mock slug path or hash (e.g. /up-police-selection-mock-1 or #up-police-selection-mock-1)
-    const decodedSeg = seg ? decodeURIComponent(seg) : "";
-    const directScheduledMatch =
-      decodedSeg &&
-      (CONFIG.scheduledTests?.[decodedSeg] ||
-        (this.tests || []).find((t) => String(t.id || t.test_id || "").trim() === decodedSeg));
-    if (directScheduledMatch) {
-      const matchedId = typeof directScheduledMatch === "object" && directScheduledMatch.id ? directScheduledMatch.id : decodedSeg;
-      return {
-        view: "instructions",
-        section: this.activeSectionId,
-        testId: matchedId,
-        attemptId: null,
-        hubTab: "history",
-        overlay: null
-      };
-    }
-    // Catch-all fallback: any unknown or broken route redirects cleanly to Dashboard (/)
-    return {
-      view: "dashboard",
-      section: this.activeSectionId,
-      subSection: this.activeSubSectionId,
-      testId: null,
-      attemptId: null,
-      hubTab: "history",
-      overlay: null,
-      isFallbackRedirect: Boolean(rawRoute || parsedFromPath)
-    };
+    return { view: "dashboard", section: this.activeSectionId, testId: null, attemptId: null, hubTab: "history", overlay: null };
   }
 
   _traceRedirect(caller, reason, details = {}) {
@@ -1907,18 +1822,9 @@ export class TestProApp {
         // Ignore query string mutation error
       }
     }
-    const appBase = this._getAppBasePath?.() || getAppBasePath();
-    const rawPath = typeof window !== "undefined" ? String(window.location.pathname || appBase) : appBase;
-    const isReviewState = nextState.view === "solutions" || nextState.view === "analytics";
-    const atBaseRoot =
-      rawPath === appBase ||
-      rawPath === `${appBase}index.html` ||
-      (appBase !== "/" && rawPath === appBase.slice(0, -1)) ||
-      (appBase === "/" && rawPath === "/index.html");
-    const basePath = !isReviewState && !atBaseRoot ? appBase : rawPath || appBase;
     const nextUrl =
       typeof window !== "undefined"
-        ? `${basePath}${nextSearch}${nextHash}`
+        ? `${window.location.pathname || "/"}${nextSearch}${nextHash}`
         : nextHash;
     if (nextState.view === "dashboard" || nextState.view === "landing") {
       this._traceRedirect("_syncHistory", `Setting route to ${nextState.view}`, { nextUrl });
@@ -3550,7 +3456,7 @@ export class TestProApp {
           badgeEl.setAttribute?.("aria-label", label);
           badgeEl.title = `${new Intl.NumberFormat("en-IN").format(Math.max(0, Math.floor(Number(liveCount) || 0)))} total attempts`;
         })
-        .catch(() => {});
+        .catch(() => { });
     });
   }
 
