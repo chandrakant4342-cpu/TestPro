@@ -8,9 +8,11 @@
   "subject": "UP Police FULL MOCK",
   "marking": {
     "correct": 2,
-    "wrong": -0.5,
+    "wrong": 0,
     "unattempted": 0
   },
+  "negative_marking": 0,
+  "negative_marking_enabled": false,
   "defaultDurationMinutes": 120,
   "sets": []
 }
