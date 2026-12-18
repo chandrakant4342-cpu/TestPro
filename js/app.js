@@ -1062,6 +1062,7 @@ export class TestProApp {
             if ((this.currentView === "exam" || this.currentView === "solutions") && !authConfigured) {
               return;
             }
+            this._traceRedirect("onAuthUserChanged(null)", "Signed out or no profile resolved", { authConfigured });
             this.examEngine?.abortSession();
             this.examEngine?.closeSolutionViewer?.({ navigate: false });
             this.examEngine?.clearReviewContext?.();
@@ -1134,6 +1135,86 @@ export class TestProApp {
     const optimisticProfile = preAuthState.user?.uid ? readCachedProfileForUid(preAuthState.user.uid) : null;
     if (optimisticProfile) {
       this._applyCandidateProfile(optimisticProfile);
+    }
+
+    const reviewRouteCandidate =
+      initialRoutePre.view === "solutions" || initialRoutePre.view === "analytics"
+        ? initialRoutePre
+        : (() => {
+            if (initialRoutePre.view === "exam" || initialRoutePre.view === "instructions" || initialRoutePre.view === "myAnalytics") {
+              return null;
+            }
+            const rawHash = String(window.location.hash || "").trim();
+            if (rawHash && rawHash !== "#" && rawHash !== "#landing") return null;
+            const ctx = this.examEngine?.readReviewContext?.();
+            if (ctx && ctx.testId && (ctx.mode === "solutions" || ctx.mode === "analytics")) {
+              return { view: ctx.mode, testId: ctx.testId, attemptId: ctx.attemptId || null };
+            }
+            return null;
+          })();
+
+    if (reviewRouteCandidate?.testId) {
+      const reviewCtx =
+        this.examEngine?.readReviewContext?.({
+          testId: reviewRouteCandidate.testId,
+          attemptId: reviewRouteCandidate.attemptId
+        }) || null;
+      const ownerId = preAuthState.user?.uid || reviewCtx?.uid || "guest";
+      const cachedTestSnap =
+        this.examEngine.loadCachedTestSnapshot(reviewRouteCandidate.testId, ownerId) ||
+        this.examEngine.loadCachedTestSnapshot(reviewRouteCandidate.testId, "guest");
+      const cachedAtt =
+        reviewCtx?.attempt &&
+        Array.isArray(reviewCtx.attempt.responses) &&
+        (!reviewRouteCandidate.attemptId ||
+          String(reviewCtx.attempt.attemptId || reviewCtx.attempt.id || "") === String(reviewRouteCandidate.attemptId))
+          ? reviewCtx.attempt
+          : authService.getAttemptByIdOrTest?.(reviewRouteCandidate.attemptId, reviewRouteCandidate.testId) || null;
+
+      if (cachedTestSnap && cachedAtt && Array.isArray(cachedAtt.responses)) {
+        // Hydrate Solution / Analytics view immediately from local cache BEFORE any auth/route guard runs
+        this._historyReady = true;
+        this._initialAuthResolved = Boolean(optimisticProfile);
+        this.authLoading = !Boolean(optimisticProfile);
+        this.landingGate?.setGateUnlocked?.(true);
+        this._isRestoringFromHistory = true;
+        try {
+          if (reviewRouteCandidate.view === "solutions") {
+            this.examEngine.openSolutionViewer(cachedAtt, cachedTestSnap, {
+              historyMode: "none",
+              initialIndex: Number(reviewCtx?.currentIndex || 0),
+              initialSectionIndex: reviewCtx?.sectionIndex ?? null,
+              initialLang: reviewCtx?.lang || null
+            });
+          } else {
+            this.examEngine.showAnalytics(cachedAtt, cachedTestSnap, { historyMode: "none" });
+          }
+        } finally {
+          this._isRestoringFromHistory = false;
+        }
+        const resolvedAttId = cachedAtt.attemptId || cachedAtt.id || reviewRouteCandidate.attemptId || null;
+        this._syncHistory(
+          {
+            view: reviewRouteCandidate.view,
+            testId: cachedTestSnap.id,
+            attemptId: resolvedAttId,
+            overlay: null
+          },
+          "replace"
+        );
+        document.documentElement.classList.remove("tp-resuming-exam");
+        if (this._initialAuthResolved) {
+          this._syncLandingGate();
+        }
+        this._syncOfflineScreenState(isAppOnline());
+        this._loadTests().catch(() => {});
+        authInitPromise
+          .then(() => (authService.isReady ? attachProfileAuth() : null))
+          .catch((err) => {
+            console.warn("[TestPro] Background auth hydration warning:", err?.message || err);
+          });
+        return;
+      }
     }
 
     if (initialResume?.testId && initialResume?.draft) {
@@ -1524,12 +1605,25 @@ export class TestProApp {
     return { view: "dashboard", section: this.activeSectionId, testId: null, attemptId: null, hubTab: "history", overlay: null };
   }
 
+  _traceRedirect(caller, reason, details = {}) {
+    console.warn(`[TestPro RedirectTrace] ${caller}: ${reason}`, {
+      fromView: this.currentView,
+      hash: typeof window !== "undefined" ? window.location.hash : "",
+      search: typeof window !== "undefined" ? window.location.search : "",
+      authLoading: this.authLoading,
+      attemptLoading: this.attemptLoading,
+      ...details
+    });
+  }
+
   _syncHistory(partialState = {}, mode = "push") {
     if (mode === "none" || this._isRestoringFromHistory || !this._historyReady) return;
 
     const currentSeq = Math.max(0, Number(window.history.state?.seq) || 0);
     const nextSeq = mode === "push" ? currentSeq + 1 : currentSeq;
-    const clampedView = this._isUnlocked() ? (partialState.view || this.currentView) : "landing";
+    const requestedView = partialState.view || this.currentView;
+    const preserveHydratingRoute = Boolean(this.authLoading && (requestedView === "solutions" || requestedView === "analytics"));
+    const clampedView = this._isUnlocked() || preserveHydratingRoute ? requestedView : "landing";
 
     const nextState = this._buildRouteState({
       ...partialState,
@@ -1553,10 +1647,40 @@ export class TestProApp {
     }
 
     const nextHash = this._buildHash(nextState);
+    let nextSearch = typeof window !== "undefined" ? String(window.location.search || "") : "";
+    if (typeof window !== "undefined") {
+      try {
+        const sp = new URLSearchParams(nextSearch);
+        if ((nextState.view === "solutions" || nextState.view === "analytics") && nextState.testId) {
+          sp.set("view", nextState.view);
+          sp.set("testId", nextState.testId);
+          if (nextState.attemptId) {
+            sp.set("attemptId", nextState.attemptId);
+          } else {
+            sp.delete("attemptId");
+          }
+          sp.delete("test_id");
+          sp.delete("attempt_id");
+        } else {
+          sp.delete("view");
+          sp.delete("testId");
+          sp.delete("attemptId");
+          sp.delete("test_id");
+          sp.delete("attempt_id");
+        }
+        const qs = sp.toString();
+        nextSearch = qs ? `?${qs}` : "";
+      } catch {
+        // Ignore query string mutation error
+      }
+    }
     const nextUrl =
       typeof window !== "undefined"
-        ? `${window.location.pathname || "/"}${window.location.search || ""}${nextHash}`
+        ? `${window.location.pathname || "/"}${nextSearch}${nextHash}`
         : nextHash;
+    if (nextState.view === "dashboard" || nextState.view === "landing") {
+      this._traceRedirect("_syncHistory", `Setting route to ${nextState.view}`, { nextUrl });
+    }
     if (mode === "replace") {
       window.history.replaceState(nextState, "", nextUrl);
     } else {
@@ -1618,8 +1742,18 @@ export class TestProApp {
     const initial = this._parseHash(window.location.hash);
 
     if (!unlocked) {
+      this._traceRedirect("_initRouteHistory", "Locked / unauthenticated user redirected to landing", { initial });
       this._syncHistory({ view: "landing", overlay: null }, "replace");
       return;
+    }
+
+    if (initial.view === "solutions" || initial.view === "analytics") {
+      const restored = await this._restoreReviewRoute(initial);
+      if (restored) {
+        return;
+      }
+      this._traceRedirect("_initRouteHistory", "Review attempt missing after load", { initial });
+      this.showToast("Attempt not found for this test yet. Redirected to Dashboard.");
     }
 
     const activeRef = this.examEngine?.getActiveDraftRef?.() || null;
@@ -1672,14 +1806,6 @@ export class TestProApp {
           return;
         }
       }
-    }
-
-    if (initial.view === "solutions" || initial.view === "analytics") {
-      const restored = await this._restoreReviewRoute(initial);
-      if (restored) {
-        return;
-      }
-      this.showToast("Attempt not found for this test yet. Redirected to Dashboard.");
     }
 
     if (initial.view === "myAnalytics") {
@@ -2008,6 +2134,8 @@ export class TestProApp {
     this._syncExamCandidateBadge();
     this._syncOfflineScreenState(isAppOnline());
     if (viewName === "dashboard") {
+      this._traceRedirect("navigateView", "Explicit navigation to dashboard", { historyMode });
+      this.examEngine?.clearReviewContext?.();
       if (this.testsLoaded) {
         this._renderTestsGrid(false);
       }
