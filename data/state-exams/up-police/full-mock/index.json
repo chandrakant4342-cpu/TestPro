@@ -14,5 +14,8 @@
   "negative_marking": 0,
   "negative_marking_enabled": false,
   "defaultDurationMinutes": 120,
-  "sets": []
+  "sets": [],
+  "setFiles": [
+    "./data/state-exams/up-police/full-mock/up-police-selection-mock-1-v3.json"
+  ]
 }
