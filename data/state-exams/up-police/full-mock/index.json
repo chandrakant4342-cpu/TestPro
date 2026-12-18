@@ -1,0 +1,16 @@
+{
+  "exam": "State Exams",
+  "section": "state-exams",
+  "examFolder": "up-police",
+  "parent": "state-exams",
+  "group": "full-mock",
+  "subSection": "full-mock",
+  "subject": "UP Police FULL MOCK",
+  "marking": {
+    "correct": 2,
+    "wrong": -0.5,
+    "unattempted": 0
+  },
+  "defaultDurationMinutes": 120,
+  "sets": []
+}

@@ -1,0 +1,9 @@
+{
+  "exam": "State Exams",
+  "section": "state-exams",
+  "childIndexes": [
+    "./data/state-exams/up-police/full-mock/index.json",
+    "./data/state-exams/up-police/sectional/index.json"
+  ],
+  "sets": []
+}
