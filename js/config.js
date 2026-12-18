@@ -177,7 +177,6 @@ export const CONFIG = {
     themeStorageKey: "testpro_theme",
     enableSoundEffects: false,
     enablePWAInstall: true,
-    enableServiceWorker: false,
     enableBookmarks: true
   },
 
