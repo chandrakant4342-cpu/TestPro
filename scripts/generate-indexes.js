@@ -79,6 +79,8 @@ function titleCaseSegment(segment) {
   const special = {
     ssc: "SSC",
     railway: "Railway",
+    "state-exams": "State Exams",
+    "up-police": "UP Police",
     gk: "GK",
     "static-gk": "Static GK",
     "current-affairs": "Current Affairs",
@@ -99,8 +101,10 @@ function inferDefaultsForDir(relDirPosix) {
   const dataIdx = parts[0] === "data" ? 1 : 0;
   const examRaw = (parts[dataIdx] || "ssc").toLowerCase();
   const isRailway = examRaw === "railway";
-  const exam = isRailway ? "Railway" : titleCaseSegment(examRaw);
-  const section = isRailway ? "railway" : examRaw || "ssc";
+  const isStateExams = examRaw === "state-exams";
+  const exam = isRailway ? "Railway" : isStateExams ? "State Exams" : titleCaseSegment(examRaw);
+  const section = isRailway ? "railway" : isStateExams ? "state-exams" : examRaw || "ssc";
+  const examFolder = isStateExams && parts.length > dataIdx + 2 ? parts[dataIdx + 1].toLowerCase() : "";
   const subjectSeg = parts[parts.length - 1] || examRaw;
 
   const subSectionMap = {
@@ -131,11 +135,12 @@ function inferDefaultsForDir(relDirPosix) {
   return {
     exam,
     section,
+    ...(examFolder ? { examFolder } : {}),
     group,
     subSection,
     subject: titleCaseSegment(subjectSeg),
     marking,
-    defaultDurationMinutes: subSection === "full-mock" ? (isRailway ? 90 : 60) : 20
+    defaultDurationMinutes: subSection === "full-mock" ? (isRailway ? 90 : isStateExams ? 120 : 60) : 20
   };
 }
 
@@ -222,6 +227,7 @@ function scanTree(absDir) {
       ...existing,
       exam: existing.exam || defaults.exam,
       section: existing.section || defaults.section,
+      ...(defaults.examFolder ? { examFolder: existing.examFolder || defaults.examFolder, parent: existing.parent || defaults.section } : {}),
       ...(isParentContainer
         ? {}
         : {
