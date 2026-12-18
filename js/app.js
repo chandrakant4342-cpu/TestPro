@@ -114,19 +114,40 @@ function deriveAutoDiVisual(promptEn = "", section = "") {
 }
 
 export function normalizeModularTestSet(rawSet, defaults = {}) {
-  if (!rawSet || !rawSet.id) return null;
+  if (!rawSet || (!rawSet.id && !rawSet.test_id)) return null;
+
+  const sourcePath = String(defaults.sourcePath || rawSet._sourcePath || "").trim().toLowerCase();
+  const pathSectionHint = sourcePath.includes("/railway/")
+    ? "railway"
+    : sourcePath.includes("/ssc/")
+      ? "ssc"
+      : "";
+  const pathSubHint = sourcePath.includes("/full-mock/")
+    ? "full-mock"
+    : sourcePath.includes("/sectional/")
+      ? "sectional-test"
+      : sourcePath.includes("/polity/")
+        ? "polity"
+        : sourcePath.includes("/science/")
+          ? "science"
+          : sourcePath.includes("/current-affairs/")
+            ? "current-affairs"
+            : "";
 
   const rawSec = String(rawSet.section || "").trim().toLowerCase();
-  const rawExam = String(rawSet.exam || rawSet.category || "").trim().toLowerCase();
+  const rawExam = String(rawSet.exam || rawSet.examCategory || rawSet.examType || rawSet.category || "").trim().toLowerCase();
+  const isRailwayByMeta = /\b(railway|rrb|rrc|ntpc|station\s*master|group\s*d|alp|technician)\b/i.test(`${rawSec} ${rawExam}`);
+  const isSscByMeta = /\b(ssc|cgl|chsl|mts|cpo|steno)\b/i.test(`${rawSec} ${rawExam}`);
   const resolvedSecInput =
     defaults.section ||
+    pathSectionHint ||
     (rawSec === "ssc" || rawSec === "railway" ? rawSec : "") ||
-    (rawExam === "railway" ? "railway" : "ssc");
+    (isRailwayByMeta ? "railway" : isSscByMeta ? "ssc" : "ssc");
   const sectionMeta = getSectionMeta(resolvedSecInput);
   const sectionId = sectionMeta.id;
 
   const rawSub = String(
-    rawSet.subSection || defaults.subSection || rawSet.folder || rawSet.subject || "sectional-test"
+    rawSet.subSection || defaults.subSection || pathSubHint || rawSet.folder || rawSet.subject || "sectional-test"
   )
     .trim()
     .toLowerCase();
@@ -136,7 +157,13 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
     "static gk": "static",
     "current affairs": "current-affairs",
     "full mock": "full-mock",
-    fullmock: "full-mock"
+    "full mocks": "full-mock",
+    "full-length mock": "full-mock",
+    "full length mock": "full-mock",
+    fullmock: "full-mock",
+    sectional: "sectional-test",
+    "sectional test": "sectional-test",
+    "railway sectional test": "sectional-test"
   };
   const subSection = subSectionMap[rawSub] || rawSub;
   const group =
@@ -319,8 +346,8 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
 
   return {
     ...rawSet,
-    id: String(rawSet.id),
-    title: String(rawSet.title || rawSet.id),
+    id: String(rawSet.id || rawSet.test_id),
+    title: String(rawSet.title || rawSet.test_title || rawSet.id || rawSet.test_id),
     section: sectionId,
     category: rawSet.category || sectionMeta.label,
     group,
@@ -1296,7 +1323,7 @@ export class TestProApp {
       return;
     }
 
-    if (!preAuthState.user) {
+    if (!preAuthState.user && !authService.isConfigured) {
       this._initialAuthResolved = true;
       this.authLoading = false;
       this._renderAuthSlot(preAuthState);
@@ -1311,7 +1338,8 @@ export class TestProApp {
       return;
     }
 
-    // Signed-in user with no cached profile on this device yet: resolve Firestore profile cleanly
+    // Signed-in (or Firebase-configured device without localStorage auth mirror yet): wait for auth hydration before checking login/landing gate
+    this.authLoading = true;
     await Promise.all([authInitPromise, testsPromise]);
     if (authService.isReady) {
       await attachProfileAuth();
@@ -1348,9 +1376,9 @@ export class TestProApp {
 
       const loadedTests = [];
       const seenIds = new Set();
-      const pushUniqueTest = (testObj) => {
+      const pushUniqueTest = (testObj, sourcePath = "") => {
         try {
-          const normalized = normalizeModularTestSet(testObj);
+          const normalized = normalizeModularTestSet(testObj, sourcePath ? { sourcePath } : {});
           if (!normalized || !normalized.id || seenIds.has(normalized.id)) return;
           seenIds.add(normalized.id);
           loadedTests.push(normalized);
@@ -1372,7 +1400,8 @@ export class TestProApp {
               if (!res.ok) throw new Error(`HTTP ${res.status} for ${filePath}`);
               const modData = await res.json();
               this._loadedTestFilePaths.add(canonicalPath(filePath));
-              return Array.isArray(modData?.tests) ? modData.tests : [modData];
+              const list = Array.isArray(modData?.tests) ? modData.tests : [modData];
+              return list.map((item) => ({ item, filePath }));
             } catch (fileErr) {
               console.warn(`[TestPro] Failed to parse modular test file (${filePath}):`, fileErr?.message || fileErr);
               return null;
@@ -1382,7 +1411,7 @@ export class TestProApp {
 
         results.forEach((res) => {
           if (res.status === "fulfilled" && Array.isArray(res.value)) {
-            res.value.forEach(pushUniqueTest);
+            res.value.forEach(({ item, filePath }) => pushUniqueTest(item, filePath));
           }
         });
 
@@ -1392,12 +1421,18 @@ export class TestProApp {
       }
 
       if (Array.isArray(payload.tests)) {
-        payload.tests.forEach(pushUniqueTest);
+        payload.tests.forEach((t) => pushUniqueTest(t));
       }
 
       this.tests = loadedTests;
       this.testsLoaded = true;
-      await this._loadSubjectFolderSets(this.activeSectionId, this.activeSubSectionId);
+      await Promise.allSettled([
+        this._loadSubjectFolderSets("ssc", "full-mock"),
+        this._loadSubjectFolderSets("railway", "full-mock"),
+        this._loadSubjectFolderSets("ssc", "sectional-test"),
+        this._loadSubjectFolderSets("railway", "sectional-test"),
+        this._loadSubjectFolderSets(this.activeSectionId, this.activeSubSectionId)
+      ]);
       const activeTestId = this.examEngine?.session?.test?.id;
       if (activeTestId) {
         const freshTest = this.tests.find((t) => t.id === activeTestId);
@@ -2375,7 +2410,11 @@ export class TestProApp {
     this._renderActiveSectionBanner();
     this._renderSubSectionFolders();
     this._renderTestsGrid(true);
-    this._loadSubjectFolderSets(this.activeSectionId, this.activeSubSectionId);
+    Promise.allSettled([
+      this._loadSubjectFolderSets(this.activeSectionId, "sectional-test"),
+      this._loadSubjectFolderSets(this.activeSectionId, "full-mock"),
+      this._loadSubjectFolderSets(this.activeSectionId, this.activeSubSectionId)
+    ]);
 
     if (historyMode !== "none" && this.currentView === "dashboard" && this._isUnlocked()) {
       this._syncHistory(
@@ -2464,7 +2503,8 @@ export class TestProApp {
           group: payload.group || folderMeta?.group,
           subSection: subKey,
           marking: payload.marking,
-          defaultDurationMinutes: payload.defaultDurationMinutes
+          defaultDurationMinutes: payload.defaultDurationMinutes,
+          sourcePath: indexUrl
         };
 
         const rawSets = [];
@@ -2511,9 +2551,12 @@ export class TestProApp {
 
         this._subjectIndexCache.set(cacheKey, normalizedSets);
         const added = this._mergeTestsIntoCatalog(normalizedSets);
-        if (added > 0 && this.testsLoaded && this.activeSectionId === secKey && this.activeSubSectionId === subKey) {
+        if (added > 0) {
+          this._renderSectionTabs();
           this._renderSubSectionFolders();
-          this._renderTestsGrid(true);
+          if (this.activeSectionId === secKey && this.activeSubSectionId === subKey) {
+            this._renderTestsGrid(true);
+          }
         }
         return normalizedSets;
       } catch (err) {
