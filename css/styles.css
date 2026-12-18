@@ -12227,8 +12227,41 @@ body.is-ssc-cbt #viewExam.has-doubt-fab .exam-footer {
   margin-bottom: 4px;
 }
 
+.doubt-final-answer-card,
+.doubt-correction-card,
+.doubt-elimination-card {
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color, #E2E8F0);
+}
+
+.doubt-final-answer-card {
+  border-color: rgba(22, 163, 74, 0.35);
+  background: rgba(22, 163, 74, 0.08);
+}
+
+.doubt-final-answer-text {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #15803D;
+}
+
+.doubt-correction-card {
+  border-color: rgba(217, 119, 6, 0.35);
+  background: rgba(217, 119, 6, 0.08);
+}
+
+.doubt-elimination-card {
+  border-color: rgba(100, 116, 139, 0.28);
+  background: var(--bg-subtle, #F8FAFC);
+}
+
 .doubt-hint-text,
-.doubt-shortcut-text {
+.doubt-shortcut-text,
+.doubt-correction-text,
+.doubt-elimination-text {
   margin: 0;
   font-size: 0.85rem;
   line-height: 1.5;
@@ -12298,9 +12331,14 @@ body.is-ssc-cbt #viewExam.has-doubt-fab .exam-footer {
 [data-theme="dark"] .doubt-preview-wrap,
 [data-theme="dark"] .doubt-hint-card,
 [data-theme="dark"] .doubt-steps-card,
+[data-theme="dark"] .doubt-elimination-card,
 [data-theme="dark"] .doubt-followup-item {
   background: #1E293B;
   border-color: #334155;
+}
+
+[data-theme="dark"] .doubt-final-answer-text {
+  color: #4ADE80;
 }
 
 [data-theme="dark"] .doubt-close-btn,
