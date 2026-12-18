@@ -128,9 +128,12 @@ function inferDefaultsForDir(relDirPosix) {
                 ? "english"
                 : "gk";
 
+  const isUpPolice = isStateExams && examFolder === "up-police";
   const marking = isRailway
     ? { correct: 1, wrong: -0.33, unattempted: 0 }
-    : { correct: 2, wrong: -0.5, unattempted: 0 };
+    : isUpPolice
+      ? { correct: 2, wrong: 0, unattempted: 0 }
+      : { correct: 2, wrong: -0.5, unattempted: 0 };
 
   return {
     exam,
@@ -140,6 +143,7 @@ function inferDefaultsForDir(relDirPosix) {
     subSection,
     subject: titleCaseSegment(subjectSeg),
     marking,
+    ...(isUpPolice ? { negative_marking: 0, negative_marking_enabled: false } : {}),
     defaultDurationMinutes: subSection === "full-mock" ? (isRailway ? 90 : isStateExams ? 120 : 60) : 20
   };
 }
@@ -235,6 +239,12 @@ function scanTree(absDir) {
             subSection: existing.subSection || defaults.subSection,
             subject: existing.subject || defaults.subject,
             marking: existing.marking || defaults.marking,
+            ...(defaults.negative_marking_enabled === false
+              ? {
+                  negative_marking: existing.negative_marking ?? 0,
+                  negative_marking_enabled: existing.negative_marking_enabled ?? false
+                }
+              : {}),
             defaultDurationMinutes: existing.defaultDurationMinutes ?? defaults.defaultDurationMinutes
           }),
       ...(childIndexes.length > 0 ? { childIndexes } : {}),
