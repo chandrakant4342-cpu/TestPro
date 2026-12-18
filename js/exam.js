@@ -1332,6 +1332,7 @@ export class ExamEngine {
       railPaletteAvatar: document.getElementById("railPaletteAvatar"),
       railPaletteName: document.getElementById("railPaletteName"),
       paletteSummary: document.getElementById("paletteSummary"),
+      sscAnalysisWrap: document.getElementById("sscAnalysisWrap"),
       sscAnalysisBody: document.getElementById("sscAnalysisBody"),
       railPaletteSectionName: document.getElementById("railPaletteSectionName"),
       paletteGrid: document.getElementById("paletteGrid"),
@@ -1622,7 +1623,7 @@ export class ExamEngine {
       this.dom.submitModal.hidden = true;
     });
     this.dom.confirmSubmitBtn.addEventListener("click", async () => {
-      if (this.dom.confirmSubmitBtn.disabled) return;
+      if (!this.session || this.dom.confirmSubmitBtn.disabled) return;
       if (this._pendingSubmitMode === "section") {
         this._pendingSubmitMode = "test";
         this.dom.submitModal.hidden = true;
@@ -2398,9 +2399,25 @@ export class ExamEngine {
     });
   }
 
+  _shouldHideSectionalAnalysisForTest(test) {
+    if (!test) return false;
+    if (!this._isRailwayTest(test)) return true;
+    const raw = [test.exam, test.examType, test.category, test.section, test.targetFolder, test.title]
+      .filter(Boolean)
+      .join(" ");
+    return /\b(ssc|cgl|chsl|mts|cpo|steno|gd)\b/i.test(raw);
+  }
+
   _applyCbtLayoutMode(test) {
     const isRailway = this._isRailwayTest(test);
     const isSsc = !isRailway && Boolean(test);
+    const hideSectionalAnalysis = this._shouldHideSectionalAnalysisForTest(test);
+    if (this.dom.sscAnalysisWrap) {
+      this.dom.sscAnalysisWrap.hidden = hideSectionalAnalysis;
+      if (hideSectionalAnalysis && this.dom.sscAnalysisBody) {
+        this.dom.sscAnalysisBody.innerHTML = "";
+      }
+    }
     if (this.dom.viewExam) {
       this.dom.viewExam.dataset.cbtMode = isRailway ? "railway" : isSsc ? "ssc" : "standard";
     }
@@ -3268,7 +3285,14 @@ export class ExamEngine {
       `;
     }
 
-    if (this.dom.sscAnalysisBody && this.session.isSsc) {
+    if (this.dom.sscAnalysisWrap) {
+      const hideAnalysis = this._shouldHideSectionalAnalysisForTest(this.session.test);
+      this.dom.sscAnalysisWrap.hidden = hideAnalysis;
+      if (hideAnalysis && this.dom.sscAnalysisBody) {
+        this.dom.sscAnalysisBody.innerHTML = "";
+      }
+    }
+    if (this.dom.sscAnalysisBody && this.session.isSsc && !this._shouldHideSectionalAnalysisForTest(this.session.test)) {
       if (this.session.sectional) {
         const { sections, currentSectionIndex, lockedSections } = this.session.sectional;
         this.dom.sscAnalysisBody.innerHTML = sections
