@@ -26,7 +26,6 @@ import {
   isAutoTranslatableLang,
   translateQuestionRuntime
 } from "./translator.js";
-import { DoubtSolverController } from "./doubt-solver.js";
 
 const OPTION_LETTERS = ["A", "B", "C", "D"];
 const RING_CIRCUMFERENCE = 2 * Math.PI * 50; // r=50 -> 314.159
@@ -1347,12 +1346,6 @@ export class ExamEngine {
     this.solutionSession = null;
 
     this._cacheDom();
-    this.doubtSolver = new DoubtSolverController({
-      getScheduleLockState: (testOrId) => getTestScheduleLockState(testOrId),
-      getLocalizedQuestion: (question, lang, test) =>
-        getLocalizedQuestionData(question, lang, { testId: test?.id }),
-      onNotify: (msg, type) => this.onNotify(msg, type)
-    });
     this._bindEvents();
     this._bindDraftLifecycleEvents();
   }
@@ -3014,7 +3007,6 @@ export class ExamEngine {
     this._togglePaletteDrawer(false, { syncHistory: false, persistPref: false });
     this.dom.examWorkspace?.classList.remove("is-palette-collapsed");
     document.body.classList.remove("is-railway-cbt", "is-ssc-cbt");
-    this.doubtSolver?.updateContext({ view: "dashboard", test: null, question: null });
   }
 
   _setActiveTestCopyProtection(enabled, { mode = "exam" } = {}) {
@@ -3281,13 +3273,6 @@ export class ExamEngine {
 
     const loc = getLocalizedQuestionData(question, activeLang, { testId: test.id });
     const renderLang = loc.actualLang;
-    this.doubtSolver?.updateContext({
-      view: "exam",
-      test,
-      question,
-      questionNumber: currentIndex + 1,
-      lang: renderLang
-    });
 
     this._questionTranslateAbort?.abort();
     this._questionTranslateAbort = null;
@@ -4536,14 +4521,6 @@ export class ExamEngine {
 
     const calc = calculateAttemptMetrics(attempt, test);
 
-    this.doubtSolver?.updateContext({
-      view: "analytics",
-      test,
-      question: null,
-      questionNumber: 1,
-      lang: this.analyticsLang || attempt?.language || "en"
-    });
-
     try {
       this._renderAnalyticsSummaryUI({ animateRings: true });
       const firstAttempt = authService.getFirstAttempt?.(test.id) || attempt;
@@ -5289,9 +5266,6 @@ export class ExamEngine {
     this.solutionSession = null;
     if (!this.session) {
       this._setActiveTestCopyProtection(false);
-      if (!navigate) {
-        this.doubtSolver?.updateContext({ view: "dashboard", test: null, question: null });
-      }
     } else if (this.dom.viewExam) {
       this.dom.viewExam.removeAttribute("data-reattempt-active");
     }
@@ -5422,13 +5396,6 @@ export class ExamEngine {
 
     const loc = getLocalizedQuestionData(question, activeLang, { testId: test.id });
     const renderLang = loc.actualLang;
-    this.doubtSolver?.updateContext({
-      view: "solutions",
-      test,
-      question,
-      questionNumber: Number(question?.id) || Number(this.solutionSession?.currentIndex || 0) + 1,
-      lang: renderLang
-    });
 
     this._questionTranslateAbort?.abort();
     this._questionTranslateAbort = null;
