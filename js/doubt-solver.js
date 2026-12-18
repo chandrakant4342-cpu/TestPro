@@ -9,8 +9,13 @@
 import { CONFIG } from "./config.js";
 import { authService, normalizeTestKey } from "./auth.js";
 
-const QUANT_DI_RE =
-  /\b(math|quant|numerical|percentage|percent|ratio|proportion|profit|loss|discount|interest|si\b|ci\b|average|speed|distance|time\s+and\s+work|train|boat|pie\s*chart|table|data\s*interpretation|di\b|hcf|lcm|algebra|geometry|trigonometry|mensuration|अनुपात|प्रतिशत|लाभ|हानि|ब्याज|औसत|चाल|दूरी|समय|कार्य|तालिका|पाई)\b/i;
+const QUANT_DI_REASONING_RE =
+  /\b(math|quant|numerical|percentage|percent|ratio|proportion|profit|loss|discount|interest|si\b|ci\b|average|speed|distance|time\s+and\s+work|train|boat|pie\s*chart|table|data\s*interpretation|di\b|hcf|lcm|algebra|geometry|trigonometry|mensuration|reasoning|syllogism|coding|decoding|series|analogy|blood\s+relation|seating|puzzle|direction|venn|mirror|dice|calendar|clock|अनुपात|प्रतिशत|लाभ|हानि|ब्याज|औसत|चाल|दूरी|समय|कार्य|तालिका|पाई|तर्क|कथन|निष्कर्ष|श्रृंखला|सादृश्य)\b/i;
+
+const HINGLISH_HINT_RE =
+  /\b(kaise|kyun|kyu|galat|sahi|batao|samjhao|samjha|iska|hoga|hogi|karo|nahi|nhi|bhai|yaar|kya|kitna|option\s*[a-d1-4]\s*hona|chahiye|trick|shortcut|vala|wala)\b/i;
+
+const DEVANAGARI_RE = /[\u0900-\u097F]/;
 
 function safeLocalGet(key) {
   try {
@@ -107,7 +112,44 @@ export async function buildDoubtCacheKey({
   };
 }
 
-export function isQuantOrDiContext(question, textDoubt = "") {
+export function detectUserDoubtLanguage(textDoubt = "", requestedLang = "en", languageLock = "none") {
+  if (languageLock === "hi") return "hi";
+  if (languageLock === "en") return "en";
+  const text = String(textDoubt || "").trim();
+  if (DEVANAGARI_RE.test(text)) return "hi";
+  if (HINGLISH_HINT_RE.test(text)) return "hinglish";
+  return String(requestedLang || "en").trim().toLowerCase() === "hi" ? "hi" : "en";
+}
+
+export function buildDoubtSystemInstruction({
+  languageLock = "none",
+  responseLang = "en",
+  subjectName = "Mock Test"
+} = {}) {
+  const langRule =
+    languageLock === "hi"
+      ? "STRICT LANGUAGE LOCK: Respond ONLY in clear Hindi (Devanagari). Never mix English sentences."
+      : languageLock === "en"
+        ? "STRICT LANGUAGE LOCK: Respond ONLY in English."
+        : responseLang === "hinglish"
+          ? "Match the user's Hinglish tone clearly (natural conversational Hinglish with crisp exam terms)."
+          : responseLang === "hi"
+            ? "Respond in crisp Hindi (Devanagari) matching the user's query."
+            : "Respond in crisp exam-oriented English matching the user's query.";
+
+  return [
+    `You are TestPro's concise competitive-exam Doubt Solver (${subjectName}).`,
+    "1. Lead immediately with the direct final answer / short conclusion upfront.",
+    "2. Show short exam-ready steps only — skip long textbook derivations.",
+    "3. For Quant, DI, or Reasoning doubts, present Ratio Method, Value Substitution, or Exam Shortcut FIRST.",
+    "4. Add a 1-2 line Option Elimination note explaining why the other options are incorrect.",
+    "5. If the student states a wrong premise or picks the wrong option, correct them calmly and directly without lecturing.",
+    "6. Keep memory of previously shared screenshot/image and prior follow-up turns.",
+    `7. ${langRule}`
+  ].join("\n");
+}
+
+export function isQuantDiOrReasoningContext(question, textDoubt = "") {
   const combined = [
     question?.section,
     question?.subject,
@@ -118,7 +160,48 @@ export function isQuantOrDiContext(question, textDoubt = "") {
   ]
     .filter(Boolean)
     .join(" ");
-  return Boolean(question?.diTable || question?.pieChart || question?.visual || QUANT_DI_RE.test(combined));
+  return Boolean(
+    question?.diTable || question?.pieChart || question?.visual || QUANT_DI_REASONING_RE.test(combined)
+  );
+}
+
+export function isQuantOrDiContext(question, textDoubt = "") {
+  return isQuantDiOrReasoningContext(question, textDoubt);
+}
+
+function detectUserMisconception(userQuery = "", correctIdx = NaN, opts = []) {
+  const raw = String(userQuery || "").trim();
+  if (!raw || !Number.isFinite(correctIdx)) return { hasMisconception: false, guessedLetter: "" };
+  const optionGuessMatch = raw.match(/\b(?:option|opt|ans|answer)?\s*\b([A-Da-d])\b(?:\s*(?:hona|hogi|hai|is|should|lag|correct|sahi))?/i);
+  if (optionGuessMatch) {
+    const guessedIdx = optionGuessMatch[1].toUpperCase().charCodeAt(0) - 65;
+    if (guessedIdx >= 0 && guessedIdx < opts.length && guessedIdx !== correctIdx) {
+      return { hasMisconception: true, guessedLetter: optionGuessMatch[1].toUpperCase() };
+    }
+  }
+  const wrongClaim = /\b(galat|wrong|nahi hoga|nhi hoga|same as si|equal to|cannot be)\b/i.test(raw);
+  return { hasMisconception: wrongClaim, guessedLetter: "" };
+}
+
+function buildOptionElimination(opts = [], correctIdx = NaN, mode = "en") {
+  if (!Array.isArray(opts) || !opts.length || !Number.isFinite(correctIdx)) {
+    return mode === "hi"
+      ? "गलत विकल्प मूल शर्त, मान या इकाई/चिह्न नियम से मेल नहीं खाते।"
+      : mode === "hinglish"
+        ? "Baaki options question ki exact condition, unit ya sign rule ko satisfy nahi karte."
+        : "Other options fail either the magnitude check, unit/sign rule, or stated constraint.";
+  }
+  const wrongLabels = opts
+    .map((val, idx) => (idx !== correctIdx ? `${["A", "B", "C", "D"][idx] || idx + 1} (${String(val)})` : null))
+    .filter(Boolean);
+  if (!wrongLabels.length) return "";
+  if (mode === "hi") {
+    return `बाकी विकल्प ${wrongLabels.join(", ")} दी गई शर्त/गणना या सही संदर्भ से मेल न खाने के कारण गलत हैं।`;
+  }
+  if (mode === "hinglish") {
+    return `Baaki options ${wrongLabels.join(", ")} question ki main condition/calculation satisfy nahi karte, isliye eliminate ho jaate hain.`;
+  }
+  return `Options ${wrongLabels.join(", ")} are eliminated because they do not satisfy the core constraint or calculated value.`;
 }
 
 export function solveDoubtWithFallback({
@@ -130,16 +213,14 @@ export function solveDoubtWithFallback({
   textDoubt = "",
   hasImage = false,
   imageSourceLabel = "",
-  followUpQuestion = ""
+  followUpQuestion = "",
+  conversationHistory = []
 } = {}) {
-  const effectiveLang =
-    languageLock === "hi"
-      ? "hi"
-      : languageLock === "en"
-        ? "en"
-        : String(requestedLang || "en").toLowerCase();
-  const isHindi = effectiveLang === "hi";
-  const isQuantDi = isQuantOrDiContext(question, `${textDoubt} ${followUpQuestion}`);
+  const userQuery = String(followUpQuestion || textDoubt || "").trim();
+  const responseLang = detectUserDoubtLanguage(userQuery, requestedLang, languageLock);
+  const isHindi = responseLang === "hi";
+  const isHinglish = responseLang === "hinglish";
+  const isExamShortcutSubject = isQuantDiOrReasoningContext(question, `${textDoubt} ${followUpQuestion}`);
 
   const qPrompt = isHindi
     ? String(question?.question_hi || question?.question_en || question?.question || "").trim()
@@ -154,93 +235,156 @@ export function solveDoubtWithFallback({
     : Array.isArray(question?.options_en) && question.options_en.length
       ? question.options_en
       : question?.options_hi || [];
-  const correctIdx = Number(question?.correctIndex);
-  const correctLetter = ["A", "B", "C", "D"][correctIdx] || "";
+  const rawAnsIdx = question?.correctIndex ?? question?.answer;
+  const correctIdx = rawAnsIdx !== null && rawAnsIdx !== undefined && rawAnsIdx !== "" ? Number(rawAnsIdx) : NaN;
+  const correctLetter = Number.isFinite(correctIdx) && ["A", "B", "C", "D"][correctIdx] ? ["A", "B", "C", "D"][correctIdx] : "";
   const correctText = Number.isFinite(correctIdx) && opts[correctIdx] ? String(opts[correctIdx]) : "";
 
   const subjectName = String(question?.section || question?.subject || test?.subject || "Mock Test").trim();
-  const userQuery = String(followUpQuestion || textDoubt || "").trim();
+  const misconception = detectUserMisconception(userQuery, correctIdx, opts);
+  const eliminationNote = buildOptionElimination(opts, correctIdx, responseLang);
+  const hasPrevContext = Array.isArray(conversationHistory) && conversationHistory.length > 0;
 
   if (isHindi) {
-    const hint = isQuantDi
-      ? `संकेत (प्र. ${questionNumber} • ${subjectName}): दी गई संख्याओं को सरल अनुपात या 100-इकाई (प्रतिशत) आधार पर बदलें ताकि गणना तेज हो सके।`
-      : `संकेत (प्र. ${questionNumber} • ${subjectName}): प्रश्न के मुख्य शब्दों और विकल्पों में से गलत विकल्प हटाकर (Elimination Method) सही उत्तर की पहचान करें।`;
+    const finalAnswer = correctLetter
+      ? `सीधा उत्तर: विकल्प ${correctLetter}${correctText ? ` (${correctText})` : ""} सही है।`
+      : `निष्कर्ष (प्र. ${questionNumber} • ${subjectName}): दी गई शर्त के अनुसार मुख्य नियम लागू करें।`;
+
+    const correctionNote = misconception.hasMisconception
+      ? misconception.guessedLetter
+        ? `स्पष्ट सुधार: विकल्प ${misconception.guessedLetter} नहीं बल्कि विकल्प ${correctLetter || "?"} सही है — नीचे दिए संक्षिप्त चरण में कारण देखें।`
+        : `स्पष्ट सुधार: आपकी धारणा में थोड़ा अंतर है; सही नियम नीचे संक्षेप में दिया गया है।`
+      : "";
+
+    const shortcutMethod = isExamShortcutSubject
+      ? "परीक्षा शॉर्टकट (अनुपात / मान-स्थापन): प्रतिशत या शब्दों को सीधे अनुपात/भिन्न (जैसे 10% = 1/10, 20% = 1/5) में बदलें और विकल्पों का अंतिम अंक (Unit Digit) जाँचें।"
+      : "";
+
+    const hint = isExamShortcutSubject
+      ? `संकेत (प्र. ${questionNumber}): लंबी गणना के बजाय अनुपात या सरल मान रखकर जाँचें।`
+      : `संकेत (प्र. ${questionNumber}): प्रश्न के मुख्य शब्द को पकड़कर गलत विकल्प तुरंत हटाएँ।`;
 
     const steps = [];
-    if (hasImage) {
+    if (hasImage || hasPrevContext) {
       steps.push(
-        `1. प्राप्त ${imageSourceLabel || "इमेज/स्क्रीनशॉट"} को सक्रिय प्रश्न (प्र. ${questionNumber}${userQuery ? `, आपका प्रश्न: "${userQuery}"` : ""}) के साथ जोड़ा गया है।`
+        `संदर्भ: ${hasImage ? `${imageSourceLabel || "स्क्रीनशॉट/इमेज"}` : "पिछली बातचीत"} + प्र. ${questionNumber}${userQuery ? ` ("${userQuery}")` : ""} के आधार पर:`
       );
-    } else if (userQuery) {
-      steps.push(`1. आपका प्रश्न ("${userQuery}") — विषय: ${subjectName}.`);
     }
-    if (qPrompt) {
-      steps.push(`${steps.length + 1}. मुख्य प्रश्न: ${qPrompt.slice(0, 180)}${qPrompt.length > 180 ? "..." : ""}`);
-    }
-    if (isQuantDi) {
-      steps.push(
-        `${steps.length + 1}. अनुपात / शॉर्टकट विधि: प्रश्न में दिए गए मानों को मूल अनुपात या भिन्न (जैसे 10% = 1/10, 25% = 1/4) में बदलें और सीधे लक्ष्य मान से तुलना करें।`
-      );
+    if (isExamShortcutSubject) {
+      steps.push("शॉर्टकट लागू करें: दिए गए डेटा को आधार अनुपात या सरल मान (x = 100 या छोटा पूर्णांक) में बदलें।");
+    } else if (qPrompt) {
+      steps.push(`मुख्य बिंदु: ${qPrompt.slice(0, 140)}${qPrompt.length > 140 ? "..." : ""}`);
     }
     if (rawExp) {
-      steps.push(`${steps.length + 1}. विस्तृत हल: ${rawExp}`);
+      steps.push(`संक्षिप्त हल: ${rawExp}`);
     } else if (correctLetter) {
-      steps.push(
-        `${steps.length + 1}. सत्यापित उत्तर: विकल्प ${correctLetter}${correctText ? ` (${correctText})` : ""} संदर्भ और नियमों के अनुसार सही है।`
-      );
-    } else {
-      steps.push(`${steps.length + 1}. नियम जाँचें: दिए गए डेटा के प्रत्येक भाग की तुलना प्रश्न की शर्त से करें।`);
+      steps.push(`निष्कर्ष: शर्त लागू करने पर सीधा मान विकल्प ${correctLetter}${correctText ? ` (${correctText})` : ""} प्राप्त होता है।`);
     }
 
     return {
       source: "local-structured",
       language: "hi",
+      finalAnswer,
+      correctionNote,
       hint,
-      shortcutMethod: isQuantDi
-        ? "अनुपात / शॉर्टकट ट्रिक: पूर्ण कैलकुलेशन से पहले प्रतिशत को भिन्न में बदलें और विकल्पों का अंतिम अंक (Unit Digit) जाँचें।"
-        : "",
-      steps
+      shortcutMethod,
+      steps,
+      eliminationNote
     };
   }
 
-  const hint = isQuantDi
-    ? `Hint (Q${questionNumber} • ${subjectName}): Convert given figures into a clean base ratio or 100-unit baseline before multiplying.`
-    : `Hint (Q${questionNumber} • ${subjectName}): Break down the core keyword in the stem and eliminate clearly inconsistent options first.`;
+  if (isHinglish) {
+    const finalAnswer = correctLetter
+      ? `Direct Answer: Option ${correctLetter}${correctText ? ` (${correctText})` : ""} sahi hai.`
+      : `Conclusion (Q${questionNumber} • ${subjectName}): Question ki core condition ke hisaab se check karein.`;
+
+    const correctionNote = misconception.hasMisconception
+      ? misconception.guessedLetter
+        ? `Quick Correction: Option ${misconception.guessedLetter} nahi, Option ${correctLetter || "?"} sahi hai — reason neeche short steps me hai.`
+        : `Quick Correction: Yahan concept thoda alag apply hoga; sahi rule seedhe neeche dekhein.`
+      : "";
+
+    const shortcutMethod = isExamShortcutSubject
+      ? "Exam Shortcut (Ratio / Value Put / Trick): Percentages ko fraction (e.g., 12.5% = 1/8, 25% = 1/4) ya base ratio me convert karein, ya 100/small value put karke unit digit check karein."
+      : "";
+
+    const hint = isExamShortcutSubject
+      ? `Hint (Q${questionNumber}): Long formula ki jagah ratio ya value substitution use karein.`
+      : `Hint (Q${questionNumber}): Core keyword pakad kar wrong options eliminate karein.`;
+
+    const steps = [];
+    if (hasImage || hasPrevContext) {
+      steps.push(
+        `Context: ${hasImage ? `${imageSourceLabel || "captured image"}` : "previous doubt context"} + Q${questionNumber}${userQuery ? ` ("${userQuery}")` : ""} ke base par:`
+      );
+    }
+    if (isExamShortcutSubject) {
+      steps.push("Shortcut step: Given data ko simplified ratio / base 100 me convert karke seedha target unit nikaalein.");
+    } else if (qPrompt) {
+      steps.push(`Key Check: ${qPrompt.slice(0, 140)}${qPrompt.length > 140 ? "..." : ""}`);
+    }
+    if (rawExp) {
+      steps.push(`Short Solution: ${rawExp}`);
+    } else if (correctLetter) {
+      steps.push(`Final Check: Condition apply karne par exact match Option ${correctLetter}${correctText ? ` (${correctText})` : ""} aata hai.`);
+    }
+
+    return {
+      source: "local-structured",
+      language: "hinglish",
+      finalAnswer,
+      correctionNote,
+      hint,
+      shortcutMethod,
+      steps,
+      eliminationNote
+    };
+  }
+
+  const finalAnswer = correctLetter
+    ? `Direct Answer: Option ${correctLetter}${correctText ? ` (${correctText})` : ""}.`
+    : `Conclusion (Q${questionNumber} • ${subjectName}): Apply the core rule directly to the stem.`;
+
+  const correctionNote = misconception.hasMisconception
+    ? misconception.guessedLetter
+      ? `Clarification: Option ${misconception.guessedLetter} does not match the condition; Option ${correctLetter || "?"} is correct as shown below.`
+      : `Clarification: That premise does not hold here — follow the direct rule below.`
+    : "";
+
+  const shortcutMethod = isExamShortcutSubject
+    ? "Exam Shortcut (Ratio / Substitution / Trick): Convert values to base ratios/fractions (e.g., 12.5% = 1/8, 25% = 1/4) or substitute simple test values and verify via unit digits."
+    : "";
+
+  const hint = isExamShortcutSubject
+    ? `Hint (Q${questionNumber} • ${subjectName}): Use a base ratio or value substitution instead of full expansion.`
+    : `Hint (Q${questionNumber} • ${subjectName}): Match the stem's core keyword and eliminate mismatched options.`;
 
   const steps = [];
-  if (hasImage) {
+  if (hasImage || hasPrevContext) {
     steps.push(
-      `1. Attached ${imageSourceLabel || "screen capture/image"} analyzed alongside active Q${questionNumber}${userQuery ? ` ("${userQuery}")` : ""}.`
+      `Context: Using ${hasImage ? `${imageSourceLabel || "captured image"}` : "prior conversation"} for Q${questionNumber}${userQuery ? ` ("${userQuery}")` : ""}.`
     );
-  } else if (userQuery) {
-    steps.push(`1. Focusing on your query ("${userQuery}") under ${subjectName}.`);
   }
-  if (qPrompt) {
-    steps.push(`${steps.length + 1}. Core Check: ${qPrompt.slice(0, 180)}${qPrompt.length > 180 ? "..." : ""}`);
-  }
-  if (isQuantDi) {
-    steps.push(
-      `${steps.length + 1}. Ratio / Shortcut Method: Express values as a simplified ratio or fraction (e.g., 12.5% = 1/8, 25% = 1/4), equate ratio units to the given value, and solve directly without long multiplication.`
-    );
+  if (isExamShortcutSubject) {
+    steps.push("Apply Shortcut: Reduce terms to a ratio or base-100 scale and compare target units directly.");
+  } else if (qPrompt) {
+    steps.push(`Core Check: ${qPrompt.slice(0, 140)}${qPrompt.length > 140 ? "..." : ""}`);
   }
   if (rawExp) {
-    steps.push(`${steps.length + 1}. Step-by-Step Solution: ${rawExp}`);
+    steps.push(`Short Solution: ${rawExp}`);
   } else if (correctLetter) {
-    steps.push(
-      `${steps.length + 1}. Verified Answer: Option ${correctLetter}${correctText ? ` (${correctText})` : ""} satisfies the condition cleanly.`
-    );
-  } else {
-    steps.push(`${steps.length + 1}. Verify each clause against the question prompt and attached frame.`);
+    steps.push(`Verified Match: Option ${correctLetter}${correctText ? ` (${correctText})` : ""} satisfies the condition directly.`);
   }
 
   return {
     source: "local-structured",
-    language: effectiveLang,
+    language: responseLang,
+    finalAnswer,
+    correctionNote,
     hint,
-    shortcutMethod: isQuantDi
-      ? "Ratio / Shortcut Method: Reduce values to a base ratio or fraction first, and cross-check unit digits against the 4 options."
-      : "",
-    steps
+    shortcutMethod,
+    steps,
+    eliminationNote
   };
 }
 
@@ -264,6 +408,7 @@ export class DoubtSolverController {
     this.isSolving = false;
     this.attachedImage = null; // { dataUrl, label, name }
     this.lastSolved = null;
+    this.followUpHistory = [];
     this.memoryCache = new Map();
 
     this._cacheDom();
@@ -294,10 +439,16 @@ export class DoubtSolverController {
       statusLine: document.getElementById("doubtStatusLine"),
       outputWrap: document.getElementById("doubtOutputWrap"),
       cacheBadge: document.getElementById("doubtCacheBadge"),
+      finalAnswerCard: document.getElementById("doubtFinalAnswerCard"),
+      finalAnswerText: document.getElementById("doubtFinalAnswerText"),
+      correctionBox: document.getElementById("doubtCorrectionBox"),
+      correctionText: document.getElementById("doubtCorrectionText"),
       hintText: document.getElementById("doubtHintText"),
       shortcutBox: document.getElementById("doubtShortcutBox"),
       shortcutText: document.getElementById("doubtShortcutText"),
       stepsList: document.getElementById("doubtStepsList"),
+      eliminationBox: document.getElementById("doubtEliminationBox"),
+      eliminationText: document.getElementById("doubtEliminationText"),
       followUpThread: document.getElementById("doubtFollowUpThread"),
       followUpForm: document.getElementById("doubtFollowUpForm"),
       followUpInput: document.getElementById("doubtFollowUpInput"),
@@ -347,11 +498,16 @@ export class DoubtSolverController {
   }
 
   updateContext({ view, test, question, questionNumber, lang } = {}) {
+    const prevQKey = `${this.context.test?.id || ""}::${this.context.question?.id ?? ""}`;
     if (view !== undefined) this.context.view = view;
     if (test !== undefined) this.context.test = test;
     if (question !== undefined) this.context.question = question;
     if (questionNumber !== undefined) this.context.questionNumber = questionNumber;
     if (lang !== undefined) this.context.lang = lang;
+    const nextQKey = `${this.context.test?.id || ""}::${this.context.question?.id ?? ""}`;
+    if (prevQKey !== nextQKey) {
+      this.followUpHistory = [];
+    }
     this._syncAvailability();
     this._renderContextHeader();
   }
@@ -589,9 +745,12 @@ export class DoubtSolverController {
           languageLock: payload.languageLock,
           imageHash: payload.imageHash,
           textHash: payload.textHash,
+          finalAnswer: payload.finalAnswer || "",
+          correctionNote: payload.correctionNote || "",
           hint: payload.hint,
           shortcutMethod: payload.shortcutMethod || "",
           steps: payload.steps,
+          eliminationNote: payload.eliminationNote || "",
           uid: authService.user.uid,
           updatedAt: new Date().toISOString()
         },
@@ -612,8 +771,15 @@ export class DoubtSolverController {
     imageDataUrl,
     imageHash,
     textHash,
-    followUpQuestion = ""
+    followUpQuestion = "",
+    conversationHistory = []
   }) {
+    const responseLang = detectUserDoubtLanguage(followUpQuestion || textDoubt, requestedLang, languageLock);
+    const systemInstruction = buildDoubtSystemInstruction({
+      languageLock,
+      responseLang,
+      subjectName: String(question?.section || question?.subject || test?.subject || "Mock Test")
+    });
     const endpoint = String(CONFIG.doubtSolver?.endpoint || "").trim();
     if (endpoint && typeof fetch === "function") {
       const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -624,12 +790,14 @@ export class DoubtSolverController {
           headers: { "Content-Type": "application/json" },
           signal: controller?.signal,
           body: JSON.stringify({
+            systemInstruction,
             testId: test?.id || "",
             questionId: question?.id ?? null,
             languageLock,
-            requestedLang: languageLock !== "none" ? languageLock : requestedLang,
+            requestedLang: languageLock !== "none" ? languageLock : responseLang,
             textDoubt,
             followUpQuestion,
+            conversationHistory,
             imageDataUrl: imageDataUrl || null,
             imageHash,
             textHash
@@ -637,13 +805,16 @@ export class DoubtSolverController {
         });
         if (res.ok) {
           const data = await res.json();
-          if (data && (data.hint || Array.isArray(data.steps))) {
+          if (data && (data.finalAnswer || data.hint || Array.isArray(data.steps))) {
             return {
               source: "backend-ai",
-              language: languageLock !== "none" ? languageLock : requestedLang,
+              language: languageLock !== "none" ? languageLock : responseLang,
+              finalAnswer: String(data.finalAnswer || ""),
+              correctionNote: String(data.correctionNote || ""),
               hint: String(data.hint || ""),
               shortcutMethod: String(data.shortcutMethod || ""),
-              steps: Array.isArray(data.steps) ? data.steps.map(String) : []
+              steps: Array.isArray(data.steps) ? data.steps.map(String) : [],
+              eliminationNote: String(data.eliminationNote || "")
             };
           }
         }
@@ -663,7 +834,8 @@ export class DoubtSolverController {
       textDoubt,
       hasImage: Boolean(imageDataUrl),
       imageSourceLabel: this.attachedImage?.label || "",
-      followUpQuestion
+      followUpQuestion,
+      conversationHistory
     });
   }
 
@@ -673,6 +845,16 @@ export class DoubtSolverController {
     if (this.dom.cacheBadge) {
       this.dom.cacheBadge.hidden = !fromCache;
       this.dom.cacheBadge.textContent = fromCache ? "Cached" : "";
+    }
+    if (this.dom.finalAnswerCard && this.dom.finalAnswerText) {
+      const hasFinal = Boolean(result.finalAnswer);
+      this.dom.finalAnswerCard.hidden = !hasFinal;
+      this.dom.finalAnswerText.textContent = result.finalAnswer || "";
+    }
+    if (this.dom.correctionBox && this.dom.correctionText) {
+      const hasCorrection = Boolean(result.correctionNote);
+      this.dom.correctionBox.hidden = !hasCorrection;
+      this.dom.correctionText.textContent = result.correctionNote || "";
     }
     if (this.dom.hintText) {
       this.dom.hintText.textContent = result.hint || "";
@@ -689,6 +871,11 @@ export class DoubtSolverController {
         li.textContent = step;
         this.dom.stepsList.appendChild(li);
       });
+    }
+    if (this.dom.eliminationBox && this.dom.eliminationText) {
+      const hasElim = Boolean(result.eliminationNote);
+      this.dom.eliminationBox.hidden = !hasElim;
+      this.dom.eliminationText.textContent = result.eliminationNote || "";
     }
   }
 
@@ -754,7 +941,23 @@ export class DoubtSolverController {
         solved = record;
       }
 
-      this.lastSolved = { ...solved, keyMeta };
+      this.lastSolved = {
+        ...solved,
+        keyMeta,
+        imageDataUrl: imageDataUrl || "",
+        originalTextDoubt: textDoubt
+      };
+      this.followUpHistory = [
+        {
+          role: "user",
+          text: textDoubt || `[${question?.section || "Question"} Q${questionNumber}]`,
+          hasImage: Boolean(imageDataUrl)
+        },
+        {
+          role: "assistant",
+          text: [solved.finalAnswer, solved.shortcutMethod, ...(solved.steps || [])].filter(Boolean).join(" ")
+        }
+      ];
       if (this.dom.followUpThread) {
         this.dom.followUpThread.innerHTML = "";
         this.dom.followUpThread.hidden = true;
@@ -774,12 +977,14 @@ export class DoubtSolverController {
 
     const { test, question, questionNumber, lang } = this.context;
     const languageLock = resolveQuestionLanguageLock(question, test);
+    const activeImgDataUrl = this.attachedImage?.dataUrl || this.lastSolved?.imageDataUrl || "";
+    const priorSignature = this.followUpHistory.map((m) => m.text).join("|").slice(0, 120);
     const keyMeta = await buildDoubtCacheKey({
       testId: test?.id || "",
       questionId: question?.id ?? questionNumber,
       languageLock,
-      imageDataUrl: this.attachedImage?.dataUrl || "",
-      textDoubt: `followup::${qText}`
+      imageDataUrl: activeImgDataUrl,
+      textDoubt: `followup::${priorSignature}::${qText}`
     });
 
     let answer = this._readCachedResult(keyMeta.cacheKey);
@@ -790,14 +995,23 @@ export class DoubtSolverController {
         questionNumber,
         languageLock,
         requestedLang: lang,
-        textDoubt: String(this.dom.textInput?.value || "").trim(),
-        imageDataUrl: this.attachedImage?.dataUrl || "",
+        textDoubt: String(this.dom.textInput?.value || this.lastSolved?.originalTextDoubt || "").trim(),
+        imageDataUrl: activeImgDataUrl,
         imageHash: keyMeta.imageHash,
         textHash: keyMeta.textHash,
-        followUpQuestion: qText
+        followUpQuestion: qText,
+        conversationHistory: this.followUpHistory
       });
       this._writeCachedResult(keyMeta.cacheKey, answer);
     }
+
+    const answerSummary = [answer.finalAnswer, answer.correctionNote, answer.shortcutMethod, ...(answer.steps || []), answer.eliminationNote]
+      .filter(Boolean)
+      .join(" ");
+    this.followUpHistory.push(
+      { role: "user", text: qText, hasImage: Boolean(activeImgDataUrl) },
+      { role: "assistant", text: answerSummary }
+    );
 
     if (this.dom.followUpThread) {
       const item = document.createElement("div");
@@ -805,7 +1019,7 @@ export class DoubtSolverController {
       const qStrong = document.createElement("strong");
       qStrong.textContent = `You: ${qText}`;
       const aP = document.createElement("p");
-      aP.textContent = [answer.hint, ...(answer.steps || [])].filter(Boolean).join(" ");
+      aP.textContent = answerSummary;
       item.append(qStrong, aP);
       this.dom.followUpThread.appendChild(item);
       this.dom.followUpThread.hidden = false;
