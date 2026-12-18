@@ -1,4 +1,4 @@
-const CACHE_NAME = "testpro-pwa-v63";
+const CACHE_NAME = "testpro-pwa-v64";
 const APP_SHELL_ASSETS = [
   "./",
   "./index.html",
