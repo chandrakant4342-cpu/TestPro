@@ -2132,19 +2132,34 @@
           <span id="doubtCacheBadge" class="doubt-cache-badge" hidden>Cached</span>
         </div>
 
-        <div class="doubt-hint-card">
-          <div class="doubt-card-kicker">Quick Hint</div>
-          <p id="doubtHintText" class="doubt-hint-text"></p>
+        <div id="doubtFinalAnswerCard" class="doubt-final-answer-card" hidden>
+          <div class="doubt-card-kicker">Direct Answer / Conclusion</div>
+          <p id="doubtFinalAnswerText" class="doubt-final-answer-text"></p>
+        </div>
+
+        <div id="doubtCorrectionBox" class="doubt-correction-card" hidden>
+          <div class="doubt-card-kicker">Quick Clarification</div>
+          <p id="doubtCorrectionText" class="doubt-correction-text"></p>
         </div>
 
         <div id="doubtShortcutBox" class="doubt-shortcut-card" hidden>
-          <div class="doubt-card-kicker">Ratio / Shortcut Method</div>
+          <div class="doubt-card-kicker">Exam Shortcut (Ratio / Substitution / Trick)</div>
           <p id="doubtShortcutText" class="doubt-shortcut-text"></p>
         </div>
 
         <div class="doubt-steps-card">
-          <div class="doubt-card-kicker">Step-by-Step Solution</div>
+          <div class="doubt-card-kicker">Short Steps</div>
           <ol id="doubtStepsList" class="doubt-steps-list"></ol>
+        </div>
+
+        <div id="doubtEliminationBox" class="doubt-elimination-card" hidden>
+          <div class="doubt-card-kicker">Why Other Options Are Incorrect</div>
+          <p id="doubtEliminationText" class="doubt-elimination-text"></p>
+        </div>
+
+        <div class="doubt-hint-card">
+          <div class="doubt-card-kicker">Quick Hint</div>
+          <p id="doubtHintText" class="doubt-hint-text"></p>
         </div>
 
         <div id="doubtFollowUpThread" class="doubt-followup-thread" hidden></div>
