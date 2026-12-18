@@ -278,17 +278,7 @@ export const CONFIG = {
     }
   },
 
-  fallbackAttemptCounts: {},
-
-  doubtSolver: {
-    enabled: true,
-    endpoint: "",
-    timeoutMs: 12000,
-    maxImageBytes: 4 * 1024 * 1024,
-    cacheStoragePrefix: "testpro_doubt_cache_v1::",
-    firestoreDoubtsCollection: "doubtSolutions",
-    cacheMaxEntries: 120
-  }
+  fallbackAttemptCounts: {}
 };
 
 export const firebaseConfig = CONFIG.firebase;
