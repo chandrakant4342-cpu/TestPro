@@ -131,6 +131,57 @@
           }
         ]
       }
+    ],
+    "state-exams": [
+      {
+        "rowLabel": "State Exam Folders",
+        "group": "exam-folder",
+        "folders": [
+          {
+            "id": "up-police",
+            "label": "UP Police",
+            "parent": "state-exams",
+            "group": "exam-folder",
+            "iconPng": "./icons/up-police.png",
+            "tabs": [
+              {
+                "id": "sectional-test",
+                "label": "Sectional Test",
+                "group": "sectional"
+              },
+              {
+                "id": "full-mock",
+                "label": "FULL MOCK",
+                "group": "full-mock"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rowLabel": null,
+        "group": "sectional",
+        "folders": [
+          {
+            "id": "sectional-test",
+            "label": "Sectional Test",
+            "parent": "up-police",
+            "group": "sectional"
+          }
+        ]
+      },
+      {
+        "rowLabel": null,
+        "group": "full-mock",
+        "folders": [
+          {
+            "id": "full-mock",
+            "label": "FULL MOCK",
+            "parent": "up-police",
+            "group": "full-mock"
+          }
+        ]
+      }
     ]
   },
   "testFiles": [
@@ -146,7 +197,15 @@
     "./data/railway/science/railway-science-set-1.json",
     "./data/railway/science/railway-science-set-2.json",
     "./data/ssc/polity/salient-features-of-the-constitution.json",
-    "./data/railway/polity/salient-features-of-the-constitution.json"
+    "./data/railway/polity/salient-features-of-the-constitution.json",
+    "./data/railway/full-mock/railway-ntpc-cbt-1.json",
+    "./data/railway/full-mock/ntpc-cbt1-full-mock-2.json",
+    "./data/railway/full-mock/station-master-full-mock-1.json",
+    "./data/railway/full-mock/ntpc-cbt1-full-mock-3.json",
+    "./data/railway/sectional/railway-sectional-math-mock-1.json",
+    "./data/railway/full-mock/ntpc-cbt1-full-mock-4.json",
+    "./data/ssc/full-mock/ssc-cgl-tier-1-full-mock-1.json",
+    "./data/ssc/full-mock/ssc-cgl-tier-1-full-mock-2.json"
   ],
   "tests": []
 }
