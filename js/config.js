@@ -128,13 +128,8 @@ export const CONFIG = {
         negativeMarks: 0.5,
         durationMinutes: 20
       },
-      logoSvg: `
-        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <path d="M18 3.5L29.5 7.8V16.6C29.5 24 24.4 30.2 18 32.5C11.6 30.2 6.5 24 6.5 16.6V7.8L18 3.5Z" fill="#ECFDF5" stroke="#059669" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M18 8.2L24.8 10.8V16.5C24.8 21.4 21.8 25.5 18 27.2C14.2 25.5 11.2 21.4 11.2 16.5V10.8L18 8.2Z" fill="#059669" opacity="0.16"/>
-          <path d="M18 11.5L19.6 15.1L23.5 15.5L20.5 18.1L21.4 21.9L18 19.9L14.6 21.9L15.5 18.1L12.5 15.5L16.4 15.1L18 11.5Z" fill="#059669"/>
-        </svg>
-      `
+      iconPng: "./icons/state-exams-emblem.png",
+      logoSvg: `<img src="./icons/state-exams-emblem.png" alt="State Exams" class="exam-emblem-png" aria-hidden="true" />`
     }
   ],
 
