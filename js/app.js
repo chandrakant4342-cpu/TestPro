@@ -1435,11 +1435,22 @@ export class TestProApp {
     const [seg, arg, arg2] = rawRoute.split("/");
     const searchParams =
       typeof window !== "undefined" ? new URLSearchParams(window.location.search || "") : new URLSearchParams();
-    const qAttemptId = searchParams.get("attemptId") || null;
-    const qTestId = searchParams.get("testId") || null;
+    const qAttemptId = searchParams.get("attemptId") || searchParams.get("attempt_id") || null;
+    const qTestId = searchParams.get("testId") || searchParams.get("test_id") || null;
+    const qView = String(searchParams.get("view") || "").trim().toLowerCase();
     const decodedArg = arg ? decodeURIComponent(arg) : null;
     const decodedArg2 = arg2 ? decodeURIComponent(arg2) : null;
 
+    if (!rawRoute && qTestId && (qView === "solutions" || qView === "solution" || qView === "analytics")) {
+      return {
+        view: qView === "analytics" ? "analytics" : "solutions",
+        section: this.activeSectionId,
+        testId: qTestId,
+        attemptId: qAttemptId,
+        hubTab: "history",
+        overlay: null
+      };
+    }
     if ((!rawRoute || seg === "landing") && !qTestId) {
       return {
         view: "landing",
@@ -1542,10 +1553,14 @@ export class TestProApp {
     }
 
     const nextHash = this._buildHash(nextState);
+    const nextUrl =
+      typeof window !== "undefined"
+        ? `${window.location.pathname || "/"}${window.location.search || ""}${nextHash}`
+        : nextHash;
     if (mode === "replace") {
-      window.history.replaceState(nextState, "", nextHash);
+      window.history.replaceState(nextState, "", nextUrl);
     } else {
-      window.history.pushState(nextState, "", nextHash);
+      window.history.pushState(nextState, "", nextUrl);
     }
   }
 
