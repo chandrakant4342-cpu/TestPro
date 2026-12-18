@@ -1,21 +1,8 @@
 {
   "exam": "State Exams",
   "section": "state-exams",
-  "examFolder": "up-police",
-  "parent": "state-exams",
-  "group": "full-mock",
-  "subSection": "full-mock",
-  "subject": "UP Police FULL MOCK",
-  "marking": {
-    "correct": 2,
-    "wrong": 0,
-    "unattempted": 0
-  },
-  "negative_marking": 0,
-  "negative_marking_enabled": false,
-  "defaultDurationMinutes": 120,
-  "sets": [],
-  "setFiles": [
-    "./data/state-exams/up-police/full-mock/up-police-selection-mock-1-v3.json"
-  ]
+  "childIndexes": [
+    "./data/state-exams/up-police/index.json"
+  ],
+  "sets": []
 }
