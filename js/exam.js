@@ -504,7 +504,8 @@ export function getTestRules(test) {
   const section = getSectionMeta(test?.section || test?.category);
   const secMarking = section?.marking || {};
   const noNeg = hasNoNegativeMarking(test);
-  const positiveMarks = test?.positiveMarks ?? secMarking.positiveMarks ?? CONFIG.markingDefaults.positiveMarks;
+  const positiveMarks =
+    test?.positiveMarks ?? test?.positive_marking ?? secMarking.positiveMarks ?? CONFIG.markingDefaults.positiveMarks;
   const rawNeg =
     test?.negativeMarks ??
     test?.negative_marking ??
@@ -512,7 +513,8 @@ export function getTestRules(test) {
     CONFIG.markingDefaults.negativeMarks;
   const negativeMarks = noNeg ? 0 : Math.abs(Number(rawNeg));
   return {
-    durationMinutes: test?.durationMinutes ?? secMarking.durationMinutes ?? CONFIG.markingDefaults.durationMinutes,
+    durationMinutes:
+      test?.durationMinutes ?? test?.duration_minutes ?? secMarking.durationMinutes ?? CONFIG.markingDefaults.durationMinutes,
     positiveMarks,
     negativeMarks,
     negative_marking: noNeg ? 0 : negativeMarks,
@@ -637,6 +639,30 @@ export function getLocalizedQuestionData(question, requestedLang = "en", { testI
       usedFallback: false,
       needsTranslation: false,
       englishOnly: true
+    };
+  }
+  const isStrictHindiSection = Boolean(
+    !isRailwayId &&
+      (question?.hindiOnly || String(question?.language_lock || "").trim().toLowerCase() === "hi")
+  );
+  if (isStrictHindiSection) {
+    const hiOnly = readRawTranslationForLang(question, "hi");
+    return {
+      prompt: hiOnly?.prompt || String(question?.question_hi || question?.question_en || question?.question || ""),
+      options: hiOnly?.options?.length
+        ? hiOnly.options
+        : Array.isArray(question?.options_hi)
+          ? question.options_hi
+          : Array.isArray(question?.options_en)
+            ? question.options_en
+            : [],
+      explanation: hiOnly?.explanation || String(question?.explanation_hi || question?.explanation_en || question?.explanation || ""),
+      requestedLang: normalizeLanguageCode(requestedLang || "en"),
+      actualLang: "hi",
+      usedFallback: false,
+      needsTranslation: false,
+      hindiOnly: true,
+      language_lock: "hi"
     };
   }
   const reqCode = CONFIG.features.enableBilingual ? normalizeLanguageCode(requestedLang) : "en";
