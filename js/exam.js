@@ -601,6 +601,24 @@ function readRawTranslationForLang(question, code) {
 }
 
 export function getLocalizedQuestionData(question, requestedLang = "en", { testId = "" } = {}) {
+  const isStrictEnglishSection = Boolean(
+    question?.englishOnly ||
+      (String(testId || "") === "ssc-cgl-tier-1-full-mock-2" &&
+        /english comprehension/i.test(String(question?.section || question?.subject || "")))
+  );
+  if (isStrictEnglishSection) {
+    const enOnly = readRawTranslationForLang(question, "en");
+    return {
+      prompt: enOnly?.prompt || String(question?.question_en || question?.question || ""),
+      options: enOnly?.options?.length ? enOnly.options : Array.isArray(question?.options_en) ? question.options_en : [],
+      explanation: enOnly?.explanation || String(question?.explanation_en || question?.explanation || ""),
+      requestedLang: normalizeLanguageCode(requestedLang || "en"),
+      actualLang: "en",
+      usedFallback: false,
+      needsTranslation: false,
+      englishOnly: true
+    };
+  }
   const reqCode = CONFIG.features.enableBilingual ? normalizeLanguageCode(requestedLang) : "en";
   const allCodes = getSupportedLanguages().map((l) => l.code);
   const directEntry = readRawTranslationForLang(question, reqCode);
