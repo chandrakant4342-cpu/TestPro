@@ -267,18 +267,24 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
       }
     });
 
+    const qSection = String(q.section || q.subject || q.topic || "").trim();
+    const isEnglishOnly = Boolean(
+      q.englishOnly ||
+        (String(rawSet.id || "") === "ssc-cgl-tier-1-full-mock-2" && /english comprehension/i.test(qSection))
+    );
     const normalizedQuestion = {
       id: q.id ?? idx + 1,
-      section: String(q.section || q.subject || q.topic || "").trim(),
+      section: qSection,
+      ...(isEnglishOnly ? { englishOnly: true } : {}),
       question_en: String(qEn),
-      question_hi: String(qHi),
+      question_hi: isEnglishOnly ? String(qEn) : String(qHi),
       options_en: optsEn.map((o) => String(o)),
-      options_hi: optsHi.map((o) => String(o)),
+      options_hi: (isEnglishOnly ? optsEn : optsHi).map((o) => String(o)),
       correctIndex: Number.isFinite(correctIdx) ? correctIdx : 0,
       explanation_en: String(expEn),
-      explanation_hi: String(expHi),
-      ...extraLangFields,
-      translations
+      explanation_hi: isEnglishOnly ? String(expEn) : String(expHi),
+      ...(isEnglishOnly ? {} : extraLangFields),
+      translations: isEnglishOnly && translations.en ? { en: translations.en } : translations
     };
     if (q.diTable && typeof q.diTable === "object") {
       normalizedQuestion.diTable = q.diTable;
