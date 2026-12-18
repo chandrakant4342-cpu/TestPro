@@ -8,8 +8,7 @@
  */
 
 const CONNECTIVITY_URL = "./data/tests.json";
-const FALLBACK_CONNECTIVITY_URL = "./manifest.json";
-const PROBE_TIMEOUT_MS = 10000;
+const PROBE_TIMEOUT_MS = 5000;
 
 let isCurrentlyOnline = typeof navigator !== "undefined" ? navigator.onLine !== false : true;
 const statusListeners = new Set();
@@ -58,29 +57,12 @@ export async function checkLiveConnectivity() {
       cache: "no-store",
       signal: controller.signal
     });
-    if (res && res.ok) {
-      syncOfflineUI(true);
-      return true;
-    }
-    // Fallback probe so a transient CDN/manifest glitch doesn't falsely show "No Internet"
-    if (typeof navigator === "undefined" || navigator.onLine !== false) {
-      const fb = await fetch(`${FALLBACK_CONNECTIVITY_URL}?_ping=${Date.now()}`, {
-        method: "GET",
-        cache: "no-store",
-        signal: controller.signal
-      }).catch(() => null);
-      if (fb && fb.ok) {
-        syncOfflineUI(true);
-        return true;
-      }
-    }
-    const stillOnline = typeof navigator !== "undefined" && navigator.onLine !== false && res?.status !== 503;
-    syncOfflineUI(stillOnline);
-    return stillOnline;
+    const ok = Boolean(res && res.ok);
+    syncOfflineUI(ok);
+    return ok;
   } catch {
-    const hasNavOnline = typeof navigator !== "undefined" && navigator.onLine === true;
     syncOfflineUI(false);
-    return hasNavOnline ? false : false;
+    return false;
   } finally {
     window.clearTimeout(timeoutId);
   }
