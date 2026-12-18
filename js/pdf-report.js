@@ -11,7 +11,53 @@
  * an in-house vector PDF 1.4 writer with genuine /Subtype /Link annotations.
  */
 
-import { buildQrMatrixForUrl, getSubjectVisualMeta } from "./scorecard.js";
+import {
+  buildQrMatrixForUrl,
+  getSubjectVisualMeta,
+  hasNoNegativeMarking,
+  isUpPoliceTest
+} from "./scorecard.js";
+
+function normalizePdfReportMarking(rawData) {
+  const d = rawData && typeof rawData === "object" ? { ...rawData } : {};
+  const noNeg = hasNoNegativeMarking(d) || isUpPoliceTest(d);
+  if (!noNeg) return d;
+
+  const pos = Number(d.positiveMarks ?? 2);
+  let totalScore = Number(d.totalScore ?? 0);
+  const sections = Array.isArray(d.sections)
+    ? d.sections.map((sec) => {
+        const correctCount = Number(sec?.correct ?? 0);
+        const recomputedScore = Number((correctCount * pos).toFixed(2));
+        const currentScore = Number(sec?.score ?? recomputedScore);
+        const nextScore = Number(sec?.incorrect ?? 0) > 0 && currentScore < recomputedScore
+          ? recomputedScore
+          : currentScore;
+        return { ...sec, score: nextScore };
+      })
+    : [];
+
+  if (sections.length > 0 && Number(d.incorrect ?? 0) > 0 && totalScore < Number((Number(d.correct ?? 0) * pos).toFixed(2))) {
+    totalScore = Number(sections.reduce((sum, s) => sum + Number(s.score || 0), 0).toFixed(2));
+  }
+  const maxScore = Number(d.maxScore || 1);
+  const scorePercent = maxScore > 0 ? Math.max(0, Math.min(100, Number(((totalScore / maxScore) * 100).toFixed(1)))) : 0;
+  const benchmarks = d.benchmarks ? { ...d.benchmarks, studentScore: totalScore } : undefined;
+
+  return {
+    ...d,
+    negative_marking: 0,
+    negative_marking_enabled: false,
+    negativeMarks: 0,
+    positiveMarks: pos,
+    totalScore,
+    scorePercent,
+    scoreText: `${totalScore} / ${d.maxScore}`,
+    ...(benchmarks ? { benchmarks } : {}),
+    sections,
+    markingNote: `+${pos} | No Negative Marking (0)`
+  };
+}
 
 const TELEGRAM_URL = "https://t.me/testproyourexampartner";
 const TELEGRAM_SHORT = "t.me/testproyourexampartner";
@@ -150,7 +196,8 @@ function truncateToChars(str, maxChars) {
   return s.length <= maxChars ? s : `${s.slice(0, Math.max(3, maxChars - 3))}...`;
 }
 
-function normalizeReportPayload(rawData = {}) {
+function normalizeReportPayload(rawInput = {}) {
+  const rawData = normalizePdfReportMarking(rawInput);
   const totalScore = Number(rawData.totalScore ?? rawData.score ?? 0) || 0;
   const maxScore = Math.max(1, Number(rawData.maxScore ?? 100) || 100);
   const rankNum = rawData.rankNum ?? (String(rawData.rankText || "1").replace(/[^\d]/g, "") || "1");
@@ -211,6 +258,9 @@ function normalizeReportPayload(rawData = {}) {
     ),
     sections: Array.isArray(rawData.sections) ? rawData.sections.slice(0, 6) : [],
     benchmarks,
+    negative_marking: rawData.negative_marking,
+    negative_marking_enabled: rawData.negative_marking_enabled,
+    markingNote: rawData.markingNote ? pdfSafeText(rawData.markingNote) : "",
     telegramUrl: TELEGRAM_URL,
     telegramShort: TELEGRAM_SHORT
   };
@@ -320,7 +370,8 @@ export function buildVectorScorecardPdfBlob(rawData) {
   textCenter("OFFICIAL SCORECARD", W / 2 + 60, 87.5, 7, true, "#FDE68A");
 
   textCenter(`EXAM: ${truncateToChars(d.testTitle, 44)}`, W / 2, 111, 13, true, "#0F172A");
-  textCenter(`${d.examLabel} | FULL LENGTH CBT`, W / 2, 125, 8.5, true, "#334155");
+  const subtitleLine = d.markingNote ? `${d.examLabel} | ${d.markingNote}` : `${d.examLabel} | FULL LENGTH CBT`;
+  textCenter(subtitleLine, W / 2, 125, 8.5, true, "#334155");
   textCenter(`DATE: ${truncateToChars(d.completedText, 24)}`, W / 2, 138, 8, false, "#64748B");
 
   // 2. Candidate Card + Overlapping Gold Circular AIR Seal
@@ -602,7 +653,8 @@ function renderWithJsPdf(jsPDFCtor, rawData, iconDataUrl = null) {
   doc.text(`EXAM: ${truncateToChars(d.testTitle, 44)}`, W / 2, 111, { align: "center" });
   doc.setFontSize(8.5);
   setTxt("#334155");
-  doc.text(`${d.examLabel} | FULL LENGTH CBT`, W / 2, 125, { align: "center" });
+  const subtitleLine = d.markingNote ? `${d.examLabel} | ${d.markingNote}` : `${d.examLabel} | FULL LENGTH CBT`;
+  doc.text(subtitleLine, W / 2, 125, { align: "center" });
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
   setTxt("#64748B");
@@ -860,18 +912,19 @@ function renderWithJsPdf(jsPDFCtor, rawData, iconDataUrl = null) {
 }
 
 export async function generatePerformanceReportPdfBlob(data) {
+  const normalizedData = normalizePdfReportMarking(data);
   const [jsPDFCtor, iconDataUrl] = await Promise.all([
     loadJsPdfConstructor(),
     loadOfficialTestProIconDataUrl()
   ]);
   if (typeof jsPDFCtor === "function") {
     try {
-      return renderWithJsPdf(jsPDFCtor, data, iconDataUrl);
+      return renderWithJsPdf(jsPDFCtor, normalizedData, iconDataUrl);
     } catch (err) {
       console.warn("[TestPro PDF] jsPDF render fallback to built-in vector PDF:", err?.message || err);
     }
   }
-  return buildVectorScorecardPdfBlob(data);
+  return buildVectorScorecardPdfBlob(normalizedData);
 }
 
 export async function downloadPerformanceReportPdf(data) {
