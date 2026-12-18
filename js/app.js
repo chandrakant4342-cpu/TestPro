@@ -277,7 +277,7 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
     const qSection = String(q.section || q.subject || q.topic || "").trim();
     const isEnglishOnly = Boolean(
       q.englishOnly ||
-        (String(rawSet.id || "") === "ssc-cgl-tier-1-full-mock-2" && /english comprehension/i.test(qSection))
+      (String(rawSet.id || "") === "ssc-cgl-tier-1-full-mock-2" && /english comprehension/i.test(qSection))
     );
     const normalizedQuestion = {
       id: q.id ?? idx + 1,
@@ -334,7 +334,7 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
   };
 }
 
-class TestProApp {
+export class TestProApp {
   constructor() {
     this.tests = [];
     this.sectionStructures = {};
@@ -359,7 +359,10 @@ class TestProApp {
     this._isRestoringFromHistory = false;
     this._historyReady = false;
     this._initialAuthResolved = false;
+    this.authLoading = true;
+    this.attemptLoading = false;
     this._activeTestId = null;
+    this._activeAttemptId = null;
 
     this._cacheDom();
     this._applyTheme(this.currentTheme, false);
@@ -980,8 +983,12 @@ class TestProApp {
       }
     });
 
-    const initialResume = this.examEngine?.peekInitialResumeDraft?.(window.location.hash) || null;
-    if (initialResume) {
+    const initialRoutePre = this._parseHash(window.location.hash);
+    const isReviewRouteOnBoot = initialRoutePre.view === "solutions" || initialRoutePre.view === "analytics";
+    const initialResume = !isReviewRouteOnBoot
+      ? this.examEngine?.peekInitialResumeDraft?.(window.location.hash) || null
+      : null;
+    if (initialResume || isReviewRouteOnBoot) {
       document.documentElement.classList.add("tp-resuming-exam");
     }
 
@@ -990,6 +997,7 @@ class TestProApp {
     const attachProfileAuth = async () => {
       if (this.profileAuth) {
         this._initialAuthResolved = true;
+        this.authLoading = false;
         this._renderAuthSlot(authService.getAuthState());
         this._syncLandingGate();
         return;
@@ -1008,6 +1016,8 @@ class TestProApp {
             profile?.targetExam &&
             !isBackgroundSync &&
             this.currentView !== "exam" &&
+            this.currentView !== "solutions" &&
+            this.currentView !== "analytics" &&
             (wasEditingOverlay || (isInitialLoad && !hasExplicitHashSection) || (!silent && !hasExplicitHashSection))
           ) {
             this.selectSection(profile.targetExam, { historyMode: "none" });
@@ -1032,7 +1042,14 @@ class TestProApp {
               "replace"
             );
           }
-          if (profile?.fullName && !silent && !isBackgroundSync && this.currentView !== "exam") {
+          if (
+            profile?.fullName &&
+            !silent &&
+            !isBackgroundSync &&
+            this.currentView !== "exam" &&
+            this.currentView !== "solutions" &&
+            this.currentView !== "analytics"
+          ) {
             const meta = getSectionMeta(profile.targetExam || this.activeSectionId);
             this.showToast(`Welcome, ${profile.fullName}! ${meta.label} section selected.`);
           }
@@ -1040,11 +1057,14 @@ class TestProApp {
         onAuthUserChanged: (user, profile) => {
           this._applyCandidateProfile(profile);
           if (!user && !profile) {
+            if (this.authLoading || this.attemptLoading) return;
             const authConfigured = Boolean(authService.getAuthState().isConfigured);
-            if (this.currentView === "exam" && !authConfigured) {
+            if ((this.currentView === "exam" || this.currentView === "solutions") && !authConfigured) {
               return;
             }
             this.examEngine?.abortSession();
+            this.examEngine?.closeSolutionViewer?.({ navigate: false });
+            this.examEngine?.clearReviewContext?.();
             this.dom.infoModal.hidden = true;
             if (this.currentView !== "dashboard") {
               this.navigateView("dashboard", { historyMode: "none" });
@@ -1064,6 +1084,7 @@ class TestProApp {
         }
       });
       this._initialAuthResolved = true;
+      this.authLoading = false;
       this._renderAuthSlot(authService.getAuthState());
       this._syncLandingGate();
       this._refreshDashboardData();
@@ -1150,6 +1171,24 @@ class TestProApp {
 
     const testsPromise = this._loadTests();
 
+    if (isReviewRouteOnBoot) {
+      // Explicit authLoading -> attemptLoading sequence before any fallback redirect
+      this.authLoading = true;
+      await Promise.all([authInitPromise, testsPromise]);
+      if (authService.isReady) {
+        await attachProfileAuth();
+      } else {
+        this._initialAuthResolved = true;
+        this.authLoading = false;
+      }
+      await this._initRouteHistory();
+      document.documentElement.classList.remove("tp-resuming-exam");
+      this._syncLandingGate();
+      this._syncOfflineScreenState(isAppOnline());
+      this._refreshDashboardData();
+      return;
+    }
+
     if (optimisticProfile) {
       const initialHash = this._parseHash(window.location.hash);
       const hasExplicitHashSection = initialHash?.view === "dashboard" && Boolean(initialHash?.section);
@@ -1157,8 +1196,9 @@ class TestProApp {
         this.selectSection(optimisticProfile.targetExam, { historyMode: "none" });
       }
       this._initialAuthResolved = true;
+      this.authLoading = false;
       this._renderAuthSlot(preAuthState);
-      if (initialHash.view === "instructions" || initialHash.view === "analytics") {
+      if (initialHash.view === "instructions" || initialHash.view === "analytics" || initialHash.view === "solutions") {
         await testsPromise;
       }
       await this._initRouteHistory();
@@ -1177,6 +1217,7 @@ class TestProApp {
 
     if (!preAuthState.user) {
       this._initialAuthResolved = true;
+      this.authLoading = false;
       this._renderAuthSlot(preAuthState);
       this._syncLandingGate();
       this._syncOfflineScreenState(isAppOnline());
@@ -1195,6 +1236,7 @@ class TestProApp {
       await attachProfileAuth();
     } else {
       this._initialAuthResolved = true;
+      this.authLoading = false;
     }
     await this._initRouteHistory();
     this._syncLandingGate();
@@ -1344,13 +1386,14 @@ class TestProApp {
     return Boolean(authService.getAuthState().isLoggedIn && this.currentProfile);
   }
 
-  _buildRouteState({ view, section, subSection, testId, hubTab, overlay, seq } = {}) {
+  _buildRouteState({ view, section, subSection, testId, attemptId, hubTab, overlay, seq } = {}) {
     return {
       tpRoute: true,
       view: view || (this._isUnlocked() ? this.currentView : "landing"),
       section: section || this.activeSectionId || "ssc",
       subSection: subSection || this.activeSubSectionId || "sectional-test",
       testId: testId !== undefined ? testId : this._activeTestId,
+      attemptId: attemptId !== undefined ? attemptId : this._activeAttemptId,
       hubTab: hubTab || this.hubTab || "history",
       overlay: overlay || null,
       seq: typeof seq === "number" ? seq : Math.max(0, Number(window.history.state?.seq) || 0)
@@ -1367,8 +1410,13 @@ class TestProApp {
     if (state.view === "exam" && state.testId) {
       return `#exam/${encodeURIComponent(state.testId)}`;
     }
+    if (state.view === "solutions" && state.testId) {
+      const attSeg = state.attemptId ? `/${encodeURIComponent(state.attemptId)}` : "";
+      return `#solutions/${encodeURIComponent(state.testId)}${attSeg}`;
+    }
     if (state.view === "analytics" && state.testId) {
-      return `#analytics/${encodeURIComponent(state.testId)}`;
+      const attSeg = state.attemptId ? `/${encodeURIComponent(state.attemptId)}` : "";
+      return `#analytics/${encodeURIComponent(state.testId)}${attSeg}`;
     }
     if (state.view === "myAnalytics") {
       return `#hub/${encodeURIComponent(state.hubTab || "history")}`;
@@ -1377,17 +1425,28 @@ class TestProApp {
   }
 
   _parseHash(hashStr) {
-    const clean = String(hashStr || "").replace(/^#\/?/, "").trim();
-    const [seg, arg, arg2] = clean.split("/");
+    let rawRoute = String(hashStr || "").replace(/^#\/?/, "").trim();
+    if (!rawRoute && typeof window !== "undefined") {
+      const cleanPath = String(window.location.pathname || "").replace(/^\/+|\/+$/g, "");
+      if (cleanPath && cleanPath !== "index.html" && /^(solutions|analytics|exam|instructions|dashboard|hub)\b/i.test(cleanPath)) {
+        rawRoute = cleanPath;
+      }
+    }
+    const [seg, arg, arg2] = rawRoute.split("/");
+    const searchParams =
+      typeof window !== "undefined" ? new URLSearchParams(window.location.search || "") : new URLSearchParams();
+    const qAttemptId = searchParams.get("attemptId") || null;
+    const qTestId = searchParams.get("testId") || null;
     const decodedArg = arg ? decodeURIComponent(arg) : null;
     const decodedArg2 = arg2 ? decodeURIComponent(arg2) : null;
 
-    if (!clean || seg === "landing") {
+    if ((!rawRoute || seg === "landing") && !qTestId) {
       return {
         view: "landing",
         section: this.activeSectionId,
         subSection: this.activeSubSectionId,
         testId: null,
+        attemptId: null,
         hubTab: "history",
         overlay: null
       };
@@ -1401,25 +1460,57 @@ class TestProApp {
         section: secId,
         subSection: validSub ? validSub.id : this.activeSubSectionId,
         testId: null,
+        attemptId: null,
         hubTab: "history",
         overlay: null
       };
     }
-    if (seg === "instructions" && decodedArg) {
-      return { view: "instructions", section: this.activeSectionId, testId: decodedArg, hubTab: "history", overlay: null };
+    if (seg === "instructions" && (decodedArg || qTestId)) {
+      return {
+        view: "instructions",
+        section: this.activeSectionId,
+        testId: decodedArg || qTestId,
+        attemptId: null,
+        hubTab: "history",
+        overlay: null
+      };
     }
-    if (seg === "exam" && decodedArg) {
-      return { view: "exam", section: this.activeSectionId, testId: decodedArg, hubTab: "history", overlay: null };
+    if (seg === "exam" && (decodedArg || qTestId)) {
+      return {
+        view: "exam",
+        section: this.activeSectionId,
+        testId: decodedArg || qTestId,
+        attemptId: decodedArg2 || qAttemptId,
+        hubTab: "history",
+        overlay: null
+      };
     }
-    if (seg === "analytics" && decodedArg) {
-      return { view: "analytics", section: this.activeSectionId, testId: decodedArg, hubTab: "history", overlay: null };
+    if ((seg === "solutions" || seg === "solution") && (decodedArg || qTestId)) {
+      return {
+        view: "solutions",
+        section: this.activeSectionId,
+        testId: decodedArg || qTestId,
+        attemptId: decodedArg2 || qAttemptId,
+        hubTab: "history",
+        overlay: null
+      };
+    }
+    if (seg === "analytics" && (decodedArg || qTestId)) {
+      return {
+        view: "analytics",
+        section: this.activeSectionId,
+        testId: decodedArg || qTestId,
+        attemptId: decodedArg2 || qAttemptId,
+        hubTab: "history",
+        overlay: null
+      };
     }
     if (seg === "hub") {
       const allowedTabs = ["history", "leaderboard", "bookmarks"];
       const tab = allowedTabs.includes(decodedArg) ? decodedArg : "history";
-      return { view: "myAnalytics", section: this.activeSectionId, testId: null, hubTab: tab, overlay: null };
+      return { view: "myAnalytics", section: this.activeSectionId, testId: null, attemptId: null, hubTab: tab, overlay: null };
     }
-    return { view: "dashboard", section: this.activeSectionId, testId: null, hubTab: "history", overlay: null };
+    return { view: "dashboard", section: this.activeSectionId, testId: null, attemptId: null, hubTab: "history", overlay: null };
   }
 
   _syncHistory(partialState = {}, mode = "push") {
@@ -1443,6 +1534,7 @@ class TestProApp {
       cur.section === nextState.section &&
       cur.subSection === nextState.subSection &&
       cur.testId === nextState.testId &&
+      cur.attemptId === nextState.attemptId &&
       cur.hubTab === nextState.hubTab &&
       cur.overlay === nextState.overlay
     ) {
@@ -1567,6 +1659,14 @@ class TestProApp {
       }
     }
 
+    if (initial.view === "solutions" || initial.view === "analytics") {
+      const restored = await this._restoreReviewRoute(initial);
+      if (restored) {
+        return;
+      }
+      this.showToast("Attempt not found for this test yet. Redirected to Dashboard.");
+    }
+
     if (initial.view === "myAnalytics") {
       this._isRestoringFromHistory = true;
       try {
@@ -1608,6 +1708,89 @@ class TestProApp {
       },
       "replace"
     );
+  }
+
+  async _restoreReviewRoute(routeState, { pushBaseDashboard = true } = {}) {
+    if (this.authLoading) return false;
+    this.attemptLoading = true;
+    try {
+      const reqTestId = routeState?.testId || null;
+      const reqAttemptId = routeState?.attemptId || null;
+      const reviewCtx =
+        this.examEngine?.readReviewContext?.({ testId: reqTestId, attemptId: reqAttemptId }) || null;
+      const targetTestId = reqTestId || reviewCtx?.testId || null;
+      const targetAttemptId = reqAttemptId || reviewCtx?.attemptId || null;
+      if (!targetTestId) return false;
+
+      if (!this.testsLoaded) {
+        await this._loadTests();
+      }
+      const test = await this._resolveTestForResume(targetTestId);
+      if (!test) return false;
+
+      let attempt = null;
+      if (
+        reviewCtx?.attempt &&
+        Array.isArray(reviewCtx.attempt.responses) &&
+        (!targetAttemptId ||
+          String(reviewCtx.attempt.attemptId || reviewCtx.attempt.id || "") === String(targetAttemptId))
+      ) {
+        attempt = reviewCtx.attempt;
+      }
+      if (!attempt || !Array.isArray(attempt.responses)) {
+        attempt = (await authService.resolveAttempt({ attemptId: targetAttemptId, testId: test.id })) || attempt;
+      }
+      if (!attempt) return false;
+
+      const resolvedAttId = attempt.attemptId || attempt.id || targetAttemptId || null;
+      const isSameReviewCtx = Boolean(reviewCtx && String(reviewCtx.testId) === String(test.id));
+
+      const hasAppHistory = Boolean(window.history.state?.tpRoute);
+      if (pushBaseDashboard && !hasAppHistory) {
+        const dashState = this._buildRouteState({
+          view: "dashboard",
+          section: this.activeSectionId,
+          subSection: this.activeSubSectionId,
+          testId: null,
+          attemptId: null,
+          overlay: null,
+          seq: 0
+        });
+        window.history.replaceState(dashState, "", this._buildHash(dashState));
+      }
+
+      this._isRestoringFromHistory = true;
+      try {
+        if (routeState.view === "solutions") {
+          this.examEngine.openSolutionViewer(attempt, test, {
+            historyMode: "none",
+            initialIndex: isSameReviewCtx ? Number(reviewCtx.currentIndex || 0) : 0,
+            initialSectionIndex: isSameReviewCtx ? reviewCtx.sectionIndex : null,
+            initialLang: isSameReviewCtx ? reviewCtx.lang : null
+          });
+        } else {
+          this.examEngine.showAnalytics(attempt, test, { historyMode: "none" });
+        }
+      } finally {
+        this._isRestoringFromHistory = false;
+      }
+
+      this._syncHistory(
+        {
+          view: routeState.view,
+          testId: test.id,
+          attemptId: resolvedAttId,
+          overlay: null
+        },
+        hasAppHistory || !pushBaseDashboard ? "replace" : "push"
+      );
+      return true;
+    } catch (err) {
+      console.warn("[TestPro] Failed to hydrate review screen:", err?.message || err);
+      return false;
+    } finally {
+      this.attemptLoading = false;
+    }
   }
 
   _syncOverlayFromState(overlayName) {
@@ -1670,7 +1853,7 @@ class TestProApp {
       }
 
       // Prevent popping back into an already-submitted/empty exam session
-      if (parsed.view === "exam" && !this.examEngine?.session && !this.examEngine?.solutionSession) {
+      if (parsed.view === "exam" && !this.examEngine?.session) {
         if ((rawState?.seq ?? 0) > 0) {
           this._isRestoringFromHistory = false;
           window.history.back();
@@ -1678,10 +1861,20 @@ class TestProApp {
         }
         const matchedTest = parsed.testId ? this.tests.find((t) => t.id === parsed.testId) : null;
         const fallback = matchedTest
-          ? this._buildRouteState({ view: "instructions", testId: matchedTest.id, seq: 0 })
-          : this._buildRouteState({ view: "dashboard", section: this.activeSectionId, testId: null, seq: 0 });
+          ? this._buildRouteState({ view: "instructions", testId: matchedTest.id, attemptId: null, seq: 0 })
+          : this._buildRouteState({ view: "dashboard", section: this.activeSectionId, testId: null, attemptId: null, seq: 0 });
         window.history.replaceState(fallback, "", this._buildHash(fallback));
         this._applyRestoredState(fallback);
+        return;
+      }
+
+      if (parsed.view === "solutions" || parsed.view === "analytics") {
+        this._restoreReviewRoute(parsed, { pushBaseDashboard: false }).then((ok) => {
+          if (!ok && !this.authLoading && !this.attemptLoading) {
+            this.navigateView("dashboard", { historyMode: "replace" });
+          }
+        });
+        this._syncOverlayFromState(parsed?.overlay || null);
         return;
       }
 
@@ -1697,7 +1890,7 @@ class TestProApp {
     if (view !== "exam" && this.currentView === "exam" && this.examEngine?.session) {
       this.examEngine.abortSession();
     }
-    if (view !== "exam" && this.currentView === "exam" && this.examEngine?.solutionSession) {
+    if (view !== "solutions" && view !== "exam" && this.examEngine?.solutionSession) {
       this.examEngine.closeSolutionViewer({ navigate: false });
     }
 
@@ -1718,19 +1911,27 @@ class TestProApp {
       }
     } else if (view === "exam") {
       this.navigateView("exam", { historyMode: "none", testId: targetState.testId });
-    } else if (view === "analytics") {
+    } else if (view === "solutions" || view === "analytics") {
       const test = targetState.testId ? this.tests.find((t) => t.id === targetState.testId) : null;
       const attempt =
         this.examEngine.activeAnalyticsAttempt &&
-          this.examEngine.activeAnalyticsAttempt.testId === targetState.testId
+        this.examEngine.activeAnalyticsAttempt.testId === targetState.testId &&
+        (!targetState.attemptId ||
+          String(this.examEngine.activeAnalyticsAttempt.attemptId || "") === String(targetState.attemptId))
           ? this.examEngine.activeAnalyticsAttempt
-          : test
-            ? authService.getLatestAttempt(test.id)
-            : null;
+          : authService.getAttemptByIdOrTest?.(targetState.attemptId, targetState.testId) || null;
       if (test && attempt) {
-        this.examEngine.showAnalytics(attempt, test, { historyMode: "none" });
+        if (view === "solutions") {
+          this.examEngine.openSolutionViewer(attempt, test, { historyMode: "none" });
+        } else {
+          this.examEngine.showAnalytics(attempt, test, { historyMode: "none" });
+        }
       } else {
-        this.navigateView("dashboard", { historyMode: "none" });
+        this._restoreReviewRoute(targetState, { pushBaseDashboard: false }).then((ok) => {
+          if (!ok && !this.authLoading && !this.attemptLoading) {
+            this.navigateView("dashboard", { historyMode: "replace" });
+          }
+        });
       }
     } else if (view === "myAnalytics") {
       this.openMyAnalytics(targetState.hubTab || "history", { historyMode: "none" });
@@ -1739,7 +1940,10 @@ class TestProApp {
     this._syncOverlayFromState(targetState?.overlay || null);
   }
 
-  navigateView(viewName, { historyMode = "push", testId = undefined, hubTab = undefined, preferHistoryBack = false } = {}) {
+  navigateView(
+    viewName,
+    { historyMode = "push", testId = undefined, attemptId = undefined, hubTab = undefined, preferHistoryBack = false } = {}
+  ) {
     if (preferHistoryBack && !this._isRestoringFromHistory && (window.history.state?.seq ?? 0) > 0) {
       window.history.back();
       return;
@@ -1752,15 +1956,22 @@ class TestProApp {
     } else if (viewName === "dashboard" || viewName === "myAnalytics") {
       this._activeTestId = null;
     }
+    if (attemptId !== undefined) {
+      this._activeAttemptId = attemptId;
+    } else if (viewName === "dashboard" || viewName === "myAnalytics" || viewName === "instructions" || viewName === "exam") {
+      this._activeAttemptId = null;
+    }
 
+    const domViewKey = viewName === "solutions" ? "exam" : viewName;
     Object.entries(this.dom.views).forEach(([key, el]) => {
-      const active = key === viewName;
+      const active = key === domViewKey;
       el.hidden = !active;
       el.classList.toggle("view-active", active);
     });
 
     this.dom.navbar.hidden =
       viewName === "exam" ||
+      viewName === "solutions" ||
       viewName === "analytics" ||
       (viewName === "dashboard" && this._isUnlocked());
     if (viewName !== "analytics") {
@@ -1942,13 +2153,14 @@ class TestProApp {
     this.landingGate.setGateUnlocked(isUnlocked);
     this.dom.navbar.hidden =
       this.currentView === "exam" ||
+      this.currentView === "solutions" ||
       this.currentView === "analytics" ||
       (this.currentView === "dashboard" && isUnlocked);
     this._syncOfflineScreenState(isAppOnline());
   }
 
   _syncExamCandidateBadge() {
-    const show = this.currentView === "exam" && Boolean(this.currentProfile);
+    const show = (this.currentView === "exam" || this.currentView === "solutions") && Boolean(this.currentProfile);
     if (this.dom.examCandidateBadge) {
       this.dom.examCandidateBadge.hidden = !show;
     }
@@ -2460,9 +2672,9 @@ class TestProApp {
       : this._getTestsForFolder(this.activeSectionId, this.activeSubSectionId);
     const filtered = queryNorm
       ? basePool.filter((t) => {
-          const hay = `${t.title} ${t.subject || ""} ${t.subSection || ""} ${t.category || ""}`.toLowerCase();
-          return hay.includes(queryNorm);
-        })
+        const hay = `${t.title} ${t.subject || ""} ${t.subSection || ""} ${t.category || ""}`.toLowerCase();
+        return hay.includes(queryNorm);
+      })
       : basePool;
 
     const activeMeta = getSectionMeta(this.activeSectionId);
