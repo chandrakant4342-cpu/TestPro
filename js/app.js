@@ -461,6 +461,24 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
   };
 }
 
+function getAppBasePath() {
+  try {
+    const urlStr = typeof import.meta?.url === "string" ? import.meta.url : "";
+    if (urlStr.startsWith("http:") || urlStr.startsWith("https:")) {
+      const base = new URL("../", urlStr).pathname || "/";
+      return base.endsWith("/") ? base : `${base}/`;
+    }
+    const host = typeof window !== "undefined" ? String(window.location?.hostname || "").toLowerCase() : "";
+    if (host.endsWith(".github.io")) {
+      const seg = String(window.location?.pathname || "/").replace(/^\/+/, "").split("/")[0];
+      if (seg) return `/${seg}/`;
+    }
+  } catch {
+    // Fallback to root
+  }
+  return "/";
+}
+
 export class TestProApp {
   constructor() {
     this.tests = [];
@@ -1461,11 +1479,26 @@ export class TestProApp {
   }
 
   _registerServiceWorker() {
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch((err) => {
-        console.warn("[TestPro SW] Registration skipped:", err?.message || err);
-      });
+    if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
+
+    if (CONFIG.features?.enableServiceWorker === false) {
+      // Unregister stale PWA service workers and clear old caches so cached shells never trigger false "No Internet"
+      navigator.serviceWorker
+        .getRegistrations?.()
+        .then((regs) => Promise.all((regs || []).map((r) => r.unregister().catch(() => false))))
+        .catch(() => {});
+      if (typeof caches !== "undefined" && typeof caches.keys === "function") {
+        caches
+          .keys()
+          .then((keys) => Promise.all((keys || []).map((k) => caches.delete(k).catch(() => false))))
+          .catch(() => {});
+      }
+      return;
     }
+
+    navigator.serviceWorker.register("./sw.js").catch((err) => {
+      console.warn("[TestPro SW] Registration skipped:", err?.message || err);
+    });
   }
 
   async _loadTests() {
@@ -1568,7 +1601,9 @@ export class TestProApp {
           <p class="muted-text" style="margin-top:6px;">Active internet connection is required to load tests from <code>${CONFIG.data.testsUrl}</code>.</p>
         </div>
       `;
-      reportOffline();
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        reportOffline();
+      }
     }
   }
 
@@ -1653,11 +1688,22 @@ export class TestProApp {
     return `#dashboard/${sec}/${sub}`;
   }
 
+  _getAppBasePath() {
+    return getAppBasePath();
+  }
+
   _parseHash(hashStr) {
     let rawRoute = String(hashStr || "").replace(/^#\/?/, "").trim();
     let parsedFromPath = false;
     if (!rawRoute && typeof window !== "undefined") {
-      const cleanPath = String(window.location.pathname || "").replace(/^\/+|\/+$/g, "");
+      const appBase = this._getAppBasePath();
+      let cleanPath = String(window.location.pathname || "/");
+      if (appBase !== "/" && cleanPath.toLowerCase().startsWith(appBase.toLowerCase())) {
+        cleanPath = cleanPath.slice(appBase.length);
+      } else if (appBase !== "/" && cleanPath.toLowerCase() === appBase.slice(0, -1).toLowerCase()) {
+        cleanPath = "";
+      }
+      cleanPath = cleanPath.replace(/^\/+|\/+$/g, "");
       if (cleanPath && cleanPath !== "index.html") {
         rawRoute = cleanPath;
         parsedFromPath = true;
@@ -1861,9 +1907,15 @@ export class TestProApp {
         // Ignore query string mutation error
       }
     }
-    const rawPath = typeof window !== "undefined" ? String(window.location.pathname || "/") : "/";
+    const appBase = this._getAppBasePath?.() || getAppBasePath();
+    const rawPath = typeof window !== "undefined" ? String(window.location.pathname || appBase) : appBase;
     const isReviewState = nextState.view === "solutions" || nextState.view === "analytics";
-    const basePath = !isReviewState && rawPath !== "/" && rawPath !== "/index.html" ? "/" : rawPath || "/";
+    const atBaseRoot =
+      rawPath === appBase ||
+      rawPath === `${appBase}index.html` ||
+      (appBase !== "/" && rawPath === appBase.slice(0, -1)) ||
+      (appBase === "/" && rawPath === "/index.html");
+    const basePath = !isReviewState && !atBaseRoot ? appBase : rawPath || appBase;
     const nextUrl =
       typeof window !== "undefined"
         ? `${basePath}${nextSearch}${nextHash}`
