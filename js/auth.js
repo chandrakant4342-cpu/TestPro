@@ -62,6 +62,7 @@ class AuthSyncService {
     this._provider = null;
     this._authUnsub = null;
     this._initPromise = null;
+    this._cloudSyncPromise = null;
     this._offlineInitError = false;
     this._syncToken = 0;
     this._profileFullName = "";
@@ -499,15 +500,17 @@ class AuthSyncService {
     this._notify();
 
     // Sync cloud attempts/bookmarks asynchronously in background
-    this._syncWithFirestoreOnLogin(token)
+    this._cloudSyncPromise = this._syncWithFirestoreOnLogin(token)
       .then((synced) => {
         if (synced && token === this._syncToken && this.user) {
           this._writeLocal(userCacheKey, this.store);
           this._notify();
         }
+        return synced;
       })
       .catch((err) => {
         console.warn("[TestPro Auth] Cloud sync delayed, using local cache:", err?.message || err);
+        return false;
       });
   }
 
@@ -1066,6 +1069,95 @@ class AuthSyncService {
 
   getAttempts() {
     return [...this.store.attempts];
+  }
+
+  getAttemptByIdOrTest(attemptId, testId = null) {
+    if (attemptId) {
+      const byId = this.store.attempts.find(
+        (a) => String(a?.attemptId || a?.id || "") === String(attemptId)
+      );
+      if (byId) return byId;
+    }
+    if (testId) {
+      return this.getLatestAttempt(testId);
+    }
+    return null;
+  }
+
+  async waitForCloudSync() {
+    if (this._cloudSyncPromise) {
+      try {
+        await this._cloudSyncPromise;
+      } catch {
+        // Ignore sync error; fallback checks continue
+      }
+    }
+    return true;
+  }
+
+  async resolveAttempt({ attemptId = null, testId = null } = {}) {
+    const localHit = this.getAttemptByIdOrTest(attemptId, testId);
+    if (localHit && Array.isArray(localHit.responses)) {
+      return localHit;
+    }
+
+    if (!this.isReady && this._initPromise) {
+      await this._initPromise.catch(() => {});
+    }
+
+    await this.waitForCloudSync();
+
+    const afterSyncHit = this.getAttemptByIdOrTest(attemptId, testId);
+    if (afterSyncHit && Array.isArray(afterSyncHit.responses)) {
+      return afterSyncHit;
+    }
+
+    if (this.user && this._db && this._fb) {
+      try {
+        const { doc, getDoc, collection, getDocs } = this._fb.fsMod;
+        const usersCol = CONFIG.authSettings.firestoreUsersCollection;
+        const attemptsColName = CONFIG.authSettings.attemptsSubcollection;
+
+        if (attemptId) {
+          const attRef = doc(this._db, usersCol, this.user.uid, attemptsColName, String(attemptId));
+          const snap = await withTimeout(getDoc(attRef), 8000, "Fetch attempt");
+          if (snap?.exists?.()) {
+            const data = snap.data();
+            if (data && data.attemptId) {
+              this.store.attempts = [
+                data,
+                ...this.store.attempts.filter((a) => a.attemptId !== data.attemptId)
+              ];
+              this._writeLocal(this._currentCacheKey(), this.store);
+              return data;
+            }
+          }
+        }
+
+        if (testId) {
+          const colRef = collection(this._db, usersCol, this.user.uid, attemptsColName);
+          const snaps = await withTimeout(getDocs(colRef), 8000, "Fetch test attempts");
+          const fetched = [];
+          snaps?.forEach((d) => fetched.push(d.data()));
+          if (fetched.length) {
+            const mergedMap = new Map();
+            [...fetched, ...this.store.attempts].forEach((a) => {
+              if (a && a.attemptId) mergedMap.set(a.attemptId, a);
+            });
+            this.store.attempts = Array.from(mergedMap.values()).sort(
+              (a, b) => new Date(b.submittedAt) - new Date(a.submittedAt)
+            );
+            this._writeLocal(this._currentCacheKey(), this.store);
+            const matched = this.getAttemptByIdOrTest(attemptId, testId);
+            if (matched) return matched;
+          }
+        }
+      } catch (err) {
+        console.warn("[TestPro Auth] Direct Firestore attempt lookup failed:", err?.message || err);
+      }
+    }
+
+    return localHit || afterSyncHit || null;
   }
 
   getLatestAttempt(testId) {
