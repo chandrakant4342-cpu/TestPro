@@ -72,7 +72,7 @@ function writeJsonIfChanged(filePath, dataObj) {
 function isTestSetJson(parsed) {
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return false;
   if (!Array.isArray(parsed.questions)) return false;
-  return Boolean(parsed.id || parsed.title);
+  return Boolean(parsed.id || parsed.test_id || parsed.title || parsed.test_title);
 }
 
 function titleCaseSegment(segment) {
@@ -175,8 +175,8 @@ function scanTree(absDir) {
       testFiles.push({
         absPath: fullPath,
         relPath: toPosixRel(fullPath),
-        id: String(parsed.id || path.basename(entry.name, ".json")),
-        title: String(parsed.title || parsed.id || path.basename(entry.name, ".json"))
+        id: String(parsed.id || parsed.test_id || path.basename(entry.name, ".json")),
+        title: String(parsed.title || parsed.test_title || parsed.id || parsed.test_id || path.basename(entry.name, ".json"))
       });
     }
   }
