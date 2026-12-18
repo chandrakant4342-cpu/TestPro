@@ -19,6 +19,7 @@ import {
 } from "./online-only.js";
 import {
   ExamEngine,
+  SCHEDULE_LOCK_ICON_SVG,
   calculateAttemptMetrics,
   computeLeaderboard,
   formatMarks,
@@ -28,6 +29,7 @@ import {
   getSectionMeta,
   getSupportedLanguages,
   getTestRules,
+  getTestScheduleLockState,
   hasNoNegativeMarking,
   normalizeLanguageCode,
   renderLeaderboardRows,
@@ -476,6 +478,7 @@ export class TestProApp {
     this.attemptLoading = false;
     this._activeTestId = null;
     this._activeAttemptId = null;
+    this._unlockTimerId = null;
 
     this._cacheDom();
     this._applyTheme(this.currentTheme, false);
@@ -1206,6 +1209,11 @@ export class TestProApp {
     this._attachProfileAuthFn = attachProfileAuth;
 
     const mountResumedExam = (targetTest, resumeDraft) => {
+      const lockState = getTestScheduleLockState(targetTest);
+      if (lockState.isLocked) {
+        this._handleLockedTestAccess(targetTest, lockState);
+        return;
+      }
       if (resumeDraft.section && resumeDraft.section !== this.activeSectionId) {
         this.selectSection(resumeDraft.section, { historyMode: "none" });
       }
@@ -1534,6 +1542,7 @@ export class TestProApp {
       this._renderSectionTabs();
       this._renderSubSectionFolders();
       this._renderTestsGrid(true);
+      this._scheduleUnlockRefresh();
       if (this.currentView === "myAnalytics") {
         this._renderMyHubContent();
       }
@@ -1886,7 +1895,18 @@ export class TestProApp {
     const resumeTargetId =
       initial.view === "exam" && initial.testId ? initial.testId : activeRef?.testId || null;
 
-    if (resumeTargetId) {
+    if (initial.view === "exam" && initial.testId) {
+      const directLock = getTestScheduleLockState(
+        this.tests.find((t) => t.id === initial.testId) || initial.testId
+      );
+      if (directLock.isLocked) {
+        const directTest = this.tests.find((t) => t.id === initial.testId) || initial.testId;
+        this._handleLockedTestAccess(directTest, directLock);
+        return;
+      }
+    }
+
+    if (resumeTargetId && !getTestScheduleLockState(resumeTargetId).isLocked) {
       const resumeDraft = this.examEngine?.loadDraft?.(resumeTargetId);
       if (resumeDraft && resumeDraft.submitted === false) {
         const test = await this._resolveTestForResume(resumeTargetId, {
@@ -1947,6 +1967,11 @@ export class TestProApp {
 
     if (initial.view === "instructions" && initial.testId) {
       const test = this.tests.find((t) => t.id === initial.testId);
+      const instrLock = getTestScheduleLockState(test || initial.testId);
+      if (instrLock.isLocked) {
+        this._handleLockedTestAccess(test || initial.testId, instrLock);
+        return;
+      }
       if (test) {
         this._isRestoringFromHistory = true;
         try {
@@ -2171,12 +2196,23 @@ export class TestProApp {
       this.navigateView("dashboard", { historyMode: "none" });
     } else if (view === "instructions") {
       const test = targetState.testId ? this.tests.find((t) => t.id === targetState.testId) : null;
+      const instrLock = targetState.testId ? getTestScheduleLockState(test || targetState.testId) : null;
+      if (instrLock?.isLocked) {
+        this._handleLockedTestAccess(test || targetState.testId, instrLock);
+        return;
+      }
       if (test) {
         this.examEngine.openInstructions(test, { historyMode: "none" });
       } else {
         this.navigateView("dashboard", { historyMode: "none" });
       }
     } else if (view === "exam") {
+      const test = targetState.testId ? this.tests.find((t) => t.id === targetState.testId) : null;
+      const examLock = targetState.testId ? getTestScheduleLockState(test || targetState.testId) : null;
+      if (examLock?.isLocked) {
+        this._handleLockedTestAccess(test || targetState.testId, examLock);
+        return;
+      }
       this.navigateView("exam", { historyMode: "none", testId: targetState.testId });
     } else if (view === "solutions" || view === "analytics") {
       const test = targetState.testId ? this.tests.find((t) => t.id === targetState.testId) : null;
@@ -3072,6 +3108,83 @@ export class TestProApp {
     this._syncNotificationBadges();
   }
 
+  _handleLockedTestAccess(testOrId, existingLockState = null) {
+    const testId =
+      typeof testOrId === "string"
+        ? testOrId
+        : String(testOrId?.id || testOrId?.test_id || "").trim();
+    const resolvedTest =
+      (typeof testOrId === "object" && testOrId) ||
+      this.tests.find((t) => t.id === testId) ||
+      null;
+    const lockState = existingLockState || getTestScheduleLockState(resolvedTest || testId);
+    if (resolvedTest) {
+      if (resolvedTest.section && resolvedTest.section !== this.activeSectionId) {
+        this.selectSection(resolvedTest.section, { historyMode: "none" });
+      }
+      if (resolvedTest.examFolder && resolvedTest.examFolder !== this.activeExamFolderId) {
+        this.selectExamFolder(resolvedTest.examFolder);
+      }
+      if (resolvedTest.subSection && resolvedTest.subSection !== this.activeSubSectionId) {
+        this.selectSubSection(resolvedTest.subSection, { historyMode: "none" });
+      }
+    }
+    this.navigateView("dashboard", { historyMode: "replace" });
+    this._syncHistory(
+      {
+        view: "dashboard",
+        section: this.activeSectionId,
+        subSection: this.activeSubSectionId,
+        testId: null,
+        overlay: null
+      },
+      "replace"
+    );
+    this.showToast(lockState.message);
+    this.openInfoModal(
+      "Scheduled Mock Locked",
+      `<div class="scheduled-lock-dialog">
+        <span class="scheduled-lock-dialog-icon" aria-hidden="true">${SCHEDULE_LOCK_ICON_SVG}</span>
+        <div>
+          <strong>${resolvedTest?.title || "UP POLICE SELECTION MOCK-1"}</strong>
+          <p class="muted-text" style="margin:4px 0 0;">${lockState.message}</p>
+        </div>
+      </div>`
+    );
+  }
+
+  _scheduleUnlockRefresh() {
+    if (this._unlockTimerId) {
+      window.clearTimeout(this._unlockTimerId);
+      this._unlockTimerId = null;
+    }
+    const nowMs = Date.now();
+    const candidateMs = [];
+    Object.keys(CONFIG.scheduledTests || {}).forEach((id) => {
+      const st = getTestScheduleLockState(id, nowMs);
+      if (st.isLocked && st.unlockMs > nowMs) {
+        candidateMs.push(st.unlockMs);
+      }
+    });
+    (this.tests || []).forEach((t) => {
+      const st = getTestScheduleLockState(t, nowMs);
+      if (st.isLocked && st.unlockMs > nowMs) {
+        candidateMs.push(st.unlockMs);
+      }
+    });
+    if (!candidateMs.length) return;
+    const nextUnlockMs = Math.min(...candidateMs);
+    const delayMs = Math.min(Math.max(100, nextUnlockMs - nowMs + 60), 2147483000);
+    this._unlockTimerId = window.setTimeout(() => {
+      this._unlockTimerId = null;
+      this._renderTestsGrid(false);
+      this._scheduleUnlockRefresh();
+    }, delayMs);
+    if (typeof this._unlockTimerId === "object" && typeof this._unlockTimerId?.unref === "function") {
+      this._unlockTimerId.unref();
+    }
+  }
+
   _renderTestsGrid(animateCards = false) {
     if (!this.testsLoaded) return;
     const queryNorm = String(this.dashSearchQuery || "").trim().toLowerCase();
@@ -3140,10 +3253,16 @@ export class TestProApp {
             : "btn-primary";
       const latestMetrics = latestAttempt ? calculateAttemptMetrics(latestAttempt, test) : null;
       const bestMetrics = bestAttempt ? calculateAttemptMetrics(bestAttempt, test) : null;
+      const lockState = getTestScheduleLockState(test);
 
       let statusPillHtml = `<span class="badge badge-sky">Free Test</span><span class="badge badge-amber">Unattempted</span>`;
       let statusMetaHtml = `<span>All tests free &amp; unlocked &bull; 9 Languages</span>`;
-      if (activeDraft) {
+      if (lockState.isLocked) {
+        card.classList.add("is-scheduled-locked");
+        card.dataset.locked = "true";
+        statusPillHtml = `<span class="badge badge-locked">${SCHEDULE_LOCK_ICON_SVG}<span>Locked</span></span><span class="badge badge-amber">Scheduled</span>`;
+        statusMetaHtml = `<span class="test-lock-note">${SCHEDULE_LOCK_ICON_SVG}<span>${lockState.message}</span></span>`;
+      } else if (activeDraft) {
         statusPillHtml = `<span class="badge badge-amber mono-num">In Progress &bull; Q${(activeDraft.currentQuestionIndex || 0) + 1}</span><span class="badge badge-sky">Free Test</span>`;
         statusMetaHtml = `<span>Saved progress ready to resume</span>`;
       } else if (latestMetrics) {
@@ -3152,7 +3271,7 @@ export class TestProApp {
       }
 
       const scoreRatio = bestMetrics ? bestMetrics.scorePercent : 0;
-      const progressMarkup = bestMetrics
+      const progressMarkup = bestMetrics && !lockState.isLocked
         ? `
           <div class="card-progress-track" aria-hidden="true">
             <div class="card-progress-fill" style="width:${scoreRatio}%"></div>
@@ -3178,7 +3297,16 @@ export class TestProApp {
       card.querySelector(".test-title").textContent = test.title;
       const actions = card.querySelector(".test-card-actions");
 
-      if (activeDraft) {
+      if (lockState.isLocked) {
+        const lockedBtn = document.createElement("button");
+        lockedBtn.type = "button";
+        lockedBtn.className = "btn btn-locked";
+        lockedBtn.disabled = true;
+        lockedBtn.dataset.locked = "true";
+        lockedBtn.setAttribute("aria-disabled", "true");
+        lockedBtn.innerHTML = `${SCHEDULE_LOCK_ICON_SVG}<span>${lockState.message}</span>`;
+        actions.appendChild(lockedBtn);
+      } else if (activeDraft) {
         const resumeBtn = document.createElement("button");
         resumeBtn.type = "button";
         resumeBtn.className = `btn ${primaryBtnClass}`;
