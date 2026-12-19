@@ -127,7 +127,15 @@
           {
             "id": "full-mock",
             "label": "FULL MOCK",
-            "group": "full-mock"
+            "group": "full-mock",
+            "subFolders": [
+              {
+                "id": "group-d",
+                "label": "Group D",
+                "parent": "full-mock",
+                "group": "full-mock"
+              }
+            ]
           }
         ]
       }
@@ -205,7 +213,8 @@
     "./data/railway/sectional/railway-sectional-math-mock-1.json",
     "./data/railway/full-mock/ntpc-cbt1-full-mock-4.json",
     "./data/ssc/full-mock/ssc-cgl-tier-1-full-mock-1.json",
-    "./data/ssc/full-mock/ssc-cgl-tier-1-full-mock-2.json"
+    "./data/ssc/full-mock/ssc-cgl-tier-1-full-mock-2.json",
+    "./data/state-exams/up-police/full-mock/up-police-selection-mock-1-v3.json"
   ],
   "tests": []
 }
