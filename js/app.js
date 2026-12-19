@@ -2687,6 +2687,12 @@ export class TestProApp {
     for (const row of rows) {
       const match = (row.folders || []).find((f) => f.id.toLowerCase() === normalized);
       if (match) return match;
+      for (const f of row.folders || []) {
+        if (Array.isArray(f.subFolders)) {
+          const subMatch = f.subFolders.find((sf) => sf.id.toLowerCase() === normalized);
+          if (subMatch) return subMatch;
+        }
+      }
     }
     if (strict) return null;
     for (const row of rows) {
@@ -2972,10 +2978,12 @@ export class TestProApp {
       const targetChips = grp === "sectional" || grp === "full-mock" ? formatChips : subjectChips;
 
       (row.folders || []).forEach((folder) => {
-        const count = scopedSectionTests.filter(
-          (t) => String(t.subSection || "sectional-test").trim().toLowerCase() === folder.id.toLowerCase()
-        ).length;
-        const isActive = folder.id === this.activeSubSectionId;
+        const subFolderIds = Array.isArray(folder.subFolders) ? folder.subFolders.map((sf) => sf.id.toLowerCase()) : [];
+        const count = scopedSectionTests.filter((t) => {
+          const tid = String(t.subSection || "sectional-test").trim().toLowerCase();
+          return tid === folder.id.toLowerCase() || subFolderIds.includes(tid);
+        }).length;
+        const isActive = folder.id === this.activeSubSectionId || subFolderIds.includes(String(this.activeSubSectionId || "").toLowerCase());
         const toneCls = toneMap[folder.id.toLowerCase()] || "tone-indigo";
 
         const btn = document.createElement("button");
@@ -3007,6 +3015,69 @@ export class TestProApp {
       formatRowEl.className = "folder-row folder-row-formats";
       formatRowEl.appendChild(formatChips);
       container.appendChild(formatRowEl);
+
+      // Render nested sub-folders (e.g. Group D inside Railway -> FULL MOCK) when active
+      let activeParentFolder = null;
+      for (const row of rows) {
+        for (const f of row.folders || []) {
+          if (Array.isArray(f.subFolders) && f.subFolders.length) {
+            const subIds = f.subFolders.map((sf) => sf.id.toLowerCase());
+            if (f.id === this.activeSubSectionId || subIds.includes(String(this.activeSubSectionId || "").toLowerCase())) {
+              activeParentFolder = f;
+              break;
+            }
+          }
+        }
+        if (activeParentFolder) break;
+      }
+
+      if (activeParentFolder) {
+        const subRowEl = document.createElement("div");
+        subRowEl.className = "folder-row folder-row-subfolders";
+        const subHeader = document.createElement("span");
+        subHeader.className = "folder-section-title";
+        subHeader.textContent = `${activeParentFolder.label} Folders`;
+        subRowEl.appendChild(subHeader);
+
+        const subChips = document.createElement("div");
+        subChips.className = "folder-chips";
+        subChips.setAttribute("role", "tablist");
+
+        const allParentCount = scopedSectionTests.filter(
+          (t) => String(t.subSection || "sectional-test").trim().toLowerCase() === activeParentFolder.id.toLowerCase()
+        ).length;
+        const parentBtn = document.createElement("button");
+        parentBtn.type = "button";
+        const parentActive = this.activeSubSectionId === activeParentFolder.id;
+        parentBtn.className = `folder-chip tone-format-indigo${parentActive ? " active" : ""}`;
+        parentBtn.dataset.subSectionId = activeParentFolder.id;
+        parentBtn.setAttribute("role", "tab");
+        parentBtn.setAttribute("aria-selected", String(parentActive));
+        parentBtn.innerHTML = `${this._folderIconForId(activeParentFolder.id)}<span class="folder-chip-title"></span><span class="folder-chip-count mono-num">${allParentCount}</span>`;
+        parentBtn.querySelector(".folder-chip-title").textContent = `All ${activeParentFolder.label}`;
+        parentBtn.addEventListener("click", () => this.selectSubSection(activeParentFolder.id));
+        subChips.appendChild(parentBtn);
+
+        activeParentFolder.subFolders.forEach((sf) => {
+          const sfCount = scopedSectionTests.filter(
+            (t) => String(t.subSection || "sectional-test").trim().toLowerCase() === sf.id.toLowerCase()
+          ).length;
+          const sfActive = this.activeSubSectionId === sf.id;
+          const sfBtn = document.createElement("button");
+          sfBtn.type = "button";
+          sfBtn.className = `folder-chip tone-format-blue${sfActive ? " active" : ""}`;
+          sfBtn.dataset.subSectionId = sf.id;
+          sfBtn.setAttribute("role", "tab");
+          sfBtn.setAttribute("aria-selected", String(sfActive));
+          sfBtn.innerHTML = `${this._folderIconForId(sf.id)}<span class="folder-chip-title"></span><span class="folder-chip-count mono-num">${sfCount}</span>`;
+          sfBtn.querySelector(".folder-chip-title").textContent = sf.label;
+          sfBtn.addEventListener("click", () => this.selectSubSection(sf.id));
+          subChips.appendChild(sfBtn);
+        });
+
+        subRowEl.appendChild(subChips);
+        container.appendChild(subRowEl);
+      }
     }
   }
 
