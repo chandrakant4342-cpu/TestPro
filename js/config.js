@@ -235,7 +235,8 @@ export const CONFIG = {
         maths: "./data/railway/maths/index.json",
         reasoning: "./data/railway/reasoning/index.json",
         "sectional-test": "./data/railway/sectional/index.json",
-        "full-mock": "./data/railway/full-mock/index.json"
+        "full-mock": "./data/railway/full-mock/index.json",
+        "group-d": "./data/railway/full-mock/group-d/index.json"
       },
       "state-exams": {
         "up-police::sectional-test": "./data/state-exams/up-police/sectional/index.json",
