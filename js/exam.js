@@ -1653,6 +1653,14 @@ export class ExamEngine {
       handleExamLangChange(e.target.value);
     });
 
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("resize", () => {
+        if (this.session && !this.solutionSession && this.dom.viewExam && !this.dom.viewExam.hidden) {
+          this._applyQuestionViewportFit();
+        }
+      });
+    }
+
     this.dom.examFullscreenBtn?.addEventListener("click", async () => {
       try {
         if (!document.fullscreenElement) {
@@ -3290,6 +3298,8 @@ export class ExamEngine {
     this._questionRenderToken = (this._questionRenderToken || 0) + 1;
     const renderToken = this._questionRenderToken;
 
+    this.dom.examQuestionStage?.classList.remove("is-compact-fit", "is-ultra-fit");
+    this.dom.examOptionsList?.classList.remove("is-options-grid-2col");
     this.dom.examQuestionStem.classList.toggle("is-translating", Boolean(loc.needsTranslation));
     if (this.dom.examLangFallbackNote) {
       if (loc.needsTranslation) {
@@ -3385,6 +3395,7 @@ export class ExamEngine {
             this.dom.examLangFallbackNote.hidden = true;
             this.dom.examLangFallbackNote.textContent = "";
           }
+          this._applyQuestionViewportFit({ options: res.options, hasDiVisual });
           return;
         }
 
@@ -3416,6 +3427,48 @@ export class ExamEngine {
       void this.dom.examQuestionStage.offsetWidth;
       this.dom.examQuestionStage.classList.add("slide-fade");
     }
+
+    this._applyQuestionViewportFit({ options, hasDiVisual });
+  }
+
+  _applyQuestionViewportFit({ options = null, hasDiVisual = null } = {}) {
+    const stage = this.dom.examQuestionStage;
+    const optsList = this.dom.examOptionsList;
+    if (!stage || !optsList) return;
+
+    const diFlag =
+      hasDiVisual !== null
+        ? Boolean(hasDiVisual)
+        : Boolean(stage.classList?.contains("has-di-visual"));
+
+    const optTexts = Array.isArray(options)
+      ? options.map((o) => String(o ?? "").trim())
+      : Array.from(optsList.querySelectorAll?.(".option-text") || []).map((el) => String(el.textContent || "").trim());
+
+    const isShortTwoCol =
+      !diFlag &&
+      optTexts.length === 4 &&
+      optTexts.every((t) => t.length > 0 && t.length <= 72 && !t.includes("\n"));
+
+    optsList.classList?.toggle("is-options-grid-2col", isShortTwoCol);
+    stage.classList?.remove("is-compact-fit", "is-ultra-fit");
+
+    const schedule =
+      typeof window !== "undefined" && typeof window.requestAnimationFrame === "function"
+        ? (fn) => window.requestAnimationFrame(fn)
+        : (fn) => fn();
+
+    schedule(() => {
+      if (!this.session || this.solutionSession) return;
+      const clientH = Number(stage.clientHeight || 0);
+      const scrollH = Number(stage.scrollHeight || 0);
+      if (clientH <= 0 || scrollH <= clientH + 2) return;
+
+      stage.classList?.add("is-compact-fit");
+      if (Number(stage.scrollHeight || 0) > clientH + 2) {
+        stage.classList?.add("is-ultra-fit");
+      }
+    });
   }
 
   _updateOptionsSelectionUI() {
@@ -5413,6 +5466,8 @@ export class ExamEngine {
     this._questionRenderToken = (this._questionRenderToken || 0) + 1;
     const renderToken = this._questionRenderToken;
 
+    this.dom.examQuestionStage?.classList.remove("is-compact-fit", "is-ultra-fit");
+    this.dom.examOptionsList?.classList.remove("is-options-grid-2col");
     this.dom.examQuestionStem.classList.toggle("is-translating", Boolean(loc.needsTranslation));
     if (this.dom.examLangFallbackNote) {
       if (loc.needsTranslation) {
