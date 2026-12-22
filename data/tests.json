@@ -214,7 +214,8 @@
     "./data/railway/full-mock/ntpc-cbt1-full-mock-4.json",
     "./data/ssc/full-mock/ssc-cgl-tier-1-full-mock-1.json",
     "./data/ssc/full-mock/ssc-cgl-tier-1-full-mock-2.json",
-    "./data/state-exams/up-police/full-mock/up-police-selection-mock-1-v3.json"
+    "./data/state-exams/up-police/full-mock/up-police-selection-mock-1-v3.json",
+    "./data/railway/full-mock/alp-cbt-2-expected-mock-1.json"
   ],
   "tests": []
 }
