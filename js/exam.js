@@ -1655,31 +1655,82 @@ export class ExamEngine {
 
     if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
       window.addEventListener("resize", () => {
+        if (document.body?.classList?.contains("is-ssc-cbt")) {
+          document.body.classList.toggle("is-ssc-desktop-mode", this._isSscDesktopMode());
+        }
         if (this.session && !this.solutionSession && this.dom.viewExam && !this.dom.viewExam.hidden) {
           this._applyQuestionViewportFit();
         }
       });
     }
 
-    this.dom.examFullscreenBtn?.addEventListener("click", async () => {
-      try {
-        if (!document.fullscreenElement) {
-          await document.documentElement.requestFullscreen?.();
-        } else {
-          await document.exitFullscreen?.();
-        }
-      } catch {
-        this.onNotify?.("Full Screen is not supported in this browser mode.");
+    const syncFullscreenUi = (isFs) => {
+      document.body?.classList?.toggle("is-exam-fullscreen", Boolean(isFs));
+      if (this.dom.examFullscreenBtn) {
+        this.dom.examFullscreenBtn.setAttribute("aria-pressed", String(Boolean(isFs)));
       }
-    });
-
-    document.addEventListener("fullscreenchange", () => {
-      const isFs = Boolean(document.fullscreenElement);
-      document.body.classList.toggle("is-exam-fullscreen", isFs);
       if (this.dom.examFullscreenText) {
         this.dom.examFullscreenText.textContent = isFs ? "Exit Full Screen" : "Full Screen";
       }
+    };
+
+    this.dom.examFullscreenBtn?.addEventListener("click", async () => {
+      const rootEl = document.documentElement || {};
+      const fsElement =
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.msFullscreenElement ||
+        null;
+      try {
+        if (!fsElement && !document.body?.classList?.contains("is-pseudo-fullscreen")) {
+          const req =
+            rootEl.requestFullscreen ||
+            rootEl.webkitRequestFullscreen ||
+            rootEl.msRequestFullscreen;
+          if (typeof req === "function") {
+            await req.call(rootEl);
+            document.body?.classList?.remove("is-pseudo-fullscreen");
+            syncFullscreenUi(true);
+            return;
+          }
+          document.body?.classList?.add("is-pseudo-fullscreen");
+          syncFullscreenUi(true);
+        } else if (fsElement) {
+          const exit =
+            document.exitFullscreen ||
+            document.webkitExitFullscreen ||
+            document.msExitFullscreen;
+          if (typeof exit === "function") {
+            await exit.call(document);
+          }
+          document.body?.classList?.remove("is-pseudo-fullscreen");
+          syncFullscreenUi(false);
+        } else {
+          document.body?.classList?.remove("is-pseudo-fullscreen");
+          syncFullscreenUi(false);
+        }
+      } catch {
+        const nextPseudo = !document.body?.classList?.contains("is-pseudo-fullscreen");
+        document.body?.classList?.toggle("is-pseudo-fullscreen", nextPseudo);
+        syncFullscreenUi(nextPseudo);
+      }
     });
+
+    const handleNativeFsChange = () => {
+      const fsEl =
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.msFullscreenElement ||
+        null;
+      if (fsEl) {
+        document.body?.classList?.remove("is-pseudo-fullscreen");
+        syncFullscreenUi(true);
+      } else if (!document.body?.classList?.contains("is-pseudo-fullscreen")) {
+        syncFullscreenUi(false);
+      }
+    };
+    document.addEventListener("fullscreenchange", handleNativeFsChange);
+    document.addEventListener("webkitfullscreenchange", handleNativeFsChange);
 
     this.dom.railQuestionPaperBtn?.addEventListener("click", () => this._openRailwayQuestionPaperModal());
     this.dom.railInstructionsBtn?.addEventListener("click", () => this._openRailwayInstructionsModal());
@@ -2566,6 +2617,18 @@ export class ExamEngine {
     return /\b(ssc|cgl|chsl|mts|cpo|steno|gd)\b/i.test(raw);
   }
 
+  _isSscDesktopMode() {
+    if (typeof window === "undefined") return false;
+    const vw = Number(window.innerWidth || 0);
+    if (vw >= 1024) return true;
+    const finePointer = Boolean(window.matchMedia?.("(pointer: fine)")?.matches);
+    const hoverCapable = Boolean(window.matchMedia?.("(hover: hover)")?.matches);
+    const ua = typeof navigator !== "undefined" ? String(navigator.userAgent || "") : "";
+    const nonMobileUa = Boolean(ua) && !/Mobi|Android|iPhone|iPod/i.test(ua);
+    const screenW = Number(window.screen?.width || 0);
+    return vw >= 900 || finePointer || hoverCapable || (nonMobileUa && screenW >= 1024);
+  }
+
   _applyCbtLayoutMode(test) {
     const isRailway = this._isRailwayTest(test);
     const isSsc = !isRailway && Boolean(test);
@@ -2576,11 +2639,17 @@ export class ExamEngine {
         this.dom.sscAnalysisBody.innerHTML = "";
       }
     }
+    const examType = isRailway ? "railway" : isSsc ? "ssc" : "standard";
     if (this.dom.viewExam) {
-      this.dom.viewExam.dataset.cbtMode = isRailway ? "railway" : isSsc ? "ssc" : "standard";
+      this.dom.viewExam.dataset.cbtMode = examType;
+      this.dom.viewExam.dataset.examType = examType;
+    }
+    if (document.body?.dataset) {
+      document.body.dataset.examType = examType;
     }
     document.body.classList.toggle("is-railway-cbt", isRailway);
     document.body.classList.toggle("is-ssc-cbt", isSsc);
+    document.body.classList.toggle("is-ssc-desktop-mode", Boolean(isSsc && this._isSscDesktopMode()));
 
     if (test) {
       const rules = getTestRules(test);
@@ -3019,16 +3088,20 @@ export class ExamEngine {
     this.session = null;
     this._syncSectionalUI();
     this._setActiveTestCopyProtection(false);
-    document.body.classList.remove("is-railway-cbt", "is-ssc-cbt");
+    document.body.classList.remove("is-railway-cbt", "is-ssc-cbt", "is-ssc-desktop-mode", "is-pseudo-fullscreen", "is-exam-fullscreen");
+    if (document.body?.dataset) {
+      delete document.body.dataset.examType;
+    }
     if (this.dom.viewExam) {
       delete this.dom.viewExam.dataset.cbtMode;
+      delete this.dom.viewExam.dataset.examType;
       this.dom.viewExam.style.removeProperty("--ssc-zoom-scale");
     }
     this._setPausedState(false);
     this.dom.submitModal.hidden = true;
     this._togglePaletteDrawer(false, { syncHistory: false, persistPref: false });
     this.dom.examWorkspace?.classList.remove("is-palette-collapsed");
-    document.body.classList.remove("is-railway-cbt", "is-ssc-cbt");
+    document.body.classList.remove("is-railway-cbt", "is-ssc-cbt", "is-ssc-desktop-mode");
   }
 
   _setActiveTestCopyProtection(enabled, { mode = "exam" } = {}) {
