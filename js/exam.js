@@ -3448,16 +3448,7 @@ export class ExamEngine {
       ? options.map((o) => String(o ?? "").trim())
       : Array.from(optsList.querySelectorAll?.(".option-text") || []).map((el) => String(el.textContent || "").trim());
 
-    const isSscMode = Boolean(
-      typeof document !== "undefined" && document.body?.classList?.contains("is-ssc-cbt")
-    );
-    const isShortTwoCol =
-      isSscMode &&
-      !diFlag &&
-      optTexts.length === 4 &&
-      optTexts.every((t) => t.length > 0 && t.length <= 72 && !t.includes("\n"));
-
-    optsList.classList?.toggle("is-options-grid-2col", isShortTwoCol);
+    optsList.classList?.toggle("is-options-grid-2col", false);
     stage.classList?.remove("is-compact-fit", "is-ultra-fit");
 
     const schedule =
