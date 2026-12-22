@@ -2616,6 +2616,7 @@ export class ExamEngine {
       }
       if (this.dom.cbtHeaderCandidateSub) {
         this.dom.cbtHeaderCandidateSub.textContent = userName;
+        this.dom.cbtHeaderCandidateSub.title = userName;
       }
       if (this.dom.sscPartBadge) {
         this.dom.sscPartBadge.textContent = test.part || "PART-A";
@@ -2797,6 +2798,7 @@ export class ExamEngine {
     this._tickSaveCounter = 0;
     this.dom.examBrandBadge.textContent = CONFIG.branding.appName;
     this.dom.examTestTitle.textContent = test.title;
+    this.dom.examTestTitle.title = test.title || "";
     if (this.dom.examLangSelect) {
       this.dom.examLangSelect.hidden = !CONFIG.features.enableBilingual;
     }
@@ -2958,6 +2960,7 @@ export class ExamEngine {
     this._tickSaveCounter = 0;
     this.dom.examBrandBadge.textContent = CONFIG.branding.appName;
     this.dom.examTestTitle.textContent = test.title;
+    this.dom.examTestTitle.title = test.title || "";
     if (this.dom.examLangSelect) {
       this.dom.examLangSelect.hidden = !CONFIG.features.enableBilingual;
     }
@@ -3445,7 +3448,11 @@ export class ExamEngine {
       ? options.map((o) => String(o ?? "").trim())
       : Array.from(optsList.querySelectorAll?.(".option-text") || []).map((el) => String(el.textContent || "").trim());
 
+    const isSscMode = Boolean(
+      typeof document !== "undefined" && document.body?.classList?.contains("is-ssc-cbt")
+    );
     const isShortTwoCol =
+      isSscMode &&
       !diFlag &&
       optTexts.length === 4 &&
       optTexts.every((t) => t.length > 0 && t.length <= 72 && !t.includes("\n"));
