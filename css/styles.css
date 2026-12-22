@@ -12133,22 +12133,41 @@ body.is-ssc-cbt .ssc-footer-submit[hidden],
 
   body.is-railway-cbt .ssc-left-brand {
     order: 3;
-    flex: 1 1 84px;
+    flex: 1 1 auto;
     min-width: 0;
     gap: 7px;
+  }
+
+  body.is-railway-cbt .cbt-brand-stack {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  body.is-railway-cbt .cbt-header-candidate-sub {
+    min-width: 0;
+    flex: 1 1 auto;
+    font-size: clamp(0.78rem, 1.1vw, 0.95rem);
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
   }
 
   body.is-railway-cbt .ssc-left-brand .cbt-brand-icon {
     width: 28px;
     height: 28px;
+    flex-shrink: 0;
   }
 
   body.is-railway-cbt .cbt-lang-btn-wrap {
     order: 4;
+    flex-shrink: 0;
   }
 
   body.is-railway-cbt #mobilePaletteToggle {
     order: 5;
+    flex-shrink: 0;
   }
 
   body.is-railway-cbt .ssc-header-row-break {
@@ -12157,18 +12176,81 @@ body.is-ssc-cbt .ssc-footer-submit[hidden],
 
   body.is-railway-cbt .exam-header-left .exam-title {
     order: 6;
-    flex-basis: 100%;
+    flex: 1 1 100%;
+    min-width: 0;
     padding-top: 2px;
+    font-size: clamp(0.78rem, 1.1vw, 0.95rem);
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+  }
+}
+
+/* ============================================================================
+ * Railway CBT on Tablet Landscape (1024px-1280px): Unified Mobile CBT Layout
+ * & Single-Column Options Across All Breakpoints (SSC Untouched)
+ * ========================================================================== */
+
+body:not(.is-ssc-cbt) #viewExam:not(.is-solution-mode) .options-list,
+body:not(.is-ssc-cbt) #viewExam:not(.is-solution-mode) .options-list.is-options-grid-2col {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 10px;
+}
+
+body:not(.is-ssc-cbt) #viewExam:not(.is-solution-mode) .option-card,
+body:not(.is-ssc-cbt) #viewExam:not(.is-solution-mode) .option-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.45;
+}
+
+@media (min-width: 1024px) {
+  body:not(.is-ssc-cbt) #viewExam:not(.is-solution-mode) .question-stage {
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
   }
 }
 
 @media (min-width: 1024px) and (max-width: 1280px) {
+  body.is-railway-cbt .palette-header,
+  body.is-railway-cbt .exam-candidate-wrap,
+  body.is-railway-cbt #examCenteredBrand,
+  body.is-railway-cbt #examBrandBadge,
+  body.is-railway-cbt #examTimerBox,
+  body.is-railway-cbt #examSubmitBtn,
+  body.is-railway-cbt #examThemeToggleBtn,
+  body.is-railway-cbt .cbt-fullscreen-btn,
+  body.is-railway-cbt .cbt-section-bar,
+  body.is-railway-cbt .ssc-header-center,
+  body.is-railway-cbt .cbt-lang-group,
+  body.is-railway-cbt #examQCounter,
+  body.is-railway-cbt #cbtQuestionToolLabel,
+  body.is-railway-cbt #cbtInlinePaletteBtn {
+    display: none !important;
+  }
+
+  body.is-railway-cbt .exam-workspace,
+  body.is-railway-cbt .exam-workspace.is-palette-collapsed {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
   body.is-railway-cbt .exam-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-    padding-left: 12px;
-    padding-right: 12px;
+    justify-content: flex-start;
+    height: auto;
+    min-height: 0;
+    gap: 6px 10px;
+    padding: 8px 16px 10px;
+    background: #0F172A;
+    color: #F8FAFC;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
   }
 
   body.is-railway-cbt .exam-header-left,
@@ -12178,49 +12260,215 @@ body.is-ssc-cbt .ssc-footer-submit[hidden],
 
   body.is-railway-cbt #examPauseBtn {
     order: 1;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    justify-content: center;
+    background: transparent;
+    color: #E2E8F0;
     flex-shrink: 0;
+  }
+
+  body.is-railway-cbt #examPauseBtn .icon-pause,
+  body.is-railway-cbt #examPauseText {
+    display: none;
+  }
+
+  body.is-railway-cbt #examPauseBtn .icon-pause-circle {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
   }
 
   body.is-railway-cbt #railTimerWrap {
     order: 2;
-    flex-shrink: 0;
-    padding: 3px 8px;
+    display: flex !important;
+    flex-basis: auto;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-start;
     gap: 6px;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(148, 163, 184, 0.24);
     white-space: nowrap;
+  }
+
+  body.is-railway-cbt .cbt-timer-label {
+    display: none;
   }
 
   body.is-railway-cbt .cbt-hms-box,
   body.is-railway-cbt .cbt-hms-colon {
-    font-size: clamp(0.85rem, 1.4vw, 1.05rem);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
     min-width: auto;
     height: auto;
-    padding: 0 3px;
+    padding: 0 1px;
+    background: transparent;
+    color: #FFFFFF;
+    font-size: clamp(0.82rem, 1.2vw, 0.98rem);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    font-weight: 800;
+  }
+
+  body.is-railway-cbt .cbt-timer-clock {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    color: #94A3B8;
+  }
+
+  body.is-railway-cbt .ssc-left-brand {
+    order: 3;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 auto;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: #FFFFFF;
+  }
+
+  body.is-railway-cbt .cbt-brand-stack {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  body.is-railway-cbt .cbt-header-candidate-sub {
+    display: block;
+    min-width: 0;
+    flex: 1 1 auto;
+    font-size: clamp(0.78rem, 1.1vw, 0.95rem);
+    color: #94A3B8;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+  }
+
+  body.is-railway-cbt .cbt-lang-btn-wrap {
+    order: 4;
+    display: inline-flex !important;
+    flex-shrink: 0;
+  }
+
+  body.is-railway-cbt #mobilePaletteToggle {
+    order: 5;
+    display: inline-flex !important;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #FFFFFF;
+    align-items: center;
+    justify-content: center;
+  }
+
+  body.is-railway-cbt #mobilePaletteToggle .cbt-pal-btn-label,
+  body.is-railway-cbt #mobilePaletteToggle .icon-pal-inline {
+    display: none;
+  }
+
+  body.is-railway-cbt #mobilePaletteToggle .icon-palette-menu {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+  }
+
+  body.is-railway-cbt .ssc-header-row-break {
+    display: none;
   }
 
   body.is-railway-cbt .exam-header-left .exam-title {
-    order: 3;
-    flex: 1 1 100px;
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  body.is-railway-cbt .cbt-centered-brand {
-    order: 4;
-    margin: 0 auto;
-    flex-shrink: 0;
-  }
-
-  body.is-railway-cbt .cbt-fullscreen-btn {
-    order: 5;
-    flex-shrink: 0;
-  }
-
-  body.is-railway-cbt .cbt-palette-toggle-btn {
     order: 6;
-    flex-shrink: 0;
+    display: block !important;
+    flex: 1 1 100%;
+    min-width: 0;
+    text-align: center;
+    margin: 0;
+    color: #94A3B8;
+    font-size: clamp(0.78rem, 1.1vw, 0.95rem);
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+  }
+
+  body.is-railway-cbt .question-pane {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 0;
+  }
+
+  body.is-railway-cbt .question-topbar {
+    width: 100%;
+    max-width: none;
+    padding: 9px max(16px, calc((100% - 928px) / 2));
+    min-height: 44px;
+    gap: 8px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  body.is-railway-cbt .cbt-q-num-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: #94A3B8;
+    color: #FFFFFF;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  body.is-railway-cbt .cbt-question-tools {
+    display: contents !important;
+  }
+
+  body.is-railway-cbt .palette-pane {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    height: 100dvh;
+    max-height: 100dvh;
+    width: min(86vw, 350px);
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateX(100%);
+    transition: transform 240ms var(--ease-snappy);
+    box-shadow: -10px 0 32px rgba(0, 0, 0, 0.22);
+  }
+
+  body.is-railway-cbt .palette-pane.open {
+    transform: translateX(0);
+  }
+
+  body.is-railway-cbt .exam-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    padding: 10px max(16px, calc((100% - 928px) / 2)) max(10px, env(safe-area-inset-bottom, 10px));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
   }
 }
