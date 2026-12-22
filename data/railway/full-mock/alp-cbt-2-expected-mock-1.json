@@ -1,0 +1,956 @@
+{
+  "id": "alp-cbt-2-expected-mock-1",
+  "title": "ALP CBT 2 EXPECTED MOCK-1",
+  "exam": "Railway",
+  "examCategory": "RRB ALP",
+  "stage": "CBT-2",
+  "category": "Railway",
+  "section": "FULL MOCK",
+  "subject": "RRB ALP CBT-2 Full Length Mock",
+  "folder": "Full Test",
+  "subSection": "full-mock",
+  "duration_minutes": 90,
+  "durationMinutes": 90,
+  "total_questions": 100,
+  "totalQuestions": 100,
+  "total_marks": 100,
+  "totalMarks": 100,
+  "positive_marks": 1,
+  "positiveMarks": 1,
+  "negative_marks": 0.33,
+  "negativeMarks": 0.33,
+  "isPaid": false,
+  "marking": {
+    "correct": 1,
+    "wrong": -0.33,
+    "unattempted": 0
+  },
+  "sections": [
+    {
+      "name": "Basic Science & Engineering",
+      "name_hi": "बुनियादी विज्ञान और इंजीनियरिंग",
+      "question_range": "1-40",
+      "questionCount": 40
+    },
+    {
+      "name": "Mathematics",
+      "name_hi": "गणित",
+      "question_range": "41-65",
+      "questionCount": 25
+    },
+    {
+      "name": "General Intelligence & Reasoning",
+      "name_hi": "सामान्य बुद्धिमत्ता और तर्कशक्ति",
+      "question_range": "66-90",
+      "questionCount": 25
+    },
+    {
+      "name": "General Awareness & Current Affairs",
+      "name_hi": "सामान्य जागरूकता और करंट अफेयर्स",
+      "question_range": "91-100",
+      "questionCount": 10
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "section": "Basic Science & Engineering",
+      "question_en": "SI unit of Thermal Conductivity is:",
+      "question_hi": "ऊष्मीय चालकता (Thermal Conductivity) की SI इकाई है:",
+      "options_en": ["W·m⁻¹·K⁻¹", "W·m⁻²·K⁻¹", "J·m⁻¹·K⁻¹", "W·m·K⁻¹"],
+      "options_hi": ["W·m⁻¹·K⁻¹", "W·m⁻²·K⁻¹", "J·m⁻¹·K⁻¹", "W·m·K⁻¹"],
+      "answer": 0
+    },
+    {
+      "id": 2,
+      "section": "Basic Science & Engineering",
+      "question_en": "In First-Angle Projection, if the Front View is drawn above the XY line, where is the Right Side View placed?",
+      "question_hi": "प्रथम-कोण प्रक्षेप (First-Angle Projection) में, यदि सम्मुख दृश्य (Front View) XY रेखा के ऊपर बनाया जाता है, तो दायां पार्श्व दृश्य (Right Side View) कहाँ रखा जाता है?",
+      "options_en": ["To the right of Front View", "To the left of Front View", "Below Front View", "Above Top View"],
+      "options_hi": ["सम्मुख दृश्य के दाईं ओर", "सम्मुख दृश्य के बाईं ओर", "सम्मुख दृश्य के नीचे", "शीर्ष दृश्य के ऊपर"],
+      "answer": 1
+    },
+    {
+      "id": 3,
+      "section": "Basic Science & Engineering",
+      "question_en": "The standard size (in mm) of an A2 drawing sheet is:",
+      "question_hi": "एक A2 ड्राइंग शीट का मानक आकार (mm में) है:",
+      "options_en": ["594 × 841", "420 × 594", "297 × 420", "210 × 297"],
+      "options_hi": ["594 × 841", "420 × 594", "297 × 420", "210 × 297"],
+      "answer": 1
+    },
+    {
+      "id": 4,
+      "section": "Basic Science & Engineering",
+      "question_en": "Which line type is used to represent Hidden / Invisible edges in Engineering Drawing?",
+      "question_hi": "इंजीनियरिंग ड्राइंग में छिपे हुए / अदृश्य किनारों (Hidden edges) को दर्शाने के लिए किस रेखा प्रकार का उपयोग किया जाता है?",
+      "options_en": ["Continuous thin line", "Dashed thin line", "Chain thin line", "Continuous thick line"],
+      "options_hi": ["लगातार पतली रेखा", "डैश्ड पतली रेखा", "चेन पतली रेखा", "लगातार मोटी रेखा"],
+      "answer": 1
+    },
+    {
+      "id": 5,
+      "section": "Basic Science & Engineering",
+      "question_en": "A body of mass 4 kg moving at 5 m/s collides with a stationary body of mass 6 kg and sticks to it. What is the loss of kinetic energy?",
+      "question_hi": "4 kg द्रव्यमान का एक पिंड 5 m/s से चलते हुए 6 kg द्रव्यमान के एक स्थिर पिंड से टकराता है और उससे चिपक जाता है। गतिज ऊर्जा की हानि क्या है?",
+      "options_en": ["20 J", "30 J", "40 J", "50 J"],
+      "options_hi": ["20 J", "30 J", "40 J", "50 J"],
+      "answer": 1
+    },
+    {
+      "id": 6,
+      "section": "Basic Science & Engineering",
+      "question_en": "Three resistors of 6 Ω, 12 Ω, and 4 Ω are connected in parallel. Their equivalent resistance is:",
+      "question_hi": "6 Ω, 12 Ω, और 4 Ω के तीन प्रतिरोधक समानांतर क्रम (parallel) में जुड़े हैं। उनका तुल्य प्रतिरोध है:",
+      "options_en": ["2 Ω", "3 Ω", "1.5 Ω", "4 Ω"],
+      "options_hi": ["2 Ω", "3 Ω", "1.5 Ω", "4 Ω"],
+      "answer": 0
+    },
+    {
+      "id": 7,
+      "section": "Basic Science & Engineering",
+      "question_en": "A Class-II lever always has:",
+      "question_hi": "द्वितीय श्रेणी (Class-II) के उत्तोलक (lever) में हमेशा होता है:",
+      "options_en": ["Mechanical Advantage < 1", "Mechanical Advantage = 1", "Mechanical Advantage > 1", "Fulcrum between Effort and Load"],
+      "options_hi": ["यांत्रिक लाभ < 1", "यांत्रिक लाभ = 1", "यांत्रिक लाभ > 1", "आयास और भार के बीच आलंब"],
+      "answer": 2
+    },
+    {
+      "id": 8,
+      "section": "Basic Science & Engineering",
+      "question_en": "Which of the following is a Class-II lever?",
+      "question_hi": "निम्नलिखित में से कौन-सा द्वितीय श्रेणी का उत्तोलक है?",
+      "options_en": ["Pair of scissors", "Wheelbarrow", "Human forearm", "Forceps (tongs)"],
+      "options_hi": ["कैंची", "ठेला गाड़ी (Wheelbarrow)", "मानव अग्रबाहु", "चिमटा"],
+      "answer": 1
+    },
+    {
+      "id": 9,
+      "section": "Basic Science & Engineering",
+      "question_en": "Convert -40°C to Fahrenheit:",
+      "question_hi": "-40°C को फ़ारेनहाइट में बदलें:",
+      "options_en": ["0°F", "-40°F", "-32°F", "40°F"],
+      "options_hi": ["0°F", "-40°F", "-32°F", "40°F"],
+      "answer": 1
+    },
+    {
+      "id": 10,
+      "section": "Basic Science & Engineering",
+      "question_en": "The least count of a standard Vernier Caliper with 1 MSD = 1 mm and 10 VSD = 9 MSD is:",
+      "question_hi": "एक मानक वर्नियर कैलिपर का अल्पतमांक (least count) क्या है जिसमें 1 MSD = 1 mm और 10 VSD = 9 MSD है?",
+      "options_en": ["0.01 mm", "0.1 mm", "0.02 mm", "0.05 mm"],
+      "options_hi": ["0.01 mm", "0.1 mm", "0.02 mm", "0.05 mm"],
+      "answer": 1
+    },
+    {
+      "id": 11,
+      "section": "Basic Science & Engineering",
+      "question_en": "An electric heater rated 2000 W, 250 V is operated for 3 hours. How much electrical energy is consumed?",
+      "question_hi": "2000 W, 250 V रेटिंग वाला एक इलेक्ट्रिक हीटर 3 घंटे तक चलाया जाता है। कितनी विद्युत ऊर्जा की खपत हुई?",
+      "options_en": ["2 kWh", "3 kWh", "6 kWh", "12 kWh"],
+      "options_hi": ["2 kWh", "3 kWh", "6 kWh", "12 kWh"],
+      "answer": 2
+    },
+    {
+      "id": 12,
+      "section": "Basic Science & Engineering",
+      "question_en": "Which fire extinguisher is most suitable for Class C (electrical) fires?",
+      "question_hi": "श्रेणी C (विद्युत) की आग के लिए कौन-सा अग्निशामक यंत्र सबसे उपयुक्त है?",
+      "options_en": ["Water", "Foam", "CO₂ / Dry Chemical Powder", "Wet Chemical"],
+      "options_hi": ["पानी", "फोम", "CO₂ / शुष्क रासायनिक पाउडर", "वेट केमिकल"],
+      "answer": 2
+    },
+    {
+      "id": 13,
+      "section": "Basic Science & Engineering",
+      "question_en": "According to 5S methodology, what does Seiso stand for?",
+      "question_hi": "5S पद्धति के अनुसार, Seiso का क्या अर्थ है?",
+      "options_en": ["Sort", "Set in Order", "Shine (Clean)", "Standardize"],
+      "options_hi": ["छँटाई (Sort)", "व्यवस्थित करना (Set in Order)", "चमकाना / सफाई (Shine)", "मानकीकरण (Standardize)"],
+      "answer": 2
+    },
+    {
+      "id": 14,
+      "section": "Basic Science & Engineering",
+      "question_en": "The ratio of Load lifted to Effort applied is known as:",
+      "question_hi": "उठाए गए भार और लगाए गए आयास (effort) के अनुपात को क्या कहते हैं?",
+      "options_en": ["Velocity Ratio", "Mechanical Advantage", "Efficiency", "Power Factor"],
+      "options_hi": ["वेग अनुपात", "यांत्रिक लाभ", "दक्षता", "शक्ति गुणांक"],
+      "answer": 1
+    },
+    {
+      "id": 15,
+      "section": "Basic Science & Engineering",
+      "question_en": "If the Velocity Ratio of a machine is 5 and its Efficiency is 80%, what is its Mechanical Advantage?",
+      "question_hi": "यदि किसी मशीन का वेग अनुपात 5 है और उसकी दक्षता 80% है, तो उसका यांत्रिक लाभ क्या होगा?",
+      "options_en": ["3", "4", "5", "6.25"],
+      "options_hi": ["3", "4", "5", "6.25"],
+      "answer": 1
+    },
+    {
+      "id": 16,
+      "section": "Basic Science & Engineering",
+      "question_en": "Which instrument is used to draw circles of very small radius accurately?",
+      "question_hi": "बहुत कम त्रिज्या वाले वृत्तों को सटीक रूप से खींचने के लिए किस उपकरण का उपयोग किया जाता है?",
+      "options_en": ["Bow compass", "Divider", "French curve", "Mini-drafter"],
+      "options_hi": ["बो कम्पास", "डिवाइडर", "फ्रेंच कर्व", "मिनी-ड्राफ्टर"],
+      "answer": 0
+    },
+    {
+      "id": 17,
+      "section": "Basic Science & Engineering",
+      "question_en": "The density of a substance is 2700 kg/m³. Its relative density (specific gravity) with respect to water (1000 kg/m³) is:",
+      "question_hi": "किसी पदार्थ का घनत्व 2700 kg/m³ है। पानी (1000 kg/m³) के सापेक्ष इसका आपेक्षिक घनत्व (specific gravity) है:",
+      "options_en": ["0.27", "2.7", "27", "270"],
+      "options_hi": ["0.27", "2.7", "27", "270"],
+      "answer": 1
+    },
+    {
+      "id": 18,
+      "section": "Basic Science & Engineering",
+      "question_en": "A car accelerates uniformly from rest to 72 km/h in 10 seconds. The distance travelled in this time is:",
+      "question_hi": "एक कार विरामावस्था से 10 सेकंड में एकसमान त्वरण के साथ 72 km/h की गति प्राप्त करती है। इस समय में तय की गई दूरी है:",
+      "options_en": ["50 m", "100 m", "150 m", "200 m"],
+      "options_hi": ["50 m", "100 m", "150 m", "200 m"],
+      "answer": 1
+    },
+    {
+      "id": 19,
+      "section": "Basic Science & Engineering",
+      "question_en": "The mode of heat transfer that does not require a medium is:",
+      "question_hi": "ऊष्मा स्थानांतरण की वह विधि जिसे किसी माध्यम की आवश्यकता नहीं होती है:",
+      "options_en": ["Conduction", "Convection", "Radiation", "Diffusion"],
+      "options_hi": ["चालन (Conduction)", "संवहन (Convection)", "विकिरण (Radiation)", "विसरण (Diffusion)"],
+      "answer": 2
+    },
+    {
+      "id": 20,
+      "section": "Basic Science & Engineering",
+      "question_en": "In a single-phase AC circuit, Ohm's law applies to impedance Z as:",
+      "question_hi": "एक सिंगल-फेज AC परिपथ में, प्रतिबाधा Z के लिए ओम का नियम है:",
+      "options_en": ["V = I/Z", "V = IZ", "Z = VI", "I = VZ"],
+      "options_hi": ["V = I/Z", "V = IZ", "Z = VI", "I = VZ"],
+      "answer": 1
+    },
+    {
+      "id": 21,
+      "section": "Basic Science & Engineering",
+      "question_en": "Which Logic Gate outputs 1 only when both inputs are 1?",
+      "question_hi": "कौन-सा लॉजिक गेट केवल तभी 1 आउटपुट देता है जब दोनों इनपुट 1 हों?",
+      "options_en": ["OR", "AND", "XOR", "NOR"],
+      "options_hi": ["OR", "AND", "XOR", "NOR"],
+      "answer": 1
+    },
+    {
+      "id": 22,
+      "section": "Basic Science & Engineering",
+      "question_en": "In computer memory, 1 GB (binary) equals:",
+      "question_hi": "कंप्यूटर मेमोरी में, 1 GB (बाइनरी) बराबर होता है:",
+      "options_en": ["1000 MB", "1024 MB", "1024 KB", "512 MB"],
+      "options_hi": ["1000 MB", "1024 MB", "1024 KB", "512 MB"],
+      "answer": 1
+    },
+    {
+      "id": 23,
+      "section": "Basic Science & Engineering",
+      "question_en": "Ozone layer depletion is primarily caused by:",
+      "question_hi": "ओजोन परत का क्षरण मुख्य रूप से किसके कारण होता है?",
+      "options_en": ["CO₂", "SO₂", "CFCs (Chlorofluorocarbons)", "CH₄"],
+      "options_hi": ["CO₂", "SO₂", "CFCs (क्लोरोफ्लोरोकार्बन)", "CH₄"],
+      "answer": 2
+    },
+    {
+      "id": 24,
+      "section": "Basic Science & Engineering",
+      "question_en": "Which symbol in Engineering Drawing denotes a Diameter?",
+      "question_hi": "इंजीनियरिंग ड्राइंग में कौन-सा चिह्न व्यास (Diameter) को दर्शाता है?",
+      "options_en": ["R", "∅", "□", "∠"],
+      "options_hi": ["R", "∅", "□", "∠"],
+      "answer": 1
+    },
+    {
+      "id": 25,
+      "section": "Basic Science & Engineering",
+      "question_en": "A 30°–60°–90° set square cannot be directly used alone to draw which angle from the horizontal?",
+      "question_hi": "30°–60°–90° सेट स्क्वायर का अकेले सीधे उपयोग करके क्षैतिज से कौन-सा कोण नहीं बनाया जा सकता है?",
+      "options_en": ["30°", "60°", "90°", "45°"],
+      "options_hi": ["30°", "60°", "90°", "45°"],
+      "answer": 3
+    },
+    {
+      "id": 26,
+      "section": "Basic Science & Engineering",
+      "question_en": "What is the kinetic energy of a body whose momentum is p and mass is m?",
+      "question_hi": "जिस पिंड का संवेग p और द्रव्यमान m है, उसकी गतिज ऊर्जा क्या होती है?",
+      "options_en": ["p²/m", "p²/(2m)", "pm/2", "2p²/m"],
+      "options_hi": ["p²/m", "p²/(2m)", "pm/2", "2p²/m"],
+      "answer": 1
+    },
+    {
+      "id": 27,
+      "section": "Basic Science & Engineering",
+      "question_en": "Kirchhoff's Current Law (KCL) is based on the conservation of:",
+      "question_hi": "किरचॉफ का धारा नियम (KCL) किसके संरक्षण पर आधारित है?",
+      "options_en": ["Energy", "Charge", "Momentum", "Power"],
+      "options_hi": ["ऊर्जा", "आवेश", "संवेग", "शक्ति"],
+      "answer": 1
+    },
+    {
+      "id": 28,
+      "section": "Basic Science & Engineering",
+      "question_en": "The specific heat capacity of water in SI units is approximately:",
+      "question_hi": "SI इकाइयों में पानी की विशिष्ट ऊष्मा धारिता लगभग होती है:",
+      "options_en": ["4186 J/kg·K", "1000 J/kg·K", "420 J/kg·K", "2100 J/kg·K"],
+      "options_hi": ["4186 J/kg·K", "1000 J/kg·K", "420 J/kg·K", "2100 J/kg·K"],
+      "answer": 0
+    },
+    {
+      "id": 29,
+      "section": "Basic Science & Engineering",
+      "question_en": "Which of the following is a derived unit?",
+      "question_hi": "निम्नलिखित में से कौन-सी एक व्युत्पन्न इकाई (derived unit) है?",
+      "options_en": ["Kelvin", "Candela", "Newton", "Mole"],
+      "options_hi": ["केल्विन", "कैंडेला", "न्यूटन", "मोल"],
+      "answer": 2
+    },
+    {
+      "id": 30,
+      "section": "Basic Science & Engineering",
+      "question_en": "The angle between two isometric axes in an Isometric Projection is:",
+      "question_hi": "सममितीय प्रक्षेप (Isometric Projection) में दो सममितीय अक्षों के बीच का कोण होता है:",
+      "options_en": ["90°", "120°", "60°", "180°"],
+      "options_hi": ["90°", "120°", "60°", "180°"],
+      "answer": 1
+    },
+    {
+      "id": 31,
+      "section": "Basic Science & Engineering",
+      "question_en": "The approximate isometric scale ratio (Isometric Length / True Length) is:",
+      "question_hi": "अनुमानित सममितीय पैमाना अनुपात (Isometric Length / True Length) है:",
+      "options_en": ["0.707", "0.816", "0.866", "0.905"],
+      "options_hi": ["0.707", "0.816", "0.866", "0.905"],
+      "answer": 1
+    },
+    {
+      "id": 32,
+      "section": "Basic Science & Engineering",
+      "question_en": "A 50 N force moves an object through 4 m at an angle of 60° to the direction of displacement. Work done is:",
+      "question_hi": "50 N का एक बल किसी वस्तु को विस्थापन की दिशा से 60° के कोण पर 4 m तक ले जाता है। किया गया कार्य है:",
+      "options_en": ["100 J", "200 J", "100√3 J", "50 J"],
+      "options_hi": ["100 J", "200 J", "100√3 J", "50 J"],
+      "answer": 0
+    },
+    {
+      "id": 33,
+      "section": "Basic Science & Engineering",
+      "question_en": "Which PPE (Personal Protective Equipment) is mandatory for welding operations to protect eyes from UV rays?",
+      "question_hi": "वेल्डिंग कार्यों के दौरान आंखों को UV किरणों से बचाने के लिए कौन-सा PPE अनिवार्य है?",
+      "options_en": ["Clear safety goggles", "Dark shade welding helmet/shield", "Dust mask", "Earplugs"],
+      "options_hi": ["साफ सुरक्षा चश्मा", "डार्क शेड वेल्डिंग हेलमेट/शील्ड", "डस्ट मास्क", "ईयरप्लग"],
+      "answer": 1
+    },
+    {
+      "id": 34,
+      "section": "Basic Science & Engineering",
+      "question_en": "Which device is used to measure very high resistance (such as insulation resistance)?",
+      "question_hi": "बहुत उच्च प्रतिरोध (जैसे इन्सुलेशन प्रतिरोध) को मापने के लिए किस उपकरण का उपयोग किया जाता है?",
+      "options_en": ["Ammeter", "Voltmeter", "Megger", "Galvanometer"],
+      "options_hi": ["अमीटर", "वोल्टमीटर", "मेगर (Megger)", "गैल्वेनोमीटर"],
+      "answer": 2
+    },
+    {
+      "id": 35,
+      "section": "Basic Science & Engineering",
+      "question_en": "1 Horsepower (Metric) is equal to:",
+      "question_hi": "1 हॉर्सपावर (मीट्रिक) बराबर होता है:",
+      "options_en": ["746 W", "735.5 W", "1000 W", "550 W"],
+      "options_hi": ["746 W", "735.5 W", "1000 W", "550 W"],
+      "answer": 1
+    },
+    {
+      "id": 36,
+      "section": "Basic Science & Engineering",
+      "question_en": "Boyle's Law states that at constant temperature:",
+      "question_hi": "बॉयल का नियम कहता है कि स्थिर तापमान पर:",
+      "options_en": ["V ∝ T", "P ∝ T", "PV = constant", "P/V = constant"],
+      "options_hi": ["V ∝ T", "P ∝ T", "PV = स्थिरांक", "P/V = स्थिरांक"],
+      "answer": 2
+    },
+    {
+      "id": 37,
+      "section": "Basic Science & Engineering",
+      "question_en": "Which protocol is used for secure web browsing?",
+      "question_hi": "सुरक्षित वेब ब्राउज़िंग के लिए किस प्रोटोकॉल का उपयोग किया जाता है?",
+      "options_en": ["HTTP", "FTP", "HTTPS", "SMTP"],
+      "options_hi": ["HTTP", "FTP", "HTTPS", "SMTP"],
+      "answer": 2
+    },
+    {
+      "id": 38,
+      "section": "Basic Science & Engineering",
+      "question_en": "In a series circuit of resistors, which quantity remains constant across all resistors?",
+      "question_hi": "प्रतिरोधकों के श्रेणी क्रम (series circuit) परिपथ में, सभी प्रतिरोधकों में कौन-सी राशि स्थिर रहती है?",
+      "options_en": ["Voltage", "Current", "Power", "Resistance"],
+      "options_hi": ["वोल्टेज", "धारा (Current)", "शक्ति", "प्रतिरोध"],
+      "answer": 1
+    },
+    {
+      "id": 39,
+      "section": "Basic Science & Engineering",
+      "question_en": "What is the slope of a Velocity-Time graph?",
+      "question_hi": "वेग-समय ग्राफ का ढाल (slope) क्या दर्शाता है?",
+      "options_en": ["Displacement", "Distance", "Acceleration", "Momentum"],
+      "options_hi": ["विस्थापन", "दूरी", "त्वरण", "संवेग"],
+      "answer": 2
+    },
+    {
+      "id": 40,
+      "section": "Basic Science & Engineering",
+      "question_en": "Which gas is the major cause of Acid Rain?",
+      "question_hi": "अम्लीय वर्षा (Acid Rain) का प्रमुख कारण कौन-सी गैस है?",
+      "options_en": ["SO₂ and NOₓ", "CO and CH₄", "O₂ and N₂", "H₂ and He"],
+      "options_hi": ["SO₂ और NOₓ", "CO और CH₄", "O₂ और N₂", "H₂ और He"],
+      "answer": 0
+    },
+    {
+      "id": 41,
+      "section": "Mathematics",
+      "question_en": "If the HCF of two numbers is 12 and their LCM is 360, and one number is 60, find the other number:",
+      "question_hi": "यदि दो संख्याओं का म.स.प. (HCF) 12 और ल.स.प. (LCM) 360 है, तथा एक संख्या 60 है, तो दूसरी संख्या ज्ञात कीजिए:",
+      "options_en": ["48", "72", "84", "96"],
+      "options_hi": ["48", "72", "84", "96"],
+      "answer": 1
+    },
+    {
+      "id": 42,
+      "section": "Mathematics",
+      "question_en": "Evaluate: 18 - [6 - {4 - (8 - 6 + 3)}]",
+      "question_hi": "मान ज्ञात कीजिए: 18 - [6 - {4 - (8 - 6 + 3)}]",
+      "options_en": ["15", "17", "13", "19"],
+      "options_hi": ["15", "17", "13", "19"],
+      "answer": 0
+    },
+    {
+      "id": 43,
+      "section": "Mathematics",
+      "question_en": "The ratio of ages of A and B is 4:5. After 6 years, the ratio becomes 5:6. What is A's present age?",
+      "question_hi": "A और B की आयु का अनुपात 4:5 है। 6 वर्ष बाद अनुपात 5:6 हो जाता है। A की वर्तमान आयु क्या है?",
+      "options_en": ["20 years", "24 years", "30 years", "18 years"],
+      "options_hi": ["20 वर्ष", "24 वर्ष", "30 वर्ष", "18 वर्ष"],
+      "answer": 1
+    },
+    {
+      "id": 44,
+      "section": "Mathematics",
+      "question_en": "A shopkeeper marks an article 40% above cost price and allows a discount of 20%. His net profit percentage is:",
+      "question_hi": "एक दुकानदार किसी वस्तु पर क्रय मूल्य से 40% अधिक मूल्य अंकित करता है और 20% की छूट देता है। उसका शुद्ध लाभ प्रतिशत है:",
+      "options_en": ["10%", "12%", "15%", "20%"],
+      "options_hi": ["10%", "12%", "15%", "20%"],
+      "answer": 1
+    },
+    {
+      "id": 45,
+      "section": "Mathematics",
+      "question_en": "A sum of ₹10,000 is invested at 10% per annum compounded annually for 2 years. What is the compound interest?",
+      "question_hi": "₹10,000 की राशि 10% वार्षिक चक्रवृद्धि ब्याज दर पर 2 वर्षों के लिए निवेश की जाती है। चक्रवृद्धि ब्याज क्या होगा?",
+      "options_en": ["₹2,000", "₹2,100", "₹2,200", "₹1,900"],
+      "options_hi": ["₹2,000", "₹2,100", "₹2,200", "₹1,900"],
+      "answer": 1
+    },
+    {
+      "id": 46,
+      "section": "Mathematics",
+      "question_en": "A can finish a piece of work in 12 days and B in 18 days. They work together for 4 days, then A leaves. In how many days will B finish the remaining work?",
+      "question_hi": "A एक कार्य को 12 दिनों में और B 18 दिनों में पूरा कर सकता है। वे 4 दिनों तक साथ काम करते हैं, फिर A काम छोड़ देता है। शेष कार्य B कितने दिनों में पूरा करेगा?",
+      "options_en": ["6 days", "8 days", "9 days", "10 days"],
+      "options_hi": ["6 दिन", "8 दिन", "9 दिन", "10 दिन"],
+      "answer": 1
+    },
+    {
+      "id": 47,
+      "section": "Mathematics",
+      "question_en": "A train 150 m long passes a pole in 10 seconds. How long will it take to cross a platform 300 m long?",
+      "question_hi": "150 m लंबी एक रेलगाड़ी एक खंभे को 10 सेकंड में पार करती है। 300 m लंबे प्लेटफॉर्म को पार करने में उसे कितना समय लगेगा?",
+      "options_en": ["20 sec", "25 sec", "30 sec", "35 sec"],
+      "options_hi": ["20 सेकंड", "25 सेकंड", "30 सेकंड", "35 सेकंड"],
+      "answer": 2
+    },
+    {
+      "id": 48,
+      "section": "Mathematics",
+      "question_en": "Two pipes A and B can fill a tank in 15 h and 20 h respectively. Pipe C can empty it in 30 h. If all three are opened together, how long will it take to fill the tank?",
+      "question_hi": "दो पाइप A और B एक टंकी को क्रमशः 15 घंटे और 20 घंटे में भर सकते हैं। पाइप C इसे 30 घंटे में खाली कर सकता है। यदि तीनों को एक साथ खोला जाए, तो टंकी कितने समय में भर जाएगी?",
+      "options_en": ["10 h", "12 h", "15 h", "18 h"],
+      "options_hi": ["10 घंटे", "12 घंटे", "15 घंटे", "18 घंटे"],
+      "answer": 1
+    },
+    {
+      "id": 49,
+      "section": "Mathematics",
+      "question_en": "If x + 1/x = 5, find x² + 1/x²:",
+      "question_hi": "यदि x + 1/x = 5 है, तो x² + 1/x² का मान ज्ञात कीजिए:",
+      "options_en": ["23", "25", "27", "21"],
+      "options_hi": ["23", "25", "27", "21"],
+      "answer": 0
+    },
+    {
+      "id": 50,
+      "section": "Mathematics",
+      "question_en": "Find the value of sin²30° + cos²60° + tan²45°:",
+      "question_hi": "sin²30° + cos²60° + tan²45° का मान ज्ञात कीजिए:",
+      "options_en": ["1", "1.5", "2", "2.5"],
+      "options_hi": ["1", "1.5", "2", "2.5"],
+      "answer": 1
+    },
+    {
+      "id": 51,
+      "section": "Mathematics",
+      "question_en": "The curved surface area of a right circular cylinder of radius 7 cm and height 10 cm is (π = 22/7):",
+      "question_hi": "7 cm त्रिज्या और 10 cm ऊँचाई वाले एक लंब वृत्तीय बेलन का वक्र पृष्ठीय क्षेत्रफल है (π = 22/7):",
+      "options_en": ["220 cm²", "440 cm²", "660 cm²", "880 cm²"],
+      "options_hi": ["220 cm²", "440 cm²", "660 cm²", "880 cm²"],
+      "answer": 1
+    },
+    {
+      "id": 52,
+      "section": "Mathematics",
+      "question_en": "The average of 5 consecutive odd numbers is 27. What is the largest number?",
+      "question_hi": "5 क्रमागत विषम संख्याओं का औसत 27 है। सबसे बड़ी संख्या कौन-सी है?",
+      "options_en": ["29", "31", "33", "35"],
+      "options_hi": ["29", "31", "33", "35"],
+      "answer": 1
+    },
+    {
+      "id": 53,
+      "section": "Mathematics",
+      "question_en": "A student scored 30% marks and failed by 40 marks. Another scored 45% and got 20 marks more than passing marks. What are the maximum marks?",
+      "question_hi": "एक छात्र ने 30% अंक प्राप्त किए और 40 अंकों से फेल हो गया। दूसरे छात्र ने 45% अंक प्राप्त किए और उत्तीर्णांक से 20 अंक अधिक पाए। अधिकतम अंक क्या हैं?",
+      "options_en": ["300", "400", "500", "600"],
+      "options_hi": ["300", "400", "500", "600"],
+      "answer": 1
+    },
+    {
+      "id": 54,
+      "section": "Mathematics",
+      "question_en": "If CP of 15 articles equals SP of 12 articles, find the profit percentage:",
+      "question_hi": "यदि 15 वस्तुओं का क्रय मूल्य 12 वस्तुओं के विक्रय मूल्य के बराबर है, तो लाभ प्रतिशत ज्ञात कीजिए:",
+      "options_en": ["20%", "25%", "30%", "15%"],
+      "options_hi": ["20%", "25%", "30%", "15%"],
+      "answer": 1
+    },
+    {
+      "id": 55,
+      "section": "Mathematics",
+      "question_en": "What is the median of the data: 12, 18, 9, 25, 15, 21, 14?",
+      "question_hi": "आँकड़ों 12, 18, 9, 25, 15, 21, 14 की माध्यिका (median) क्या है?",
+      "options_en": ["14", "15", "18", "21"],
+      "options_hi": ["14", "15", "18", "21"],
+      "answer": 1
+    },
+    {
+      "id": 56,
+      "section": "Mathematics",
+      "question_en": "In a ΔABC, ∠A = 50° and ∠B = 60°. What is the exterior angle at C?",
+      "question_hi": "एक त्रिभुज ΔABC में, ∠A = 50° और ∠B = 60° है। C पर बहिष्कोण (exterior angle) क्या है?",
+      "options_en": ["70°", "110°", "120°", "130°"],
+      "options_hi": ["70°", "110°", "120°", "130°"],
+      "answer": 1
+    },
+    {
+      "id": 57,
+      "section": "Mathematics",
+      "question_en": "If the side of a square is increased by 20%, its area increases by:",
+      "question_hi": "यदि एक वर्ग की भुजा में 20% की वृद्धि की जाए, तो उसके क्षेत्रफल में कितने प्रतिशत की वृद्धि होगी?",
+      "options_en": ["20%", "40%", "44%", "48%"],
+      "options_hi": ["20%", "40%", "44%", "48%"],
+      "answer": 2
+    },
+    {
+      "id": 58,
+      "section": "Mathematics",
+      "question_en": "Find the square root of 0.0009:",
+      "question_hi": "0.0009 का वर्गमूल ज्ञात कीजिए:",
+      "options_en": ["0.3", "0.03", "0.003", "0.09"],
+      "options_hi": ["0.3", "0.03", "0.003", "0.09"],
+      "answer": 1
+    },
+    {
+      "id": 59,
+      "section": "Mathematics",
+      "question_en": "A boat goes 24 km downstream in 2 h and returns upstream in 4 h. What is the speed of the stream?",
+      "question_hi": "एक नाव धारा के अनुकूल 24 km की दूरी 2 घंटे में तय करती है और धारा के प्रतिकूल 4 घंटे में लौटती है। धारा की गति क्या है?",
+      "options_en": ["2 km/h", "3 km/h", "4 km/h", "6 km/h"],
+      "options_hi": ["2 km/h", "3 km/h", "4 km/h", "6 km/h"],
+      "answer": 1
+    },
+    {
+      "id": 60,
+      "section": "Mathematics",
+      "question_en": "Solve for x: 3(x - 2) = 2x + 4",
+      "question_hi": "x के लिए हल कीजिए: 3(x - 2) = 2x + 4",
+      "options_en": ["8", "10", "12", "6"],
+      "options_hi": ["8", "10", "12", "6"],
+      "answer": 1
+    },
+    {
+      "id": 61,
+      "section": "Mathematics",
+      "question_en": "A clock shows 3:30. What is the angle between the hour and minute hands?",
+      "question_hi": "एक घड़ी 3:30 का समय दिखाती है। घंटे और मिनट की सुइयों के बीच का कोण कितना है?",
+      "options_en": ["60°", "75°", "90°", "105°"],
+      "options_hi": ["60°", "75°", "90°", "105°"],
+      "answer": 1
+    },
+    {
+      "id": 62,
+      "section": "Mathematics",
+      "question_en": "Simple interest on a sum at 8% per annum for 3 years is ₹1,440. Find the principal:",
+      "question_hi": "किसी राशि पर 8% वार्षिक दर से 3 वर्षों का साधारण ब्याज ₹1,440 है। मूलधन ज्ञात कीजिए:",
+      "options_en": ["₹5,000", "₹6,000", "₹6,500", "₹7,200"],
+      "options_hi": ["₹5,000", "₹6,000", "₹6,500", "₹7,200"],
+      "answer": 1
+    },
+    {
+      "id": 63,
+      "section": "Mathematics",
+      "question_en": "The mode of 4, 7, 5, 7, 9, 4, 7, 2 is:",
+      "question_hi": "4, 7, 5, 7, 9, 4, 7, 2 का बहुलक (mode) है:",
+      "options_en": ["4", "5", "7", "9"],
+      "options_hi": ["4", "5", "7", "9"],
+      "answer": 2
+    },
+    {
+      "id": 64,
+      "section": "Mathematics",
+      "question_en": "If 2ˣ = 64, what is the value of x?",
+      "question_hi": "यदि 2ˣ = 64 है, तो x का मान क्या है?",
+      "options_en": ["5", "6", "7", "8"],
+      "options_hi": ["5", "6", "7", "8"],
+      "answer": 1
+    },
+    {
+      "id": 65,
+      "section": "Mathematics",
+      "question_en": "The ratio of the volume of two cubes is 8:27. The ratio of their surface areas is:",
+      "question_hi": "दो घनों के आयतन का अनुपात 8:27 है। उनके पृष्ठीय क्षेत्रफल का अनुपात क्या है?",
+      "options_en": ["2:3", "4:9", "8:27", "16:81"],
+      "options_hi": ["2:3", "4:9", "8:27", "16:81"],
+      "answer": 1
+    },
+    {
+      "id": 66,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "Complete the series: 3, 7, 15, 31, 63, ?",
+      "question_hi": "श्रृंखला को पूरा कीजिए: 3, 7, 15, 31, 63, ?",
+      "options_en": ["125", "127", "129", "131"],
+      "options_hi": ["125", "127", "129", "131"],
+      "answer": 1
+    },
+    {
+      "id": 67,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "Analogy: Doctor : Hospital :: Teacher : ?",
+      "question_hi": "सादृश्यता: डॉक्टर : अस्पताल :: शिक्षक : ?",
+      "options_en": ["Book", "Student", "School", "Chalk"],
+      "options_hi": ["पुस्तक", "छात्र", "विद्यालय", "चॉक"],
+      "answer": 2
+    },
+    {
+      "id": 68,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "If TRAIN is coded as USBJO, how is LIGHT coded?",
+      "question_hi": "यदि TRAIN को USBJO के रूप में कोड किया जाता है, तो LIGHT को कैसे कोड किया जाएगा?",
+      "options_en": ["MJHIU", "MJHJU", "MKHIU", "MJGIU"],
+      "options_hi": ["MJHIU", "MJHJU", "MKHIU", "MJGIU"],
+      "answer": 0
+    },
+    {
+      "id": 69,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "Pointing to a man, a woman said, 'His mother is the only daughter of my mother.' How is the woman related to the man?",
+      "question_hi": "एक पुरुष की ओर इशारा करते हुए एक महिला ने कहा, 'उसकी माता मेरी माता की इकलौती पुत्री है।' वह महिला उस पुरुष से कैसे संबंधित है?",
+      "options_en": ["Sister", "Mother", "Aunt", "Grandmother"],
+      "options_hi": ["बहन", "माता", "चाची/मौसी", "दादी/नानी"],
+      "answer": 1
+    },
+    {
+      "id": 70,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "A person walks 5 km North, turns right and walks 3 km, turns right again and walks 5 km. How far is he from the starting point?",
+      "question_hi": "एक व्यक्ति उत्तर की ओर 5 km चलता है, दाएं मुड़कर 3 km चलता है, फिर दाएं मुड़कर 5 km चलता है। वह शुरुआती बिंदु से कितनी दूर है?",
+      "options_en": ["2 km", "3 km", "5 km", "8 km"],
+      "options_hi": ["2 km", "3 km", "5 km", "8 km"],
+      "answer": 1
+    },
+    {
+      "id": 71,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "Find the odd one out:",
+      "question_hi": "विषम का चयन कीजिए:",
+      "options_en": ["27", "64", "125", "144"],
+      "options_hi": ["27", "64", "125", "144"],
+      "answer": 3
+    },
+    {
+      "id": 72,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "Statements: 1. All pens are books. 2. Some books are tables. Conclusions: I. Some pens are tables. II. Some books are pens.",
+      "question_hi": "कथन: 1. सभी पेन किताबें हैं। 2. कुछ किताबें मेज हैं। निष्कर्ष: I. कुछ पेन मेज हैं। II. कुछ किताबें पेन हैं।",
+      "options_en": ["Only I follows", "Only II follows", "Both follow", "Neither follows"],
+      "options_hi": ["केवल I अनुसरण करता है", "केवल II अनुसरण करता है", "दोनों अनुसरण करते हैं", "कोई अनुसरण नहीं करता"],
+      "answer": 1
+    },
+    {
+      "id": 73,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "If '+' means '×', '×' means '-', and '-' means '÷', find: 10 + 4 × 12 - 3",
+      "question_hi": "यदि '+' का अर्थ '×', '×' का अर्थ '-', और '-' का अर्थ '÷' हो, तो ज्ञात कीजिए: 10 + 4 × 12 - 3",
+      "options_en": ["36", "44", "28", "32"],
+      "options_hi": ["36", "44", "28", "32"],
+      "answer": 0
+    },
+    {
+      "id": 74,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "Complete the letter series: AZ, BY, CX, DW, ?",
+      "question_hi": "अक्षर श्रृंखला को पूरा कीजिए: AZ, BY, CX, DW, ?",
+      "options_en": ["EU", "EV", "FV", "EW"],
+      "options_hi": ["EU", "EV", "FV", "EW"],
+      "answer": 1
+    },
+    {
+      "id": 75,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "In a row of 40 students, Rahul is 14th from the left. What is his rank from the right?",
+      "question_hi": "40 छात्रों की एक पंक्ति में राहुल बाएं से 14वें स्थान पर है। दाएं से उसका स्थान क्या है?",
+      "options_en": ["26th", "27th", "28th", "25th"],
+      "options_hi": ["26वां", "27वां", "28वां", "25वां"],
+      "answer": 1
+    },
+    {
+      "id": 76,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "Number analogy: 6 : 36 :: 9 : ?",
+      "question_hi": "संख्या सादृश्यता: 6 : 36 :: 9 : ?",
+      "options_en": ["72", "81", "90", "63"],
+      "options_hi": ["72", "81", "90", "63"],
+      "answer": 1
+    },
+    {
+      "id": 77,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "Arrange logically: 1. Seed, 2. Fruit, 3. Plant, 4. Flower",
+      "question_hi": "तार्किक क्रम में व्यवस्थित कीजिए: 1. बीज, 2. फल, 3. पौधा, 4. फूल",
+      "options_en": ["1, 3, 4, 2", "1, 3, 2, 4", "3, 1, 4, 2", "1, 4, 3, 2"],
+      "options_hi": ["1, 3, 4, 2", "1, 3, 2, 4", "3, 1, 4, 2", "1, 4, 3, 2"],
+      "answer": 0
+    },
+    {
+      "id": 78,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "How many triangles are in a square with both diagonals drawn?",
+      "question_hi": "दोनों विकर्ण खींचे हुए एक वर्ग में कितने त्रिभुज होते हैं?",
+      "options_en": ["4", "6", "8", "10"],
+      "options_hi": ["4", "6", "8", "10"],
+      "answer": 2
+    },
+    {
+      "id": 79,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "If 15 August 1947 was Friday, what day was 15 August 1948? (1948 is a leap year)",
+      "question_hi": "यदि 15 अगस्त 1947 को शुक्रवार था, तो 15 अगस्त 1948 को कौन-सा दिन था? (1948 एक अधिवर्ष है)",
+      "options_en": ["Saturday", "Sunday", "Monday", "Thursday"],
+      "options_hi": ["शनिवार", "रविवार", "सोमवार", "गुरुवार"],
+      "answer": 1
+    },
+    {
+      "id": 80,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "Find the missing number: 2, 6, 12, 20, 30, ?",
+      "question_hi": "लुप्त संख्या ज्ञात कीजिए: 2, 6, 12, 20, 30, ?",
+      "options_en": ["38", "40", "42", "44"],
+      "options_hi": ["38", "40", "42", "44"],
+      "answer": 2
+    },
+    {
+      "id": 81,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "Which Venn diagram best represents Apple, Fruit, Furniture?",
+      "question_hi": "कौन-सा वेन आरेख सेब, फल, फर्नीचर का सबसे अच्छा प्रतिनिधित्व करता है?",
+      "options_en": ["Three separate circles", "Apple inside Fruit; Furniture separate", "Three concentric circles", "All overlapping"],
+      "options_hi": ["तीन अलग-अलग वृत्त", "फल के अंदर सेब; फर्नीचर अलग", "तीन संकेंद्रित वृत्त", "सभी परस्पर अतिव्यापी"],
+      "answer": 1
+    },
+    {
+      "id": 82,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "Mirror image of 'P' on a vertical mirror looks like:",
+      "question_hi": "ऊर्ध्वाधर दर्पण पर 'P' का दर्पण प्रतिबिंब कैसा दिखता है?",
+      "options_en": ["q", "b", "d", "P reversed horizontally"],
+      "options_hi": ["q", "b", "d", "क्षैतिज रूप से उल्टा P"],
+      "answer": 3
+    },
+    {
+      "id": 83,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "If A > B, B > C, and C = D, which is definitely true?",
+      "question_hi": "यदि A > B, B > C, और C = D है, तो कौन-सा निश्चित रूप से सत्य है?",
+      "options_en": ["A < D", "A > D", "B = D", "A = C"],
+      "options_hi": ["A < D", "A > D", "B = D", "A = C"],
+      "answer": 1
+    },
+    {
+      "id": 84,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "Odd word out:",
+      "question_hi": "विषम शब्द का चयन कीजिए:",
+      "options_en": ["Meter", "Kilogram", "Second", "Force"],
+      "options_hi": ["मीटर", "किलोग्राम", "सेकंड", "बल"],
+      "answer": 3
+    },
+    {
+      "id": 85,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "If today is Wednesday, what day will it be after 25 days?",
+      "question_hi": "यदि आज बुधवार है, तो 25 दिन बाद कौन-सा दिन होगा?",
+      "options_en": ["Friday", "Saturday", "Sunday", "Monday"],
+      "options_hi": ["शुक्रवार", "शनिवार", "रविवार", "सोमवार"],
+      "answer": 2
+    },
+    {
+      "id": 86,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "Coding: If CAT = 24 and DOG = 26, what is BAT?",
+      "question_hi": "कोडिंग: यदि CAT = 24 और DOG = 26 है, तो BAT क्या होगा?",
+      "options_en": ["21", "22", "23", "24"],
+      "options_hi": ["21", "22", "23", "24"],
+      "answer": 2
+    },
+    {
+      "id": 87,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "Statement: 'All students should learn basic computer skills.' Assumption I: Basic computer skills are useful for students. Assumption II: Students currently hate computers.",
+      "question_hi": "कथन: 'सभी छात्रों को बुनियादी कंप्यूटर कौशल सीखना चाहिए।' पूर्वधारणा I: बुनियादी कंप्यूटर कौशल छात्रों के लिए उपयोगी है। पूर्वधारणा II: छात्र वर्तमान में कंप्यूटर से नफरत करते हैं।",
+      "options_en": ["Only I implicit", "Only II implicit", "Both implicit", "Neither implicit"],
+      "options_hi": ["केवल I अंतर्निहित है", "केवल II अंतर्निहित है", "दोनों अंतर्निहित हैं", "कोई अंतर्निहित नहीं है"],
+      "answer": 0
+    },
+    {
+      "id": 88,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "Series: 100, 95, 85, 70, 50, ?",
+      "question_hi": "श्रृंखला: 100, 95, 85, 70, 50, ?",
+      "options_en": ["25", "30", "20", "35"],
+      "options_hi": ["25", "30", "20", "35"],
+      "answer": 0
+    },
+    {
+      "id": 89,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "Which number replaces '?': 4, 9, 16, 25, ?",
+      "question_hi": "'?' के स्थान पर कौन-सी संख्या आएगी: 4, 9, 16, 25, ?",
+      "options_en": ["30", "34", "36", "49"],
+      "options_hi": ["30", "34", "36", "49"],
+      "answer": 2
+    },
+    {
+      "id": 90,
+      "section": "General Intelligence & Reasoning",
+      "question_en": "If South-East becomes North, North-East becomes West, what does West become?",
+      "question_hi": "यदि दक्षिण-पूर्व, उत्तर बन जाए और उत्तर-पूर्व, पश्चिम बन जाए, तो पश्चिम क्या बन जाएगा?",
+      "options_en": ["South-East", "North-East", "South-West", "North"],
+      "options_hi": ["दक्षिण-पूर्व", "उत्तर-पूर्व", "दक्षिण-पश्चिम", "उत्तर"],
+      "answer": 0
+    },
+    {
+      "id": 91,
+      "section": "General Awareness & Current Affairs",
+      "question_en": "Which Article of the Indian Constitution deals with Right to Constitutional Remedies?",
+      "question_hi": "भारतीय संविधान का कौन-सा अनुच्छेद संवैधानिक उपचारों के अधिकार से संबंधित है?",
+      "options_en": ["Article 19", "Article 21", "Article 32", "Article 44"],
+      "options_hi": ["अनुच्छेद 19", "अनुच्छेद 21", "अनुच्छेद 32", "अनुच्छेद 44"],
+      "answer": 2
+    },
+    {
+      "id": 92,
+      "section": "General Awareness & Current Affairs",
+      "question_en": "The headquarters of ISRO is located at:",
+      "question_hi": "ISRO का मुख्यालय कहाँ स्थित है?",
+      "options_en": ["Hyderabad", "Bengaluru", "Chennai", "Thiruvananthapuram"],
+      "options_hi": ["हैदराबाद", "बेंगलुरु", "चेन्नई", "तिरुवनंतपुरम"],
+      "answer": 1
+    },
+    {
+      "id": 93,
+      "section": "General Awareness & Current Affairs",
+      "question_en": "Who is known as the Father of Indian Railways?",
+      "question_hi": "भारतीय रेलवे के जनक के रूप में किसे जाना जाता है?",
+      "options_en": ["Lord Canning", "Lord Dalhousie", "Lord Curzon", "Lord Mountbatten"],
+      "options_hi": ["लॉर्ड कैनिंग", "लॉर्ड डलहौजी", "लॉर्ड कर्जन", "लॉर्ड माउंटबेटन"],
+      "answer": 1
+    },
+    {
+      "id": 94,
+      "section": "General Awareness & Current Affairs",
+      "question_en": "Which river is known as the Sorrow of Bihar?",
+      "question_hi": "किस नदी को 'बिहार का शोक' कहा जाता है?",
+      "options_en": ["Damodar", "Kosi", "Son", "Gandak"],
+      "options_hi": ["दामोदर", "कोसी", "सोन", "गंडक"],
+      "answer": 1
+    },
+    {
+      "id": 95,
+      "section": "General Awareness & Current Affairs",
+      "question_en": "The Battle of Plassey was fought in the year:",
+      "question_hi": "प्लासी का युद्ध किस वर्ष लड़ा गया था?",
+      "options_en": ["1757", "1764", "1857", "1761"],
+      "options_hi": ["1757", "1764", "1857", "1761"],
+      "answer": 0
+    },
+    {
+      "id": 96,
+      "section": "General Awareness & Current Affairs",
+      "question_en": "Which Indian state has the longest coastline?",
+      "question_hi": "किस भारतीय राज्य की तटरेखा सबसे लंबी है?",
+      "options_en": ["Maharashtra", "Andhra Pradesh", "Tamil Nadu", "Gujarat"],
+      "options_hi": ["महाराष्ट्र", "आंध्र प्रदेश", "तमिलनाडु", "गुजरात"],
+      "answer": 3
+    },
+    {
+      "id": 97,
+      "section": "General Awareness & Current Affairs",
+      "question_en": "The currency of Japan is:",
+      "question_hi": "जापान की मुद्रा क्या है?",
+      "options_en": ["Yuan", "Won", "Yen", "Ringgit"],
+      "options_hi": ["युआन", "वोन", "येन", "रिंगिट"],
+      "answer": 2
+    },
+    {
+      "id": 98,
+      "section": "General Awareness & Current Affairs",
+      "question_en": "Which vitamin is synthesized in human skin in the presence of sunlight?",
+      "question_hi": "सूर्य के प्रकाश की उपस्थिति में मानव त्वचा में कौन-सा विटामिन संश्लेषित होता है?",
+      "options_en": ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"],
+      "options_hi": ["विटामिन A", "विटामिन B12", "विटामिन C", "विटामिन D"],
+      "answer": 3
+    },
+    {
+      "id": 99,
+      "section": "General Awareness & Current Affairs",
+      "question_en": "Who appoints the Chief Election Commissioner of India?",
+      "question_hi": "भारत के मुख्य चुनाव आयुक्त की नियुक्ति कौन करता है?",
+      "options_en": ["Prime Minister", "President", "Chief Justice of India", "Parliament"],
+      "options_hi": ["प्रधानमंत्री", "राष्ट्रपति", "भारत के मुख्य न्यायाधीश", "संसद"],
+      "answer": 1
+    },
+    {
+      "id": 100,
+      "section": "General Awareness & Current Affairs",
+      "question_en": "The National Science Day in India is celebrated every year on:",
+      "question_hi": "भारत में राष्ट्रीय विज्ञान दिवस प्रतिवर्ष कब मनाया जाता है?",
+      "options_en": ["15 January", "28 February", "5 June", "14 November"],
+      "options_hi": ["15 जनवरी", "28 फरवरी", "5 जून", "14 नवंबर"],
+      "answer": 1
+    }
+  ]
+}
