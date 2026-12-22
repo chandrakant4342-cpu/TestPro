@@ -12474,92 +12474,170 @@ body:not(.is-ssc-cbt) #viewExam:not(.is-solution-mode) .option-text {
 }
 
 /* ============================================================================
- * SSC Exam Interface: Line-by-Line Options (All Screens) + Mobile/Tablet Auto-Adjust
+ * SSC Exam Interface: Desktop Mode Restoration + Always-Visible Fullscreen
+ * & Mobile-Only Auto-Adjust (SSC Desktop Layout Preserved)
  * ========================================================================== */
 
-body.is-ssc-cbt #viewExam:not(.is-solution-mode) .options-list,
-body.is-ssc-cbt #viewExam:not(.is-solution-mode) .options-list.is-options-grid-2col {
-  display: grid !important;
-  grid-template-columns: 1fr !important;
+body.is-ssc-cbt .cbt-fullscreen-btn {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  flex-shrink: 0;
+}
+
+body.is-exam-fullscreen.is-pseudo-fullscreen #viewExam {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 9999;
+  background: var(--bg);
+}
+
+/* Restore full SSC Desktop layout whenever Desktop Mode is active (even on 980px mobile desktop-site) */
+body.is-ssc-cbt.is-ssc-desktop-mode .exam-header {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(160px, auto) minmax(max-content, 1fr);
+  align-items: center;
   gap: 10px;
+  min-height: 58px;
+  padding: 6px 14px;
+  background: var(--surface);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
 }
 
-body.is-ssc-cbt #viewExam:not(.is-solution-mode) .option-card,
-body.is-ssc-cbt #viewExam:not(.is-solution-mode) .option-text {
+body.is-ssc-cbt.is-ssc-desktop-mode .exam-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-  line-height: 1.45;
 }
 
-body.is-ssc-cbt #viewExam:not(.is-solution-mode) .option-text[lang="hi"],
-body.is-ssc-cbt #viewExam:not(.is-solution-mode) .option-text[lang="mr"],
-body.is-ssc-cbt #viewExam:not(.is-solution-mode) .option-text[lang="bn"],
-body.is-ssc-cbt #viewExam:not(.is-solution-mode) .option-text[lang="gu"],
-body.is-ssc-cbt #viewExam:not(.is-solution-mode) .option-text[lang="ta"],
-body.is-ssc-cbt #viewExam:not(.is-solution-mode) .option-text[lang="te"],
-body.is-ssc-cbt #viewExam:not(.is-solution-mode) .option-text[lang="kn"],
-body.is-ssc-cbt #viewExam:not(.is-solution-mode) .option-text[lang="pa"] {
-  line-height: 1.6;
+body.is-ssc-cbt.is-ssc-desktop-mode .exam-header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
-@media (max-width: 1280px) {
-  body.is-ssc-cbt #viewExam,
-  body.is-ssc-cbt .exam-shell,
-  body.is-ssc-cbt .exam-workspace,
-  body.is-ssc-cbt .question-pane {
+body.is-ssc-cbt.is-ssc-desktop-mode .ssc-left-brand {
+  padding: 4px 10px 4px 6px;
+  border-radius: 10px;
+  background: var(--sky-soft);
+  border: 1px solid var(--sky-border);
+  color: var(--text-primary);
+}
+
+body.is-ssc-cbt.is-ssc-desktop-mode .exam-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px !important;
+}
+
+body.is-ssc-cbt.is-ssc-desktop-mode .exam-workspace.is-palette-collapsed {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+body.is-ssc-cbt.is-ssc-desktop-mode .palette-pane {
+  position: static;
+  transform: none;
+  width: auto;
+  height: auto;
+  max-height: none;
+  box-shadow: none;
+  z-index: auto;
+}
+
+body.is-ssc-cbt.is-ssc-desktop-mode .ssc-sub-bar,
+body.is-ssc-cbt.is-ssc-desktop-mode .ssc-zoom-group,
+body.is-ssc-cbt.is-ssc-desktop-mode .ssc-header-center,
+body.is-ssc-cbt.is-ssc-desktop-mode .ssc-header-avatar-box,
+body.is-ssc-cbt.is-ssc-desktop-mode #railTimerWrap {
+  display: flex !important;
+}
+
+body.is-ssc-cbt.is-ssc-desktop-mode .cbt-timer-label,
+body.is-ssc-cbt.is-ssc-desktop-mode #examPauseText {
+  display: inline !important;
+}
+
+body.is-ssc-cbt.is-ssc-desktop-mode #mobilePaletteToggle {
+  display: none !important;
+}
+
+/* Mobile-only SSC single-column & auto-adjust (never overrides Desktop / Desktop Mode) */
+@media (max-width: 1023.98px) {
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) #viewExam:not(.is-solution-mode) .options-list,
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) #viewExam:not(.is-solution-mode) .options-list.is-options-grid-2col {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px;
+  }
+
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) #viewExam:not(.is-solution-mode) .option-card,
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) #viewExam:not(.is-solution-mode) .option-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.45;
+  }
+
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) #viewExam,
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) .exam-shell,
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) .exam-workspace,
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) .question-pane {
     max-width: 100%;
     overflow-x: clip;
     box-sizing: border-box;
   }
 
-  body.is-ssc-cbt .ssc-sub-bar,
-  body.is-ssc-cbt .question-topbar {
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) .ssc-sub-bar,
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) .question-topbar {
     flex-wrap: wrap;
     gap: 8px;
     min-width: 0;
   }
 
-  body.is-ssc-cbt #viewExam:not(.is-solution-mode) .question-stage {
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) #viewExam:not(.is-solution-mode) .question-stage {
     padding: clamp(10px, 1.8vh, 18px) clamp(12px, 2.2vw, 22px);
   }
 
-  body.is-ssc-cbt #viewExam:not(.is-solution-mode) .question-stem {
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) #viewExam:not(.is-solution-mode) .question-stem {
     font-size: clamp(0.92rem, 1.4vw, 1.05rem);
     line-height: 1.45;
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 
-  body.is-ssc-cbt #viewExam:not(.is-solution-mode) .question-stem[lang="hi"],
-  body.is-ssc-cbt #viewExam:not(.is-solution-mode) .question-stem[lang="mr"],
-  body.is-ssc-cbt #viewExam:not(.is-solution-mode) .question-stem[lang="bn"],
-  body.is-ssc-cbt #viewExam:not(.is-solution-mode) .question-stem[lang="gu"],
-  body.is-ssc-cbt #viewExam:not(.is-solution-mode) .question-stem[lang="ta"],
-  body.is-ssc-cbt #viewExam:not(.is-solution-mode) .question-stem[lang="te"],
-  body.is-ssc-cbt #viewExam:not(.is-solution-mode) .question-stem[lang="kn"],
-  body.is-ssc-cbt #viewExam:not(.is-solution-mode) .question-stem[lang="pa"] {
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) #viewExam:not(.is-solution-mode) .question-stem[lang="hi"],
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) #viewExam:not(.is-solution-mode) .question-stem[lang="mr"],
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) #viewExam:not(.is-solution-mode) .question-stem[lang="bn"],
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) #viewExam:not(.is-solution-mode) .question-stem[lang="gu"],
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) #viewExam:not(.is-solution-mode) .question-stem[lang="ta"],
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) #viewExam:not(.is-solution-mode) .question-stem[lang="te"],
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) #viewExam:not(.is-solution-mode) .question-stem[lang="kn"],
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) #viewExam:not(.is-solution-mode) .question-stem[lang="pa"] {
     font-size: clamp(0.94rem, 1.45vw, 1.08rem);
     line-height: 1.6;
   }
 
-  body.is-ssc-cbt #viewExam:not(.is-solution-mode) .option-card {
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) #viewExam:not(.is-solution-mode) .option-card {
     padding: clamp(8px, 1.2vh, 12px) clamp(11px, 1.8vw, 15px);
   }
 
-  body.is-ssc-cbt #viewExam:not(.is-solution-mode) .option-text {
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) #viewExam:not(.is-solution-mode) .option-text {
     font-size: clamp(0.86rem, 1.25vw, 0.96rem);
   }
 
-  body.is-ssc-cbt .palette-pane,
-  body.is-ssc-cbt #questionPaletteDrawer {
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) .palette-pane,
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) #questionPaletteDrawer {
     max-height: 100dvh;
     display: flex;
     flex-direction: column;
     overflow: hidden;
   }
 
-  body.is-ssc-cbt .palette-grid-wrap {
+  body.is-ssc-cbt:not(.is-ssc-desktop-mode) .palette-grid-wrap {
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
