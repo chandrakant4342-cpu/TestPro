@@ -1,8 +1,0 @@
-{
-  "exam": "State Exams",
-  "section": "state-exams",
-  "childIndexes": [
-    "./data/state-exams/up-police/index.json"
-  ],
-  "sets": []
-}
