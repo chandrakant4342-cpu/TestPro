@@ -142,17 +142,39 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
         : "";
   const stateFolderMatch = sourcePath.match(/\/state-exams\/([^/]+)\//i);
   const pathExamFolderHint = stateFolderMatch ? stateFolderMatch[1].toLowerCase() : "";
-  const pathSubHint = sourcePath.includes("/full-mock/")
-    ? "full-mock"
-    : sourcePath.includes("/sectional/")
-      ? "sectional-test"
-      : sourcePath.includes("/polity/")
-        ? "polity"
-        : sourcePath.includes("/science/")
-          ? "science"
-          : sourcePath.includes("/current-affairs/")
-            ? "current-affairs"
-            : "";
+  const pathSubHint = sourcePath.includes("/ssc-cgl/")
+    ? "ssc-cgl"
+    : sourcePath.includes("/ssc-chsl/")
+      ? "ssc-chsl"
+      : sourcePath.includes("/ssc-mts/")
+        ? "ssc-mts"
+        : sourcePath.includes("/ssc-cpo/")
+          ? "ssc-cpo"
+          : sourcePath.includes("/ssc-gd/")
+            ? "ssc-gd"
+            : sourcePath.includes("/ssc-steno/")
+              ? "ssc-steno"
+              : sourcePath.includes("/ssc-je/")
+                ? "ssc-je"
+                : sourcePath.includes("/rrb-ntpc/")
+                  ? "rrb-ntpc"
+                  : sourcePath.includes("/rrb-alp/")
+                    ? "rrb-alp"
+                    : sourcePath.includes("/rpf-constable/")
+                      ? "rpf-constable"
+                      : sourcePath.includes("/group-d/")
+                        ? "group-d"
+                        : sourcePath.includes("/full-mock/")
+                          ? "full-mock"
+                          : sourcePath.includes("/sectional/")
+                            ? "sectional-test"
+                            : sourcePath.includes("/polity/")
+                              ? "polity"
+                              : sourcePath.includes("/science/")
+                                ? "science"
+                                : sourcePath.includes("/current-affairs/")
+                                  ? "current-affairs"
+                                  : "";
 
   const rawSec = String(rawSet.parent_category || rawSet.section || "").trim().toLowerCase();
   const rawExam = String(rawSet.exam || rawSet.examCategory || rawSet.examType || rawSet.category || "").trim().toLowerCase();
@@ -178,7 +200,21 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
     .trim()
     .toLowerCase();
 
+  const examWiseFullMockFolders = new Set([
+    "ssc-cgl",
+    "ssc-chsl",
+    "ssc-mts",
+    "ssc-cpo",
+    "ssc-gd",
+    "ssc-steno",
+    "ssc-je",
+    "rrb-ntpc",
+    "rrb-alp",
+    "rpf-constable",
+    "group-d"
+  ]);
   const rawSub = String(
+    (examWiseFullMockFolders.has(pathSubHint) ? pathSubHint : "") ||
     rawSet.subSection || rawSet.subfolder || defaults.subSection || pathSubHint || rawSet.folder || rawSet.subject || "sectional-test"
   )
     .trim()
@@ -197,7 +233,18 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
     "sectional test": "sectional-test",
     "railway sectional test": "sectional-test"
   };
-  const subSection = subSectionMap[rawSub] || rawSub;
+  let subSection = subSectionMap[rawSub] || rawSub;
+  if (subSection === "full-mock" && sectionId !== "state-exams") {
+    const titleHay = `${rawExam} ${rawSet.title || rawSet.test_title || ""} ${rawSet.category || ""}`;
+    if (sectionId === "ssc") {
+      subSection = "ssc-cgl";
+    } else if (sectionId === "railway") {
+      if (/\balp\b/i.test(titleHay)) subSection = "rrb-alp";
+      else if (/\brpf\b/i.test(titleHay)) subSection = "rpf-constable";
+      else if (/\bgroup[\s_-]*d\b/i.test(titleHay)) subSection = "group-d";
+      else subSection = "rrb-ntpc";
+    }
+  }
   const group =
     rawSet.group ||
     defaults.group ||
@@ -205,7 +252,7 @@ export function normalizeModularTestSet(rawSet, defaults = {}) {
       ? "science"
       : subSection === "sectional-test"
         ? "sectional"
-        : subSection === "full-mock"
+        : subSection === "full-mock" || examWiseFullMockFolders.has(subSection)
           ? "full-mock"
           : "gk");
 
@@ -1547,8 +1594,17 @@ export class TestProApp {
       this.tests = loadedTests;
       this.testsLoaded = true;
       await Promise.allSettled([
-        this._loadSubjectFolderSets("ssc", "full-mock"),
-        this._loadSubjectFolderSets("railway", "full-mock"),
+        this._loadSubjectFolderSets("ssc", "ssc-cgl"),
+        this._loadSubjectFolderSets("ssc", "ssc-chsl"),
+        this._loadSubjectFolderSets("ssc", "ssc-mts"),
+        this._loadSubjectFolderSets("ssc", "ssc-cpo"),
+        this._loadSubjectFolderSets("ssc", "ssc-gd"),
+        this._loadSubjectFolderSets("ssc", "ssc-steno"),
+        this._loadSubjectFolderSets("ssc", "ssc-je"),
+        this._loadSubjectFolderSets("railway", "rrb-ntpc"),
+        this._loadSubjectFolderSets("railway", "rrb-alp"),
+        this._loadSubjectFolderSets("railway", "rpf-constable"),
+        this._loadSubjectFolderSets("railway", "group-d"),
         this._loadSubjectFolderSets("ssc", "sectional-test"),
         this._loadSubjectFolderSets("railway", "sectional-test"),
         this._loadSubjectFolderSets("state-exams", "sectional-test"),
@@ -2607,9 +2663,15 @@ export class TestProApp {
     this._renderActiveSectionBanner();
     this._renderSubSectionFolders();
     this._renderTestsGrid(true);
+    const extraPreloads =
+      this.activeSectionId === "ssc"
+        ? ["ssc-cgl", "ssc-chsl", "ssc-mts", "ssc-cpo", "ssc-gd", "ssc-steno", "ssc-je"]
+        : this.activeSectionId === "railway"
+          ? ["rrb-ntpc", "rrb-alp", "rpf-constable", "group-d"]
+          : ["full-mock"];
     Promise.allSettled([
       this._loadSubjectFolderSets(this.activeSectionId, "sectional-test"),
-      this._loadSubjectFolderSets(this.activeSectionId, "full-mock"),
+      ...extraPreloads.map((subId) => this._loadSubjectFolderSets(this.activeSectionId, subId)),
       this._loadSubjectFolderSets(this.activeSectionId, this.activeSubSectionId)
     ]);
 
@@ -2683,7 +2745,14 @@ export class TestProApp {
     const rows = this._getSectionFoldersStructure(sectionId).filter(
       (r) => String(r.group || "").toLowerCase() !== "exam-folder"
     );
-    const normalized = String(subId || "").trim().toLowerCase();
+    const rawNorm = String(subId || "").trim().toLowerCase();
+    const secNorm = String(sectionId || "").trim().toLowerCase();
+    const normalized =
+      rawNorm === "full-mock" && secNorm === "ssc"
+        ? "ssc-cgl"
+        : rawNorm === "full-mock" && secNorm === "railway"
+          ? "rrb-ntpc"
+          : rawNorm;
     for (const row of rows) {
       const match = (row.folders || []).find((f) => f.id.toLowerCase() === normalized);
       if (match) return match;
@@ -2885,7 +2954,18 @@ export class TestProApp {
       static: `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6.5 4H13.5V8C13.5 9.9 11.9 11.5 10 11.5C8.1 11.5 6.5 9.9 6.5 8V4Z" stroke="currentColor" stroke-width="1.5"/><path d="M10 11.5V15.5M7 15.5H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
       geography: `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M3.8 10H16.2M10 3.5C11.8 5.4 12.6 7.6 12.6 10C12.6 12.4 11.8 14.6 10 16.5M10 3.5C8.2 5.4 7.4 7.6 7.4 10C7.4 12.4 8.2 14.6 10 16.5" stroke="currentColor" stroke-width="1.3"/></svg>`,
       science: `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 3.5H12M9 3.5V7.5L5 14.8C4.6 15.5 5.1 16.3 5.9 16.3H14.1C14.9 16.3 15.4 15.5 15 14.8L11 7.5V3.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
-      "full-mock": `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8H13M7 11.2H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`
+      "full-mock": `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8H13M7 11.2H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      "ssc-cgl": `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8H13M7 11.2H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      "ssc-chsl": `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8H13M7 11.2H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      "ssc-mts": `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8H13M7 11.2H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      "ssc-cpo": `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8H13M7 11.2H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      "ssc-gd": `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8H13M7 11.2H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      "ssc-steno": `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8H13M7 11.2H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      "ssc-je": `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8H13M7 11.2H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      "rrb-ntpc": `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8H13M7 11.2H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      "rrb-alp": `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8H13M7 11.2H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      "rpf-constable": `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8H13M7 11.2H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      "group-d": `<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 8H13M7 11.2H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`
     };
     return (
       icons[key] ||
@@ -2946,7 +3026,18 @@ export class TestProApp {
       science: "tone-violet",
       "current-affairs": "tone-rose",
       "sectional-test": "tone-format-blue",
-      "full-mock": "tone-format-indigo"
+      "full-mock": "tone-format-indigo",
+      "ssc-cgl": "tone-format-indigo",
+      "ssc-chsl": "tone-format-indigo",
+      "ssc-mts": "tone-format-indigo",
+      "ssc-cpo": "tone-format-indigo",
+      "ssc-gd": "tone-format-indigo",
+      "ssc-steno": "tone-format-indigo",
+      "ssc-je": "tone-format-indigo",
+      "rrb-ntpc": "tone-format-indigo",
+      "rrb-alp": "tone-format-indigo",
+      "rpf-constable": "tone-format-indigo",
+      "group-d": "tone-format-indigo"
     };
 
     rows.forEach((row) => {
