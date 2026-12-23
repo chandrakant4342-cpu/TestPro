@@ -220,7 +220,14 @@ export const CONFIG = {
         reasoning: "./data/ssc/reasoning/index.json",
         english: "./data/ssc/english/index.json",
         "sectional-test": "./data/ssc/sectional/index.json",
-        "full-mock": "./data/ssc/full-mock/index.json"
+        "ssc-cgl": "./data/ssc/ssc-cgl/index.json",
+        "ssc-chsl": "./data/ssc/ssc-chsl/index.json",
+        "ssc-mts": "./data/ssc/ssc-mts/index.json",
+        "ssc-cpo": "./data/ssc/ssc-cpo/index.json",
+        "ssc-gd": "./data/ssc/ssc-gd/index.json",
+        "ssc-steno": "./data/ssc/ssc-steno/index.json",
+        "ssc-je": "./data/ssc/ssc-je/index.json",
+        "full-mock": "./data/ssc/ssc-cgl/index.json"
       },
       railway: {
         science: "./data/railway/science/index.json",
@@ -235,8 +242,11 @@ export const CONFIG = {
         maths: "./data/railway/maths/index.json",
         reasoning: "./data/railway/reasoning/index.json",
         "sectional-test": "./data/railway/sectional/index.json",
-        "full-mock": "./data/railway/full-mock/index.json",
-        "group-d": "./data/railway/full-mock/group-d/index.json"
+        "rrb-ntpc": "./data/railway/rrb-ntpc/index.json",
+        "rrb-alp": "./data/railway/rrb-alp/index.json",
+        "rpf-constable": "./data/railway/rpf-constable/index.json",
+        "group-d": "./data/railway/group-d/index.json",
+        "full-mock": "./data/railway/rrb-ntpc/index.json"
       },
       "state-exams": {
         "up-police::sectional-test": "./data/state-exams/up-police/sectional/index.json",
