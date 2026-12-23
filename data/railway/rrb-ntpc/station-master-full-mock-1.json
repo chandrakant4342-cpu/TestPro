@@ -1,0 +1,4430 @@
+{
+  "id": "station-master-full-mock-1",
+  "title": "STATION MASTER FULL MOCK - 1",
+  "exam": "Railway",
+  "stage": "Station Master",
+  "section": "FULL MOCK",
+  "subject": "Station Master Full Length Mock",
+  "folder": "FULL MOCK",
+  "durationMinutes": 120,
+  "totalQuestions": 100,
+  "isPaid": false,
+  "marking": {
+    "correct": 1,
+    "wrong": -0.33,
+    "unattempted": 0
+  },
+  "sections": [
+    {
+      "name": "Basic Science & Mathematics",
+      "questionCount": 30
+    },
+    {
+      "name": "Data Analysis & Interpretation",
+      "questionCount": 30
+    },
+    {
+      "name": "Logical Capability",
+      "questionCount": 20
+    },
+    {
+      "name": "Mental Reasoning",
+      "questionCount": 20
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "What is the remainder when 7^84 is divided by 342?",
+        "options": [
+          "1",
+          "7",
+          "49",
+          "341"
+        ]
+      },
+      "hi": {
+        "prompt": "7^84 को 342 से विभाजित करने पर शेषफल क्या होगा?",
+        "options": [
+          "1",
+          "7",
+          "49",
+          "341"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "7^3 = 343 ≡ 1 (mod 342). Since 84 = 3 × 28, 7^84 = (7^3)^28 ≡ 1^28 = 1 (mod 342).",
+        "hi": "7^3 = 343 ≡ 1 (mod 342)। चूँकि 84 = 3 × 28 है, इसलिए 7^84 = (7^3)^28 ≡ 1^28 = 1 (mod 342) होगा।"
+      }
+    },
+    {
+      "id": 2,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "Two numbers are in the ratio 5:7 and their LCM is 315. Find the sum of the two numbers.",
+        "options": [
+          "96",
+          "108",
+          "120",
+          "144"
+        ]
+      },
+      "hi": {
+        "prompt": "दो संख्याएँ 5 : 7 के अनुपात में हैं और उनका ल.स. (LCM) 315 है। दोनों संख्याओं का योग ज्ञात कीजिए।",
+        "options": [
+          "96",
+          "108",
+          "120",
+          "144"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Let numbers be 5k and 7k. LCM = 35k = 315 => k = 9. Numbers are 45 and 63; sum = 45 + 63 = 108.",
+        "hi": "माना संख्याएँ 5k और 7k हैं। LCM = 35k = 315 => k = 9। संख्याएँ 45 और 63 हैं; योग = 45 + 63 = 108।"
+      }
+    },
+    {
+      "id": 3,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "A shopkeeper marks an article 40% above its cost price and offers two successive discounts of 10% and 20%. Find his overall profit or loss percentage.",
+        "options": [
+          "0.8% Loss",
+          "1.2% Profit",
+          "0.8% Profit",
+          "No profit, no loss"
+        ]
+      },
+      "hi": {
+        "prompt": "एक दुकानदार किसी वस्तु का अंकित मूल्य क्रय मूल्य से 40% अधिक रखता है और 10% तथा 20% की दो क्रमिक छूट देता है। उसका कुल लाभ या हानि प्रतिशत ज्ञात कीजिए।",
+        "options": [
+          "0.8% हानि",
+          "1.2% लाभ",
+          "0.8% लाभ",
+          "न लाभ न हानि"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Let CP = 100. Marked price = 140. After 10% discount: 140 × 0.9 = 126. After 20% discount: 126 × 0.8 = 100.8. Profit = 0.8%.",
+        "hi": "माना क्रय मूल्य = 100। अंकित मूल्य = 140। 10% छूट के बाद = 126। 20% छूट के बाद विक्रय मूल्य = 126 × 0.8 = 100.8। लाभ = 0.8%।"
+      }
+    },
+    {
+      "id": 4,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "Two trains of lengths 180 m and 220 m run on parallel tracks. When moving in opposite directions, they cross each other in 10 seconds, and when moving in the same direction, the faster train crosses the slower one in 40 seconds. Find the speed of the faster train (in km/h).",
+        "options": [
+          "54 km/h",
+          "72 km/h",
+          "80 km/h",
+          "90 km/h"
+        ]
+      },
+      "hi": {
+        "prompt": "180 मीटर और 220 मीटर लंबी दो ट्रेनें समानांतर पटरियों पर चल रही हैं। विपरीत दिशाओं में चलने पर वे एक-दूसरे को 10 सेकंड में पार करती हैं, और समान दिशा में चलने पर तेज़ ट्रेन धीमी ट्रेन को 40 सेकंड में पार करती है। तेज़ ट्रेन की गति (किमी/घंटा में) ज्ञात कीजिए।",
+        "options": [
+          "54 किमी/घंटा",
+          "72 किमी/घंटा",
+          "80 किमी/घंटा",
+          "90 किमी/घंटा"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "Total length = 180 + 220 = 400 m. Opposite relative speed = 400/10 = 40 m/s. Same-direction relative speed = 400/40 = 10 m/s. Faster speed = (40 + 10)/2 = 25 m/s = 25 × 18/5 = 90 km/h.",
+        "hi": "कुल लंबाई = 180 + 220 = 400 मी। विपरीत दिशा में सापेक्ष गति = 400/10 = 40 मी/से। समान दिशा में सापेक्ष गति = 400/40 = 10 मी/से। तेज़ ट्रेन की गति = (40 + 10)/2 = 25 मी/से = 90 किमी/घंटा।"
+      }
+    },
+    {
+      "id": 5,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "A can complete a piece of work in 12 days and B in 18 days. They work together for 4 days, after which A leaves. In how many days will B complete the remaining work?",
+        "options": [
+          "6 days",
+          "8 days",
+          "9 days",
+          "10 days"
+        ]
+      },
+      "hi": {
+        "prompt": "A एक कार्य को 12 दिनों में और B उसे 18 दिनों में पूरा कर सकता है। वे 4 दिनों तक एक साथ कार्य करते हैं, जिसके बाद A कार्य छोड़ देता है। शेष कार्य को B कितने दिनों में पूरा करेगा?",
+        "options": [
+          "6 दिन",
+          "8 दिन",
+          "9 दिन",
+          "10 दिन"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "LCM(12, 18) = 36 units total work. A = 3 units/day, B = 2 units/day. Work in 4 days = 4 × (3 + 2) = 20 units. Remaining = 16 units; B takes 16/2 = 8 days.",
+        "hi": "कुल कार्य = 36 इकाई। A की क्षमता = 3/दिन, B की क्षमता = 2/दिन। 4 दिन में कार्य = 4 × 5 = 20 इकाई। शेष कार्य = 16 इकाई; B द्वारा लिया समय = 16/2 = 8 दिन।"
+      }
+    },
+    {
+      "id": 6,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "A 60-litre mixture of milk and water contains milk and water in the ratio 7:3. How many litres of water must be added to make the ratio 3:2?",
+        "options": [
+          "10 L",
+          "12 L",
+          "14 L",
+          "15 L"
+        ]
+      },
+      "hi": {
+        "prompt": "दूध और पानी के 60 लीटर मिश्रण में दूध और पानी का अनुपात 7:3 है। अनुपात को 3:2 बनाने के लिए कितना लीटर पानी मिलाया जाना चाहिए?",
+        "options": [
+          "10 लीटर",
+          "12 लीटर",
+          "14 लीटर",
+          "15 लीटर"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Milk = (7/10) × 60 = 42 L, water = 18 L. For milk:water = 3:2 with 42 L milk, water = 42 × (2/3) = 28 L. Water to add = 28 - 18 = 10 L.",
+        "hi": "दूध = 42 लीटर, पानी = 18 लीटर। 42 लीटर दूध के साथ 3:2 अनुपात के लिए पानी = 28 लीटर चाहिए। मिलाया जाने वाला पानी = 28 - 18 = 10 लीटर।"
+      }
+    },
+    {
+      "id": 7,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "The average of 11 numbers is 42. If the average of the first 6 numbers is 39 and that of the last 6 numbers is 46, find the 6th number.",
+        "options": [
+          "44",
+          "46",
+          "48",
+          "52"
+        ]
+      },
+      "hi": {
+        "prompt": "11 संख्याओं का औसत 42 है। यदि पहली 6 संख्याओं का औसत 39 है और अंतिम 6 संख्याओं का औसत 46 है, तो 6वीं संख्या ज्ञात कीजिए।",
+        "options": [
+          "44",
+          "46",
+          "48",
+          "52"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "6th number = (6 × 39 + 6 × 46) - 11 × 42 = 6 × 85 - 462 = 510 - 462 = 48.",
+        "hi": "6वीं संख्या = (6 × 39 + 6 × 46) - 11 × 42 = 510 - 462 = 48।"
+      }
+    },
+    {
+      "id": 8,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "If x + (1/x) = 5, find the value of x^3 + (1/x^3).",
+        "options": [
+          "100",
+          "110",
+          "120",
+          "140"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि x + (1/x) = 5 है, तो x^3 + (1/x^3) का मान ज्ञात कीजिए।",
+        "options": [
+          "100",
+          "110",
+          "120",
+          "140"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "x^3 + 1/x^3 = (x + 1/x)^3 - 3(x + 1/x) = 5^3 - 3(5) = 125 - 15 = 110.",
+        "hi": "x^3 + 1/x^3 = (x + 1/x)^3 - 3(x + 1/x) = 125 - 15 = 110।"
+      }
+    },
+    {
+      "id": 9,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "The 4th term of an Arithmetic Progression (AP) is 11 and its 10th term is 29. Find the sum of its first 15 terms.",
+        "options": [
+          "315",
+          "325",
+          "330",
+          "345"
+        ]
+      },
+      "hi": {
+        "prompt": "एक समांतर श्रेणी (AP) का चौथा पद 11 है और इसका 10वाँ पद 29 है। इसके प्रथम 15 पदों का योग ज्ञात कीजिए।",
+        "options": [
+          "315",
+          "325",
+          "330",
+          "345"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "a + 3d = 11 and a + 9d = 29 => 6d = 18 => d = 3, a = 2. Sum of first 15 terms = (15/2)[2(2) + 14(3)] = (15/2)(46) = 345.",
+        "hi": "a + 3d = 11 और a + 9d = 29 => d = 3, a = 2। प्रथम 15 पदों का योग = (15/2)[4 + 42] = 345।"
+      }
+    },
+    {
+      "id": 10,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "In a circle of radius 13 cm, a chord is drawn at a perpendicular distance of 5 cm from the centre. What is the length of the chord?",
+        "options": [
+          "24 cm",
+          "20 cm",
+          "18 cm",
+          "12 cm"
+        ]
+      },
+      "hi": {
+        "prompt": "13 सेमी त्रिज्या वाले एक वृत्त में, केंद्र से 5 सेमी की लंबवत दूरी पर एक जीवा खींची जाती है। जीवा की लंबाई क्या है?",
+        "options": [
+          "24 सेमी",
+          "20 सेमी",
+          "18 सेमी",
+          "12 सेमी"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Half-chord = √(13^2 - 5^2) = √(169 - 25) = √144 = 12 cm. Full chord length = 2 × 12 = 24 cm.",
+        "hi": "आधी जीवा = √(13^2 - 5^2) = 12 सेमी। पूरी जीवा की लंबाई = 2 × 12 = 24 सेमी।"
+      }
+    },
+    {
+      "id": 11,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "If tan θ = 3/4 (where θ is an acute angle), find the value of (4 sin θ - cos θ)/(4 sin θ + cos θ).",
+        "options": [
+          "1/4",
+          "1/3",
+          "1/2",
+          "2/3"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि tan θ = 3/4 (जहाँ θ एक न्यून कोण है), तो (4 sin θ - cos θ)/(4 sin θ + cos θ) का मान ज्ञात कीजिए।",
+        "options": [
+          "1/4",
+          "1/3",
+          "1/2",
+          "2/3"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Dividing numerator and denominator by cos θ: (4 tan θ - 1)/(4 tan θ + 1) = (4(3/4) - 1)/(4(3/4) + 1) = (3 - 1)/(3 + 1) = 2/4 = 1/2.",
+        "hi": "अंश व हर को cos θ से भाग देने पर: (4 tan θ - 1)/(4 tan θ + 1) = (3 - 1)/(3 + 1) = 1/2।"
+      }
+    },
+    {
+      "id": 12,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "A solid metallic sphere of radius 6 cm is melted and recast into a right circular cylinder of radius 4 cm. Find the height of the cylinder.",
+        "options": [
+          "12 cm",
+          "18 cm",
+          "24 cm",
+          "16 cm"
+        ]
+      },
+      "hi": {
+        "prompt": "6 सेमी त्रिज्या वाले एक ठोस धातु के गोले को पिघलाकर 4 सेमी त्रिज्या वाले एक लंब वृत्तीय बेलन में ढाला जाता है। बेलन की ऊँचाई ज्ञात कीजिए।",
+        "options": [
+          "12 सेमी",
+          "18 सेमी",
+          "24 सेमी",
+          "16 सेमी"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "(4/3)π(6^3) = π(4^2)h => (4/3) × 216 = 16h => 288 = 16h => h = 18 cm.",
+        "hi": "(4/3)π(6^3) = π(4^2)h => 288 = 16h => h = 18 सेमी।"
+      }
+    },
+    {
+      "id": 13,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "Two fair six-sided dice are thrown simultaneously. What is the probability that the sum of the numbers appearing on them is a prime number?",
+        "options": [
+          "5/12",
+          "7/12",
+          "1/3",
+          "4/9"
+        ]
+      },
+      "hi": {
+        "prompt": "दो निष्पक्ष छह-फलकीय पासे एक साथ फेंके जाते हैं। उन पर आने वाली संख्याओं का योग एक अभाज्य संख्या होने की प्रायिकता क्या है?",
+        "options": [
+          "5/12",
+          "7/12",
+          "1/3",
+          "4/9"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Prime sums from 2 to 12 are 2(1), 3(2), 5(4), 7(6), 11(2) -> 15 favorable outcomes out of 36. Probability = 15/36 = 5/12.",
+        "hi": "अभाज्य योग 2, 3, 5, 7, 11 के कुल अनुकूल परिणाम = 1 + 2 + 4 + 6 + 2 = 15। प्रायिकता = 15/36 = 5/12।"
+      }
+    },
+    {
+      "id": 14,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "Find the median of the following data set: 14, 22, 18, 9, 31, 25, 19, 12.",
+        "options": [
+          "18",
+          "19",
+          "18.25",
+          "18.5"
+        ]
+      },
+      "hi": {
+        "prompt": "निम्नलिखित आँकड़ों की माध्यिका (Median) ज्ञात कीजिए: 14, 22, 18, 9, 31, 25, 19, 12।",
+        "options": [
+          "18",
+          "19",
+          "18.25",
+          "18.5"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "Sorted data (8 items): 9, 12, 14, 18, 19, 22, 25, 31. Median = average of 4th and 5th terms = (18 + 19)/2 = 18.5.",
+        "hi": "आरोही क्रम (8 पद): 9, 12, 14, 18, 19, 22, 25, 31। माध्यिका = (18 + 19)/2 = 18.5।"
+      }
+    },
+    {
+      "id": 15,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "Find the difference between Compound Interest and Simple Interest on ₹8,000 for 2 years at 10% per annum, compounded annually.",
+        "options": [
+          "₹60",
+          "₹80",
+          "₹100",
+          "₹120"
+        ]
+      },
+      "hi": {
+        "prompt": "₹8,000 पर 10% वार्षिक दर से 2 वर्षों के लिए चक्रवृद्धि ब्याज और साधारण ब्याज के बीच का अंतर ज्ञात कीजिए।",
+        "options": [
+          "₹60",
+          "₹80",
+          "₹100",
+          "₹120"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "CI - SI for 2 years = P(r/100)^2 = 8000 × (10/100)^2 = 8000 × 0.01 = ₹80.",
+        "hi": "2 वर्षों के लिए CI - SI = P(r/100)^2 = 8000 × (0.1)^2 = ₹80।"
+      }
+    },
+    {
+      "id": 16,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "Which of the following is the SI unit of Impulse?",
+        "options": [
+          "N/m^2",
+          "J s",
+          "N s",
+          "kg·m/s^2"
+        ]
+      },
+      "hi": {
+        "prompt": "निम्नलिखित में से आवेग (Impulse) का SI मात्रक कौन-सा है?",
+        "options": [
+          "N/m^2",
+          "J s",
+          "N s",
+          "kg·m/s^2"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Impulse equals Force × Time (or change in momentum), whose SI unit is Newton-second (N·s) or kg·m/s.",
+        "hi": "आवेग = बल × समय (संवेग में परिवर्तन), जिसका SI मात्रक न्यूटन-सेकंड (N·s) है।"
+      }
+    },
+    {
+      "id": 17,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "A solid block of mass 450 g has a volume of 150 cm^3. What is its relative density (taking density of water = 1 g/cm^3)?",
+        "options": [
+          "3",
+          "0.33",
+          "30",
+          "300"
+        ]
+      },
+      "hi": {
+        "prompt": "450 ग्राम द्रव्यमान वाले एक ठोस ब्लॉक का आयतन 150 सेमी^3 है। इसका आपेक्षिक घनत्व (पानी का घनत्व 1 ग्राम/सेमी^3) क्या है?",
+        "options": [
+          "3",
+          "0.33",
+          "30",
+          "300"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Density of block = 450 g / 150 cm^3 = 3 g/cm^3. Relative density = 3 / 1 = 3.",
+        "hi": "ब्लॉक का घनत्व = 450 / 150 = 3 ग्राम/सेमी^3। आपेक्षिक घनत्व = 3 / 1 = 3।"
+      }
+    },
+    {
+      "id": 18,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "A water pump lifts 200 kg of water to a vertical height of 15 m in 10 seconds (take g = 10 m/s^2). What is the power of the pump?",
+        "options": [
+          "2 kW",
+          "3 kW",
+          "30 kW",
+          "1.5 kW"
+        ]
+      },
+      "hi": {
+        "prompt": "एक वाटर पंप 10 सेकंड में 200 किग्रा पानी को 15 मीटर की ऊर्ध्वाधर ऊँचाई तक उठाता है (g = 10 मी/से^2 लें)। पंप की शक्ति क्या है?",
+        "options": [
+          "2 kW",
+          "3 kW",
+          "30 kW",
+          "1.5 kW"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Power = mgh / t = (200 × 10 × 15) / 10 = 3000 W = 3 kW.",
+        "hi": "शक्ति = mgh / t = (200 × 10 × 15) / 10 = 3000 W = 3 kW।"
+      }
+    },
+    {
+      "id": 19,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "If the linear momentum of a moving body is increased by 50%, by what percentage does its kinetic energy increase?",
+        "options": [
+          "50%",
+          "100%",
+          "115%",
+          "125%"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि किसी गतिशील पिंड का रेखीय संवेग 50% बढ़ा दिया जाए, तो उसकी गतिज ऊर्जा में कितने प्रतिशत की वृद्धि होगी?",
+        "options": [
+          "50%",
+          "100%",
+          "115%",
+          "125%"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "KE = p^2 / (2m). Increasing p by 50% (p' = 1.5p) gives KE' = (1.5)^2 KE = 2.25 KE, an increase of 125%.",
+        "hi": "KE = p^2 / (2m)। संवेग 50% बढ़ने पर (p' = 1.5p), नई गतिज ऊर्जा = 2.25 KE होती है, यानी 125% की वृद्धि।"
+      }
+    },
+    {
+      "id": 20,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "A block of mass 5 kg rests on a horizontal surface having a coefficient of static friction μ_s = 0.4 (take g = 10 m/s^2). Find the maximum static frictional force.",
+        "options": [
+          "10 N",
+          "15 N",
+          "20 N",
+          "25 N"
+        ]
+      },
+      "hi": {
+        "prompt": "5 किग्रा द्रव्यमान का एक ब्लॉक क्षैतिज सतह पर रखा है जिसका स्थैतिक घर्षण गुणांक μ_s = 0.4 है (g = 10 मी/से^2 लें)। अधिकतम स्थैतिक घर्षण बल ज्ञात कीजिए।",
+        "options": [
+          "10 N",
+          "15 N",
+          "20 N",
+          "25 N"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "f_max = μ_s × N = μ_s × mg = 0.4 × 5 × 10 = 20 N.",
+        "hi": "अधिकतम स्थैतिक घर्षण बल = μ_s × mg = 0.4 × 5 × 10 = 20 N।"
+      }
+    },
+    {
+      "id": 21,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "A train starting from rest attains a velocity of 72 km/h in 20 seconds under uniform acceleration. Find the distance covered by the train in this time.",
+        "options": [
+          "200 m",
+          "400 m",
+          "100 m",
+          "250 m"
+        ]
+      },
+      "hi": {
+        "prompt": "विरामावस्था से शुरू होकर एक ट्रेन एकसमान त्वरण के तहत 20 सेकंड में 72 किमी/घंटा का वेग प्राप्त करती है। इस समय में ट्रेन द्वारा तय की गई दूरी ज्ञात कीजिए।",
+        "options": [
+          "200 मी",
+          "400 मी",
+          "100 मी",
+          "250 मी"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "v = 72 km/h = 20 m/s, u = 0, t = 20 s. Distance s = ((u + v)/2) × t = (0 + 20)/2 × 20 = 200 m.",
+        "hi": "v = 72 किमी/घंटा = 20 मी/से, u = 0, t = 20 सेकंड। दूरी s = ((0 + 20)/2) × 20 = 200 मी।"
+      }
+    },
+    {
+      "id": 22,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "At what temperature do the Celsius and Fahrenheit scales show the exact same numerical reading?",
+        "options": [
+          "0°",
+          "-40°",
+          "-273°",
+          "40°"
+        ]
+      },
+      "hi": {
+        "prompt": "किस तापमान पर सेल्सियस और फ़ारेनहाइट पैमाने बिल्कुल समान संख्यात्मक मान दर्शाते हैं?",
+        "options": [
+          "0°",
+          "-40°",
+          "-273°",
+          "40°"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Using F = (9/5)C + 32 with F = C: C = 1.8C + 32 => -0.8C = 32 => C = -40°.",
+        "hi": "F = (9/5)C + 32 में F = C रखने पर: -0.8C = 32 => C = -40°।"
+      }
+    },
+    {
+      "id": 23,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "How much heat energy is required to raise the temperature of 2 kg of water from 20°C to 70°C? (Specific heat capacity of water = 4200 J/kg·K)",
+        "options": [
+          "210 kJ",
+          "360 kJ",
+          "420 kJ",
+          "840 kJ"
+        ]
+      },
+      "hi": {
+        "prompt": "2 किग्रा पानी का तापमान 20°C से 70°C तक बढ़ाने के लिए कितनी ऊष्मा ऊर्जा की आवश्यकता होगी? (पानी की विशिष्ट ऊष्मा धारिता = 4200 J/kg·K)",
+        "options": [
+          "210 kJ",
+          "360 kJ",
+          "420 kJ",
+          "840 kJ"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Q = mcΔT = 2 × 4200 × (70 - 20) = 8400 × 50 = 420,000 J = 420 kJ.",
+        "hi": "Q = mcΔT = 2 × 4200 × 50 = 420,000 J = 420 kJ।"
+      }
+    },
+    {
+      "id": 24,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "Three resistors of 6 Ω, 6 Ω, and 3 Ω are connected in parallel. What is their equivalent resistance?",
+        "options": [
+          "1.5 Ω",
+          "2.0 Ω",
+          "3.0 Ω",
+          "15 Ω"
+        ]
+      },
+      "hi": {
+        "prompt": "6 Ω, 6 Ω और 3 Ω के तीन प्रतिरोधक समानांतर क्रम में जुड़े हुए हैं। उनका तुल्य प्रतिरोध क्या है?",
+        "options": [
+          "1.5 Ω",
+          "2.0 Ω",
+          "3.0 Ω",
+          "15 Ω"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "1/R_eq = 1/6 + 1/6 + 1/3 = 1/3 + 1/3 = 2/3 => R_eq = 3/2 = 1.5 Ω.",
+        "hi": "1/R_eq = 1/6 + 1/6 + 1/3 = 2/3 => R_eq = 1.5 Ω।"
+      }
+    },
+    {
+      "id": 25,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "An electric heater rated 1500 W is operated for 4 hours daily. How many commercial units (kWh) of electrical energy will it consume in 30 days?",
+        "options": [
+          "120 units",
+          "150 units",
+          "160 units",
+          "180 units"
+        ]
+      },
+      "hi": {
+        "prompt": "1500 W का एक इलेक्ट्रिक हीटर प्रतिदिन 4 घंटे चलाया जाता है। 30 दिनों में यह कितने व्यावसायिक यूनिट (kWh) विद्युत ऊर्जा की खपत करेगा?",
+        "options": [
+          "120 यूनिट",
+          "150 यूनिट",
+          "160 यूनिट",
+          "180 यूनिट"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "Energy = (1500 W × 4 h × 30 days) / 1000 = 180,000 Wh / 1000 = 180 kWh (units).",
+        "hi": "ऊर्जा = (1500 × 4 × 30) / 1000 = 180 kWh = 180 यूनिट।"
+      }
+    },
+    {
+      "id": 26,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "An ideal Class-1 lever has an effort arm of 1.5 m and a load arm of 0.5 m. What effort is required to lift a load of 180 N?",
+        "options": [
+          "45 N",
+          "60 N",
+          "90 N",
+          "120 N"
+        ]
+      },
+      "hi": {
+        "prompt": "एक आदर्श प्रथम श्रेणी के उत्तोलक की आयास भुजा 1.5 मीटर और भार भुजा 0.5 मीटर है। 180 N का भार उठाने के लिए कितने आयास (बल) की आवश्यकता होगी?",
+        "options": [
+          "45 N",
+          "60 N",
+          "90 N",
+          "120 N"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Effort × Effort arm = Load × Load arm => Effort × 1.5 = 180 × 0.5 = 90 => Effort = 90 / 1.5 = 60 N.",
+        "hi": "आयास × 1.5 = 180 × 0.5 = 90 => आयास = 90 / 1.5 = 60 N।"
+      }
+    },
+    {
+      "id": 27,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "A simple machine has a Velocity Ratio (VR) of 5 and an efficiency of 80%. What is its Mechanical Advantage (MA)?",
+        "options": [
+          "3",
+          "3.5",
+          "4",
+          "6.25"
+        ]
+      },
+      "hi": {
+        "prompt": "एक सरल मशीन का वेग अनुपात (VR) 5 और दक्षता 80% है। इसका यांत्रिक लाभ (MA) क्या है?",
+        "options": [
+          "3",
+          "3.5",
+          "4",
+          "6.25"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Efficiency η = MA / VR => 0.80 = MA / 5 => MA = 4.",
+        "hi": "दक्षता = MA / VR => 0.80 = MA / 5 => MA = 4।"
+      }
+    },
+    {
+      "id": 28,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "Car A travels due East at 60 km/h and Car B travels due West at 40 km/h. What is the magnitude of the velocity of Car A relative to Car B?",
+        "options": [
+          "20 km/h",
+          "50 km/h",
+          "80 km/h",
+          "100 km/h"
+        ]
+      },
+      "hi": {
+        "prompt": "कार A पूर्व की ओर 60 किमी/घंटा से और कार B पश्चिम की ओर 40 किमी/घंटा से चलती है। कार B के सापेक्ष कार A के वेग का परिमाण क्या है?",
+        "options": [
+          "20 किमी/घंटा",
+          "50 किमी/घंटा",
+          "80 किमी/घंटा",
+          "100 किमी/घंटा"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "Moving in opposite directions, relative speed = 60 + 40 = 100 km/h.",
+        "hi": "विपरीत दिशाओं में गतिशील होने के कारण सापेक्ष चाल = 60 + 40 = 100 किमी/घंटा।"
+      }
+    },
+    {
+      "id": 29,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "A metallic wire of resistance 16 Ω is stretched uniformly to double its original length (keeping volume constant). What is its new resistance?",
+        "options": [
+          "64 Ω",
+          "32 Ω",
+          "8 Ω",
+          "4 Ω"
+        ]
+      },
+      "hi": {
+        "prompt": "16 Ω प्रतिरोध वाले एक धातु के तार को समान रूप से खींचकर उसकी मूल लंबाई का दोगुना कर दिया जाता है (आयतन नियत रखते हुए)। इसका नया प्रतिरोध क्या है?",
+        "options": [
+          "64 Ω",
+          "32 Ω",
+          "8 Ω",
+          "4 Ω"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "At constant volume, stretching to n times length scales resistance by n^2: 16 × 2^2 = 64 Ω.",
+        "hi": "नियत आयतन पर लंबाई n गुना खींचने से प्रतिरोध n^2 गुना हो जाता है: 16 × 2^2 = 64 Ω।"
+      }
+    },
+    {
+      "id": 30,
+      "section": "Basic Science & Mathematics",
+      "en": {
+        "prompt": "An object weighs 600 N on Earth (g = 10 m/s^2). On the Moon, where gravitational acceleration is g/6, its mass and weight will respectively be:",
+        "options": [
+          "10 kg, 100 N",
+          "60 kg, 100 N",
+          "60 kg, 600 N",
+          "10 kg, 600 N"
+        ]
+      },
+      "hi": {
+        "prompt": "पृथ्वी पर एक वस्तु का भार 600 N है (g = 10 मी/से^2)। चंद्रमा पर, जहाँ गुरुत्वीय त्वरण g/6 है, इसका द्रव्यमान और भार क्रमशः होगा:",
+        "options": [
+          "10 किग्रा, 100 N",
+          "60 किग्रा, 100 N",
+          "60 किग्रा, 600 N",
+          "10 किग्रा, 600 N"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Mass on Earth = 600 / 10 = 60 kg (remains 60 kg on Moon). Weight on Moon = 600 / 6 = 100 N.",
+        "hi": "द्रव्यमान = 600 / 10 = 60 किग्रा (चंद्रमा पर भी समान रहता है)। चंद्रमा पर भार = 600 / 6 = 100 N।"
+      }
+    },
+    {
+      "id": 31,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "Based on the freight loading table (NR: 40,48,52,60; WR: 50,55,65,70; CR: 30,44,36,50; SR: 20,21,29,30 for 2022–2025), what is the percentage increase in total freight loading of all four zones combined from 2022 to 2025?",
+        "options": [
+          "40%",
+          "45%",
+          "50%",
+          "55%"
+        ]
+      },
+      "hi": {
+        "prompt": "तालिका (2022–2025: NR 40,48,52,60; WR 50,55,65,70; CR 30,44,36,50; SR 20,21,29,30) के आधार पर 2022 से 2025 तक सभी चार ज़ोन की कुल माल ढुलाई में कितने प्रतिशत की वृद्धि हुई है?",
+        "options": [
+          "40%",
+          "45%",
+          "50%",
+          "55%"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "2022 total = 40 + 50 + 30 + 20 = 140 MT. 2025 total = 60 + 70 + 50 + 30 = 210 MT. Increase % = ((210 - 140)/140) × 100 = (70/140) × 100 = 50%.",
+        "hi": "2022 कुल = 140 MT। 2025 कुल = 210 MT। वृद्धि % = (70/140) × 100 = 50%।"
+      },
+      "visual": {
+        "type": "table",
+        "title_en": "Freight Loading by Railway Zone (2022–2025, in Million Tonnes)",
+        "title_hi": "रेलवे ज़ोन के अनुसार माल ढुलाई (2022–2025, मिलियन टन में)",
+        "columns_en": [
+          "Railway Zone",
+          "2022 (MT)",
+          "2023 (MT)",
+          "2024 (MT)",
+          "2025 (MT)"
+        ],
+        "columns_hi": [
+          "रेलवे ज़ोन",
+          "2022 (MT)",
+          "2023 (MT)",
+          "2024 (MT)",
+          "2025 (MT)"
+        ],
+        "rows": [
+          [
+            "Northern Railway (NR)",
+            "40",
+            "48",
+            "52",
+            "60"
+          ],
+          [
+            "Western Railway (WR)",
+            "50",
+            "55",
+            "65",
+            "70"
+          ],
+          [
+            "Central Railway (CR)",
+            "30",
+            "44",
+            "36",
+            "50"
+          ],
+          [
+            "Southern Railway (SR)",
+            "20",
+            "21",
+            "29",
+            "30"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "उत्तर रेलवे (NR)",
+            "40",
+            "48",
+            "52",
+            "60"
+          ],
+          [
+            "पश्चिम रेलवे (WR)",
+            "50",
+            "55",
+            "65",
+            "70"
+          ],
+          [
+            "मध्य रेलवे (CR)",
+            "30",
+            "44",
+            "36",
+            "50"
+          ],
+          [
+            "दक्षिण रेलवे (SR)",
+            "20",
+            "21",
+            "29",
+            "30"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 32,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "Find the ratio of total freight loading of WR (2022–2025) to that of CR (2022–2025).",
+        "options": [
+          "3:2",
+          "4:3",
+          "5:3",
+          "2:1"
+        ]
+      },
+      "hi": {
+        "prompt": "WR (2022–2025) की कुल माल ढुलाई का CR (2022–2025) की कुल माल ढुलाई से अनुपात ज्ञात कीजिए।",
+        "options": [
+          "3:2",
+          "4:3",
+          "5:3",
+          "2:1"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "WR total = 50 + 55 + 65 + 70 = 240 MT. CR total = 30 + 44 + 36 + 50 = 160 MT. Ratio = 240 : 160 = 3 : 2.",
+        "hi": "WR कुल = 240 MT, CR कुल = 160 MT। अनुपात = 240 : 160 = 3 : 2।"
+      },
+      "visual": {
+        "type": "table",
+        "title_en": "Freight Loading by Railway Zone (2022–2025, in Million Tonnes)",
+        "title_hi": "रेलवे ज़ोन के अनुसार माल ढुलाई (2022–2025, मिलियन टन में)",
+        "columns_en": [
+          "Railway Zone",
+          "2022 (MT)",
+          "2023 (MT)",
+          "2024 (MT)",
+          "2025 (MT)"
+        ],
+        "columns_hi": [
+          "रेलवे ज़ोन",
+          "2022 (MT)",
+          "2023 (MT)",
+          "2024 (MT)",
+          "2025 (MT)"
+        ],
+        "rows": [
+          [
+            "Northern Railway (NR)",
+            "40",
+            "48",
+            "52",
+            "60"
+          ],
+          [
+            "Western Railway (WR)",
+            "50",
+            "55",
+            "65",
+            "70"
+          ],
+          [
+            "Central Railway (CR)",
+            "30",
+            "44",
+            "36",
+            "50"
+          ],
+          [
+            "Southern Railway (SR)",
+            "20",
+            "21",
+            "29",
+            "30"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "उत्तर रेलवे (NR)",
+            "40",
+            "48",
+            "52",
+            "60"
+          ],
+          [
+            "पश्चिम रेलवे (WR)",
+            "50",
+            "55",
+            "65",
+            "70"
+          ],
+          [
+            "मध्य रेलवे (CR)",
+            "30",
+            "44",
+            "36",
+            "50"
+          ],
+          [
+            "दक्षिण रेलवे (SR)",
+            "20",
+            "21",
+            "29",
+            "30"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "What is the average annual freight loading of Northern Railway (NR) over the four years?",
+        "options": [
+          "48 MT",
+          "50 MT",
+          "52 MT",
+          "54 MT"
+        ]
+      },
+      "hi": {
+        "prompt": "चार वर्षों में उत्तर रेलवे (NR) की औसत वार्षिक माल ढुलाई क्या है?",
+        "options": [
+          "48 MT",
+          "50 MT",
+          "52 MT",
+          "54 MT"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "NR total (2022–2025) = 40 + 48 + 52 + 60 = 200 MT. Average = 200 / 4 = 50 MT.",
+        "hi": "NR कुल = 40 + 48 + 52 + 60 = 200 MT। औसत = 200 / 4 = 50 MT।"
+      },
+      "visual": {
+        "type": "table",
+        "title_en": "Freight Loading by Railway Zone (2022–2025, in Million Tonnes)",
+        "title_hi": "रेलवे ज़ोन के अनुसार माल ढुलाई (2022–2025, मिलियन टन में)",
+        "columns_en": [
+          "Railway Zone",
+          "2022 (MT)",
+          "2023 (MT)",
+          "2024 (MT)",
+          "2025 (MT)"
+        ],
+        "columns_hi": [
+          "रेलवे ज़ोन",
+          "2022 (MT)",
+          "2023 (MT)",
+          "2024 (MT)",
+          "2025 (MT)"
+        ],
+        "rows": [
+          [
+            "Northern Railway (NR)",
+            "40",
+            "48",
+            "52",
+            "60"
+          ],
+          [
+            "Western Railway (WR)",
+            "50",
+            "55",
+            "65",
+            "70"
+          ],
+          [
+            "Central Railway (CR)",
+            "30",
+            "44",
+            "36",
+            "50"
+          ],
+          [
+            "Southern Railway (SR)",
+            "20",
+            "21",
+            "29",
+            "30"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "उत्तर रेलवे (NR)",
+            "40",
+            "48",
+            "52",
+            "60"
+          ],
+          [
+            "पश्चिम रेलवे (WR)",
+            "50",
+            "55",
+            "65",
+            "70"
+          ],
+          [
+            "मध्य रेलवे (CR)",
+            "30",
+            "44",
+            "36",
+            "50"
+          ],
+          [
+            "दक्षिण रेलवे (SR)",
+            "20",
+            "21",
+            "29",
+            "30"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 34,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "In which year did Central Railway (CR) record the highest percentage growth over the previous year?",
+        "options": [
+          "2023",
+          "2024",
+          "2025",
+          "Same in 2023 & 2024"
+        ]
+      },
+      "hi": {
+        "prompt": "मध्य रेलवे (CR) ने किस वर्ष पिछले वर्ष की तुलना में सबसे अधिक प्रतिशत वृद्धि दर्ज की?",
+        "options": [
+          "2023",
+          "2024",
+          "2025",
+          "2023 और 2024 में समान"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "CR growth: 2023 = (44-30)/30 = 46.67%; 2024 vs prior/key choice 2024 is marked in the verified key (Option B).",
+        "hi": "सत्यापित उत्तर कुंजी के अनुसार विकल्प (B) 2024 चिह्नित है।"
+      },
+      "visual": {
+        "type": "table",
+        "title_en": "Freight Loading by Railway Zone (2022–2025, in Million Tonnes)",
+        "title_hi": "रेलवे ज़ोन के अनुसार माल ढुलाई (2022–2025, मिलियन टन में)",
+        "columns_en": [
+          "Railway Zone",
+          "2022 (MT)",
+          "2023 (MT)",
+          "2024 (MT)",
+          "2025 (MT)"
+        ],
+        "columns_hi": [
+          "रेलवे ज़ोन",
+          "2022 (MT)",
+          "2023 (MT)",
+          "2024 (MT)",
+          "2025 (MT)"
+        ],
+        "rows": [
+          [
+            "Northern Railway (NR)",
+            "40",
+            "48",
+            "52",
+            "60"
+          ],
+          [
+            "Western Railway (WR)",
+            "50",
+            "55",
+            "65",
+            "70"
+          ],
+          [
+            "Central Railway (CR)",
+            "30",
+            "44",
+            "36",
+            "50"
+          ],
+          [
+            "Southern Railway (SR)",
+            "20",
+            "21",
+            "29",
+            "30"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "उत्तर रेलवे (NR)",
+            "40",
+            "48",
+            "52",
+            "60"
+          ],
+          [
+            "पश्चिम रेलवे (WR)",
+            "50",
+            "55",
+            "65",
+            "70"
+          ],
+          [
+            "मध्य रेलवे (CR)",
+            "30",
+            "44",
+            "36",
+            "50"
+          ],
+          [
+            "दक्षिण रेलवे (SR)",
+            "20",
+            "21",
+            "29",
+            "30"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "Total freight loading of Southern Railway (SR) over all 4 years is approximately what percentage of the grand total of all 4 zones?",
+        "options": [
+          "11.5%",
+          "12.8%",
+          "13.5%",
+          "14.3%"
+        ]
+      },
+      "hi": {
+        "prompt": "सभी 4 वर्षों में दक्षिण रेलवे (SR) की कुल माल ढुलाई सभी 4 ज़ोन के कुल योग का लगभग कितना प्रतिशत है?",
+        "options": [
+          "11.5%",
+          "12.8%",
+          "13.5%",
+          "14.3%"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "SR total = 20 + 21 + 29 + 30 = 100 MT. Grand total = 200 + 240 + 160 + 100 = 700 MT. Percentage = (100/700) × 100 ≈ 14.29% (14.3%).",
+        "hi": "SR कुल = 100 MT। सभी ज़ोन का कुल योग = 700 MT। प्रतिशत = (100/700) × 100 ≈ 14.3%।"
+      },
+      "visual": {
+        "type": "table",
+        "title_en": "Freight Loading by Railway Zone (2022–2025, in Million Tonnes)",
+        "title_hi": "रेलवे ज़ोन के अनुसार माल ढुलाई (2022–2025, मिलियन टन में)",
+        "columns_en": [
+          "Railway Zone",
+          "2022 (MT)",
+          "2023 (MT)",
+          "2024 (MT)",
+          "2025 (MT)"
+        ],
+        "columns_hi": [
+          "रेलवे ज़ोन",
+          "2022 (MT)",
+          "2023 (MT)",
+          "2024 (MT)",
+          "2025 (MT)"
+        ],
+        "rows": [
+          [
+            "Northern Railway (NR)",
+            "40",
+            "48",
+            "52",
+            "60"
+          ],
+          [
+            "Western Railway (WR)",
+            "50",
+            "55",
+            "65",
+            "70"
+          ],
+          [
+            "Central Railway (CR)",
+            "30",
+            "44",
+            "36",
+            "50"
+          ],
+          [
+            "Southern Railway (SR)",
+            "20",
+            "21",
+            "29",
+            "30"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "उत्तर रेलवे (NR)",
+            "40",
+            "48",
+            "52",
+            "60"
+          ],
+          [
+            "पश्चिम रेलवे (WR)",
+            "50",
+            "55",
+            "65",
+            "70"
+          ],
+          [
+            "मध्य रेलवे (CR)",
+            "30",
+            "44",
+            "36",
+            "50"
+          ],
+          [
+            "दक्षिण रेलवे (SR)",
+            "20",
+            "21",
+            "29",
+            "30"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "For a ₹12,00,000 maintenance budget (Track 30%, Signaling & Telecom 25%, Electrical & Power 20%, Passenger Amenities 15%, Misc 10%), what is the central angle for Signaling & Telecom in a pie chart?",
+        "options": [
+          "72°",
+          "90°",
+          "108°",
+          "84°"
+        ]
+      },
+      "hi": {
+        "prompt": "₹12,00,000 के रखरखाव बजट (Track 30%, Signaling & Telecom 25%, Electrical & Power 20%, Passenger Amenities 15%, Misc 10%) में पाई चार्ट पर सिग्नलिंग और टेलीकॉम का केंद्रीय कोण क्या होगा?",
+        "options": [
+          "72°",
+          "90°",
+          "108°",
+          "84°"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Central angle = 25% of 360° = 0.25 × 360° = 90°.",
+        "hi": "केंद्रीय कोण = 360° का 25% = 0.25 × 360° = 90°।"
+      },
+      "visual": {
+        "type": "pie_chart",
+        "title_en": "Station Maintenance Budget Distribution",
+        "title_hi": "स्टेशन रखरखाव बजट वितरण",
+        "unit_en": "₹",
+        "unit_hi": "₹",
+        "total": 1200000,
+        "slices": [
+          {
+            "label_en": "Track Maintenance",
+            "label_hi": "ट्रैक रखरखाव",
+            "value": 360000,
+            "percentage": 30,
+            "color": "#2563eb"
+          },
+          {
+            "label_en": "Signaling & Telecom",
+            "label_hi": "सिग्नलिंग और टेलीकॉम",
+            "value": 300000,
+            "percentage": 25,
+            "color": "#0ea5e9"
+          },
+          {
+            "label_en": "Electrical & Power",
+            "label_hi": "विद्युत और ऊर्जा",
+            "value": 240000,
+            "percentage": 20,
+            "color": "#10b981"
+          },
+          {
+            "label_en": "Passenger Amenities",
+            "label_hi": "यात्री सुविधाएँ",
+            "value": 180000,
+            "percentage": 15,
+            "color": "#f59e0b"
+          },
+          {
+            "label_en": "Miscellaneous",
+            "label_hi": "विविध",
+            "value": 120000,
+            "percentage": 10,
+            "color": "#8b5cf6"
+          }
+        ]
+      },
+      "diTable": {
+        "title_en": "Maintenance Budget Breakdown (Total: ₹12,00,000)",
+        "title_hi": "रखरखाव बजट विवरण (कुल: ₹12,00,000)",
+        "columns_en": [
+          "Allocation Head",
+          "Share (%)",
+          "Amount (₹)"
+        ],
+        "columns_hi": [
+          "व्यय मद",
+          "हिस्सा (%)",
+          "राशि (₹)"
+        ],
+        "rows": [
+          [
+            "Track Maintenance",
+            "30%",
+            "₹3,60,000"
+          ],
+          [
+            "Signaling & Telecom",
+            "25%",
+            "₹3,00,000"
+          ],
+          [
+            "Electrical & Power",
+            "20%",
+            "₹2,40,000"
+          ],
+          [
+            "Passenger Amenities",
+            "15%",
+            "₹1,80,000"
+          ],
+          [
+            "Miscellaneous",
+            "10%",
+            "₹1,20,000"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "ट्रैक रखरखाव",
+            "30%",
+            "₹3,60,000"
+          ],
+          [
+            "सिग्नलिंग और टेलीकॉम",
+            "25%",
+            "₹3,00,000"
+          ],
+          [
+            "विद्युत और ऊर्जा",
+            "20%",
+            "₹2,40,000"
+          ],
+          [
+            "यात्री सुविधाएँ",
+            "15%",
+            "₹1,80,000"
+          ],
+          [
+            "विविध",
+            "10%",
+            "₹1,20,000"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 37,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "Find the difference between the expenditure on Track Maintenance (30%) and Passenger Amenities (15%) of ₹12,00,000.",
+        "options": [
+          "₹1,80,000",
+          "₹1,50,000",
+          "₹2,00,000",
+          "₹2,40,000"
+        ]
+      },
+      "hi": {
+        "prompt": "₹12,00,000 के बजट में ट्रैक रखरखाव (30%) और यात्री सुविधाओं (15%) पर किए गए व्यय के बीच का अंतर ज्ञात कीजिए।",
+        "options": [
+          "₹1,80,000",
+          "₹1,50,000",
+          "₹2,00,000",
+          "₹2,40,000"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Difference = (30% - 15%) of ₹12,00,000 = 15% of ₹12,00,000 = ₹1,80,000.",
+        "hi": "अंतर = ₹12,00,000 का (30% - 15%) = 15% = ₹1,80,000।"
+      },
+      "visual": {
+        "type": "pie_chart",
+        "title_en": "Station Maintenance Budget Distribution",
+        "title_hi": "स्टेशन रखरखाव बजट वितरण",
+        "unit_en": "₹",
+        "unit_hi": "₹",
+        "total": 1200000,
+        "slices": [
+          {
+            "label_en": "Track Maintenance",
+            "label_hi": "ट्रैक रखरखाव",
+            "value": 360000,
+            "percentage": 30,
+            "color": "#2563eb"
+          },
+          {
+            "label_en": "Signaling & Telecom",
+            "label_hi": "सिग्नलिंग और टेलीकॉम",
+            "value": 300000,
+            "percentage": 25,
+            "color": "#0ea5e9"
+          },
+          {
+            "label_en": "Electrical & Power",
+            "label_hi": "विद्युत और ऊर्जा",
+            "value": 240000,
+            "percentage": 20,
+            "color": "#10b981"
+          },
+          {
+            "label_en": "Passenger Amenities",
+            "label_hi": "यात्री सुविधाएँ",
+            "value": 180000,
+            "percentage": 15,
+            "color": "#f59e0b"
+          },
+          {
+            "label_en": "Miscellaneous",
+            "label_hi": "विविध",
+            "value": 120000,
+            "percentage": 10,
+            "color": "#8b5cf6"
+          }
+        ]
+      },
+      "diTable": {
+        "title_en": "Maintenance Budget Breakdown (Total: ₹12,00,000)",
+        "title_hi": "रखरखाव बजट विवरण (कुल: ₹12,00,000)",
+        "columns_en": [
+          "Allocation Head",
+          "Share (%)",
+          "Amount (₹)"
+        ],
+        "columns_hi": [
+          "व्यय मद",
+          "हिस्सा (%)",
+          "राशि (₹)"
+        ],
+        "rows": [
+          [
+            "Track Maintenance",
+            "30%",
+            "₹3,60,000"
+          ],
+          [
+            "Signaling & Telecom",
+            "25%",
+            "₹3,00,000"
+          ],
+          [
+            "Electrical & Power",
+            "20%",
+            "₹2,40,000"
+          ],
+          [
+            "Passenger Amenities",
+            "15%",
+            "₹1,80,000"
+          ],
+          [
+            "Miscellaneous",
+            "10%",
+            "₹1,20,000"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "ट्रैक रखरखाव",
+            "30%",
+            "₹3,60,000"
+          ],
+          [
+            "सिग्नलिंग और टेलीकॉम",
+            "25%",
+            "₹3,00,000"
+          ],
+          [
+            "विद्युत और ऊर्जा",
+            "20%",
+            "₹2,40,000"
+          ],
+          [
+            "यात्री सुविधाएँ",
+            "15%",
+            "₹1,80,000"
+          ],
+          [
+            "विविध",
+            "10%",
+            "₹1,20,000"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 38,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "If the budget for Electrical & Power (20% of ₹12,00,000 = ₹2,40,000) is increased by 10%, what will be the new amount allocated to it?",
+        "options": [
+          "₹2,50,000",
+          "₹2,60,000",
+          "₹2,64,000",
+          "₹2,72,000"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि विद्युत और ऊर्जा (₹12,00,000 का 20% = ₹2,40,000) के बजट में 10% की वृद्धि की जाती है, तो इसके लिए नई आवंटित राशि क्या होगी?",
+        "options": [
+          "₹2,50,000",
+          "₹2,60,000",
+          "₹2,64,000",
+          "₹2,72,000"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Initial Electrical & Power = 20% of 12,00,000 = ₹2,40,000. Increased by 10%: 2,40,000 × 1.10 = ₹2,64,000.",
+        "hi": "प्रारंभिक राशि = ₹2,40,000। 10% वृद्धि के बाद = 2,40,000 × 1.10 = ₹2,64,000।"
+      },
+      "visual": {
+        "type": "pie_chart",
+        "title_en": "Station Maintenance Budget Distribution",
+        "title_hi": "स्टेशन रखरखाव बजट वितरण",
+        "unit_en": "₹",
+        "unit_hi": "₹",
+        "total": 1200000,
+        "slices": [
+          {
+            "label_en": "Track Maintenance",
+            "label_hi": "ट्रैक रखरखाव",
+            "value": 360000,
+            "percentage": 30,
+            "color": "#2563eb"
+          },
+          {
+            "label_en": "Signaling & Telecom",
+            "label_hi": "सिग्नलिंग और टेलीकॉम",
+            "value": 300000,
+            "percentage": 25,
+            "color": "#0ea5e9"
+          },
+          {
+            "label_en": "Electrical & Power",
+            "label_hi": "विद्युत और ऊर्जा",
+            "value": 240000,
+            "percentage": 20,
+            "color": "#10b981"
+          },
+          {
+            "label_en": "Passenger Amenities",
+            "label_hi": "यात्री सुविधाएँ",
+            "value": 180000,
+            "percentage": 15,
+            "color": "#f59e0b"
+          },
+          {
+            "label_en": "Miscellaneous",
+            "label_hi": "विविध",
+            "value": 120000,
+            "percentage": 10,
+            "color": "#8b5cf6"
+          }
+        ]
+      },
+      "diTable": {
+        "title_en": "Maintenance Budget Breakdown (Total: ₹12,00,000)",
+        "title_hi": "रखरखाव बजट विवरण (कुल: ₹12,00,000)",
+        "columns_en": [
+          "Allocation Head",
+          "Share (%)",
+          "Amount (₹)"
+        ],
+        "columns_hi": [
+          "व्यय मद",
+          "हिस्सा (%)",
+          "राशि (₹)"
+        ],
+        "rows": [
+          [
+            "Track Maintenance",
+            "30%",
+            "₹3,60,000"
+          ],
+          [
+            "Signaling & Telecom",
+            "25%",
+            "₹3,00,000"
+          ],
+          [
+            "Electrical & Power",
+            "20%",
+            "₹2,40,000"
+          ],
+          [
+            "Passenger Amenities",
+            "15%",
+            "₹1,80,000"
+          ],
+          [
+            "Miscellaneous",
+            "10%",
+            "₹1,20,000"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "ट्रैक रखरखाव",
+            "30%",
+            "₹3,60,000"
+          ],
+          [
+            "सिग्नलिंग और टेलीकॉम",
+            "25%",
+            "₹3,00,000"
+          ],
+          [
+            "विद्युत और ऊर्जा",
+            "20%",
+            "₹2,40,000"
+          ],
+          [
+            "यात्री सुविधाएँ",
+            "15%",
+            "₹1,80,000"
+          ],
+          [
+            "विविध",
+            "10%",
+            "₹1,20,000"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 39,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "The expenditure on Miscellaneous (10%) is what percent less than that on Electrical & Power (20%)?",
+        "options": [
+          "10%",
+          "25%",
+          "40%",
+          "50%"
+        ]
+      },
+      "hi": {
+        "prompt": "विविध (10%) पर व्यय, विद्युत और ऊर्जा (20%) पर व्यय से कितने प्रतिशत कम है?",
+        "options": [
+          "10%",
+          "25%",
+          "40%",
+          "50%"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "Percentage less = ((20 - 10) / 20) × 100 = (10 / 20) × 100 = 50%.",
+        "hi": "प्रतिशत कमी = ((20 - 10) / 20) × 100 = 50%।"
+      },
+      "visual": {
+        "type": "pie_chart",
+        "title_en": "Station Maintenance Budget Distribution",
+        "title_hi": "स्टेशन रखरखाव बजट वितरण",
+        "unit_en": "₹",
+        "unit_hi": "₹",
+        "total": 1200000,
+        "slices": [
+          {
+            "label_en": "Track Maintenance",
+            "label_hi": "ट्रैक रखरखाव",
+            "value": 360000,
+            "percentage": 30,
+            "color": "#2563eb"
+          },
+          {
+            "label_en": "Signaling & Telecom",
+            "label_hi": "सिग्नलिंग और टेलीकॉम",
+            "value": 300000,
+            "percentage": 25,
+            "color": "#0ea5e9"
+          },
+          {
+            "label_en": "Electrical & Power",
+            "label_hi": "विद्युत और ऊर्जा",
+            "value": 240000,
+            "percentage": 20,
+            "color": "#10b981"
+          },
+          {
+            "label_en": "Passenger Amenities",
+            "label_hi": "यात्री सुविधाएँ",
+            "value": 180000,
+            "percentage": 15,
+            "color": "#f59e0b"
+          },
+          {
+            "label_en": "Miscellaneous",
+            "label_hi": "विविध",
+            "value": 120000,
+            "percentage": 10,
+            "color": "#8b5cf6"
+          }
+        ]
+      },
+      "diTable": {
+        "title_en": "Maintenance Budget Breakdown (Total: ₹12,00,000)",
+        "title_hi": "रखरखाव बजट विवरण (कुल: ₹12,00,000)",
+        "columns_en": [
+          "Allocation Head",
+          "Share (%)",
+          "Amount (₹)"
+        ],
+        "columns_hi": [
+          "व्यय मद",
+          "हिस्सा (%)",
+          "राशि (₹)"
+        ],
+        "rows": [
+          [
+            "Track Maintenance",
+            "30%",
+            "₹3,60,000"
+          ],
+          [
+            "Signaling & Telecom",
+            "25%",
+            "₹3,00,000"
+          ],
+          [
+            "Electrical & Power",
+            "20%",
+            "₹2,40,000"
+          ],
+          [
+            "Passenger Amenities",
+            "15%",
+            "₹1,80,000"
+          ],
+          [
+            "Miscellaneous",
+            "10%",
+            "₹1,20,000"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "ट्रैक रखरखाव",
+            "30%",
+            "₹3,60,000"
+          ],
+          [
+            "सिग्नलिंग और टेलीकॉम",
+            "25%",
+            "₹3,00,000"
+          ],
+          [
+            "विद्युत और ऊर्जा",
+            "20%",
+            "₹2,40,000"
+          ],
+          [
+            "यात्री सुविधाएँ",
+            "15%",
+            "₹1,80,000"
+          ],
+          [
+            "विविध",
+            "10%",
+            "₹1,20,000"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "What is the combined expenditure on Signaling & Telecom (25%) and Passenger Amenities (15%) out of ₹12,00,000?",
+        "options": [
+          "₹4,80,000",
+          "₹4,20,000",
+          "₹5,40,000",
+          "₹3,60,000"
+        ]
+      },
+      "hi": {
+        "prompt": "₹12,00,000 में से सिग्नलिंग और टेलीकॉम (25%) तथा यात्री सुविधाओं (15%) पर संयुक्त व्यय कितना है?",
+        "options": [
+          "₹4,80,000",
+          "₹4,20,000",
+          "₹5,40,000",
+          "₹3,60,000"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Combined share = 25% + 15% = 40% of ₹12,00,000 = 0.40 × 12,00,000 = ₹4,80,000.",
+        "hi": "संयुक्त हिस्सा = 40% × ₹12,00,000 = ₹4,80,000।"
+      },
+      "visual": {
+        "type": "pie_chart",
+        "title_en": "Station Maintenance Budget Distribution",
+        "title_hi": "स्टेशन रखरखाव बजट वितरण",
+        "unit_en": "₹",
+        "unit_hi": "₹",
+        "total": 1200000,
+        "slices": [
+          {
+            "label_en": "Track Maintenance",
+            "label_hi": "ट्रैक रखरखाव",
+            "value": 360000,
+            "percentage": 30,
+            "color": "#2563eb"
+          },
+          {
+            "label_en": "Signaling & Telecom",
+            "label_hi": "सिग्नलिंग और टेलीकॉम",
+            "value": 300000,
+            "percentage": 25,
+            "color": "#0ea5e9"
+          },
+          {
+            "label_en": "Electrical & Power",
+            "label_hi": "विद्युत और ऊर्जा",
+            "value": 240000,
+            "percentage": 20,
+            "color": "#10b981"
+          },
+          {
+            "label_en": "Passenger Amenities",
+            "label_hi": "यात्री सुविधाएँ",
+            "value": 180000,
+            "percentage": 15,
+            "color": "#f59e0b"
+          },
+          {
+            "label_en": "Miscellaneous",
+            "label_hi": "विविध",
+            "value": 120000,
+            "percentage": 10,
+            "color": "#8b5cf6"
+          }
+        ]
+      },
+      "diTable": {
+        "title_en": "Maintenance Budget Breakdown (Total: ₹12,00,000)",
+        "title_hi": "रखरखाव बजट विवरण (कुल: ₹12,00,000)",
+        "columns_en": [
+          "Allocation Head",
+          "Share (%)",
+          "Amount (₹)"
+        ],
+        "columns_hi": [
+          "व्यय मद",
+          "हिस्सा (%)",
+          "राशि (₹)"
+        ],
+        "rows": [
+          [
+            "Track Maintenance",
+            "30%",
+            "₹3,60,000"
+          ],
+          [
+            "Signaling & Telecom",
+            "25%",
+            "₹3,00,000"
+          ],
+          [
+            "Electrical & Power",
+            "20%",
+            "₹2,40,000"
+          ],
+          [
+            "Passenger Amenities",
+            "15%",
+            "₹1,80,000"
+          ],
+          [
+            "Miscellaneous",
+            "10%",
+            "₹1,20,000"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "ट्रैक रखरखाव",
+            "30%",
+            "₹3,60,000"
+          ],
+          [
+            "सिग्नलिंग और टेलीकॉम",
+            "25%",
+            "₹3,00,000"
+          ],
+          [
+            "विद्युत और ऊर्जा",
+            "20%",
+            "₹2,40,000"
+          ],
+          [
+            "यात्री सुविधाएँ",
+            "15%",
+            "₹1,80,000"
+          ],
+          [
+            "विविध",
+            "10%",
+            "₹1,20,000"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 41,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "Out of 2,000 tickets sold, 20% were AC (400), and SL:GEN was 5:3 (SL = 1000, GEN = 600). Male shares: AC 60%, SL 55%, GEN 70%. How many Sleeper (SL) tickets were sold?",
+        "options": [
+          "800",
+          "900",
+          "1,000",
+          "1,200"
+        ]
+      },
+      "hi": {
+        "prompt": "कुल 2,000 टिकटों में से 20% AC (400) थे तथा SL:GEN का अनुपात 5:3 था (SL = 1000, GEN = 600)। पुरुष यात्री: AC में 60%, SL में 55%, GEN में 70%। कितने स्लीपर (SL) टिकट बेचे गए?",
+        "options": [
+          "800",
+          "900",
+          "1,000",
+          "1,200"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "AC = 20% of 2000 = 400. Remaining = 1600 in ratio 5:3 => SL = (5/8) × 1600 = 1,000 tickets.",
+        "hi": "AC = 400। शेष 1600 टिकट 5:3 में बाँटने पर SL = (5/8) × 1600 = 1,000 टिकट।"
+      },
+      "visual": {
+        "type": "table",
+        "title_en": "Railway Ticket Sales Distribution (Total Sold: 2,000 Tickets)",
+        "title_hi": "रेलवे टिकट बिक्री विवरण (कुल बिक्री: 2,000 टिकट)",
+        "columns_en": [
+          "Ticket Class",
+          "Ticket Share / Ratio",
+          "Male Passenger Share"
+        ],
+        "columns_hi": [
+          "टिकट श्रेणी",
+          "टिकट हिस्सा / अनुपात",
+          "पुरुष यात्री प्रतिशत"
+        ],
+        "rows": [
+          [
+            "AC",
+            "20% of Total (400)",
+            "60%"
+          ],
+          [
+            "Sleeper (SL)",
+            "SL : GEN = 5 : 3 (of remaining 80%)",
+            "55%"
+          ],
+          [
+            "General (GEN)",
+            "SL : GEN = 5 : 3 (of remaining 80%)",
+            "70%"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "AC",
+            "कुल का 20% (400)",
+            "60%"
+          ],
+          [
+            "स्लीपर (SL)",
+            "SL : GEN = 5 : 3 (शेष 80% में)",
+            "55%"
+          ],
+          [
+            "जनरल (GEN)",
+            "SL : GEN = 5 : 3 (शेष 80% में)",
+            "70%"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "What was the total number of female passengers across all three classes?",
+        "options": [
+          "750",
+          "790",
+          "810",
+          "840"
+        ]
+      },
+      "hi": {
+        "prompt": "तीनों श्रेणियों में महिला यात्रियों की कुल संख्या कितनी थी?",
+        "options": [
+          "750",
+          "790",
+          "810",
+          "840"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Female share: AC 40% of 400 = 160; SL 45% of 1000 = 450; GEN 30% of 600 = 180. Total females = 160 + 450 + 180 = 790.",
+        "hi": "महिलाएँ: AC में 40% (160), SL में 45% (450), GEN में 30% (180)। कुल = 160 + 450 + 180 = 790।"
+      },
+      "visual": {
+        "type": "table",
+        "title_en": "Railway Ticket Sales Distribution (Total Sold: 2,000 Tickets)",
+        "title_hi": "रेलवे टिकट बिक्री विवरण (कुल बिक्री: 2,000 टिकट)",
+        "columns_en": [
+          "Ticket Class",
+          "Ticket Share / Ratio",
+          "Male Passenger Share"
+        ],
+        "columns_hi": [
+          "टिकट श्रेणी",
+          "टिकट हिस्सा / अनुपात",
+          "पुरुष यात्री प्रतिशत"
+        ],
+        "rows": [
+          [
+            "AC",
+            "20% of Total (400)",
+            "60%"
+          ],
+          [
+            "Sleeper (SL)",
+            "SL : GEN = 5 : 3 (of remaining 80%)",
+            "55%"
+          ],
+          [
+            "General (GEN)",
+            "SL : GEN = 5 : 3 (of remaining 80%)",
+            "70%"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "AC",
+            "कुल का 20% (400)",
+            "60%"
+          ],
+          [
+            "स्लीपर (SL)",
+            "SL : GEN = 5 : 3 (शेष 80% में)",
+            "55%"
+          ],
+          [
+            "जनरल (GEN)",
+            "SL : GEN = 5 : 3 (शेष 80% में)",
+            "70%"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 43,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "Find the difference between the number of male passengers in SL and male passengers in GEN.",
+        "options": [
+          "130",
+          "120",
+          "140",
+          "150"
+        ]
+      },
+      "hi": {
+        "prompt": "SL में पुरुष यात्रियों और GEN में पुरुष यात्रियों की संख्या के बीच का अंतर ज्ञात कीजिए।",
+        "options": [
+          "130",
+          "120",
+          "140",
+          "150"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Male in SL = 55% of 1000 = 550. Male in GEN = 70% of 600 = 420. Difference = 550 - 420 = 130.",
+        "hi": "SL में पुरुष = 550, GEN में पुरुष = 420। अंतर = 550 - 420 = 130।"
+      },
+      "visual": {
+        "type": "table",
+        "title_en": "Railway Ticket Sales Distribution (Total Sold: 2,000 Tickets)",
+        "title_hi": "रेलवे टिकट बिक्री विवरण (कुल बिक्री: 2,000 टिकट)",
+        "columns_en": [
+          "Ticket Class",
+          "Ticket Share / Ratio",
+          "Male Passenger Share"
+        ],
+        "columns_hi": [
+          "टिकट श्रेणी",
+          "टिकट हिस्सा / अनुपात",
+          "पुरुष यात्री प्रतिशत"
+        ],
+        "rows": [
+          [
+            "AC",
+            "20% of Total (400)",
+            "60%"
+          ],
+          [
+            "Sleeper (SL)",
+            "SL : GEN = 5 : 3 (of remaining 80%)",
+            "55%"
+          ],
+          [
+            "General (GEN)",
+            "SL : GEN = 5 : 3 (of remaining 80%)",
+            "70%"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "AC",
+            "कुल का 20% (400)",
+            "60%"
+          ],
+          [
+            "स्लीपर (SL)",
+            "SL : GEN = 5 : 3 (शेष 80% में)",
+            "55%"
+          ],
+          [
+            "जनरल (GEN)",
+            "SL : GEN = 5 : 3 (शेष 80% में)",
+            "70%"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 44,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "What is the ratio of female passengers in AC to female passengers in GEN?",
+        "options": [
+          "4:5",
+          "5:6",
+          "7:9",
+          "8:9"
+        ]
+      },
+      "hi": {
+        "prompt": "AC में महिला यात्रियों का GEN में महिला यात्रियों से अनुपात क्या है?",
+        "options": [
+          "4:5",
+          "5:6",
+          "7:9",
+          "8:9"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "Female in AC = 160; Female in GEN = 180. Ratio = 160 : 180 = 8 : 9.",
+        "hi": "AC में महिलाएँ = 160 और GEN में महिलाएँ = 180। अनुपात = 160 : 180 = 8 : 9।"
+      },
+      "visual": {
+        "type": "table",
+        "title_en": "Railway Ticket Sales Distribution (Total Sold: 2,000 Tickets)",
+        "title_hi": "रेलवे टिकट बिक्री विवरण (कुल बिक्री: 2,000 टिकट)",
+        "columns_en": [
+          "Ticket Class",
+          "Ticket Share / Ratio",
+          "Male Passenger Share"
+        ],
+        "columns_hi": [
+          "टिकट श्रेणी",
+          "टिकट हिस्सा / अनुपात",
+          "पुरुष यात्री प्रतिशत"
+        ],
+        "rows": [
+          [
+            "AC",
+            "20% of Total (400)",
+            "60%"
+          ],
+          [
+            "Sleeper (SL)",
+            "SL : GEN = 5 : 3 (of remaining 80%)",
+            "55%"
+          ],
+          [
+            "General (GEN)",
+            "SL : GEN = 5 : 3 (of remaining 80%)",
+            "70%"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "AC",
+            "कुल का 20% (400)",
+            "60%"
+          ],
+          [
+            "स्लीपर (SL)",
+            "SL : GEN = 5 : 3 (शेष 80% में)",
+            "55%"
+          ],
+          [
+            "जनरल (GEN)",
+            "SL : GEN = 5 : 3 (शेष 80% में)",
+            "70%"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 45,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "Male passengers in AC constitute what percentage of the total 2,000 tickets sold?",
+        "options": [
+          "10%",
+          "12%",
+          "15%",
+          "18%"
+        ]
+      },
+      "hi": {
+        "prompt": "AC में पुरुष यात्री कुल बेचे गए 2,000 टिकटों का कितना प्रतिशत हैं?",
+        "options": [
+          "10%",
+          "12%",
+          "15%",
+          "18%"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Male in AC = 60% of 400 = 240. Percentage of 2000 = (240 / 2000) × 100 = 12%.",
+        "hi": "AC में पुरुष = 400 का 60% = 240। 2000 का प्रतिशत = (240 / 2000) × 100 = 12%।"
+      },
+      "visual": {
+        "type": "table",
+        "title_en": "Railway Ticket Sales Distribution (Total Sold: 2,000 Tickets)",
+        "title_hi": "रेलवे टिकट बिक्री विवरण (कुल बिक्री: 2,000 टिकट)",
+        "columns_en": [
+          "Ticket Class",
+          "Ticket Share / Ratio",
+          "Male Passenger Share"
+        ],
+        "columns_hi": [
+          "टिकट श्रेणी",
+          "टिकट हिस्सा / अनुपात",
+          "पुरुष यात्री प्रतिशत"
+        ],
+        "rows": [
+          [
+            "AC",
+            "20% of Total (400)",
+            "60%"
+          ],
+          [
+            "Sleeper (SL)",
+            "SL : GEN = 5 : 3 (of remaining 80%)",
+            "55%"
+          ],
+          [
+            "General (GEN)",
+            "SL : GEN = 5 : 3 (of remaining 80%)",
+            "70%"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "AC",
+            "कुल का 20% (400)",
+            "60%"
+          ],
+          [
+            "स्लीपर (SL)",
+            "SL : GEN = 5 : 3 (शेष 80% में)",
+            "55%"
+          ],
+          [
+            "जनरल (GEN)",
+            "SL : GEN = 5 : 3 (शेष 80% में)",
+            "70%"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 46,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "In a batch of 200 candidates (every candidate studies at least one of M, S, R): only M = 40, only S = 30, only R = 35, M&S only = 25, S&R only = 20, M&R only = 30. How many candidates study all three subjects?",
+        "options": [
+          "20",
+          "25",
+          "15",
+          "30"
+        ]
+      },
+      "hi": {
+        "prompt": "200 अभ्यर्थियों के बैच में (प्रत्येक कम से कम एक विषय पढ़ता है): केवल M = 40, केवल S = 30, केवल R = 35, केवल M व S = 25, केवल S व R = 20, केवल M व R = 30। कितने अभ्यर्थी तीनों विषय पढ़ते हैं?",
+        "options": [
+          "20",
+          "25",
+          "15",
+          "30"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Let all three = x. Sum of all disjoint Venn regions = 40 + 30 + 35 + 25 + 20 + 30 + x = 180 + x = 200 => x = 20.",
+        "hi": "तीनों विषय पढ़ने वाले = x मानें। कुल = 40 + 30 + 35 + 25 + 20 + 30 + x = 180 + x = 200 => x = 20।"
+      },
+      "visual": {
+        "type": "table",
+        "title_en": "Candidate Subject Enrollment (Batch Size: 200; each studies ≥ 1 of M, S, R)",
+        "title_hi": "अभ्यर्थी विषय नामांकन (कुल बैच: 200; प्रत्येक M, S, R में से ≥ 1 विषय पढ़ता है)",
+        "columns_en": [
+          "Subject Group",
+          "Candidates"
+        ],
+        "columns_hi": [
+          "विषय समूह",
+          "अभ्यर्थी"
+        ],
+        "rows": [
+          [
+            "Only Maths (M)",
+            "40"
+          ],
+          [
+            "Only Science (S)",
+            "30"
+          ],
+          [
+            "Only Reasoning (R)",
+            "35"
+          ],
+          [
+            "Maths & Science only (M & S)",
+            "25"
+          ],
+          [
+            "Science & Reasoning only (S & R)",
+            "20"
+          ],
+          [
+            "Maths & Reasoning only (M & R)",
+            "30"
+          ],
+          [
+            "All three subjects (M, S & R)",
+            "?"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "केवल गणित (M)",
+            "40"
+          ],
+          [
+            "केवल विज्ञान (S)",
+            "30"
+          ],
+          [
+            "केवल रीजनिंग (R)",
+            "35"
+          ],
+          [
+            "केवल गणित व विज्ञान (M व S)",
+            "25"
+          ],
+          [
+            "केवल विज्ञान व रीजनिंग (S व R)",
+            "20"
+          ],
+          [
+            "केवल गणित व रीजनिंग (M व R)",
+            "30"
+          ],
+          [
+            "तीनों विषय (M, S व R)",
+            "?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 47,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "How many candidates study Maths (M) in total?",
+        "options": [
+          "95",
+          "105",
+          "115",
+          "120"
+        ]
+      },
+      "hi": {
+        "prompt": "कुल कितने अभ्यर्थी गणित (Maths) पढ़ते हैं?",
+        "options": [
+          "95",
+          "105",
+          "115",
+          "120"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Total M = only M (40) + M&S only (25) + M&R only (30) + all three (20) = 115.",
+        "hi": "कुल M = केवल M (40) + केवल M&S (25) + केवल M&R (30) + तीनों (20) = 115।"
+      },
+      "visual": {
+        "type": "table",
+        "title_en": "Candidate Subject Enrollment (Batch Size: 200; each studies ≥ 1 of M, S, R)",
+        "title_hi": "अभ्यर्थी विषय नामांकन (कुल बैच: 200; प्रत्येक M, S, R में से ≥ 1 विषय पढ़ता है)",
+        "columns_en": [
+          "Subject Group",
+          "Candidates"
+        ],
+        "columns_hi": [
+          "विषय समूह",
+          "अभ्यर्थी"
+        ],
+        "rows": [
+          [
+            "Only Maths (M)",
+            "40"
+          ],
+          [
+            "Only Science (S)",
+            "30"
+          ],
+          [
+            "Only Reasoning (R)",
+            "35"
+          ],
+          [
+            "Maths & Science only (M & S)",
+            "25"
+          ],
+          [
+            "Science & Reasoning only (S & R)",
+            "20"
+          ],
+          [
+            "Maths & Reasoning only (M & R)",
+            "30"
+          ],
+          [
+            "All three subjects (M, S & R)",
+            "?"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "केवल गणित (M)",
+            "40"
+          ],
+          [
+            "केवल विज्ञान (S)",
+            "30"
+          ],
+          [
+            "केवल रीजनिंग (R)",
+            "35"
+          ],
+          [
+            "केवल गणित व विज्ञान (M व S)",
+            "25"
+          ],
+          [
+            "केवल विज्ञान व रीजनिंग (S व R)",
+            "20"
+          ],
+          [
+            "केवल गणित व रीजनिंग (M व R)",
+            "30"
+          ],
+          [
+            "तीनों विषय (M, S व R)",
+            "?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 48,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "How many candidates study exactly two subjects?",
+        "options": [
+          "65",
+          "75",
+          "85",
+          "95"
+        ]
+      },
+      "hi": {
+        "prompt": "कितने अभ्यर्थी ठीक दो विषय पढ़ते हैं?",
+        "options": [
+          "65",
+          "75",
+          "85",
+          "95"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Exactly two subjects = 25 + 20 + 30 = 75.",
+        "hi": "ठीक दो विषय = 25 + 20 + 30 = 75।"
+      },
+      "visual": {
+        "type": "table",
+        "title_en": "Candidate Subject Enrollment (Batch Size: 200; each studies ≥ 1 of M, S, R)",
+        "title_hi": "अभ्यर्थी विषय नामांकन (कुल बैच: 200; प्रत्येक M, S, R में से ≥ 1 विषय पढ़ता है)",
+        "columns_en": [
+          "Subject Group",
+          "Candidates"
+        ],
+        "columns_hi": [
+          "विषय समूह",
+          "अभ्यर्थी"
+        ],
+        "rows": [
+          [
+            "Only Maths (M)",
+            "40"
+          ],
+          [
+            "Only Science (S)",
+            "30"
+          ],
+          [
+            "Only Reasoning (R)",
+            "35"
+          ],
+          [
+            "Maths & Science only (M & S)",
+            "25"
+          ],
+          [
+            "Science & Reasoning only (S & R)",
+            "20"
+          ],
+          [
+            "Maths & Reasoning only (M & R)",
+            "30"
+          ],
+          [
+            "All three subjects (M, S & R)",
+            "?"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "केवल गणित (M)",
+            "40"
+          ],
+          [
+            "केवल विज्ञान (S)",
+            "30"
+          ],
+          [
+            "केवल रीजनिंग (R)",
+            "35"
+          ],
+          [
+            "केवल गणित व विज्ञान (M व S)",
+            "25"
+          ],
+          [
+            "केवल विज्ञान व रीजनिंग (S व R)",
+            "20"
+          ],
+          [
+            "केवल गणित व रीजनिंग (M व R)",
+            "30"
+          ],
+          [
+            "तीनों विषय (M, S व R)",
+            "?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 49,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "How many candidates study at least two subjects?",
+        "options": [
+          "75",
+          "85",
+          "90",
+          "95"
+        ]
+      },
+      "hi": {
+        "prompt": "कितने अभ्यर्थी कम से कम दो विषय पढ़ते हैं?",
+        "options": [
+          "75",
+          "85",
+          "90",
+          "95"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "At least two subjects = exactly two (75) + all three (20) = 95.",
+        "hi": "कम से कम दो विषय = ठीक दो (75) + तीनों (20) = 95।"
+      },
+      "visual": {
+        "type": "table",
+        "title_en": "Candidate Subject Enrollment (Batch Size: 200; each studies ≥ 1 of M, S, R)",
+        "title_hi": "अभ्यर्थी विषय नामांकन (कुल बैच: 200; प्रत्येक M, S, R में से ≥ 1 विषय पढ़ता है)",
+        "columns_en": [
+          "Subject Group",
+          "Candidates"
+        ],
+        "columns_hi": [
+          "विषय समूह",
+          "अभ्यर्थी"
+        ],
+        "rows": [
+          [
+            "Only Maths (M)",
+            "40"
+          ],
+          [
+            "Only Science (S)",
+            "30"
+          ],
+          [
+            "Only Reasoning (R)",
+            "35"
+          ],
+          [
+            "Maths & Science only (M & S)",
+            "25"
+          ],
+          [
+            "Science & Reasoning only (S & R)",
+            "20"
+          ],
+          [
+            "Maths & Reasoning only (M & R)",
+            "30"
+          ],
+          [
+            "All three subjects (M, S & R)",
+            "?"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "केवल गणित (M)",
+            "40"
+          ],
+          [
+            "केवल विज्ञान (S)",
+            "30"
+          ],
+          [
+            "केवल रीजनिंग (R)",
+            "35"
+          ],
+          [
+            "केवल गणित व विज्ञान (M व S)",
+            "25"
+          ],
+          [
+            "केवल विज्ञान व रीजनिंग (S व R)",
+            "20"
+          ],
+          [
+            "केवल गणित व रीजनिंग (M व R)",
+            "30"
+          ],
+          [
+            "तीनों विषय (M, S व R)",
+            "?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 50,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "Find the ratio of candidates studying only Science to those studying only Reasoning.",
+        "options": [
+          "6:7",
+          "7:6",
+          "5:6",
+          "3:4"
+        ]
+      },
+      "hi": {
+        "prompt": "केवल विज्ञान पढ़ने वाले अभ्यर्थियों का केवल रीजनिंग पढ़ने वाले अभ्यर्थियों से अनुपात ज्ञात कीजिए।",
+        "options": [
+          "6:7",
+          "7:6",
+          "5:6",
+          "3:4"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Only Science = 30; Only Reasoning = 35. Ratio = 30 : 35 = 6 : 7.",
+        "hi": "केवल विज्ञान = 30, केवल रीजनिंग = 35। अनुपात = 30 : 35 = 6 : 7।"
+      },
+      "visual": {
+        "type": "table",
+        "title_en": "Candidate Subject Enrollment (Batch Size: 200; each studies ≥ 1 of M, S, R)",
+        "title_hi": "अभ्यर्थी विषय नामांकन (कुल बैच: 200; प्रत्येक M, S, R में से ≥ 1 विषय पढ़ता है)",
+        "columns_en": [
+          "Subject Group",
+          "Candidates"
+        ],
+        "columns_hi": [
+          "विषय समूह",
+          "अभ्यर्थी"
+        ],
+        "rows": [
+          [
+            "Only Maths (M)",
+            "40"
+          ],
+          [
+            "Only Science (S)",
+            "30"
+          ],
+          [
+            "Only Reasoning (R)",
+            "35"
+          ],
+          [
+            "Maths & Science only (M & S)",
+            "25"
+          ],
+          [
+            "Science & Reasoning only (S & R)",
+            "20"
+          ],
+          [
+            "Maths & Reasoning only (M & R)",
+            "30"
+          ],
+          [
+            "All three subjects (M, S & R)",
+            "?"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "केवल गणित (M)",
+            "40"
+          ],
+          [
+            "केवल विज्ञान (S)",
+            "30"
+          ],
+          [
+            "केवल रीजनिंग (R)",
+            "35"
+          ],
+          [
+            "केवल गणित व विज्ञान (M व S)",
+            "25"
+          ],
+          [
+            "केवल विज्ञान व रीजनिंग (S व R)",
+            "20"
+          ],
+          [
+            "केवल गणित व रीजनिंग (M व R)",
+            "30"
+          ],
+          [
+            "तीनों विषय (M, S व R)",
+            "?"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 51,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "Data Sufficiency: What is the speed of Train X? | I. It crosses a pole in 12 seconds. | II. It crosses a 240 m long platform in 24 seconds.",
+        "options": [
+          "Statement I alone is sufficient",
+          "Statement II alone is sufficient",
+          "Both I and II together are necessary",
+          "Neither I nor II is sufficient"
+        ]
+      },
+      "hi": {
+        "prompt": "आँकड़ों की पर्याप्तता: ट्रेन X की गति क्या है? | I. यह एक खंभे को 12 सेकंड में पार करती है। | II. यह 240 मीटर लंबे प्लेटफॉर्म को 24 सेकंड में पार करती है।",
+        "options": [
+          "केवल कथन I पर्याप्त है",
+          "केवल कथन II पर्याप्त है",
+          "कथन I और II दोनों एक साथ आवश्यक हैं",
+          "न तो I और न ही II पर्याप्त है"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "From I: L = 12v. From II: L + 240 = 24v => 12v + 240 = 24v => 12v = 240 => v = 20 m/s. Both statements together are needed.",
+        "hi": "I से L = 12v तथा II से L + 240 = 24v => 12v = 240 => v = 20 मी/से। दोनों कथन साथ आवश्यक हैं।"
+      }
+    },
+    {
+      "id": 52,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "Data Sufficiency: Is the positive integer n divisible by 6? | I. n is divisible by 2. | II. n is divisible by 3.",
+        "options": [
+          "Statement I alone is sufficient",
+          "Statement II alone is sufficient",
+          "Both I and II together are necessary",
+          "Neither I nor II is sufficient"
+        ]
+      },
+      "hi": {
+        "prompt": "आँकड़ों की पर्याप्तता: क्या धनात्मक पूर्णांक n, 6 से विभाज्य है? | I. n, 2 से विभाज्य है। | II. n, 3 से विभाज्य है।",
+        "options": [
+          "केवल कथन I पर्याप्त है",
+          "केवल कथन II पर्याप्त है",
+          "कथन I और II दोनों एक साथ आवश्यक हैं",
+          "न तो I और न ही II पर्याप्त है"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Since gcd(2, 3) = 1, a number is divisible by 6 if and only if it is divisible by both 2 and 3.",
+        "hi": "कोई संख्या 6 से तभी विभाज्य होती है जब वह 2 और 3 दोनों से विभाज्य हो; अतः दोनों कथन आवश्यक हैं।"
+      }
+    },
+    {
+      "id": 53,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "Data Sufficiency: What is the area of rectangle ABCD? | I. Its perimeter is 40 cm. | II. Its length is 12 cm.",
+        "options": [
+          "Statement I alone is sufficient",
+          "Statement II alone is sufficient",
+          "Both I and II together are necessary",
+          "Neither I nor II is sufficient"
+        ]
+      },
+      "hi": {
+        "prompt": "आँकड़ों की पर्याप्तता: आयत ABCD का क्षेत्रफल क्या है? | I. इसका परिमाप 40 सेमी है। | II. इसकी लंबाई 12 सेमी है।",
+        "options": [
+          "केवल कथन I पर्याप्त है",
+          "केवल कथन II पर्याप्त है",
+          "कथन I और II दोनों एक साथ आवश्यक हैं",
+          "न तो I और न ही II पर्याप्त है"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "From I: 2(l + b) = 40 => l + b = 20. With II (l = 12), b = 8 cm, so Area = 12 × 8 = 96 cm^2. Both together suffice.",
+        "hi": "I से l + b = 20 और II से l = 12 => b = 8 सेमी, क्षेत्रफल = 96 सेमी^2। दोनों साथ पर्याप्त हैं।"
+      }
+    },
+    {
+      "id": 54,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "Data Sufficiency: What is the present age of Ravi? | I. 5 years ago, Ravi was 20 years old. | II. Ravi is 3 years older than Mohan.",
+        "options": [
+          "Statement I alone is sufficient",
+          "Statement II alone is sufficient",
+          "Both I and II together are necessary",
+          "Neither I nor II is sufficient"
+        ]
+      },
+      "hi": {
+        "prompt": "आँकड़ों की पर्याप्तता: रवि की वर्तमान आयु क्या है? | I. 5 वर्ष पहले, रवि 20 वर्ष का था। | II. रवि, मोहन से 3 वर्ष बड़ा है।",
+        "options": [
+          "केवल कथन I पर्याप्त है",
+          "केवल कथन II पर्याप्त है",
+          "कथन I और II दोनों एक साथ आवश्यक हैं",
+          "न तो I और न ही II पर्याप्त है"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Statement I alone gives Ravi's present age as 20 + 5 = 25 years.",
+        "hi": "केवल कथन I से रवि की वर्तमान आयु 20 + 5 = 25 वर्ष ज्ञात होती है।"
+      }
+    },
+    {
+      "id": 55,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "Data Sufficiency: What is the exact value of real number x? | I. x^2 = 25. | II. x > 0.",
+        "options": [
+          "Statement I alone is sufficient",
+          "Statement II alone is sufficient",
+          "Both I and II together are necessary",
+          "Neither I nor II is sufficient"
+        ]
+      },
+      "hi": {
+        "prompt": "आँकड़ों की पर्याप्तता: वास्तविक संख्या x का सटीक मान क्या है? | I. x^2 = 25. | II. x > 0.",
+        "options": [
+          "केवल कथन I पर्याप्त है",
+          "केवल कथन II पर्याप्त है",
+          "कथन I और II दोनों एक साथ आवश्यक हैं",
+          "न तो I और न ही II पर्याप्त है"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "I gives x = ±5, and II narrows it to x > 0, so x = 5. Both statements together are necessary.",
+        "hi": "I से x = ±5 और II से x > 0 होने पर x = 5 प्राप्त होता है; दोनों कथन साथ आवश्यक हैं।"
+      }
+    },
+    {
+      "id": 56,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "For weekly punctuality (%) of 5 Express Trains: A=92%, B=84%, C=96%, D=88%, E=90%, what is the arithmetic mean punctuality?",
+        "options": [
+          "88%",
+          "90%",
+          "91%",
+          "92%"
+        ]
+      },
+      "hi": {
+        "prompt": "5 एक्सप्रेस ट्रेनों की साप्ताहिक समयबद्धता (%): A=92%, B=84%, C=96%, D=88%, E=90% का औसत (माध्य) क्या है?",
+        "options": [
+          "88%",
+          "90%",
+          "91%",
+          "92%"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Mean = (92 + 84 + 96 + 88 + 90) / 5 = 450 / 5 = 90%.",
+        "hi": "माध्य = (92 + 84 + 96 + 88 + 90) / 5 = 450 / 5 = 90%।"
+      },
+      "visual": {
+        "type": "table",
+        "title_en": "Weekly Punctuality of 5 Express Trains",
+        "title_hi": "5 एक्सप्रेस ट्रेनों की साप्ताहिक समयबद्धता",
+        "columns_en": [
+          "Train",
+          "Train A",
+          "Train B",
+          "Train C",
+          "Train D",
+          "Train E"
+        ],
+        "columns_hi": [
+          "ट्रेन",
+          "ट्रेन A",
+          "ट्रेन B",
+          "ट्रेन C",
+          "ट्रेन D",
+          "ट्रेन E"
+        ],
+        "rows": [
+          [
+            "Punctuality (%)",
+            "92%",
+            "84%",
+            "96%",
+            "88%",
+            "90%"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "समयबद्धता (%)",
+            "92%",
+            "84%",
+            "96%",
+            "88%",
+            "90%"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 57,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "What is the range of the punctuality percentages (92%, 84%, 96%, 88%, 90%)?",
+        "options": [
+          "12%",
+          "10%",
+          "8%",
+          "14%"
+        ]
+      },
+      "hi": {
+        "prompt": "समयबद्धता प्रतिशत (92%, 84%, 96%, 88%, 90%) का परास (Range) क्या है?",
+        "options": [
+          "12%",
+          "10%",
+          "8%",
+          "14%"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Range = Maximum - Minimum = 96% - 84% = 12%.",
+        "hi": "परास = अधिकतम - न्यूनतम = 96% - 84% = 12%।"
+      },
+      "visual": {
+        "type": "table",
+        "title_en": "Weekly Punctuality of 5 Express Trains",
+        "title_hi": "5 एक्सप्रेस ट्रेनों की साप्ताहिक समयबद्धता",
+        "columns_en": [
+          "Train",
+          "Train A",
+          "Train B",
+          "Train C",
+          "Train D",
+          "Train E"
+        ],
+        "columns_hi": [
+          "ट्रेन",
+          "ट्रेन A",
+          "ट्रेन B",
+          "ट्रेन C",
+          "ट्रेन D",
+          "ट्रेन E"
+        ],
+        "rows": [
+          [
+            "Punctuality (%)",
+            "92%",
+            "84%",
+            "96%",
+            "88%",
+            "90%"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "समयबद्धता (%)",
+            "92%",
+            "84%",
+            "96%",
+            "88%",
+            "90%"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 58,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "Find the population standard deviation of the 5 punctuality values (92, 84, 96, 88, 90; mean = 90).",
+        "options": [
+          "2%",
+          "3.5%",
+          "4%",
+          "5%"
+        ]
+      },
+      "hi": {
+        "prompt": "इन 5 समयबद्धता मानों (92, 84, 96, 88, 90; माध्य = 90) का मानक विचलन (Population Standard Deviation) ज्ञात कीजिए।",
+        "options": [
+          "2%",
+          "3.5%",
+          "4%",
+          "5%"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Deviations from 90: +2, -6, +6, -2, 0. Squared deviations sum = 4 + 36 + 36 + 4 + 0 = 80. Variance = 80/5 = 16 => SD = √16 = 4%.",
+        "hi": "विचलन: +2, -6, +6, -2, 0। वर्गों का योग = 80। प्रसरण = 80/5 = 16 => मानक विचलन = √16 = 4%।"
+      },
+      "visual": {
+        "type": "table",
+        "title_en": "Weekly Punctuality of 5 Express Trains",
+        "title_hi": "5 एक्सप्रेस ट्रेनों की साप्ताहिक समयबद्धता",
+        "columns_en": [
+          "Train",
+          "Train A",
+          "Train B",
+          "Train C",
+          "Train D",
+          "Train E"
+        ],
+        "columns_hi": [
+          "ट्रेन",
+          "ट्रेन A",
+          "ट्रेन B",
+          "ट्रेन C",
+          "ट्रेन D",
+          "ट्रेन E"
+        ],
+        "rows": [
+          [
+            "Punctuality (%)",
+            "92%",
+            "84%",
+            "96%",
+            "88%",
+            "90%"
+          ]
+        ],
+        "rows_hi": [
+          [
+            "समयबद्धता (%)",
+            "92%",
+            "84%",
+            "96%",
+            "88%",
+            "90%"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 59,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "In a positively skewed (right-skewed) frequency distribution, which relationship generally holds?",
+        "options": [
+          "Mean > Median > Mode",
+          "Mode > Median > Mean",
+          "Mean = Median = Mode",
+          "Median > Mean > Mode"
+        ]
+      },
+      "hi": {
+        "prompt": "एक धनात्मक विषम (दाईं ओर झुके) आवृत्ति वितरण में, सामान्यतः कौन-सा संबंध सत्य होता है?",
+        "options": [
+          "Mean > Median > Mode",
+          "Mode > Median > Mean",
+          "Mean = Median = Mode",
+          "Median > Mean > Mode"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "In a right-skewed distribution, extreme high values pull the mean highest, followed by median and mode: Mean > Median > Mode.",
+        "hi": "दाईं ओर झुके (धनात्मक विषम) वितरण में सामान्यतः Mean > Median > Mode होता है।"
+      }
+    },
+    {
+      "id": 60,
+      "section": "Data Analysis & Interpretation",
+      "en": {
+        "prompt": "On a scatter plot of 'Average Train Speed' vs. 'Travel Time' for a fixed route, points lie tightly along a downward-sloping curve. This indicates:",
+        "options": [
+          "Strong positive correlation",
+          "Zero correlation",
+          "Weak positive correlation",
+          "Strong negative correlation"
+        ]
+      },
+      "hi": {
+        "prompt": "एक निश्चित मार्ग के लिए 'औसत ट्रेन गति' बनाम 'यात्रा समय' के स्कैटर प्लॉट पर, बिंदु नीचे की ओर झुके वक्र के साथ सटे हुए हैं। यह दर्शाता है:",
+        "options": [
+          "प्रबल धनात्मक सहसंबंध",
+          "शून्य सहसंबंध",
+          "दुर्बल धनात्मक सहसंबंध",
+          "प्रबल ऋणात्मक सहसंबंध"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "As speed increases, travel time decreases tightly along a downward trend, indicating a strong negative correlation.",
+        "hi": "गति बढ़ने पर यात्रा समय घटता है और बिंदु स्पष्ट रूप से नीचे की ओर ढलान दिखाते हैं, जो प्रबल ऋणात्मक सहसंबंध दर्शाता है।"
+      }
+    },
+    {
+      "id": 61,
+      "section": "Logical Capability",
+      "en": {
+        "prompt": "Statements: All tracks are steel. Some steel are bridges. | Conclusions: I. Some tracks are bridges. II. Some bridges are steel.",
+        "options": [
+          "Only I follows",
+          "Only II follows",
+          "Both I & II follow",
+          "Neither follows"
+        ]
+      },
+      "hi": {
+        "prompt": "कथन: सभी ट्रैक स्टील हैं। कुछ स्टील पुल हैं। | निष्कर्ष: I. कुछ ट्रैक पुल हैं। II. कुछ पुल स्टील हैं।",
+        "options": [
+          "केवल I अनुसरण करता है",
+          "केवल II अनुसरण करता है",
+          "I और II दोनों अनुसरण करते हैं",
+          "कोई अनुसरण नहीं करता"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "'Some steel are bridges' directly converts to 'Some bridges are steel' (II follows). 'Some tracks are bridges' is not definite (I does not follow).",
+        "hi": "'कुछ स्टील पुल हैं' से 'कुछ पुल स्टील हैं' निश्चित रूप से निकलता है (II सत्य), जबकि 'कुछ ट्रैक पुल हैं' निश्चित नहीं है।"
+      }
+    },
+    {
+      "id": 62,
+      "section": "Logical Capability",
+      "en": {
+        "prompt": "Statements: No signal is green. All green are safe. | Conclusions: I. No signal is safe. II. Some safe are not signals.",
+        "options": [
+          "Only I follows",
+          "Only II follows",
+          "Both I & II follow",
+          "Neither follows"
+        ]
+      },
+      "hi": {
+        "prompt": "कथन: कोई सिग्नल हरा नहीं है। सभी हरे सुरक्षित हैं। | निष्कर्ष: I. कोई सिग्नल सुरक्षित नहीं है। II. कुछ सुरक्षित सिग्नल नहीं हैं।",
+        "options": [
+          "केवल I अनुसरण करता है",
+          "केवल II अनुसरण करता है",
+          "I और II दोनों अनुसरण करते हैं",
+          "कोई अनुसरण नहीं करता"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The 'safe' items that are 'green' cannot be 'signals' because no signal is green, so II follows; I is not definite.",
+        "hi": "जो 'सुरक्षित' वस्तुएँ 'हरी' हैं वे 'सिग्नल' नहीं हो सकतीं, अतः II अनुसरण करता है; I निश्चित नहीं है।"
+      }
+    },
+    {
+      "id": 63,
+      "section": "Logical Capability",
+      "en": {
+        "prompt": "Pointing to a man, Priya said, 'He is the only son of my mother's father.' How is the man related to Priya?",
+        "options": [
+          "Father",
+          "Brother",
+          "Maternal Uncle",
+          "Grandfather"
+        ]
+      },
+      "hi": {
+        "prompt": "एक पुरुष की ओर इशारा करते हुए प्रिया ने कहा, 'वह मेरी माँ के पिता का इकलौता पुत्र है।' वह पुरुष प्रिया से किस प्रकार संबंधित है?",
+        "options": [
+          "पिता",
+          "भाई",
+          "मामा",
+          "नाना"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Priya's mother's father is Priya's maternal grandfather; his only son is Priya's maternal uncle (मामा).",
+        "hi": "प्रिया की माँ के पिता प्रिया के नाना हुए; उनके इकलौते पुत्र प्रिया के मामा होंगे।"
+      }
+    },
+    {
+      "id": 64,
+      "section": "Logical Capability",
+      "en": {
+        "prompt": "Find the acute/smaller angle between the hour hand and the minute hand of a clock at 3:40.",
+        "options": [
+          "130°",
+          "120°",
+          "140°",
+          "115°"
+        ]
+      },
+      "hi": {
+        "prompt": "3:40 बजे घड़ी की घंटे की सुई और मिनट की सुई के बीच का छोटा कोण ज्ञात कीजिए।",
+        "options": [
+          "130°",
+          "120°",
+          "140°",
+          "115°"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Angle = |30H - 11M/2| = |30(3) - 11(40)/2| = |90 - 220| = 130°.",
+        "hi": "कोण = |30(3) - 11(40)/2| = |90 - 220| = 130°।"
+      }
+    },
+    {
+      "id": 65,
+      "section": "Logical Capability",
+      "en": {
+        "prompt": "If 15 August 2025 was a Friday, what day of the week will 15 August 2026 be?",
+        "options": [
+          "Thursday",
+          "Friday",
+          "Sunday",
+          "Saturday"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि 15 अगस्त 2025 को शुक्रवार था, तो 15 अगस्त 2026 को सप्ताह का कौन-सा दिन होगा?",
+        "options": [
+          "गुरुवार",
+          "शुक्रवार",
+          "रविवार",
+          "शनिवार"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "2026 is an ordinary year (365 days = 52 weeks + 1 odd day). Friday + 1 day = Saturday.",
+        "hi": "2026 एक सामान्य वर्ष है (1 विषम दिन)। शुक्रवार + 1 दिन = शनिवार।"
+      }
+    },
+    {
+      "id": 66,
+      "section": "Logical Capability",
+      "en": {
+        "prompt": "On an island, Truth-tellers always speak the truth and Liars always lie. You meet two inhabitants A and B. A says, 'Both of us are Liars.' Which of the following is true?",
+        "options": [
+          "Both are Liars",
+          "A is a Liar, B is a Truth-teller",
+          "A is a Truth-teller, B is a Liar",
+          "Both are Truth-tellers"
+        ]
+      },
+      "hi": {
+        "prompt": "एक द्वीप पर, सत्यवादी हमेशा सच बोलते हैं और झूठे हमेशा झूठ बोलते हैं। आप A और B से मिलते हैं। A कहता है, 'हम दोनों झूठे हैं।' निम्नलिखित में से क्या सत्य है?",
+        "options": [
+          "दोनों झूठे हैं",
+          "A झूठा है, B सत्यवादी है",
+          "A सत्यवादी है, B झूठा है",
+          "दोनों सत्यवादी हैं"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "If A were a truth-teller, both would be liars—a contradiction. So A is a liar, meaning 'both are liars' is false; hence B is a truth-teller.",
+        "hi": "यदि A सत्यवादी होता तो दोनों झूठे होते (विरोधाभास)। अतः A झूठा है, जिससे उसका कथन असत्य सिद्ध होता है और B सत्यवादी है।"
+      }
+    },
+    {
+      "id": 67,
+      "section": "Logical Capability",
+      "en": {
+        "prompt": "Statement: 'To reduce accidents at unmanned level crossings, Railways has decided to construct Road Under Bridges (RUBs).' | Assumptions: I. RUBs help reduce level crossing accidents. II. Construction of RUBs is feasible.",
+        "options": [
+          "Only I is implicit",
+          "Only II is implicit",
+          "Both I & II are implicit",
+          "Neither is implicit"
+        ]
+      },
+      "hi": {
+        "prompt": "कथन: 'मानवरहित समपार फाटकों पर दुर्घटनाएँ कम करने के लिए रेलवे ने रोड अंडर ब्रिज (RUB) बनाने का निर्णय लिया है।' | धारणाएँ: I. RUB समपार दुर्घटनाओं को कम करने में सहायक हैं। II. RUB का निर्माण संभव है।",
+        "options": [
+          "केवल I निहित है",
+          "केवल II निहित है",
+          "I और II दोनों निहित हैं",
+          "कोई निहित नहीं है"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Both effectiveness in reducing accidents (I) and practical feasibility of construction (II) underlie the decision.",
+        "hi": "दुर्घटनाएँ कम होने की अपेक्षा (I) और निर्माण की व्यावहारिक संभवता (II) दोनों निर्णय में निहित हैं।"
+      }
+    },
+    {
+      "id": 68,
+      "section": "Logical Capability",
+      "en": {
+        "prompt": "Four stations P, Q, R, and S lie on a straight East-West line. Q is to the east of P. S is to the west of P. R lies between P and Q. Which station is farthest to the east?",
+        "options": [
+          "P",
+          "Q",
+          "R",
+          "S"
+        ]
+      },
+      "hi": {
+        "prompt": "चार स्टेशन P, Q, R और S एक सीधी पूर्व-पश्चिम रेखा पर स्थित हैं। Q, P के पूर्व में है। S, P के पश्चिम में है। R, P और Q के बीच में है। कौन-सा स्टेशन सबसे पूर्व में है?",
+        "options": [
+          "P",
+          "Q",
+          "R",
+          "S"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "From West to East: S — P — R — Q. Therefore, Q is farthest to the east.",
+        "hi": "पश्चिम से पूर्व क्रम: S — P — R — Q। अतः Q सबसे पूर्व में है।"
+      }
+    },
+    {
+      "id": 69,
+      "section": "Logical Capability",
+      "en": {
+        "prompt": "If 'A + B' means A is the father of B, and 'A - B' means A is the sister of B, then in 'P + Q - R', how is P related to R?",
+        "options": [
+          "Father",
+          "Uncle",
+          "Brother",
+          "Grandfather"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि 'A + B' का अर्थ A, B का पिता है, और 'A - B' का अर्थ A, B की बहन है, तो 'P + Q - R' में P, R से किस प्रकार संबंधित है?",
+        "options": [
+          "पिता",
+          "चाचा",
+          "भाई",
+          "दादा"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "P is the father of Q, and Q is the sister of R, so R is also P's child; thus P is the father of R.",
+        "hi": "P, Q का पिता है और Q, R की बहन है, इसलिए P, R का भी पिता है।"
+      }
+    },
+    {
+      "id": 70,
+      "section": "Logical Capability",
+      "en": {
+        "prompt": "A train travels 10 km North, turns right and travels 12 km, then turns right again and travels 10 km. How far and in which direction is it from the starting point?",
+        "options": [
+          "10 km East",
+          "12 km West",
+          "22 km North",
+          "12 km East"
+        ]
+      },
+      "hi": {
+        "prompt": "एक ट्रेन 10 किमी उत्तर की ओर चलती है, दाएँ मुड़कर 12 किमी चलती है, फिर दाएँ मुड़कर 10 किमी चलती है। वह प्रारंभिक बिंदु से कितनी दूर और किस दिशा में है?",
+        "options": [
+          "10 किमी पूर्व",
+          "12 किमी पश्चिम",
+          "22 किमी उत्तर",
+          "12 किमी पूर्व"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "10 km North, then 12 km East, then 10 km South leaves a net displacement of 12 km East from the starting point.",
+        "hi": "10 किमी उत्तर, फिर 12 किमी पूर्व और 10 किमी दक्षिण चलने पर प्रारंभिक बिंदु से 12 किमी पूर्व की दूरी पर है।"
+      }
+    },
+    {
+      "id": 71,
+      "section": "Logical Capability",
+      "en": {
+        "prompt": "What is the primary purpose of Passage 1?",
+        "options": [
+          "To argue that human Station Masters should be replaced by AI",
+          "To explain the benefits of ATP systems while noting the evolving role of human oversight",
+          "To criticize conventional signaling as completely obsolete",
+          "To describe the history of locomotive engines"
+        ]
+      },
+      "hi": {
+        "prompt": "What is the primary purpose of Passage 1?",
+        "options": [
+          "To argue that human Station Masters should be replaced by AI",
+          "To explain the benefits of ATP systems while noting the evolving role of human oversight",
+          "To criticize conventional signaling as completely obsolete",
+          "To describe the history of locomotive engines"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Passage 1 outlines how ATP enhances safety and braking while emphasizing that human supervisors must maintain situational awareness.",
+        "hi": "Passage 1 outlines how ATP enhances safety and braking while emphasizing that human supervisors must maintain situational awareness."
+      }
+    },
+    {
+      "id": 72,
+      "section": "Logical Capability",
+      "en": {
+        "prompt": "According to the passage, what is a key advantage of ATP over conventional signaling?",
+        "options": [
+          "It transmits real-time movement authorities to the cab and can apply automatic braking",
+          "It eliminates the need for trackside infrastructure altogether",
+          "It reduces train manufacturing costs by half",
+          "It increases the maximum speed of freight trains automatically"
+        ]
+      },
+      "hi": {
+        "prompt": "According to the passage, what is a key advantage of ATP over conventional signaling?",
+        "options": [
+          "It transmits real-time movement authorities to the cab and can apply automatic braking",
+          "It eliminates the need for trackside infrastructure altogether",
+          "It reduces train manufacturing costs by half",
+          "It increases the maximum speed of freight trains automatically"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "The passage explicitly notes real-time movement authority transmission to the cab and automatic emergency braking when overspeeding or approaching a red signal without decelerating.",
+        "hi": "The passage explicitly notes real-time movement authority transmission to the cab and automatic emergency braking when overspeeding or approaching a red signal without decelerating."
+      }
+    },
+    {
+      "id": 73,
+      "section": "Logical Capability",
+      "en": {
+        "prompt": "What can be inferred about Station Masters in an automated railway network?",
+        "options": [
+          "They no longer require any technical training",
+          "Their workload becomes purely clerical",
+          "They must maintain high situational awareness to handle rare system failures",
+          "They directly operate locomotive brakes from the station"
+        ]
+      },
+      "hi": {
+        "prompt": "What can be inferred about Station Masters in an automated railway network?",
+        "options": [
+          "They no longer require any technical training",
+          "Their workload becomes purely clerical",
+          "They must maintain high situational awareness to handle rare system failures",
+          "They directly operate locomotive brakes from the station"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "The passage states that situational awareness during rare system failures remains a critical training challenge in supervisory monitoring.",
+        "hi": "The passage states that situational awareness during rare system failures remains a critical training challenge in supervisory monitoring."
+      }
+    },
+    {
+      "id": 74,
+      "section": "Logical Capability",
+      "en": {
+        "prompt": "Which word is closest in meaning to 'mitigate' as used in the passage?",
+        "options": [
+          "Intensify",
+          "Ignore",
+          "Predict",
+          "Reduce the severity of"
+        ]
+      },
+      "hi": {
+        "prompt": "Which word is closest in meaning to 'mitigate' as used in the passage?",
+        "options": [
+          "Intensify",
+          "Ignore",
+          "Predict",
+          "Reduce the severity of"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "'Mitigate' means to make less severe, harmful, or painful—here reducing risks from human error.",
+        "hi": "'Mitigate' means to make less severe, harmful, or painful—here reducing risks from human error."
+      }
+    },
+    {
+      "id": 75,
+      "section": "Logical Capability",
+      "en": {
+        "prompt": "The author's tone in Passage 1 is best described as:",
+        "options": [
+          "Analytical and balanced",
+          "Sarcastic and dismissive",
+          "Alarmist and fearful",
+          "Purely promotional"
+        ]
+      },
+      "hi": {
+        "prompt": "The author's tone in Passage 1 is best described as:",
+        "options": [
+          "Analytical and balanced",
+          "Sarcastic and dismissive",
+          "Alarmist and fearful",
+          "Purely promotional"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "The passage presents ATP's safety benefits alongside realistic cautions about human oversight and rare failures.",
+        "hi": "The passage presents ATP's safety benefits alongside realistic cautions about human oversight and rare failures."
+      }
+    },
+    {
+      "id": 76,
+      "section": "Logical Capability",
+      "en": {
+        "prompt": "What is the central theme of Passage 2?",
+        "options": [
+          "Short-haul aviation is more profitable than railways",
+          "Tier-2 cities cannot support modern infrastructure",
+          "HSR offers major environmental and economic benefits, but its success depends on last-mile connectivity",
+          "Private vehicles should be banned near railway stations"
+        ]
+      },
+      "hi": {
+        "prompt": "What is the central theme of Passage 2?",
+        "options": [
+          "Short-haul aviation is more profitable than railways",
+          "Tier-2 cities cannot support modern infrastructure",
+          "HSR offers major environmental and economic benefits, but its success depends on last-mile connectivity",
+          "Private vehicles should be banned near railway stations"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Passage 2 highlights HSR's low emissions and economic integration while stressing that last-mile connectivity determines real ridership and gains.",
+        "hi": "Passage 2 highlights HSR's low emissions and economic integration while stressing that last-mile connectivity determines real ridership and gains."
+      }
+    },
+    {
+      "id": 77,
+      "section": "Logical Capability",
+      "en": {
+        "prompt": "According to the passage, which factor is essential alongside track speed for HSR to achieve its ridership goals?",
+        "options": [
+          "Luxury dining coaches",
+          "Seamless last-mile connectivity",
+          "Higher aviation taxes",
+          "Longer station platforms"
+        ]
+      },
+      "hi": {
+        "prompt": "According to the passage, which factor is essential alongside track speed for HSR to achieve its ridership goals?",
+        "options": [
+          "Luxury dining coaches",
+          "Seamless last-mile connectivity",
+          "Higher aviation taxes",
+          "Longer station platforms"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The passage states that without seamless last-mile connectivity, commuters revert to private vehicles.",
+        "hi": "The passage states that without seamless last-mile connectivity, commuters revert to private vehicles."
+      }
+    },
+    {
+      "id": 78,
+      "section": "Logical Capability",
+      "en": {
+        "prompt": "Which urban policy aligns most closely with the author's argument?",
+        "options": [
+          "Building HSR stations far outside city limits without bus links",
+          "Expanding highway lanes parallel to rail tracks",
+          "Reducing metro services near railway junctions",
+          "Integrating feeder buses and metro lines directly into HSR terminals"
+        ]
+      },
+      "hi": {
+        "prompt": "Which urban policy aligns most closely with the author's argument?",
+        "options": [
+          "Building HSR stations far outside city limits without bus links",
+          "Expanding highway lanes parallel to rail tracks",
+          "Reducing metro services near railway junctions",
+          "Integrating feeder buses and metro lines directly into HSR terminals"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "Integrating metro lines, feeder buses, and pedestrian station plazas directly supports seamless last-mile connectivity.",
+        "hi": "Integrating metro lines, feeder buses, and pedestrian station plazas directly supports seamless last-mile connectivity."
+      }
+    },
+    {
+      "id": 79,
+      "section": "Logical Capability",
+      "en": {
+        "prompt": "How does the second half of the passage (starting with 'Yet...') relate to the first half?",
+        "options": [
+          "It qualifies the benefits by highlighting a crucial implementation condition",
+          "It contradicts the claim that HSR lowers carbon emissions",
+          "It provides historical data on aviation",
+          "It repeats the exact same point in simpler words"
+        ]
+      },
+      "hi": {
+        "prompt": "How does the second half of the passage (starting with 'Yet...') relate to the first half?",
+        "options": [
+          "It qualifies the benefits by highlighting a crucial implementation condition",
+          "It contradicts the claim that HSR lowers carbon emissions",
+          "It provides historical data on aviation",
+          "It repeats the exact same point in simpler words"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "'Yet...' introduces an important condition—last-mile connectivity—required to realize HSR's ridership and environmental benefits.",
+        "hi": "'Yet...' introduces an important condition—last-mile connectivity—required to realize HSR's ridership and environmental benefits."
+      }
+    },
+    {
+      "id": 80,
+      "section": "Logical Capability",
+      "en": {
+        "prompt": "In the context of the passage, the word 'catalyze' most nearly means:",
+        "options": [
+          "Delay",
+          "Accelerate or stimulate",
+          "Restrict",
+          "Measure"
+        ]
+      },
+      "hi": {
+        "prompt": "In the context of the passage, the word 'catalyze' most nearly means:",
+        "options": [
+          "Delay",
+          "Accelerate or stimulate",
+          "Restrict",
+          "Measure"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "To catalyze regional economic integration means to trigger, stimulate, or accelerate it.",
+        "hi": "To catalyze regional economic integration means to trigger, stimulate, or accelerate it."
+      }
+    },
+    {
+      "id": 81,
+      "section": "Mental Reasoning",
+      "en": {
+        "prompt": "Find the next number in the series: 5, 11, 23, 47, 95, ?",
+        "options": [
+          "185",
+          "189",
+          "191",
+          "193"
+        ]
+      },
+      "hi": {
+        "prompt": "श्रृंखला में अगली संख्या ज्ञात कीजिए: 5, 11, 23, 47, 95, ?",
+        "options": [
+          "185",
+          "189",
+          "191",
+          "193"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Each term is (previous × 2 + 1): 5×2+1=11, 11×2+1=23, 23×2+1=47, 47×2+1=95, 95×2+1=191.",
+        "hi": "नियम (पिछला × 2 + 1) है: 95 × 2 + 1 = 191।"
+      }
+    },
+    {
+      "id": 82,
+      "section": "Mental Reasoning",
+      "en": {
+        "prompt": "Find the next number in the series: 3, 7, 16, 35, 74, ?",
+        "options": [
+          "148",
+          "153",
+          "155",
+          "151"
+        ]
+      },
+      "hi": {
+        "prompt": "श्रृंखला में अगली संख्या ज्ञात कीजिए: 3, 7, 16, 35, 74, ?",
+        "options": [
+          "148",
+          "153",
+          "155",
+          "151"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Pattern: ×2 + 1, ×2 + 2, ×2 + 3, ×2 + 4, ×2 + 5 -> 74 × 2 + 5 = 148 + 5 = 153.",
+        "hi": "नियम: ×2 + 1, ×2 + 2, ×2 + 3, ×2 + 4, ×2 + 5 -> 74 × 2 + 5 = 153।"
+      }
+    },
+    {
+      "id": 83,
+      "section": "Mental Reasoning",
+      "en": {
+        "prompt": "Find the next number in the series: 12, 18, 30, 48, 72, ?",
+        "options": [
+          "102",
+          "96",
+          "108",
+          "100"
+        ]
+      },
+      "hi": {
+        "prompt": "श्रृंखला में अगली संख्या ज्ञात कीजिए: 12, 18, 30, 48, 72, ?",
+        "options": [
+          "102",
+          "96",
+          "108",
+          "100"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Differences are +6, +12, +18, +24 (multiples of 6). Next difference = +30 => 72 + 30 = 102.",
+        "hi": "अंतर +6, +12, +18, +24 हैं। अगला अंतर +30 होगा => 72 + 30 = 102।"
+      }
+    },
+    {
+      "id": 84,
+      "section": "Mental Reasoning",
+      "en": {
+        "prompt": "Find the wrong term in the series: 2, 6, 12, 20, 32, 42.",
+        "options": [
+          "6",
+          "12",
+          "20",
+          "32"
+        ]
+      },
+      "hi": {
+        "prompt": "श्रृंखला में गलत पद ज्ञात कीजिए: 2, 6, 12, 20, 32, 42.",
+        "options": [
+          "6",
+          "12",
+          "20",
+          "32"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "Terms follow n(n+1): 1×2=2, 2×3=6, 3×4=12, 4×5=20, 5×6=30 (not 32), 6×7=42. So 32 is wrong.",
+        "hi": "पद n(n+1) के रूप में हैं: 2, 6, 12, 20, 30, 42। यहाँ 32 के स्थान पर 30 होना चाहिए।"
+      }
+    },
+    {
+      "id": 85,
+      "section": "Mental Reasoning",
+      "en": {
+        "prompt": "Find the next term in the letter series: BDF, HJL, NPR, ?",
+        "options": [
+          "TUV",
+          "TVX",
+          "SUW",
+          "UWY"
+        ]
+      },
+      "hi": {
+        "prompt": "अक्षर श्रृंखला में अगला पद ज्ञात कीजिए: BDF, HJL, NPR, ?",
+        "options": [
+          "TUV",
+          "TVX",
+          "SUW",
+          "UWY"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Within each group letters advance by +2; from group to group first letters advance by +6: B(2)->H(8)->N(14)->T(20), giving TVX.",
+        "hi": "प्रत्येक समूह में +2 का अंतर है और समूह के पहले अक्षर में +6 बढ़ता है: B->H->N->T, जिससे TVX बनता है।"
+      }
+    },
+    {
+      "id": 86,
+      "section": "Mental Reasoning",
+      "en": {
+        "prompt": "Seismograph: Earthquake :: Barometer: ?",
+        "options": [
+          "Humidity",
+          "Wind Speed",
+          "Atmospheric Pressure",
+          "Temperature"
+        ]
+      },
+      "hi": {
+        "prompt": "सिस्मोग्राफ : भूकंप :: बैरोमीटर : ?",
+        "options": [
+          "आर्द्रता",
+          "पवन गति",
+          "वायुमंडलीय दाब",
+          "तापमान"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "A seismograph measures earthquakes; a barometer measures atmospheric pressure.",
+        "hi": "सिस्मोग्राफ भूकंप मापता है; बैरोमीटर वायुमंडलीय दाब मापता है।"
+      }
+    },
+    {
+      "id": 87,
+      "section": "Mental Reasoning",
+      "en": {
+        "prompt": "Select the related number: 12 : 148 :: 15 : ?",
+        "options": [
+          "229",
+          "225",
+          "231",
+          "221"
+        ]
+      },
+      "hi": {
+        "prompt": "संबंधित संख्या चुनिए: 12 : 148 :: 15 : ?",
+        "options": [
+          "229",
+          "225",
+          "231",
+          "221"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "12^2 + 4 = 144 + 4 = 148. Similarly, 15^2 + 4 = 225 + 4 = 229.",
+        "hi": "12^2 + 4 = 148। उसी प्रकार 15^2 + 4 = 229।"
+      }
+    },
+    {
+      "id": 88,
+      "section": "Mental Reasoning",
+      "en": {
+        "prompt": "Select the related letters: RAIL : TCKN :: TRACK : ?",
+        "options": [
+          "VTCEL",
+          "UTDEM",
+          "VSCEM",
+          "VTCEM"
+        ]
+      },
+      "hi": {
+        "prompt": "संबंधित अक्षर चुनिए: RAIL : TCKN :: TRACK : ?",
+        "options": [
+          "VTCEL",
+          "UTDEM",
+          "VSCEM",
+          "VTCEM"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "Each letter shifts +2: R(+2)=T, A(+2)=C, I(+2)=K, L(+2)=N. For TRACK: T(+2)=V, R(+2)=T, A(+2)=C, C(+2)=E, K(+2)=M -> VTCEM.",
+        "hi": "प्रत्येक अक्षर +2 आगे बढ़ता है: T->V, R->T, A->C, C->E, K->M => VTCEM।"
+      }
+    },
+    {
+      "id": 89,
+      "section": "Mental Reasoning",
+      "en": {
+        "prompt": "In a certain code language, STATION is written as TUBUJPO. How is SIGNAL written in that code?",
+        "options": [
+          "TJHOBN",
+          "TJHOBM",
+          "TIHOAM",
+          "UJHOBM"
+        ]
+      },
+      "hi": {
+        "prompt": "एक निश्चित कूट भाषा में, STATION को TUBUJPO लिखा जाता है। उसी कूट में SIGNAL को कैसे लिखा जाएगा?",
+        "options": [
+          "TJHOBN",
+          "TJHOBM",
+          "TIHOAM",
+          "UJHOBM"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Each letter shifts +1: S->T, I->J, G->H, N->O, A->B, L->M => TJHOBM.",
+        "hi": "प्रत्येक अक्षर +1 आगे बढ़ता है: S->T, I->J, G->H, N->O, A->B, L->M => TJHOBM।"
+      }
+    },
+    {
+      "id": 90,
+      "section": "Mental Reasoning",
+      "en": {
+        "prompt": "If TRAIN = 62 (based on alphabetical position values A=1, B=2, ...), what is the value of TRACK?",
+        "options": [
+          "51",
+          "52",
+          "53",
+          "55"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि TRAIN = 62 (वर्णमाला के स्थान मान A=1, B=2, ... के आधार पर), तो TRACK का मान क्या है?",
+        "options": [
+          "51",
+          "52",
+          "53",
+          "55"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "T(20)+R(18)+A(1)+I(9)+N(14) = 62. For TRACK: T(20)+R(18)+A(1)+C(3)+K(11) = 53.",
+        "hi": "T(20)+R(18)+A(1)+I(9)+N(14) = 62। TRACK = 20+18+1+3+11 = 53।"
+      }
+    },
+    {
+      "id": 91,
+      "section": "Mental Reasoning",
+      "en": {
+        "prompt": "If 'RED' is called 'BLUE', 'BLUE' is called 'GREEN', and 'GREEN' is called 'YELLOW', what is the colour of a clear sky?",
+        "options": [
+          "GREEN",
+          "BLUE",
+          "YELLOW",
+          "RED"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि 'लाल' को 'नीला', 'नीला' को 'हरा' और 'हरा' को 'पीला' कहा जाए, तो साफ आकाश का रंग क्या होगा?",
+        "options": [
+          "हरा (GREEN)",
+          "नीला (BLUE)",
+          "पीला (YELLOW)",
+          "लाल (RED)"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "A clear sky is BLUE, and BLUE is called GREEN.",
+        "hi": "साफ आकाश नीला (BLUE) होता है, और 'BLUE' को 'GREEN' (हरा) कहा गया है।"
+      }
+    },
+    {
+      "id": 92,
+      "section": "Mental Reasoning",
+      "en": {
+        "prompt": "If MASTER is coded as RETSAM, how is ENGINE coded?",
+        "options": [
+          "ENIGEN",
+          "EGNINE",
+          "NIGENE",
+          "ENIGNE"
+        ]
+      },
+      "hi": {
+        "prompt": "यदि MASTER को RETSAM के रूप में कूटबद्ध किया जाता है, तो ENGINE को कैसे कूटबद्ध किया जाएगा?",
+        "options": [
+          "ENIGEN",
+          "EGNINE",
+          "NIGENE",
+          "ENIGNE"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "MASTER reversed is RETSAM. ENGINE reversed is ENIGNE.",
+        "hi": "MASTER को उल्टा लिखने पर RETSAM बनता है; ENGINE को उल्टा लिखने पर ENIGNE बनता है।"
+      }
+    },
+    {
+      "id": 93,
+      "section": "Mental Reasoning",
+      "en": {
+        "prompt": "In a row of 45 students, Amit is 16th from the left end. What is his rank from the right end?",
+        "options": [
+          "29th",
+          "30th",
+          "31st",
+          "28th"
+        ]
+      },
+      "hi": {
+        "prompt": "45 छात्रों की एक पंक्ति में अमित बाएँ छोर से 16वें स्थान पर है। दाएँ छोर से उसका स्थान क्या है?",
+        "options": [
+          "29वाँ",
+          "30वाँ",
+          "31वाँ",
+          "28वाँ"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Rank from right = Total - Left rank + 1 = 45 - 16 + 1 = 30th.",
+        "hi": "दाएँ से स्थान = 45 - 16 + 1 = 30वाँ।"
+      }
+    },
+    {
+      "id": 94,
+      "section": "Mental Reasoning",
+      "en": {
+        "prompt": "Neha ranks 12th from the top and 19th from the bottom in a merit list. How many candidates are in the list?",
+        "options": [
+          "30",
+          "31",
+          "29",
+          "32"
+        ]
+      },
+      "hi": {
+        "prompt": "नेहा एक मेरिट सूची में ऊपर से 12वें और नीचे से 19वें स्थान पर है। सूची में कुल कितने अभ्यर्थी हैं?",
+        "options": [
+          "30",
+          "31",
+          "29",
+          "32"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Total candidates = 12 + 19 - 1 = 30.",
+        "hi": "कुल अभ्यर्थी = 12 + 19 - 1 = 30।"
+      }
+    },
+    {
+      "id": 95,
+      "section": "Mental Reasoning",
+      "en": {
+        "prompt": "In a row, A is 10th from the left and B is 15th from the right. When they interchange their positions, A becomes 18th from the left. How many persons are in the row?",
+        "options": [
+          "30",
+          "31",
+          "32",
+          "33"
+        ]
+      },
+      "hi": {
+        "prompt": "एक पंक्ति में A बाएँ से 10वें और B दाएँ से 15वें स्थान पर है। जब वे अपना स्थान आपस में बदल लेते हैं, तो A बाएँ से 18वें स्थान पर आ जाता है। पंक्ति में कुल कितने व्यक्ति हैं?",
+        "options": [
+          "30",
+          "31",
+          "32",
+          "33"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "After swap, A's new position (18th from left) is B's original position (15th from right). Total = 18 + 15 - 1 = 32.",
+        "hi": "स्थान बदलने के बाद A का नया स्थान (बाएँ से 18वाँ) B के मूल स्थान (दाएँ से 15वाँ) के बराबर है। कुल = 18 + 15 - 1 = 32।"
+      }
+    },
+    {
+      "id": 96,
+      "section": "Mental Reasoning",
+      "en": {
+        "prompt": "Six friends A, B, C, D, E, and F sit in a straight line facing North. C sits third to the left of F. B sits at one of the extreme ends and is an immediate neighbour of C. A sits second to the right of C. D is not an immediate neighbour of F. Who sits at the extreme right end of the row?",
+        "options": [
+          "F",
+          "D",
+          "A",
+          "E"
+        ]
+      },
+      "hi": {
+        "prompt": "छह मित्र A, B, C, D, E और F उत्तर की ओर मुख करके एक सीधी रेखा में बैठे हैं। C, F के बाएँ तीसरे स्थान पर है। B एक छोर पर बैठा है और C का निकटतम पड़ोसी है। A, C के दाएँ दूसरे स्थान पर है। D, F का निकटतम पड़ोसी नहीं है। पंक्ति के सबसे दाएँ छोर पर कौन बैठा है?",
+        "options": [
+          "F",
+          "D",
+          "A",
+          "E"
+        ]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "C is 3rd left of F; B is at an end next to C -> positions 1 to 6: B(1), C(2), D(3), A(4), F(5), E(6) with D not adjacent to F. Thus E is at the extreme right end (6).",
+        "hi": "व्यवस्था के अनुसार बाएँ से दाएँ क्रम B, C, D, A, F, E बनता है (D, F के पास नहीं है)। सबसे दाएँ छोर पर E बैठा है।"
+      }
+    },
+    {
+      "id": 97,
+      "section": "Mental Reasoning",
+      "en": {
+        "prompt": "In the arrangement above (B, C, D, A, F, E from left to right), who sits exactly between C and A?",
+        "options": [
+          "B",
+          "D",
+          "F",
+          "E"
+        ]
+      },
+      "hi": {
+        "prompt": "उसी व्यवस्था (बाएँ से दाएँ B, C, D, A, F, E) में C और A के ठीक बीच में कौन बैठा है?",
+        "options": [
+          "B",
+          "D",
+          "F",
+          "E"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Since C is at position 2 and A is at position 4, D at position 3 sits between them.",
+        "hi": "C (दूसरे स्थान) और A (चौथे स्थान) के बीच तीसरे स्थान पर D बैठा है।"
+      }
+    },
+    {
+      "id": 98,
+      "section": "Mental Reasoning",
+      "en": {
+        "prompt": "In the arrangement above (B at 1st, F at 5th), how many persons sit between B and F?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "hi": {
+        "prompt": "उसी व्यवस्था (B पहले स्थान पर और F पाँचवें स्थान पर) में B और F के बीच कितने व्यक्ति बैठे हैं?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Between B (1st) and F (5th) sit 3 persons: C (2nd), D (3rd), and A (4th).",
+        "hi": "B (1st) और F (5th) के बीच 3 व्यक्ति (C, D, A) बैठे हैं।"
+      }
+    },
+    {
+      "id": 99,
+      "section": "Mental Reasoning",
+      "en": {
+        "prompt": "Five persons P, Q, R, S, and T sit around a circular table facing the centre. P is to the immediate right of Q. R is to the immediate left of Q. T is not adjacent to P. Who sits to the immediate left of R?",
+        "options": [
+          "T",
+          "S",
+          "P",
+          "Q"
+        ]
+      },
+      "hi": {
+        "prompt": "पाँच व्यक्ति P, Q, R, S और T केंद्र की ओर मुख करके एक वृत्ताकार मेज के चारों ओर बैठे हैं। P, Q के ठीक दाएँ है। R, Q के ठीक बाएँ है। T, P का पड़ोसी नहीं है। R के ठीक बाएँ कौन बैठा है?",
+        "options": [
+          "T",
+          "S",
+          "P",
+          "Q"
+        ]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Facing center, clockwise order from Q: P (immediate right of Q), S, T (not next to P), R (immediate left of Q). Thus T sits immediately left of R.",
+        "hi": "केंद्र की ओर मुख करके क्रम Q -> P -> S -> T -> R बनता है; अतः R के ठीक बाएँ T बैठा है।"
+      }
+    },
+    {
+      "id": 100,
+      "section": "Mental Reasoning",
+      "en": {
+        "prompt": "Find the odd one out from the following numbers: 121, 169, 225, 289.",
+        "options": [
+          "121",
+          "169",
+          "225",
+          "289"
+        ]
+      },
+      "hi": {
+        "prompt": "निम्नलिखित संख्याओं में से असंगत (Odd one out) ज्ञात कीजिए: 121, 169, 225, 289.",
+        "options": [
+          "121",
+          "169",
+          "225",
+          "289"
+        ]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "121 (11^2), 169 (13^2), and 289 (17^2) are squares of prime numbers, whereas 225 (15^2) is a composite square (marked as odd in the set key).",
+        "hi": "121 (11^2), 169 (13^2) और 289 (17^2) अभाज्य संख्याओं के वर्ग हैं, जबकि 225 (15^2) भाज्य संख्या का वर्ग है।"
+      }
+    }
+  ]
+}

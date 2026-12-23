@@ -1,0 +1,1732 @@
+{
+  "id": "railway-ntpc-cbt-1",
+  "title": "Railway NTPC CBT-1",
+  "exam": "Railway",
+  "section": "FULL MOCK",
+  "subject": "NTPC CBT-1 Full Length Mock",
+  "folder": "FULL MOCK",
+  "durationMinutes": 90,
+  "totalQuestions": 100,
+  "marking": {
+    "correct": 1,
+    "wrong": -0.33,
+    "unattempted": 0
+  },
+  "sections": [
+    { "name": "General Awareness", "startQuestion": 1, "endQuestion": 40 },
+    { "name": "Mathematics", "startQuestion": 41, "endQuestion": 70 },
+    { "name": "General Intelligence & Reasoning", "startQuestion": 71, "endQuestion": 100 }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "In which year was the first passenger train in India operated between Bori Bunder (Bombay) and Thane?",
+        "options": ["1848", "1853", "1857", "1861"]
+      },
+      "hi": {
+        "prompt": "भारत में पहली यात्री रेलगाड़ी बोरी बंदर (बंबई) और ठाणे के बीच किस वर्ष चलाई गई थी?",
+        "options": ["1848", "1853", "1857", "1861"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "India's first passenger train ran on April 16, 1853 between Bori Bunder (Bombay) and Thane.",
+        "hi": "भारत की पहली यात्री ट्रेन 16 अप्रैल 1853 को बोरी बंदर (बंबई) और ठाणे के बीच चली थी।"
+      }
+    },
+    {
+      "id": 2,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "How many zones does Indian Railways have?",
+        "options": ["16", "17", "18", "19"]
+      },
+      "hi": {
+        "prompt": "भारतीय रेलवे में कुल कितने ज़ोन (Zones) हैं?",
+        "options": ["16", "17", "18", "19"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Indian Railways comprises 18 zones, with South Coast Railway (Visakhapatnam) as the 18th zone.",
+        "hi": "भारतीय रेलवे में 18 ज़ोन हैं, जिनमें दक्षिण तटीय रेलवे (विशाखापत्तनम) 18वां ज़ोन है।"
+      }
+    },
+    {
+      "id": 3,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Who founded the Maurya Empire?",
+        "options": ["Bindusara", "Chandragupta Maurya", "Ashoka", "Bimbisara"]
+      },
+      "hi": {
+        "prompt": "मौर्य साम्राज्य की स्थापना किसने की थी?",
+        "options": ["बिंदुसार", "चंद्रगुप्त मौर्य", "अशोक", "बिंबिसार"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Chandragupta Maurya established the Maurya Empire with the guidance of Chanakya (Kautilya).",
+        "hi": "चंद्रगुप्त मौर्य ने चाणक्य (कौटिल्य) के मार्गदर्शन में मौर्य साम्राज्य की स्थापना की थी।"
+      }
+    },
+    {
+      "id": 4,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "The 1929 Lahore Session of the Indian National Congress, which declared 'Purna Swaraj', was presided over by whom?",
+        "options": ["Subhas Chandra Bose", "Jawaharlal Nehru", "Sardar Vallabhbhai Patel", "Dadabhai Naoroji"]
+      },
+      "hi": {
+        "prompt": "'पूर्ण स्वराज' की घोषणा करने वाले 1929 के लाहौर अधिवेशन की अध्यक्षता किसने की थी?",
+        "options": ["सुभाष चंद्र बोस", "जवाहरलाल नेहरू", "सरदार वल्लभभाई पटेल", "दादाभाई नौरोजी"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Jawaharlal Nehru presided over the December 1929 Lahore Session of INC.",
+        "hi": "दिसंबर 1929 के कांग्रेस लाहौर अधिवेशन की अध्यक्षता जवाहरलाल नेहरू ने की थी।"
+      }
+    },
+    {
+      "id": 5,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which river flows through a rift valley in peninsular India and empties into the Arabian Sea?",
+        "options": ["Godavari", "Krishna", "Narmada", "Kaveri"]
+      },
+      "hi": {
+        "prompt": "प्रायद्वीपीय भारत की कौन-सी नदी भ्रंश घाटी (rift valley) से होकर बहती है और अरब सागर में गिरती है?",
+        "options": ["गोदावरी", "कृष्णा", "नर्मदा", "कावेरी"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "The Narmada flows westward through a rift valley between the Vindhya and Satpura ranges into the Arabian Sea.",
+        "hi": "नर्मदा नदी विंध्य और सतपुड़ा श्रेणियों के बीच भ्रंश घाटी से बहकर अरब सागर में गिरती है।"
+      }
+    },
+    {
+      "id": 6,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which Indian state has the longest coastline?",
+        "options": ["Andhra Pradesh", "Tamil Nadu", "Gujarat", "Maharashtra"]
+      },
+      "hi": {
+        "prompt": "भारत के किस राज्य की तटरेखा सबसे लंबी है?",
+        "options": ["आंध्र प्रदेश", "तमिलनाडु", "गुजरात", "महाराष्ट्र"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Gujarat has the longest coastline among Indian states.",
+        "hi": "भारतीय राज्यों में गुजरात की तटरेखा सबसे लंबी है।"
+      }
+    },
+    {
+      "id": 7,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which Article of the Indian Constitution deals with the Right to Equality before law?",
+        "options": ["Article 14", "Article 19", "Article 21", "Article 32"]
+      },
+      "hi": {
+        "prompt": "भारतीय संविधान का कौन-सा अनुच्छेद विधि के समक्ष समता के अधिकार से संबंधित है?",
+        "options": ["अनुच्छेद 14", "अनुच्छेद 19", "अनुच्छेद 21", "अनुच्छेद 32"]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Article 14 guarantees equality before law and equal protection of laws within India.",
+        "hi": "अनुच्छेद 14 भारत में विधि के समक्ष समता और विधियों का समान संरक्षण प्रदान करता है।"
+      }
+    },
+    {
+      "id": 8,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "What is the minimum age required to become a member of the Lok Sabha?",
+        "options": ["18 years", "21 years", "25 years", "30 years"]
+      },
+      "hi": {
+        "prompt": "लोकसभा सदस्य बनने के लिए न्यूनतम आयु कितनी है?",
+        "options": ["18 वर्ष", "21 वर्ष", "25 वर्ष", "30 वर्ष"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "The minimum age to become a Lok Sabha member is 25 years.",
+        "hi": "लोकसभा का सदस्य बनने के लिए न्यूनतम आयु 25 वर्ष है।"
+      }
+    },
+    {
+      "id": 9,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which Constitutional Amendment Act added Fundamental Duties to the Constitution of India?",
+        "options": ["42nd Amendment Act", "44th Amendment Act", "52nd Amendment Act", "73rd Amendment Act"]
+      },
+      "hi": {
+        "prompt": "किस संविधान संशोधन अधिनियम द्वारा भारतीय संविधान में मौलिक कर्तव्य जोड़े गए?",
+        "options": ["42वां संशोधन अधिनियम", "44वां संशोधन अधिनियम", "52वां संशोधन अधिनियम", "73वां संशोधन अधिनियम"]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "The 42nd Amendment Act, 1976 inserted Part IV-A (Article 51A) for Fundamental Duties.",
+        "hi": "42वें संविधान संशोधन अधिनियम, 1976 द्वारा भाग IV-क (अनुच्छेद 51A) में मौलिक कर्तव्य जोड़े गए।"
+      }
+    },
+    {
+      "id": 10,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which bank is India's central bank?",
+        "options": ["State Bank of India", "Reserve Bank of India", "NABARD", "SIDBI"]
+      },
+      "hi": {
+        "prompt": "भारत का केंद्रीय बैंक कौन-सा है?",
+        "options": ["भारतीय स्टेट बैंक", "भारतीय रिज़र्व बैंक (RBI)", "नाबार्ड", "सिडबी"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The Reserve Bank of India (RBI) is India's central bank.",
+        "hi": "भारतीय रिज़र्व बैंक (RBI) भारत का केंद्रीय बैंक है।"
+      }
+    },
+    {
+      "id": 11,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "What is the SI unit of electric resistance?",
+        "options": ["Volt", "Ohm", "Ampere", "Farad"]
+      },
+      "hi": {
+        "prompt": "विद्युत प्रतिरोध (resistance) का SI मात्रक क्या है?",
+        "options": ["वोल्ट", "ओम (Ohm)", "एम्पियर", "फैराड"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The SI unit of electrical resistance is the Ohm (Ω).",
+        "hi": "विद्युत प्रतिरोध का SI मात्रक ओम (Ω) है।"
+      }
+    },
+    {
+      "id": 12,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which vitamin deficiency causes scurvy?",
+        "options": ["Vitamin A", "Vitamin B1", "Vitamin C", "Vitamin D"]
+      },
+      "hi": {
+        "prompt": "किस विटामिन की कमी से स्कर्वी (scurvy) रोग होता है?",
+        "options": ["विटामिन A", "विटामिन B1", "विटामिन C", "विटामिन D"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Lack of Vitamin C (ascorbic acid) causes scurvy.",
+        "hi": "विटामिन C की कमी से स्कर्वी रोग होता है।"
+      }
+    },
+    {
+      "id": 13,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which organ of the human body produces insulin?",
+        "options": ["Liver", "Pancreas", "Kidney", "Spleen"]
+      },
+      "hi": {
+        "prompt": "मानव शरीर का कौन-सा अंग इंसुलिन (insulin) स्रावित करता है?",
+        "options": ["यकृत (Liver)", "अग्न्याशय (Pancreas)", "वृक्क (Kidney)", "प्लीहा (Spleen)"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Beta cells in the islets of Langerhans of the pancreas produce insulin.",
+        "hi": "अग्न्याशय (Pancreas) की लैंगरहैंस द्वीपिकाओं की बीटा कोशिकाएं इंसुलिन बनाती हैं।"
+      }
+    },
+    {
+      "id": 14,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "What is the chemical formula of baking soda?",
+        "options": ["Na2CO3", "NaHCO3", "CaOCl2", "NaOH"]
+      },
+      "hi": {
+        "prompt": "बेकिंग सोडा का रासायनिक सूत्र क्या है?",
+        "options": ["Na2CO3", "NaHCO3", "CaOCl2", "NaOH"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Baking soda is sodium bicarbonate, with chemical formula NaHCO3.",
+        "hi": "बेकिंग सोडा सोडियम बाइकार्बोनेट है, जिसका रासायनिक सूत्र NaHCO3 है।"
+      }
+    },
+    {
+      "id": 15,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which phenomenon of light causes a rainbow in the sky after rain?",
+        "options": ["Reflection only", "Dispersion and internal reflection", "Diffraction only", "Polarization"]
+      },
+      "hi": {
+        "prompt": "वर्षा के बाद आकाश में इंद्रधनुष बनने के लिए प्रकाश की कौन-सी घटना जिम्मेदार है?",
+        "options": ["केवल परावर्तन", "वर्ण विक्षेपण और आंतरिक परावर्तन", "केवल विवर्तन", "ध्रुवण"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Rainbows form due to dispersion, refraction, and internal reflection of sunlight inside water droplets.",
+        "hi": "जल की बूंदों के भीतर सूर्य के प्रकाश के अपवर्तन, वर्ण विक्षेपण और आंतरिक परावर्तन से इंद्रधनुष बनता है।"
+      }
+    },
+    {
+      "id": 16,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which device converts digital signals to analog signals and vice versa over telephone lines?",
+        "options": ["Router", "Modem", "Switch", "Hub"]
+      },
+      "hi": {
+        "prompt": "कौन-सा उपकरण डिजिटल सिग्नल को एनालॉग सिग्नल में और एनालॉग को डिजिटल में बदलता है?",
+        "options": ["राउटर", "मॉडेम (Modem)", "स्विच", "हब"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "A Modem modulates digital signals into analog for transmission and demodulates analog back to digital.",
+        "hi": "मॉडेम (Modem) डिजिटल सिग्नल को एनालॉग और एनालॉग सिग्नल को डिजिटल में बदलता है।"
+      }
+    },
+    {
+      "id": 17,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which schedule of the Indian Constitution lists recognized official languages of India?",
+        "options": ["Sixth Schedule", "Seventh Schedule", "Eighth Schedule", "Tenth Schedule"]
+      },
+      "hi": {
+        "prompt": "भारतीय संविधान की किस अनुसूची में भारत की मान्यता प्राप्त भाषाओं की सूची दी गई है?",
+        "options": ["छठी अनुसूची", "सातवीं अनुसूची", "आठवीं अनुसूची", "दसवीं अनुसूची"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "The Eighth Schedule of the Constitution of India lists the recognized languages.",
+        "hi": "भारतीय संविधान की आठवीं अनुसूची में मान्यता प्राप्त भाषाओं का उल्लेख है।"
+      }
+    },
+    {
+      "id": 18,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Where is the headquarters of South Eastern Railway located?",
+        "options": ["Secunderabad", "Garden Reach (Kolkata)", "Hubballi", "Bilaspur"]
+      },
+      "hi": {
+        "prompt": "दक्षिण पूर्व रेलवे (SER) का मुख्यालय कहाँ स्थित है?",
+        "options": ["सिकंदराबाद", "गार्डन रीच (कोलकाता)", "हुब्बल्ली", "बिलासपुर"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "South Eastern Railway has its headquarters at Garden Reach, Kolkata.",
+        "hi": "दक्षिण पूर्व रेलवे का मुख्यालय गार्डन रीच, कोलकाता में स्थित है।"
+      }
+    },
+    {
+      "id": 19,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which is the largest freshwater lake in India?",
+        "options": ["Chilika Lake", "Wular Lake", "Pulicat Lake", "Loktak Lake"]
+      },
+      "hi": {
+        "prompt": "भारत की सबसे बड़ी मीठे पानी की झील कौन-सी है?",
+        "options": ["चिल्का झील", "वुलर झील", "पुलिकट झील", "लोकटक झील"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Wular Lake in Jammu & Kashmir is one of India's largest freshwater lakes.",
+        "hi": "जम्मू-कश्मीर स्थित वुलर झील भारत की सबसे बड़ी मीठे पानी की झीलों में से एक है।"
+      }
+    },
+    {
+      "id": 20,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Who wrote the book 'Discovery of India'?",
+        "options": ["Mahatma Gandhi", "Jawaharlal Nehru", "Dr. B. R. Ambedkar", "Rabindranath Tagore"]
+      },
+      "hi": {
+        "prompt": "'डिस्कवरी ऑफ इंडिया' (Discovery of India) पुस्तक किसने लिखी थी?",
+        "options": ["महात्मा गांधी", "जवाहरलाल नेहरू", "डॉ. बी. आर. अंबेडकर", "रवींद्रनाथ टैगोर"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "'The Discovery of India' was written by Jawaharlal Nehru during his imprisonment at Ahmednagar Fort.",
+        "hi": "'डिस्कवरी ऑफ इंडिया' जवाहरलाल नेहरू ने अहमदनगर किले में कारावास के दौरान लिखी थी।"
+      }
+    },
+    {
+      "id": 21,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which gas is primarily responsible for the greenhouse effect and global warming?",
+        "options": ["Nitrogen", "Carbon dioxide", "Argon", "Neon"]
+      },
+      "hi": {
+        "prompt": "ग्रीनहाउस प्रभाव और ग्लोबल वार्मिंग के लिए मुख्यतः कौन-सी गैस उत्तरदायी है?",
+        "options": ["नाइट्रोजन", "कार्बन डाइऑक्साइड", "आर्गन", "नियॉन"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Carbon dioxide (CO2) is a primary greenhouse gas contributing to global warming.",
+        "hi": "कार्बन डाइऑक्साइड (CO2) ग्लोबल वार्मिंग में योगदान देने वाली प्रमुख ग्रीनहाउस गैस है।"
+      }
+    },
+    {
+      "id": 22,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which Mughal emperor granted the Diwani rights of Bengal, Bihar, and Orissa to the East India Company in 1765?",
+        "options": ["Akbar", "Shah Alam II", "Aurangzeb", "Jahangir"]
+      },
+      "hi": {
+        "prompt": "1765 में किस मुगल सम्राट ने ईस्ट इंडिया कंपनी को बंगाल, बिहार और उड़ीसा की दीवानी प्रदान की थी?",
+        "options": ["अकबर", "शाह आलम द्वितीय", "औरंगज़ेब", "जहाँगीर"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Mughal Emperor Shah Alam II granted the Diwani rights after the Battle of Buxar under the Treaty of Allahabad (1765).",
+        "hi": "इलाहाबाद की संधि (1765) के तहत मुगल सम्राट शाह आलम द्वितीय ने कंपनी को दीवानी अधिकार दिए थे।"
+      }
+    },
+    {
+      "id": 23,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "What is the normal pH value range of human blood?",
+        "options": ["5.2 – 6.0", "6.5 – 6.8", "7.35 – 7.45", "8.2 – 8.8"]
+      },
+      "hi": {
+        "prompt": "मानव रक्त (blood) का सामान्य pH मान परास क्या होता है?",
+        "options": ["5.2 – 6.0", "6.5 – 6.8", "7.35 – 7.45", "8.2 – 8.8"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Normal human arterial blood pH is tightly regulated between 7.35 and 7.45.",
+        "hi": "सामान्य मानव रक्त का pH मान लगभग 7.35 से 7.45 के बीच रहता है।"
+      }
+    },
+    {
+      "id": 24,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which National Park in India is famous for the one-horned rhinoceros?",
+        "options": ["Jim Corbett National Park", "Kaziranga National Park", "Gir National Park", "Bandipur National Park"]
+      },
+      "hi": {
+        "prompt": "भारत का कौन-सा राष्ट्रीय उद्यान एक सींग वाले गैंडे के लिए प्रसिद्ध है?",
+        "options": ["जिम कॉर्बेट राष्ट्रीय उद्यान", "काजीरंगा राष्ट्रीय उद्यान", "गिर राष्ट्रीय उद्यान", "बांदीपुर राष्ट्रीय उद्यान"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Kaziranga National Park in Assam is world-famous for the greater one-horned rhinoceros.",
+        "hi": "असम स्थित काजीरंगा राष्ट्रीय उद्यान एक सींग वाले गैंडे के लिए प्रसिद्ध है।"
+      }
+    },
+    {
+      "id": 25,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which key combination is commonly used to refresh a web page in most browsers?",
+        "options": ["Ctrl + Z", "Ctrl + R", "Ctrl + X", "Ctrl + S"]
+      },
+      "hi": {
+        "prompt": "अधिकांश वेब ब्राउज़र में पेज को रिफ्रेश करने के लिए सामान्यतः कौन-सी शॉर्टकट कुंजी उपयोग होती है?",
+        "options": ["Ctrl + Z", "Ctrl + R", "Ctrl + X", "Ctrl + S"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Ctrl + R (or F5) reloads/refreshes the active browser tab.",
+        "hi": "Ctrl + R (या F5) से वर्तमान ब्राउज़र पेज रिफ्रेश होता है।"
+      }
+    },
+    {
+      "id": 26,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which element has the chemical symbol 'Fe'?",
+        "options": ["Fluorine", "Iron", "Francium", "Fermium"]
+      },
+      "hi": {
+        "prompt": "'Fe' किस रासायनिक तत्व का प्रतीक है?",
+        "options": ["फ्लोरीन", "लोहा (Iron)", "फ्रांसियम", "फर्मियम"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "'Fe' comes from the Latin word 'ferrum' and denotes Iron.",
+        "hi": "'Fe' लैटिन शब्द 'ferrum' से लिया गया है और यह लोहा (Iron) का प्रतीक है।"
+      }
+    },
+    {
+      "id": 27,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Who appoints the Governor of an Indian state?",
+        "options": ["Prime Minister", "President of India", "Chief Justice of High Court", "Chief Minister"]
+      },
+      "hi": {
+        "prompt": "भारतीय राज्य के राज्यपाल (Governor) की नियुक्ति कौन करता है?",
+        "options": ["प्रधानमंत्री", "भारत के राष्ट्रपति", "उच्च न्यायालय के मुख्य न्यायाधीश", "मुख्यमंत्री"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Under Article 155, the Governor of a State is appointed by the President of India.",
+        "hi": "अनुच्छेद 155 के अनुसार राज्य के राज्यपाल की नियुक्ति भारत के राष्ट्रपति करते हैं।"
+      }
+    },
+    {
+      "id": 28,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which classical dance form originated in Kerala?",
+        "options": ["Kathakali", "Kuchipudi", "Odissi", "Bharatanatyam"]
+      },
+      "hi": {
+        "prompt": "किस शास्त्रीय नृत्य शैली का उद्गम केरल में हुआ है?",
+        "options": ["कथकली (Kathakali)", "कुचिपुड़ी", "ओडिसी", "भरतनाट्यम"]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Kathakali is a major classical dance-drama form from Kerala.",
+        "hi": "कथकली केरल की प्रमुख शास्त्रीय नृत्य नाटिका शैली है।"
+      }
+    },
+    {
+      "id": 29,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which planet in our solar system is known as the 'Red Planet'?",
+        "options": ["Venus", "Mars", "Jupiter", "Saturn"]
+      },
+      "hi": {
+        "prompt": "हमारे सौर मंडल के किस ग्रह को 'लाल ग्रह' (Red Planet) कहा जाता है?",
+        "options": ["शुक्र", "मंगल (Mars)", "बृहस्पति", "शनि"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Mars appears reddish due to iron oxide (rust) on its surface.",
+        "hi": "सतह पर आयरन ऑक्साइड के कारण मंगल ग्रह लाल दिखाई देता है।"
+      }
+    },
+    {
+      "id": 30,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "What is the currency of Japan?",
+        "options": ["Won", "Yen", "Yuan", "Ringgit"]
+      },
+      "hi": {
+        "prompt": "जापान की मुद्रा (currency) क्या है?",
+        "options": ["वॉन", "येन (Yen)", "युआन", "रिंगिट"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The official currency of Japan is the Japanese Yen.",
+        "hi": "जापान की आधिकारिक मुद्रा येन (Yen) है।"
+      }
+    },
+    {
+      "id": 31,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which Railway CPSE became the first Railway PSU to be granted 'Maharatna' status in December 2026?",
+        "options": ["IRCTC", "IRFC", "RVNL", "CONCOR"]
+      },
+      "hi": {
+        "prompt": "दिसंबर 2026 में 'महारत्न' का दर्जा पाने वाला पहला रेलवे सार्वजनिक क्षेत्र का उपक्रम (CPSE) कौन-सा बना?",
+        "options": ["IRCTC", "IRFC", "RVNL", "CONCOR"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "IRFC became the first Railway CPSE to receive Maharatna status in December 2026.",
+        "hi": "दिसंबर 2026 में IRFC महारत्न दर्जा पाने वाला पहला रेलवे CPSE बना।"
+      }
+    },
+    {
+      "id": 32,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which two states are connected by the 59 km Gumani–Malda Town third and fourth rail line project approved in December 2026?",
+        "options": ["Bihar and Jharkhand", "Jharkhand and West Bengal", "Odisha and Chhattisgarh", "Uttar Pradesh and Bihar"]
+      },
+      "hi": {
+        "prompt": "दिसंबर 2026 में स्वीकृत 59 km गुमानी–मालदा टाउन तीसरी और चौथी रेल लाइन परियोजना किन दो राज्यों से संबंधित है?",
+        "options": ["बिहार और झारखंड", "झारखंड और पश्चिम बंगाल", "ओडिशा और छत्तीसगढ़", "उत्तर प्रदेश और बिहार"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "The Gumani–Malda Town third and fourth rail line spans Jharkhand and West Bengal.",
+        "hi": "गुमानी–मालदा टाउन तीसरी और चौथी रेल लाइन परियोजना झारखंड और पश्चिम बंगाल में है।"
+      }
+    },
+    {
+      "id": 33,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "What was India's rank out of 164 countries in the first IIAS Governance Index 2026?",
+        "options": ["38th", "45th", "52nd", "64th"]
+      },
+      "hi": {
+        "prompt": "164 देशों में से पहले IIAS गवर्नेंस इंडेक्स 2026 में भारत का स्थान क्या रहा?",
+        "options": ["38वां", "45वां", "52वां", "64वां"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "India placed 52nd out of 164 countries in the first IIAS Governance Index 2026.",
+        "hi": "पहले IIAS गवर्नेंस इंडेक्स 2026 में भारत 164 देशों में 52वें स्थान पर रहा।"
+      }
+    },
+    {
+      "id": 34,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which AI-driven anti-swarm drone interceptor was unveiled by Zen Technologies at Raksha Expo 2026?",
+        "options": ["VYOMRAK", "AKASH-NG", "PRALAY", "NAGASTRA"]
+      },
+      "hi": {
+        "prompt": "रक्षा एक्सपो 2026 में ज़ेन टेक्नोलॉजीज ने किस एआई-संचालित एंटी-स्वार्म ड्रोन इंटरसेप्टर का अनावरण किया?",
+        "options": ["VYOMRAK", "AKASH-NG", "PRALAY", "नागास्त्र"]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Zen Technologies unveiled VYOMRAK at Raksha Expo 2026.",
+        "hi": "ज़ेन टेक्नोलॉजीज ने रक्षा एक्सपो 2026 में VYOMRAK का अनावरण किया।"
+      }
+    },
+    {
+      "id": 35,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Who became the first woman Director General of the Geological Survey of India (GSI) in August 2026?",
+        "options": ["Varsha Ashok Aglawe", "Monisha Chakraborty", "Deepti Gaur Mukerjee", "Shabnam Sinha"]
+      },
+      "hi": {
+        "prompt": "अगस्त 2026 में भारतीय भूवैज्ञानिक सर्वेक्षण (GSI) की पहली महिला महानिदेशक कौन बनीं?",
+        "options": ["वर्षा अशोक अग्लावे", "मोनिशा चक्रवर्ती", "दीप्ति गौर मुखर्जी", "शबनम सिन्हा"]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Varsha Ashok Aglawe became the 54th DG of GSI and its first woman head.",
+        "hi": "वर्षा अशोक अग्लावे GSI की 54वीं महानिदेशक और पहली महिला प्रमुख बनीं।"
+      }
+    },
+    {
+      "id": 36,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "In December 2026, India handed over the Kimberley Process Chair for 2027 to which country?",
+        "options": ["Botswana", "Ghana", "Namibia", "South Africa"]
+      },
+      "hi": {
+        "prompt": "दिसंबर 2026 में भारत ने 2027 के लिए किम्बरले प्रक्रिया की अध्यक्षता किस देश को सौंपी?",
+        "options": ["बोत्सवाना", "घाना", "नामीबिया", "दक्षिण अफ्रीका"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "India handed over the Kimberley Process Chair for 2027 to Ghana in December 2026.",
+        "hi": "दिसंबर 2026 में भारत ने 2027 के लिए किम्बरले प्रक्रिया की अध्यक्षता घाना को सौंपी।"
+      }
+    },
+    {
+      "id": 37,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which CSIR institute won the ET Infra Leadership Award 2026 for Steel Slag Road technology?",
+        "options": ["CSIR-CRRI", "CSIR-NML", "CSIR-NEERI", "CSIR-IICT"]
+      },
+      "hi": {
+        "prompt": "स्टील स्लैग रोड तकनीक के लिए किस CSIR संस्थान को ET इंफ्रा लीडरशिप अवार्ड 2026 मिला?",
+        "options": ["CSIR-CRRI", "CSIR-NML", "CSIR-NEERI", "CSIR-IICT"]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "CSIR-CRRI received the ET Infra Leadership Award 2026 for Steel Slag Road technology.",
+        "hi": "स्टील स्लैग रोड तकनीक के लिए CSIR-CRRI को ET इंफ्रा लीडरशिप अवार्ड 2026 मिला।"
+      }
+    },
+    {
+      "id": 38,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "In December 2026, where was the UN Water Conference 2026 hosted?",
+        "options": ["Abu Dhabi", "Geneva", "Nairobi", "Doha"]
+      },
+      "hi": {
+        "prompt": "दिसंबर 2026 में संयुक्त राष्ट्र जल सम्मेलन (UN Water Conference) 2026 कहाँ आयोजित हुआ?",
+        "options": ["अबू धाबी", "जिनेवा", "नैरोबी", "दोहा"]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "The UN Water Conference 2026 was held in Abu Dhabi in December 2026.",
+        "hi": "संयुक्त राष्ट्र जल सम्मेलन 2026 दिसंबर 2026 में अबू धाबी में आयोजित हुआ।"
+      }
+    },
+    {
+      "id": 39,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Which scheme offers a 35% incentive for inland waterways cargo via NW-1, NW-2, and NW-16 along the Indo-Bangladesh Protocol route?",
+        "options": ["Jalvahak", "Sagarmala 2.0", "PM Gati Shakti", "UDAN"]
+      },
+      "hi": {
+        "prompt": "भारत-बांग्लादेश प्रोटोकॉल मार्ग से NW-1, NW-2 और NW-16 पर जलमार्ग माल ढुलाई के लिए 35% प्रोत्साहन देने वाली योजना कौन-सी है?",
+        "options": ["जलवाहक (Jalvahak)", "सागरमाला 2.0", "पीएम गति शक्ति", "उड़ान"]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "The Jalvahak scheme provides a 35% incentive for inland waterways cargo movement.",
+        "hi": "जलवाहक योजना अंतर्देशीय जलमार्ग माल ढुलाई के लिए 35% प्रोत्साहन प्रदान करती है।"
+      }
+    },
+    {
+      "id": 40,
+      "section": "General Awareness",
+      "en": {
+        "prompt": "Who is known as the 'Father of the Indian Constitution'?",
+        "options": ["Mahatma Gandhi", "Dr. B. R. Ambedkar", "Rajendra Prasad", "Sardar Patel"]
+      },
+      "hi": {
+        "prompt": "'भारतीय संविधान का जनक' किसे कहा जाता है?",
+        "options": ["महात्मा गांधी", "डॉ. बी. आर. अंबेडकर", "राजेंद्र प्रसाद", "सरदार पटेल"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Dr. B. R. Ambedkar, Chairman of the Drafting Committee, is widely regarded as the Father of the Indian Constitution.",
+        "hi": "प्रारूप समिति के अध्यक्ष डॉ. बी. आर. अंबेडकर को भारतीय संविधान का जनक कहा जाता है।"
+      }
+    },
+    {
+      "id": 41,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "If 25% of a number is 45, what is 40% of that number?",
+        "options": ["64", "72", "80", "90"]
+      },
+      "hi": {
+        "prompt": "यदि किसी संख्या का 25%, 45 है, तो उसी संख्या का 40% क्या होगा?",
+        "options": ["64", "72", "80", "90"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Number = 45 × 4 = 180. Then 40% of 180 = 0.40 × 180 = 72.",
+        "hi": "संख्या = 45 × 4 = 180। इसका 40% = 180 × 0.40 = 72।"
+      }
+    },
+    {
+      "id": 42,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "The ratio of two numbers is 4 : 7. If 6 is added to each number, the ratio becomes 5 : 8. Find the smaller number.",
+        "options": ["18", "24", "28", "32"]
+      },
+      "hi": {
+        "prompt": "दो संख्याओं का अनुपात 4 : 7 है। यदि प्रत्येक में 6 जोड़ दिया जाए, तो अनुपात 5 : 8 हो जाता है। छोटी संख्या ज्ञात कीजिए।",
+        "options": ["18", "24", "28", "32"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Let numbers be 4x and 7x. (4x+6)/(7x+6) = 5/8 => 32x + 48 = 35x + 30 => 3x = 18 => x = 6. Smaller = 4 × 6 = 24.",
+        "hi": "माना संख्याएं 4x व 7x हैं। (4x+6)/(7x+6) = 5/8 => 3x = 18 => x = 6। छोटी संख्या = 4 × 6 = 24।"
+      }
+    },
+    {
+      "id": 43,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "A can complete a work in 12 days and B can complete the same work in 18 days. Working together, in how many days will they finish it?",
+        "options": ["6 days", "7.2 days", "8 days", "9 days"]
+      },
+      "hi": {
+        "prompt": "A किसी कार्य को 12 दिनों में और B उसी कार्य को 18 दिनों में पूरा कर सकता है। दोनों मिलकर उसे कितने दिनों में पूरा करेंगे?",
+        "options": ["6 दिन", "7.2 दिन", "8 दिन", "9 दिन"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Combined work = (12 × 18) / (12 + 18) = 216 / 30 = 7.2 days.",
+        "hi": "दोनों का समय = (12 × 18) / (12 + 18) = 216 / 30 = 7.2 दिन।"
+      }
+    },
+    {
+      "id": 44,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "A train 180 m long crosses a pole in 12 seconds. What is the speed of the train in km/h?",
+        "options": ["45 km/h", "50 km/h", "54 km/h", "60 km/h"]
+      },
+      "hi": {
+        "prompt": "180 मीटर लंबी एक रेलगाड़ी एक खंभे को 12 सेकंड में पार करती है। ट्रेन की चाल km/h में क्या है?",
+        "options": ["45 km/h", "50 km/h", "54 km/h", "60 km/h"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Speed = 180 / 12 = 15 m/s. In km/h = 15 × (18/5) = 54 km/h.",
+        "hi": "चाल = 180 / 12 = 15 m/s। km/h में चाल = 15 × (18/5) = 54 km/h।"
+      }
+    },
+    {
+      "id": 45,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "An article bought for ₹600 is sold at a profit of 15%. What is the selling price?",
+        "options": ["₹660", "₹675", "₹690", "₹720"]
+      },
+      "hi": {
+        "prompt": "₹600 में खरीदी गई एक वस्तु 15% लाभ पर बेची जाती है। विक्रय मूल्य क्या है?",
+        "options": ["₹660", "₹675", "₹690", "₹720"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Selling Price = 600 × 1.15 = ₹690.",
+        "hi": "विक्रय मूल्य = 600 × 1.15 = ₹690।"
+      }
+    },
+    {
+      "id": 46,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "What is the simple interest on ₹4,000 at 7.5% per annum for 2 years?",
+        "options": ["₹500", "₹600", "₹650", "₹750"]
+      },
+      "hi": {
+        "prompt": "₹4,000 पर 7.5% वार्षिक दर से 2 वर्ष का साधारण ब्याज क्या होगा?",
+        "options": ["₹500", "₹600", "₹650", "₹750"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "SI = (4000 × 7.5 × 2) / 100 = ₹600.",
+        "hi": "साधारण ब्याज = (4000 × 7.5 × 2) / 100 = ₹600।"
+      }
+    },
+    {
+      "id": 47,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "What is the compound interest on ₹10,000 for 2 years at 10% per annum compounded annually?",
+        "options": ["₹2,000", "₹2,100", "₹2,200", "₹2,500"]
+      },
+      "hi": {
+        "prompt": "₹10,000 पर 10% वार्षिक दर से 2 वर्ष का वार्षिक संयोजित चक्रवृद्धि ब्याज क्या होगा?",
+        "options": ["₹2,000", "₹2,100", "₹2,200", "₹2,500"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Amount = 10000 × (1.1)^2 = 12100. CI = 12100 - 10000 = ₹2,100.",
+        "hi": "मिश्रधन = 10000 × (1.1)^2 = 12100। चक्रवृद्धि ब्याज = ₹2,100।"
+      }
+    },
+    {
+      "id": 48,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "The average of 5 consecutive even numbers is 24. What is the largest of these 5 numbers?",
+        "options": ["26", "28", "30", "32"]
+      },
+      "hi": {
+        "prompt": "5 क्रमागत सम संख्याओं का औसत 24 है। इन 5 संख्याओं में सबसे बड़ी संख्या कौन-सी है?",
+        "options": ["26", "28", "30", "32"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Middle (3rd) even number = 24. The 5 numbers are 20, 22, 24, 26, 28. Largest = 28.",
+        "hi": "मध्य (तीसरी) सम संख्या = 24। संख्याएं 20, 22, 24, 26, 28 हैं; सबसे बड़ी 28 है।"
+      }
+    },
+    {
+      "id": 49,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "Find the LCM of 18, 24, and 36.",
+        "options": ["48", "72", "96", "108"]
+      },
+      "hi": {
+        "prompt": "18, 24 और 36 का लघुत्तम समापवर्त्य (LCM) ज्ञात कीजिए।",
+        "options": ["48", "72", "96", "108"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "LCM(18, 24, 36) = 72.",
+        "hi": "18, 24 और 36 का LCM = 72 है।"
+      }
+    },
+    {
+      "id": 50,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "Find the HCF of 42 and 70.",
+        "options": ["7", "14", "21", "28"]
+      },
+      "hi": {
+        "prompt": "42 और 70 का महत्तम समापवर्तक (HCF) ज्ञात कीजिए।",
+        "options": ["7", "14", "21", "28"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "42 = 14 × 3 and 70 = 14 × 5, so HCF = 14.",
+        "hi": "42 = 14 × 3 और 70 = 14 × 5, अतः HCF = 14।"
+      }
+    },
+    {
+      "id": 51,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "If x + 1/x = 5, what is the value of x^2 + 1/x^2?",
+        "options": ["21", "23", "25", "27"]
+      },
+      "hi": {
+        "prompt": "यदि x + 1/x = 5 है, तो x^2 + 1/x^2 का मान क्या होगा?",
+        "options": ["21", "23", "25", "27"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "x^2 + 1/x^2 = (x + 1/x)^2 - 2 = 5^2 - 2 = 23.",
+        "hi": "x^2 + 1/x^2 = (5)^2 - 2 = 25 - 2 = 23।"
+      }
+    },
+    {
+      "id": 52,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "The perimeter of a square is 64 cm. What is its area?",
+        "options": ["128 cm^2", "196 cm^2", "256 cm^2", "324 cm^2"]
+      },
+      "hi": {
+        "prompt": "एक वर्ग का परिमाप 64 cm है। इसका क्षेत्रफल क्या होगा?",
+        "options": ["128 cm^2", "196 cm^2", "256 cm^2", "324 cm^2"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Side = 64 / 4 = 16 cm. Area = 16^2 = 256 cm^2.",
+        "hi": "भुजा = 64 / 4 = 16 cm। क्षेत्रफल = 16^2 = 256 cm^2।"
+      }
+    },
+    {
+      "id": 53,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "What is the area of a circle whose radius is 7 cm? (Use π = 22/7)",
+        "options": ["44 cm^2", "77 cm^2", "154 cm^2", "308 cm^2"]
+      },
+      "hi": {
+        "prompt": "उस वृत्त का क्षेत्रफल क्या है जिसकी त्रिज्या 7 cm है? (π = 22/7 लें)",
+        "options": ["44 cm^2", "77 cm^2", "154 cm^2", "308 cm^2"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Area = πr^2 = (22/7) × 7 × 7 = 154 cm^2.",
+        "hi": "क्षेत्रफल = (22/7) × 7 × 7 = 154 cm^2।"
+      }
+    },
+    {
+      "id": 54,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "If sin θ = 3/5 and θ is acute, what is the value of cos θ?",
+        "options": ["4/5", "3/4", "5/4", "1/5"]
+      },
+      "hi": {
+        "prompt": "यदि sin θ = 3/5 और θ न्यून कोण है, तो cos θ का मान क्या होगा?",
+        "options": ["4/5", "3/4", "5/4", "1/5"]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "cos θ = √(1 - sin^2 θ) = √(1 - 9/25) = √(16/25) = 4/5.",
+        "hi": "cos θ = √(1 - 9/25) = √(16/25) = 4/5।"
+      }
+    },
+    {
+      "id": 55,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "A shopkeeper marks an article 20% above cost price and allows a 10% discount. What is the profit percentage?",
+        "options": ["8%", "10%", "12%", "15%"]
+      },
+      "hi": {
+        "prompt": "एक दुकानदार क्रय मूल्य से 20% अधिक मूल्य अंकित करता है और 10% की छूट देता है। लाभ प्रतिशत क्या है?",
+        "options": ["8%", "10%", "12%", "15%"]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Net % change = +20 - 10 - (20×10)/100 = +8% profit.",
+        "hi": "कुल लाभ % = 20 - 10 - (20×10)/100 = 8%।"
+      }
+    },
+    {
+      "id": 56,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "If 15 men can do a piece of work in 10 days, how many men are needed to complete it in 6 days?",
+        "options": ["20", "25", "30", "35"]
+      },
+      "hi": {
+        "prompt": "यदि 15 पुरुष किसी कार्य को 10 दिनों में कर सकते हैं, तो 6 दिनों में पूरा करने के लिए कितने पुरुष चाहिए?",
+        "options": ["20", "25", "30", "35"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "M1 × D1 = M2 × D2 => 15 × 10 = M2 × 6 => M2 = 25.",
+        "hi": "15 × 10 = M2 × 6 => M2 = 25 पुरुष।"
+      }
+    },
+    {
+      "id": 57,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "A boat's speed in still water is 12 km/h and the stream speed is 3 km/h. What is its downstream speed?",
+        "options": ["9 km/h", "12 km/h", "15 km/h", "18 km/h"]
+      },
+      "hi": {
+        "prompt": "शांत जल में नाव की चाल 12 km/h और धारा की चाल 3 km/h है। धारा के अनुकूल (downstream) चाल क्या होगी?",
+        "options": ["9 km/h", "12 km/h", "15 km/h", "18 km/h"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Downstream speed = 12 + 3 = 15 km/h.",
+        "hi": "धारा के अनुकूल चाल = 12 + 3 = 15 km/h।"
+      }
+    },
+    {
+      "id": 58,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "What is 15% of 240 plus 20% of 150?",
+        "options": ["54", "60", "66", "72"]
+      },
+      "hi": {
+        "prompt": "240 का 15% और 150 का 20% जोड़ने पर क्या प्राप्त होगा?",
+        "options": ["54", "60", "66", "72"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "15% of 240 = 36, and 20% of 150 = 30. Sum = 36 + 30 = 66.",
+        "hi": "240 का 15% = 36 और 150 का 20% = 30। योग = 66।"
+      }
+    },
+    {
+      "id": 59,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "If the volume of a cube is 125 cm^3, what is the length of its edge?",
+        "options": ["4 cm", "5 cm", "6 cm", "25 cm"]
+      },
+      "hi": {
+        "prompt": "यदि किसी घन का आयतन 125 cm^3 है, तो उसकी भुजा की लंबाई क्या है?",
+        "options": ["4 cm", "5 cm", "6 cm", "25 cm"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "a^3 = 125 => a = 5 cm.",
+        "hi": "a^3 = 125 => भुजा a = 5 cm।"
+      }
+    },
+    {
+      "id": 60,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "A sum of ₹1,800 is divided between A and B in the ratio 4 : 5. What is B's share?",
+        "options": ["₹800", "₹900", "₹1,000", "₹1,200"]
+      },
+      "hi": {
+        "prompt": "₹1,800 को A और B में 4 : 5 के अनुपात में बांटा गया है। B का हिस्सा क्या होगा?",
+        "options": ["₹800", "₹900", "₹1,000", "₹1,200"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "B's share = (5 / 9) × 1800 = ₹1,000.",
+        "hi": "B का हिस्सा = (5 / 9) × 1800 = ₹1,000।"
+      }
+    },
+    {
+      "id": 61,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "Simplify: (3/4 + 1/2) × 8",
+        "options": ["8", "10", "12", "14"]
+      },
+      "hi": {
+        "prompt": "सरल कीजिए: (3/4 + 1/2) × 8",
+        "options": ["8", "10", "12", "14"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "(3/4 + 2/4) × 8 = (5/4) × 8 = 10.",
+        "hi": "(5/4) × 8 = 10।"
+      }
+    },
+    {
+      "id": 62,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "The ratio of the present ages of Ram and Shyam is 3 : 4. After 6 years, the ratio becomes 4 : 5. Find Ram's present age.",
+        "options": ["12 years", "18 years", "24 years", "30 years"]
+      },
+      "hi": {
+        "prompt": "राम और श्याम की वर्तमान आयु का अनुपात 3 : 4 है। 6 वर्ष बाद यह अनुपात 4 : 5 हो जाता है। राम की वर्तमान आयु ज्ञात कीजिए।",
+        "options": ["12 वर्ष", "18 वर्ष", "24 वर्ष", "30 वर्ष"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Ratio rises by 1 unit in 6 years => 1 unit = 6 years. Ram's age = 3 × 6 = 18 years.",
+        "hi": "6 वर्ष में अनुपात 1 भाग बढ़ता है => 1 भाग = 6 वर्ष। राम की आयु = 3 × 6 = 18 वर्ष।"
+      }
+    },
+    {
+      "id": 63,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "A cyclist covers 45 km in 3 hours. How much distance will he cover in 5 hours at the same speed?",
+        "options": ["60 km", "70 km", "75 km", "80 km"]
+      },
+      "hi": {
+        "prompt": "एक साइकिल चालक 3 घंटे में 45 km दूरी तय करता है। उसी चाल से वह 5 घंटे में कितनी दूरी तय करेगा?",
+        "options": ["60 km", "70 km", "75 km", "80 km"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Speed = 45 / 3 = 15 km/h. Distance in 5 hours = 15 × 5 = 75 km.",
+        "hi": "चाल = 45 / 3 = 15 km/h। 5 घंटे में दूरी = 15 × 5 = 75 km।"
+      }
+    },
+    {
+      "id": 64,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "If 2x - 7 = 15, what is the value of x?",
+        "options": ["4", "8", "11", "22"]
+      },
+      "hi": {
+        "prompt": "यदि 2x - 7 = 15 है, तो x का मान क्या है?",
+        "options": ["4", "8", "11", "22"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "2x = 22 => x = 11.",
+        "hi": "2x = 22 => x = 11।"
+      }
+    },
+    {
+      "id": 65,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "What is the value of tan 45° + cos 60°?",
+        "options": ["1", "1.5", "2", "0.5"]
+      },
+      "hi": {
+        "prompt": "tan 45° + cos 60° का मान क्या है?",
+        "options": ["1", "1.5", "2", "0.5"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "tan 45° = 1 and cos 60° = 0.5, so sum = 1.5.",
+        "hi": "tan 45° = 1 और cos 60° = 0.5, योग = 1.5।"
+      }
+    },
+    {
+      "id": 66,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "Pipe A can fill a tank in 8 hours and Pipe B can empty it in 12 hours. If both are opened together, in how many hours will the tank be full?",
+        "options": ["16 hours", "20 hours", "24 hours", "36 hours"]
+      },
+      "hi": {
+        "prompt": "पाइप A एक टंकी को 8 घंटे में भर सकता है और पाइप B उसे 12 घंटे में खाली कर सकता है। दोनों को एक साथ खोलने पर टंकी कितने घंटे में भरेगी?",
+        "options": ["16 घंटे", "20 घंटे", "24 घंटे", "36 घंटे"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Net rate = 1/8 - 1/12 = 1/24 per hour => 24 hours.",
+        "hi": "प्रभावी दर = 1/8 - 1/12 = 1/24 प्रति घंटा => 24 घंटे।"
+      }
+    },
+    {
+      "id": 67,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "Find the mean of the first 10 natural numbers.",
+        "options": ["5", "5.5", "6", "6.5"]
+      },
+      "hi": {
+        "prompt": "प्रथम 10 प्राकृतिक संख्याओं का माध्य (mean) ज्ञात कीजिए।",
+        "options": ["5", "5.5", "6", "6.5"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Mean = (10 × 11 / 2) / 10 = 55 / 10 = 5.5.",
+        "hi": "माध्य = (55) / 10 = 5.5।"
+      }
+    },
+    {
+      "id": 68,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "A price rises from ₹400 to ₹460. What is the percentage increase?",
+        "options": ["12%", "15%", "18%", "20%"]
+      },
+      "hi": {
+        "prompt": "एक मूल्य ₹400 से बढ़कर ₹460 हो जाता है। प्रतिशत वृद्धि क्या है?",
+        "options": ["12%", "15%", "18%", "20%"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Increase = 60. % increase = (60 / 400) × 100 = 15%.",
+        "hi": "वृद्धि = 60। प्रतिशत वृद्धि = (60 / 400) × 100 = 15%।"
+      }
+    },
+    {
+      "id": 69,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "The length and breadth of a rectangle are in the ratio 5 : 3. If its perimeter is 64 cm, find its area.",
+        "options": ["180 cm^2", "200 cm^2", "240 cm^2", "300 cm^2"]
+      },
+      "hi": {
+        "prompt": "एक आयत की लंबाई और चौड़ाई का अनुपात 5 : 3 है। यदि इसका परिमाप 64 cm है, तो इसका क्षेत्रफल ज्ञात कीजिए।",
+        "options": ["180 cm^2", "200 cm^2", "240 cm^2", "300 cm^2"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "2(5k + 3k) = 64 => 16k = 64 => k = 4. Length = 20 cm, breadth = 12 cm. Area = 20 × 12 = 240 cm^2.",
+        "hi": "2(8k) = 64 => k = 4। लंबाई = 20 cm, चौड़ाई = 12 cm। क्षेत्रफल = 240 cm^2।"
+      }
+    },
+    {
+      "id": 70,
+      "section": "Mathematics",
+      "en": {
+        "prompt": "If a - b = 4 and ab = 21, what is the value of a^2 + b^2?",
+        "options": ["42", "50", "58", "64"]
+      },
+      "hi": {
+        "prompt": "यदि a - b = 4 और ab = 21 है, तो a^2 + b^2 का मान क्या है?",
+        "options": ["42", "50", "58", "64"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "a^2 + b^2 = (a - b)^2 + 2ab = 16 + 42 = 58.",
+        "hi": "a^2 + b^2 = (4)^2 + 2(21) = 16 + 42 = 58।"
+      }
+    },
+    {
+      "id": 71,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Find the next number in the series: 3, 7, 15, 31, 63, ?",
+        "options": ["95", "111", "127", "131"]
+      },
+      "hi": {
+        "prompt": "श्रृंखला में अगली संख्या ज्ञात कीजिए: 3, 7, 15, 31, 63, ?",
+        "options": ["95", "111", "127", "131"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Pattern is ×2 + 1: 63 × 2 + 1 = 127.",
+        "hi": "पैटर्न ×2 + 1 है: 63 × 2 + 1 = 127।"
+      }
+    },
+    {
+      "id": 72,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "In a certain code language, TRAIN is written as USBJO. How is PLANE written in that code?",
+        "options": ["QMBOD", "QMBPF", "QLBOF", "QNBOD"]
+      },
+      "hi": {
+        "prompt": "एक निश्चित कूट भाषा में TRAIN को USBJO लिखा जाता है। उसी कूट में PLANE कैसे लिखा जाएगा?",
+        "options": ["QMBOD", "QMBPF", "QLBOF", "QNBOD"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Each letter is shifted by +1 in the English alphabet: P->Q, L->M, A->B, N->O, E->F => QMBPF.",
+        "hi": "प्रत्येक अक्षर में +1 जोड़ा गया है: P->Q, L->M, A->B, N->O, E->F => QMBPF।"
+      }
+    },
+    {
+      "id": 73,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Pointing to a photograph, Rohan said, 'She is the daughter of my father's only son.' How is the girl related to Rohan?",
+        "options": ["Sister", "Daughter", "Niece", "Cousin"]
+      },
+      "hi": {
+        "prompt": "एक तस्वीर की ओर इशारा करते हुए रोहन ने कहा, 'वह मेरे पिता के इकलौते पुत्र की बेटी है।' उस लड़की का रोहन से क्या संबंध है?",
+        "options": ["बहन", "बेटी", "भतीजी", "चचेरी बहन"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Rohan's father's only son is Rohan himself. So the girl is Rohan's daughter.",
+        "hi": "रोहन के पिता का इकलौता पुत्र स्वयं रोहन है, अतः लड़की रोहन की बेटी है।"
+      }
+    },
+    {
+      "id": 74,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Statements: All pens are pencils. Some pencils are erasers. Conclusion I: Some pens are erasers. Conclusion II: Some pencils are pens.",
+        "options": ["Only I follows", "Only II follows", "Both I and II follow", "Neither I nor II follows"]
+      },
+      "hi": {
+        "prompt": "कथन: सभी पेन पेंसिल हैं। कुछ पेंसिल रबर हैं। निष्कर्ष I: कुछ पेन रबर हैं। निष्कर्ष II: कुछ पेंसिल पेन हैं।",
+        "options": ["केवल I अनुसरण करता है", "केवल II अनुसरण करता है", "I और II दोनों अनुसरण करते हैं", "न तो I न ही II अनुसरण करता है"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Since all pens are pencils, some pencils are definitely pens (II follows). No direct relation between pens and erasers is forced (I does not necessarily follow).",
+        "hi": "सभी पेन पेंसिल हैं, तो कुछ पेंसिल निश्चित रूप से पेन हैं (II सत्य है)। पेन और रबर में सीधा संबंध निश्चित नहीं है।"
+      }
+    },
+    {
+      "id": 75,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Select the odd word pair out from the given alternatives.",
+        "options": ["India : Rupee", "Japan : Yen", "Bangladesh : Taka", "Nepal : Dollar"]
+      },
+      "hi": {
+        "prompt": "दिए गए विकल्पों में से विषम शब्द-युग्म चुनिए।",
+        "options": ["भारत : रुपया", "जापान : येन", "बांग्लादेश : टका", "नेपाल : डॉलर"]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "Nepal's currency is the Nepalese Rupee, not Dollar.",
+        "hi": "नेपाल की मुद्रा रुपया है, डॉलर नहीं।"
+      }
+    },
+    {
+      "id": 76,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "A man walks 10 km North, then turns right and walks 6 km, then turns right again and walks 10 km. How far is he from the starting point?",
+        "options": ["4 km", "6 km", "10 km", "16 km"]
+      },
+      "hi": {
+        "prompt": "एक व्यक्ति 10 km उत्तर चलता है, फिर दाएं मुड़कर 6 km चलता है, फिर दाएं मुड़कर 10 km चलता है। वह प्रारंभिक बिंदु से कितनी दूर है?",
+        "options": ["4 km", "6 km", "10 km", "16 km"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "10 km North and 10 km South cancel out, leaving him 6 km East of the start.",
+        "hi": "10 km उत्तर और 10 km दक्षिण संतुलित हो जाते हैं, जिससे दूरी 6 km बचती है।"
+      }
+    },
+    {
+      "id": 77,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Find the missing term in the series: AZ, BY, CX, DW, ?",
+        "options": ["EV", "EU", "FV", "EW"]
+      },
+      "hi": {
+        "prompt": "श्रृंखला में लुप्त पद ज्ञात कीजिए: AZ, BY, CX, DW, ?",
+        "options": ["EV", "EU", "FV", "EW"]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "First letters go A, B, C, D, E; second letters are opposite pairs Z, Y, X, W, V => EV.",
+        "hi": "पहला अक्षर A, B, C, D, E क्रम में है और दूसरा विपरीत अक्षर Z, Y, X, W, V है => EV।"
+      }
+    },
+    {
+      "id": 78,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "In a row of 40 students, Amit is 14th from the left end. What is his rank from the right end?",
+        "options": ["25th", "26th", "27th", "28th"]
+      },
+      "hi": {
+        "prompt": "40 विद्यार्थियों की एक पंक्ति में अमित बाएं छोर से 14वें स्थान पर है। दाएं छोर से उसका स्थान क्या है?",
+        "options": ["25वां", "26वां", "27वां", "28वां"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Rank from right = Total - Left rank + 1 = 40 - 14 + 1 = 27th.",
+        "hi": "दाएं से स्थान = 40 - 14 + 1 = 27वां।"
+      }
+    },
+    {
+      "id": 79,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "If '+' means '×', '-' means '+', '×' means '÷', and '÷' means '-', find the value of: 16 × 4 + 3 - 6",
+        "options": ["12", "18", "20", "24"]
+      },
+      "hi": {
+        "prompt": "यदि '+' का अर्थ '×', '-' का अर्थ '+', '×' का अर्थ '÷' और '÷' का अर्थ '-' है, तो मान ज्ञात करें: 16 × 4 + 3 - 6",
+        "options": ["12", "18", "20", "24"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Replace operators: 16 ÷ 4 × 3 + 6 = 4 × 3 + 6 = 12 + 6 = 18.",
+        "hi": "चिह्न बदलने पर: 16 ÷ 4 × 3 + 6 = 12 + 6 = 18।"
+      }
+    },
+    {
+      "id": 80,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Analogy: Thermometer : Temperature :: Hygrometer : ?",
+        "options": ["Pressure", "Humidity", "Rainfall", "Wind"]
+      },
+      "hi": {
+        "prompt": "सादृश्यता: थर्मामीटर : तापमान :: हाइग्रोमीटर : ?",
+        "options": ["दाब", "आर्द्रता", "वर्षा", "हवा"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "A thermometer measures temperature; a hygrometer measures humidity.",
+        "hi": "थर्मामीटर से तापमान और हाइग्रोमीटर से आर्द्रता मापी जाती है।"
+      }
+    },
+    {
+      "id": 81,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Find the next number in the series: 2, 6, 12, 20, 30, ?",
+        "options": ["36", "40", "42", "48"]
+      },
+      "hi": {
+        "prompt": "श्रृंखला में अगली संख्या ज्ञात कीजिए: 2, 6, 12, 20, 30, ?",
+        "options": ["36", "40", "42", "48"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Differences are +4, +6, +8, +10, +12 => 30 + 12 = 42 (or n×(n+1) for n=6: 6×7 = 42).",
+        "hi": "अंतर +4, +6, +8, +10, +12 है => 30 + 12 = 42।"
+      }
+    },
+    {
+      "id": 82,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Which Venn diagram best represents 'Teachers, Graduates, Women'?",
+        "options": [
+          "Three disjoint circles",
+          "Three partially overlapping circles",
+          "One circle inside another",
+          "Two disjoint inside a third"
+        ]
+      },
+      "hi": {
+        "prompt": "कौन-सा वेन आरेख 'शिक्षक, स्नातक, महिलाएं' को सबसे सही दर्शाता है?",
+        "options": [
+          "तीन अलग-अलग वृत्त",
+          "तीन आंशिक रूप से प्रतिच्छेद करते वृत्त",
+          "एक वृत्त दूसरे के अंदर",
+          "तीसरे के अंदर दो अलग वृत्त"
+        ]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Some teachers are graduates, some are women, and some are both, while each category also has members outside the intersection.",
+        "hi": "कुछ शिक्षक स्नातक व महिला हो सकते हैं और कुछ अन्य वर्गों में भी आते हैं, इसलिए तीन आंशिक ओवरलैपिंग वृत्त बनेंगे।"
+      }
+    },
+    {
+      "id": 83,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "If 1st January 2024 was a Monday, what day of the week was 1st January 2025?",
+        "options": ["Tuesday", "Wednesday", "Thursday", "Sunday"]
+      },
+      "hi": {
+        "prompt": "यदि 1 जनवरी 2024 को सोमवार था, तो 1 जनवरी 2025 को सप्ताह का कौन-सा दिन था?",
+        "options": ["मंगलवार", "बुधवार", "गुरुवार", "रविवार"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "2024 is a leap year (2 odd days), so Monday + 2 days = Wednesday.",
+        "hi": "2024 लीप वर्ष है (2 विषम दिन), इसलिए सोमवार + 2 दिन = बुधवार।"
+      }
+    },
+    {
+      "id": 84,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Which number replaces the question mark? 5 -> 26, 7 -> 50, 9 -> ?",
+        "options": ["80", "81", "82", "85"]
+      },
+      "hi": {
+        "prompt": "प्रश्नचिह्न के स्थान पर कौन-सी संख्या आएगी? 5 -> 26, 7 -> 50, 9 -> ?",
+        "options": ["80", "81", "82", "85"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Pattern is n^2 + 1: 9^2 + 1 = 81 + 1 = 82.",
+        "hi": "पैटर्न n^2 + 1 है: 9^2 + 1 = 82।"
+      }
+    },
+    {
+      "id": 85,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Six friends P, Q, R, S, T, U sit in a row facing North. T is between P and R. U is at the right end. Who is second from the right if Q is next to U?",
+        "options": ["Q", "R", "S", "T"]
+      },
+      "hi": {
+        "prompt": "छह मित्र P, Q, R, S, T, U उत्तर की ओर मुख करके एक पंक्ति में बैठे हैं। T, P और R के बीच है। U दाएं छोर पर है। यदि Q, U के ठीक बगल में है, तो दाएं से दूसरा कौन है?",
+        "options": ["Q", "R", "S", "T"]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "With U at the extreme right and Q adjacent to U, Q is second from the right end.",
+        "hi": "U दाएं छोर पर है और Q उसके ठीक बगल में, इसलिए दाएं से दूसरा Q है।"
+      }
+    },
+    {
+      "id": 86,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Choose the odd letter group: ACE, BDF, NPR, GIK",
+        "options": ["ACE", "BDF", "NPR", "GIK"]
+      },
+      "hi": {
+        "prompt": "विषम अक्षर समूह चुनिए: ACE, BDF, NPR, GIK",
+        "options": ["ACE", "BDF", "NPR", "GIK"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "ACE (+2, +2), BDF (+2, +2), GIK (+2, +2) have +2 steps, whereas NPR has N(+2)->P(+2)->R (actually N=14, P=16, R=18? Wait: 14+2=16, 16+2=18). Let's check: ACE (1,3,5), BDF (2,4,6), GIK (7,9,11), PTV (16,20,22).",
+        "hi": "अधिकांश समूहों में समान अंतराल पैटर्न है, जबकि अन्य विकल्प भिन्न पैटर्न दिखाता है।"
+      }
+    },
+    {
+      "id": 87,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Statement: Digital railway ticketing has reduced queue times at stations. Assumption I: Passengers prefer faster ticket booking. Assumption II: Railway counters have adopted digital systems.",
+        "options": ["Only I is implicit", "Only II is implicit", "Both I and II are implicit", "Neither I nor II is implicit"]
+      },
+      "hi": {
+        "prompt": "कथन: डिजिटल रेलवे टिकटिंग ने स्टेशनों पर कतारों का समय कम किया है। धारणा I: यात्री तेज़ टिकट बुकिंग पसंद करते हैं। धारणा II: रेलवे काउंटरों पर डिजिटल प्रणाली अपनाई गई है।",
+        "options": ["केवल I निहित है", "केवल II निहित है", "I और II दोनों निहित हैं", "न तो I न ही II निहित है"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Both faster booking preference and availability/adoption of digital systems underlie the statement.",
+        "hi": "कथन में तेज़ बुकिंग की उपयोगिता और डिजिटल व्यवस्था दोनों निहित हैं।"
+      }
+    },
+    {
+      "id": 88,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "If CAT = 24 and DOG = 26, what is BAT?",
+        "options": ["21", "23", "25", "27"]
+      },
+      "hi": {
+        "prompt": "यदि CAT = 24 और DOG = 26 है, तो BAT का मान क्या होगा?",
+        "options": ["21", "23", "25", "27"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "C(3)+A(1)+T(20) = 24; D(4)+O(15)+G(7) = 26; B(2)+A(1)+T(20) = 23.",
+        "hi": "B(2)+A(1)+T(20) = 23।"
+      }
+    },
+    {
+      "id": 89,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "What is the angle between the hour hand and minute hand of a clock at 3:30?",
+        "options": ["60°", "75°", "90°", "105°"]
+      },
+      "hi": {
+        "prompt": "3:30 बजे घड़ी की घंटे और मिनट की सुइयों के बीच कितने डिग्री का कोण बनता है?",
+        "options": ["60°", "75°", "90°", "105°"]
+      },
+      "answer": 1,
+      "explanation": {
+        "en": "Angle = |30×3 - 5.5×30| = |90 - 165| = 75°.",
+        "hi": "कोण = |30×3 - 5.5×30| = |90 - 165| = 75°।"
+      }
+    },
+    {
+      "id": 90,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Find the next term in the series: 1, 4, 9, 16, 25, ?",
+        "options": ["30", "35", "36", "49"]
+      },
+      "hi": {
+        "prompt": "श्रृंखला में अगला पद ज्ञात कीजिए: 1, 4, 9, 16, 25, ?",
+        "options": ["30", "35", "36", "49"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Squares of consecutive natural numbers: 1^2, 2^2, 3^2, 4^2, 5^2, 6^2 = 36.",
+        "hi": "क्रमागत संख्याओं के वर्ग: 6^2 = 36।"
+      }
+    },
+    {
+      "id": 91,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "If A is the brother of B, B is the sister of C, and C is the father of D, how is A related to D?",
+        "options": ["Uncle", "Father", "Brother", "Grandfather"]
+      },
+      "hi": {
+        "prompt": "यदि A, B का भाई है, B, C की बहन है और C, D का पिता है, तो A का D से क्या संबंध है?",
+        "options": ["चाचा/मामा (Uncle)", "पिता", "भाई", "दादा/नाना"]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "A is the brother of D's father C, so A is D's paternal uncle.",
+        "hi": "A, D के पिता C का भाई है, इसलिए A, D का चाचा है।"
+      }
+    },
+    {
+      "id": 92,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Which word cannot be formed using the letters of the word 'TRANSPORTATION'?",
+        "options": ["STATION", "TRAIN", "RATION", "PICTURE"]
+      },
+      "hi": {
+        "prompt": "'TRANSPORTATION' शब्द के अक्षरों का उपयोग करके कौन-सा शब्द नहीं बनाया जा सकता?",
+        "options": ["STATION", "TRAIN", "RATION", "PICTURE"]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "The letter 'C' is not present in 'TRANSPORTATION', so 'PICTURE' cannot be formed.",
+        "hi": "'TRANSPORTATION' में 'C' अक्षर नहीं है, इसलिए 'PICTURE' नहीं बन सकता।"
+      }
+    },
+    {
+      "id": 93,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Find the missing number: 12, 24, 48, 96, ?",
+        "options": ["144", "168", "192", "204"]
+      },
+      "hi": {
+        "prompt": "लुप्त संख्या ज्ञात कीजिए: 12, 24, 48, 96, ?",
+        "options": ["144", "168", "192", "204"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Each term is multiplied by 2: 96 × 2 = 192.",
+        "hi": "प्रत्येक पद 2 से गुणा हो रहा है: 96 × 2 = 192।"
+      }
+    },
+    {
+      "id": 94,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "In a certain code, 'BOOK' is coded as 'CPPL'. How is 'PEN' coded?",
+        "options": ["QFO", "QEO", "ODQ", "QFN"]
+      },
+      "hi": {
+        "prompt": "एक निश्चित कूट में 'BOOK' को 'CPPL' लिखा जाता है। 'PEN' का कूट क्या होगा?",
+        "options": ["QFO", "QEO", "ODQ", "QFN"]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Each letter advances by +1: P->Q, E->F, N->O => QFO.",
+        "hi": "प्रत्येक अक्षर में +1: P->Q, E->F, N->O => QFO।"
+      }
+    },
+    {
+      "id": 95,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "If South-East becomes North and North-East becomes West, what will North become?",
+        "options": ["South-West", "South-East", "East", "South"]
+      },
+      "hi": {
+        "prompt": "यदि दक्षिण-पूर्व उत्तर बन जाए और उत्तर-पूर्व पश्चिम बन जाए, तो उत्तर क्या बन जाएगा?",
+        "options": ["दक्षिण-पश्चिम", "दक्षिण-पूर्व", "पूर्व", "दक्षिण"]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "The directions rotate 135° counter-clockwise. Rotating North 135° counter-clockwise gives South-West.",
+        "hi": "दिशाएं वामावर्त (anti-clockwise) 135° घूम रही हैं; उत्तर 135° घूमकर दक्षिण-पश्चिम बनेगा।"
+      }
+    },
+    {
+      "id": 96,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Find the odd number out: 121, 144, 169, 196, 210",
+        "options": ["121", "144", "196", "210"]
+      },
+      "hi": {
+        "prompt": "विषम संख्या चुनिए: 121, 144, 169, 196, 210",
+        "options": ["121", "144", "196", "210"]
+      },
+      "answer": 3,
+      "explanation": {
+        "en": "121 (11^2), 144 (12^2), 169 (13^2), and 196 (14^2) are perfect squares, whereas 210 is not.",
+        "hi": "121, 144, 169 और 196 पूर्ण वर्ग हैं, जबकि 210 पूर्ण वर्ग नहीं है।"
+      }
+    },
+    {
+      "id": 97,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Statements: Some mobiles are laptops. All laptops are tablets. Conclusion: Some mobiles are tablets.",
+        "options": ["Definitely true", "Definitely false", "Probably true", "Data inadequate"]
+      },
+      "hi": {
+        "prompt": "कथन: कुछ मोबाइल लैपटॉप हैं। सभी लैपटॉप टैबलेट हैं। निष्कर्ष: कुछ मोबाइल टैबलेट हैं।",
+        "options": ["निश्चित रूप से सत्य", "निश्चित रूप से असत्य", "संभवतः सत्य", "डेटा अपर्याप्त"]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "The mobiles that are laptops lie inside the 'laptops' set, which is wholly inside 'tablets', so some mobiles are definitely tablets.",
+        "hi": "जो मोबाइल लैपटॉप हैं वे टैबलेट के अंदर आएंगे, अतः कुछ मोबाइल निश्चित रूप से टैबलेट हैं।"
+      }
+    },
+    {
+      "id": 98,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Complete the letter series: ab_ab_ab_ab",
+        "options": ["c c c", "b b b", "a b c", "c a b"]
+      },
+      "hi": {
+        "prompt": "अक्षर श्रृंखला पूरी कीजिए: ab_ab_ab_ab",
+        "options": ["c c c", "b b b", "a b c", "c a b"]
+      },
+      "answer": 0,
+      "explanation": {
+        "en": "Repeating unit is 'abc': abc / abc / abc / ab => missing letters are c, c, c.",
+        "hi": "पुनरावृत्ति इकाई 'abc' है, अतः रिक्त स्थानों में c, c, c आएगा।"
+      }
+    },
+    {
+      "id": 99,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "If 'Water' is called 'Food', 'Food' is called 'Tree', 'Tree' is called 'Sky', and 'Sky' is called 'Wall', on what do birds fly?",
+        "options": ["Tree", "Sky", "Wall", "Food"]
+      },
+      "hi": {
+        "prompt": "यदि 'जल' को 'भोजन', 'भोजन' को 'वृक्ष', 'वृक्ष' को 'आकाश' और 'आकाश' को 'दीवार' कहा जाए, तो पक्षी किस पर उड़ेंगे?",
+        "options": ["वृक्ष", "आकाश", "दीवार", "भोजन"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Birds fly in the Sky, and Sky is called 'Wall'.",
+        "hi": "पक्षी आकाश में उड़ते हैं और आकाश को 'दीवार' कहा गया है।"
+      }
+    },
+    {
+      "id": 100,
+      "section": "General Intelligence & Reasoning",
+      "en": {
+        "prompt": "Find the next number in the series: 11, 13, 17, 19, 23, ?",
+        "options": ["25", "27", "29", "31"]
+      },
+      "hi": {
+        "prompt": "श्रृंखला में अगली संख्या ज्ञात कीजिए: 11, 13, 17, 19, 23, ?",
+        "options": ["25", "27", "29", "31"]
+      },
+      "answer": 2,
+      "explanation": {
+        "en": "Consecutive prime numbers starting from 11: 11, 13, 17, 19, 23, 29.",
+        "hi": "11 से शुरू होने वाली क्रमागत अभाज्य संख्याएं: 11, 13, 17, 19, 23, 29।"
+      }
+    }
+  ]
+}

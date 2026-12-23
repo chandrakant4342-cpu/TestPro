@@ -1,0 +1,17 @@
+{
+  "exam": "Railway",
+  "section": "railway",
+  "group": "full-mock",
+  "subSection": "rrb-alp",
+  "subject": "RRB ALP",
+  "marking": {
+    "correct": 1,
+    "wrong": -0.33,
+    "unattempted": 0
+  },
+  "defaultDurationMinutes": 90,
+  "setFiles": [
+    "./data/railway/rrb-alp/alp-cbt-2-expected-mock-1.json"
+  ],
+  "sets": []
+}

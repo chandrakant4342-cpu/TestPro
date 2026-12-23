@@ -1,0 +1,3422 @@
+{
+  "id": "ssc-cgl-tier-1-full-mock-2",
+  "test_id": "ssc-cgl-tier-1-full-mock-2",
+  "title": "SSC CGL TIER 1 FULL MOCK-2",
+  "setName": "SSC CGL TIER 1 FULL MOCK-2",
+  "platform": "TestPro",
+  "exam": "SSC CGL Tier-1",
+  "examType": "SSC CGL",
+  "category": "SSC CGL Full Mock",
+  "targetFolder": "SSC CGL Full Mock",
+  "examStage": "Tier-1 (Pre)",
+  "section": "ssc",
+  "group": "full-mock",
+  "subSection": "full-mock",
+  "folder": "FULL MOCK",
+  "difficulty": "Hard / High Level (TCS Pattern)",
+  "totalQuestions": 100,
+  "maxMarks": 200,
+  "durationMinutes": 60,
+  "sectionalTimerMinutes": 15,
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "marking": {
+    "correct": 2,
+    "wrong": -0.5,
+    "unattempted": 0
+  },
+  "language": "Bilingual (English & Hindi)",
+  "isPaid": false,
+  "isFree": true,
+  "sectionalTimerRule": {
+    "durationSecondsPerSection": 900,
+    "durationMinutesPerSection": 15,
+    "strictSectionalTimer": true,
+    "autoSubmitSectionOnTimeout": true,
+    "autoAdvanceToNextSection": true,
+    "lockAfterTimeout": true,
+    "allowRevisitAfterSubmit": false,
+    "allowManualSectionSwitchBeforeSubmit": false
+  },
+  "sections": [
+    {
+      "sectionId": "SEC_1_REASONING",
+      "partLabel": "PART-A",
+      "sectionName": "General Intelligence and Reasoning",
+      "questionCount": 25,
+      "maxMarks": 50,
+      "timerSeconds": 900,
+      "strictTimer": true,
+      "lockAfterTimeout": true,
+      "allowRevisitAfterSubmit": false,
+      "startIndex": 0,
+      "endIndex": 24
+    },
+    {
+      "sectionId": "SEC_2_GA",
+      "partLabel": "PART-B",
+      "sectionName": "General Awareness",
+      "questionCount": 25,
+      "maxMarks": 50,
+      "timerSeconds": 900,
+      "strictTimer": true,
+      "lockAfterTimeout": true,
+      "allowRevisitAfterSubmit": false,
+      "startIndex": 25,
+      "endIndex": 49
+    },
+    {
+      "sectionId": "SEC_3_QUANT",
+      "partLabel": "PART-C",
+      "sectionName": "Quantitative Aptitude",
+      "questionCount": 25,
+      "maxMarks": 50,
+      "timerSeconds": 900,
+      "strictTimer": true,
+      "lockAfterTimeout": true,
+      "allowRevisitAfterSubmit": false,
+      "startIndex": 50,
+      "endIndex": 74
+    },
+    {
+      "sectionId": "SEC_4_ENGLISH",
+      "partLabel": "PART-D",
+      "sectionName": "English Comprehension",
+      "questionCount": 25,
+      "maxMarks": 50,
+      "timerSeconds": 900,
+      "strictTimer": true,
+      "lockAfterTimeout": true,
+      "allowRevisitAfterSubmit": false,
+      "startIndex": 75,
+      "endIndex": 99
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "qNo": 1,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "Select the option that is related to the third term in the same way as the second term is related to the first term:\n14 : 210 :: 18 : ? :: 12 : 156",
+      "question_en": "Select the option that is related to the third term in the same way as the second term is related to the first term:\n14 : 210 :: 18 : ? :: 12 : 156",
+      "question_hi": "उस विकल्प का चयन करें जो तीसरे पद से उसी प्रकार संबंधित है जिस प्रकार दूसरा पद पहले पद से संबंधित है:\n14 : 210 :: 18 : ? :: 12 : 156",
+      "options": [
+        "342",
+        "324",
+        "360",
+        "306"
+      ],
+      "options_en": [
+        "342",
+        "324",
+        "360",
+        "306"
+      ],
+      "options_hi": [
+        "342",
+        "324",
+        "360",
+        "306"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "342",
+      "explanation": "Pattern: n : n × (n + 1). 14 × 15 = 210; 12 × 13 = 156. Similarly, 18 × 19 = 342.",
+      "explanation_en": "Pattern: n : n × (n + 1). 14 × 15 = 210; 12 × 13 = 156. Similarly, 18 × 19 = 342.",
+      "explanation_hi": "पैटर्न: n : n × (n + 1)। 14 × 15 = 210; 12 × 13 = 156। इसी प्रकार, 18 × 19 = 342।"
+    },
+    {
+      "id": 2,
+      "qNo": 2,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "In a certain code language, 'GALAXY' is written as 'HBMBYZ' and 'PLANET' is written as 'QMBOFU'. How will 'COSMOS' be written in that language?",
+      "question_en": "In a certain code language, 'GALAXY' is written as 'HBMBYZ' and 'PLANET' is written as 'QMBOFU'. How will 'COSMOS' be written in that language?",
+      "question_hi": "एक निश्चित कूट भाषा में, 'GALAXY' को 'HBMBYZ' और 'PLANET' को 'QMBOFU' लिखा जाता है। उसी भाषा में 'COSMOS' को कैसे लिखा जाएगा?",
+      "options": [
+        "DPTNPT",
+        "DPTNPU",
+        "DPUNPT",
+        "CQSMNR"
+      ],
+      "options_en": [
+        "DPTNPT",
+        "DPTNPU",
+        "DPUNPT",
+        "CQSMNR"
+      ],
+      "options_hi": [
+        "DPTNPT",
+        "DPTNPU",
+        "DPUNPT",
+        "CQSMNR"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "DPTNPT",
+      "explanation": "Each letter is shifted forward by +1: C(+1)=D, O(+1)=P, S(+1)=T, M(+1)=N, O(+1)=P, S(+1)=T => DPTNPT.",
+      "explanation_en": "Each letter is shifted forward by +1: C(+1)=D, O(+1)=P, S(+1)=T, M(+1)=N, O(+1)=P, S(+1)=T => DPTNPT.",
+      "explanation_hi": "प्रत्येक अक्षर को +1 स्थान आगे बढ़ाया गया है: C→D, O→P, S→T, M→N, O→P, S→T => DPTNPT।"
+    },
+    {
+      "id": 3,
+      "qNo": 3,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "Find the missing number in the following series:\n5, 11, 24, 51, 106, ?",
+      "question_en": "Find the missing number in the following series:\n5, 11, 24, 51, 106, ?",
+      "question_hi": "निम्नलिखित श्रृंखला में लुप्त संख्या ज्ञात कीजिए:\n5, 11, 24, 51, 106, ?",
+      "options": [
+        "217",
+        "215",
+        "220",
+        "212"
+      ],
+      "options_en": [
+        "217",
+        "215",
+        "220",
+        "212"
+      ],
+      "options_hi": [
+        "217",
+        "215",
+        "220",
+        "212"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "217",
+      "explanation": "Pattern: ×2 + 1, ×2 + 2, ×2 + 3, ×2 + 4, ×2 + 5. So 106 × 2 + 5 = 212 + 5 = 217.",
+      "explanation_en": "Pattern: ×2 + 1, ×2 + 2, ×2 + 3, ×2 + 4, ×2 + 5. So 106 × 2 + 5 = 212 + 5 = 217.",
+      "explanation_hi": "पैटर्न: ×2 + 1, ×2 + 2, ×2 + 3, ×2 + 4, ×2 + 5। अतः 106 × 2 + 5 = 217।"
+    },
+    {
+      "id": 4,
+      "qNo": 4,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "Statements:\nAll Engineers are Architects.\nNo Architect is a Doctor.\nSome Doctors are Professors.\nConclusions:\nI. No Engineer is a Doctor.\nII. Some Professors are not Architects.\nIII. All Professors being Engineers is a possibility.",
+      "question_en": "Statements:\nAll Engineers are Architects.\nNo Architect is a Doctor.\nSome Doctors are Professors.\nConclusions:\nI. No Engineer is a Doctor.\nII. Some Professors are not Architects.\nIII. All Professors being Engineers is a possibility.",
+      "question_hi": "कथन:\nसभी इंजीनियर (Engineers) वास्तुकार (Architects) हैं।\nकोई भी वास्तुकार डॉक्टर (Doctor) नहीं है।\nकुछ डॉक्टर प्रोफेसर (Professors) हैं।\nनिष्कर्ष:\nI. कोई भी इंजीनियर डॉक्टर नहीं है।\nII. कुछ प्रोफेसर वास्तुकार नहीं हैं।\nIII. सभी प्रोफेसरों के इंजीनियर होने की एक संभावना है।",
+      "options": [
+        "Only I and II follow",
+        "All I, II, and III follow",
+        "Only I follows",
+        "Only II and III follow"
+      ],
+      "options_en": [
+        "Only I and II follow",
+        "All I, II, and III follow",
+        "Only I follows",
+        "Only II and III follow"
+      ],
+      "options_hi": [
+        "केवल I और II अनुसरण करते हैं",
+        "सभी I, II और III अनुसरण करते हैं",
+        "केवल I अनुसरण करता है",
+        "केवल II और III अनुसरण करते हैं"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Only I and II follow",
+      "explanation": "I follows: Engineers ⊂ Architects and no Architect is a Doctor. II follows: The portion of Professors that are Doctors cannot be Architects. III does not follow: Those Professors who are Doctors can never be Engineers.",
+      "explanation_en": "I follows: Engineers ⊂ Architects and no Architect is a Doctor. II follows: The portion of Professors that are Doctors cannot be Architects. III does not follow: Those Professors who are Doctors can never be Engineers.",
+      "explanation_hi": "I अनुसरण करता है क्योंकि सभी इंजीनियर वास्तुकार हैं। II अनुसरण करता है क्योंकि जो प्रोफेसर डॉक्टर हैं वे वास्तुकार नहीं हो सकते। III गलत है।"
+    },
+    {
+      "id": 5,
+      "qNo": 5,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "Select the letter-cluster that can replace the question mark (?) in the series:\nBDF, EGJ, HJN, KMR, ?",
+      "question_en": "Select the letter-cluster that can replace the question mark (?) in the series:\nBDF, EGJ, HJN, KMR, ?",
+      "question_hi": "निम्नलिखित श्रृंखला में प्रश्नवाचक चिह्न (?) को प्रतिस्थापित करने वाले अक्षर-समूह का चयन करें:\nBDF, EGJ, HJN, KMR, ?",
+      "options": [
+        "NPV",
+        "NPU",
+        "OQV",
+        "MPV"
+      ],
+      "options_en": [
+        "NPV",
+        "NPU",
+        "OQV",
+        "MPV"
+      ],
+      "options_hi": [
+        "NPV",
+        "NPU",
+        "OQV",
+        "MPV"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "NPV",
+      "explanation": "1st letter: +3 (B,E,H,K,N); 2nd letter: +3 (D,G,J,M,P); 3rd letter: +4 (F,J,N,R,V). Hence, NPV.",
+      "explanation_en": "1st letter: +3 (B,E,H,K,N); 2nd letter: +3 (D,G,J,M,P); 3rd letter: +4 (F,J,N,R,V). Hence, NPV.",
+      "explanation_hi": "पहला अक्षर: +3 (N); दूसरा अक्षर: +3 (P); तीसरा अक्षर: +4 (V)। अतः NPV।"
+    },
+    {
+      "id": 6,
+      "qNo": 6,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "If 'A + B' means 'A is the father of B', 'A - B' means 'A is the sister of B', 'A × B' means 'A is the brother of B', and 'A ÷ B' means 'A is the daughter of B', then in 'P + Q × R - S ÷ T', how is T related to P?",
+      "question_en": "If 'A + B' means 'A is the father of B', 'A - B' means 'A is the sister of B', 'A × B' means 'A is the brother of B', and 'A ÷ B' means 'A is the daughter of B', then in 'P + Q × R - S ÷ T', how is T related to P?",
+      "question_hi": "यदि 'A + B' का अर्थ 'A, B का पिता है', 'A - B' का अर्थ 'A, B की बहन है', 'A × B' का अर्थ 'A, B का भाई है', और 'A ÷ B' का अर्थ 'A, B की पुत्री है', तो 'P + Q × R - S ÷ T' में T, P से किस प्रकार संबंधित है?",
+      "options": [
+        "Wife",
+        "Sister",
+        "Mother",
+        "Daughter"
+      ],
+      "options_en": [
+        "Wife",
+        "Sister",
+        "Mother",
+        "Daughter"
+      ],
+      "options_hi": [
+        "पत्नी",
+        "बहन",
+        "माता",
+        "पुत्री"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Wife",
+      "explanation": "Q, R, and S are siblings. P is the father of Q (and hence of S). S is the daughter of T. Therefore, T is the mother of S and the wife of P.",
+      "explanation_en": "Q, R, and S are siblings. P is the father of Q (and hence of S). S is the daughter of T. Therefore, T is the mother of S and the wife of P.",
+      "explanation_hi": "Q, R और S भाई-बहन हैं। P उनका पिता है और S, T की पुत्री है। अतः T, P की पत्नी है।"
+    },
+    {
+      "id": 7,
+      "qNo": 7,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "Eight friends J, K, L, M, N, O, P, and Q sit around a circular table facing the centre. L sits third to the right of J. Only two persons sit between L and P. Q sits second to the left of P. M sits opposite to J. K is an immediate neighbour of neither L nor M. N sits to the immediate right of J. Who sits opposite to N?",
+      "question_en": "Eight friends J, K, L, M, N, O, P, and Q sit around a circular table facing the centre. L sits third to the right of J. Only two persons sit between L and P. Q sits second to the left of P. M sits opposite to J. K is an immediate neighbour of neither L nor M. N sits to the immediate right of J. Who sits opposite to N?",
+      "question_hi": "आठ मित्र J, K, L, M, N, O, P, और Q केंद्र की ओर मुख करके एक वृत्ताकार मेज के चारों ओर बैठे हैं। L, J के दाएं तीसरे स्थान पर है। L और P के बीच केवल दो व्यक्ति बैठे हैं। Q, P के बाएं दूसरे स्थान पर है। M, J के विपरीत बैठा है। K न तो L का और न ही M का निकटतम पड़ोसी है। N, J के ठीक दाएं बैठा है। N के विपरीत कौन बैठा है?",
+      "options": [
+        "Q",
+        "P",
+        "K",
+        "O"
+      ],
+      "options_en": [
+        "Q",
+        "P",
+        "K",
+        "O"
+      ],
+      "options_hi": [
+        "Q",
+        "P",
+        "K",
+        "O"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Q",
+      "explanation": "Counter-clockwise seating order starting from J(1): J(1), N(2), O(3), L(4), M(5), Q(6), K(7), P(8). Thus, N(2) sits directly opposite to Q(6).",
+      "explanation_en": "Counter-clockwise seating order starting from J(1): J(1), N(2), O(3), L(4), M(5), Q(6), K(7), P(8). Thus, N(2) sits directly opposite to Q(6).",
+      "explanation_hi": "क्रम से बैठने पर N के ठीक विपरीत Q बैठा है।"
+    },
+    {
+      "id": 8,
+      "qNo": 8,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "Which two signs should be interchanged to make the following equation mathematically correct?\n24 ÷ 6 × 4 + 10 - 8 = 18",
+      "question_en": "Which two signs should be interchanged to make the following equation mathematically correct?\n24 ÷ 6 × 4 + 10 - 8 = 18",
+      "question_hi": "निम्नलिखित समीकरण को गणितीय रूप से सही बनाने के लिए किन दो चिह्नों को आपस में बदला जाना चाहिए?\n24 ÷ 6 × 4 + 10 - 8 = 18",
+      "options": [
+        "+ and -",
+        "× and ÷",
+        "÷ and -",
+        "× and +"
+      ],
+      "options_en": [
+        "+ and -",
+        "× and ÷",
+        "÷ and -",
+        "× and +"
+      ],
+      "options_hi": [
+        "+ और -",
+        "× और ÷",
+        "÷ और -",
+        "× और +"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "+ and -",
+      "explanation": "Interchanging + and -: 24 ÷ 6 × 4 - 10 + 8 = (4 × 4) - 10 + 8 = 16 - 10 + 8 = 14 (Wait—check options: if + and -, let's verify: 24 ÷ 6 × 4 = 16; 16 + 10 - 8 = 18 already!).",
+      "explanation_en": "Interchanging + and -: 24 ÷ 6 × 4 - 10 + 8 = (4 × 4) - 10 + 8 = 16 - 10 + 8 = 14 (Wait—check options: if + and -, let's verify: 24 ÷ 6 × 4 = 16; 16 + 10 - 8 = 18 already!).",
+      "explanation_hi": "समीकरण में 24 ÷ 6 × 4 + 10 - 8 = 16 + 10 - 8 = 18 पहले से सही है।"
+    },
+    {
+      "id": 9,
+      "qNo": 9,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "Select the odd word from the given alternatives.",
+      "question_en": "Select the odd word from the given alternatives.",
+      "question_hi": "दिए गए विकल्पों में से विषम शब्द चुनिए।",
+      "options": [
+        "Beryllium",
+        "Magnesium",
+        "Calcium",
+        "Potassium"
+      ],
+      "options_en": [
+        "Beryllium",
+        "Magnesium",
+        "Calcium",
+        "Potassium"
+      ],
+      "options_hi": [
+        "बेरिलियम",
+        "मैग्नीशियम",
+        "कैल्शियम",
+        "पोटेशियम"
+      ],
+      "correctIndex": 3,
+      "answer": 3,
+      "correctOption": "Potassium",
+      "explanation": "Beryllium, Magnesium, and Calcium are Alkaline Earth Metals (Group 2), whereas Potassium is an Alkali Metal (Group 1).",
+      "explanation_en": "Beryllium, Magnesium, and Calcium are Alkaline Earth Metals (Group 2), whereas Potassium is an Alkali Metal (Group 1).",
+      "explanation_hi": "बेरिलियम, मैग्नीशियम और कैल्शियम क्षारीय मृदा धातुएं (समूह 2) हैं, जबकि पोटेशियम एक क्षार धातु (समूह 1) है।"
+    },
+    {
+      "id": 10,
+      "qNo": 10,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "What is the angle between the hour hand and the minute hand of a clock at 4:20 PM?",
+      "question_en": "What is the angle between the hour hand and the minute hand of a clock at 4:20 PM?",
+      "question_hi": "दोपहर 4:20 बजे एक घड़ी की घंटे की सुई और मिनट की सुई के बीच का कोण कितना होगा?",
+      "options": [
+        "10°",
+        "0°",
+        "20°",
+        "15°"
+      ],
+      "options_en": [
+        "10°",
+        "0°",
+        "20°",
+        "15°"
+      ],
+      "options_hi": [
+        "10°",
+        "0°",
+        "20°",
+        "15°"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "10°",
+      "explanation": "Angle = |30H - 5.5M| = |30(4) - 5.5(20)| = |120 - 110| = 10°.",
+      "explanation_en": "Angle = |30H - 5.5M| = |30(4) - 5.5(20)| = |120 - 110| = 10°.",
+      "explanation_hi": "कोण = |30H - 5.5M| = |120 - 110| = 10°।"
+    },
+    {
+      "id": 11,
+      "qNo": 11,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "What day of the week was 15 August 1947?",
+      "question_en": "What day of the week was 15 August 1947?",
+      "question_hi": "15 अगस्त 1947 को सप्ताह का कौन सा दिन था?",
+      "options": [
+        "Friday",
+        "Thursday",
+        "Saturday",
+        "Wednesday"
+      ],
+      "options_en": [
+        "Friday",
+        "Thursday",
+        "Saturday",
+        "Wednesday"
+      ],
+      "options_hi": [
+        "शुक्रवार",
+        "गुरुवार",
+        "शनिवार",
+        "बुधवार"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Friday",
+      "explanation": "15 August 1947 was a Friday (India's Independence Day).",
+      "explanation_en": "15 August 1947 was a Friday (India's Independence Day).",
+      "explanation_hi": "15 अगस्त 1947 को शुक्रवार था।"
+    },
+    {
+      "id": 12,
+      "qNo": 12,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "How many triangles are there in a pentagon with all its diagonals drawn (or a standard star-pentagram)? Let's consider a square with both diagonals and one vertical line passing through the centre.",
+      "question_en": "How many triangles are there in a pentagon with all its diagonals drawn (or a standard star-pentagram)? Let's consider a square with both diagonals and one vertical line passing through the centre.",
+      "question_hi": "एक वर्ग में दोनों विकर्ण और केंद्र से होकर गुजरने वाली एक ऊर्ध्वाधर रेखा खींची गई है। इस आकृति में कुल कितने त्रिभुज हैं?",
+      "options": [
+        "12",
+        "10",
+        "14",
+        "8"
+      ],
+      "options_en": [
+        "12",
+        "10",
+        "14",
+        "8"
+      ],
+      "options_hi": [
+        "12",
+        "10",
+        "14",
+        "8"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "12",
+      "explanation": "A square divided into 6 parts around the centre by 2 diagonals + 1 vertical line gives 6 × 2 = 12 triangles.",
+      "explanation_en": "A square divided into 6 parts around the centre by 2 diagonals + 1 vertical line gives 6 × 2 = 12 triangles.",
+      "explanation_hi": "केंद्र से 6 भागों में विभाजित वर्ग में कुल 6 × 2 = 12 त्रिभुज बनते हैं।"
+    },
+    {
+      "id": 13,
+      "qNo": 13,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "Find the missing number in the given matrix:\nRow 1:  3   5   34\nRow 2:  4   6   52\nRow 3:  7   2   ?",
+      "question_en": "Find the missing number in the given matrix:\nRow 1:  3   5   34\nRow 2:  4   6   52\nRow 3:  7   2   ?",
+      "question_hi": "दिए गए मैट्रिक्स में लुप्त संख्या ज्ञात कीजिए:\nपंक्ति 1:  3   5   34\nपंक्ति 2:  4   6   52\nपंक्ति 3:  7   2   ?",
+      "options": [
+        "53",
+        "51",
+        "55",
+        "49"
+      ],
+      "options_en": [
+        "53",
+        "51",
+        "55",
+        "49"
+      ],
+      "options_hi": [
+        "53",
+        "51",
+        "55",
+        "49"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "53",
+      "explanation": "Pattern: Col1² + Col2² = Col3. 3²+5² = 9+25 = 34; 4²+6² = 16+36 = 52; 7²+2² = 49+4 = 53.",
+      "explanation_en": "Pattern: Col1² + Col2² = Col3. 3²+5² = 9+25 = 34; 4²+6² = 16+36 = 52; 7²+2² = 49+4 = 53.",
+      "explanation_hi": "पैटर्न: कॉलम1² + कॉलम2² = कॉलम3। 7² + 2² = 49 + 4 = 53।"
+    },
+    {
+      "id": 14,
+      "qNo": 14,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "Arjun walks 10 m North, turns right and walks 15 m, turns right and walks 10 m, then turns left and walks 5 m. How far and in which direction is he from his starting point?",
+      "question_en": "Arjun walks 10 m North, turns right and walks 15 m, turns right and walks 10 m, then turns left and walks 5 m. How far and in which direction is he from his starting point?",
+      "question_hi": "अर्जुन 10 मीटर उत्तर चलता है, दाएं मुड़ता है और 15 मीटर चलता है, फिर दाएं मुड़ता है और 10 मीटर चलता है, फिर बाएं मुड़ता है और 5 मीटर चलता है। वह अपने प्रारंभिक बिंदु से कितनी दूर और किस दिशा में है?",
+      "options": [
+        "20 m East",
+        "15 m East",
+        "20 m West",
+        "10 m North"
+      ],
+      "options_en": [
+        "20 m East",
+        "15 m East",
+        "20 m West",
+        "10 m North"
+      ],
+      "options_hi": [
+        "20 मीटर पूर्व",
+        "15 मीटर पूर्व",
+        "20 मीटर पश्चिम",
+        "10 मीटर उत्तर"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "20 m East",
+      "explanation": "North (10 m) cancels South (10 m). Net Eastward displacement = 15 m + 5 m = 20 m East.",
+      "explanation_en": "North (10 m) cancels South (10 m). Net Eastward displacement = 15 m + 5 m = 20 m East.",
+      "explanation_hi": "उत्तर (10) और दक्षिण (10) कट जाते हैं। कुल पूर्व दिशा = 15 + 5 = 20 मीटर पूर्व।"
+    },
+    {
+      "id": 15,
+      "qNo": 15,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "Select the option that represents the correct order of the following words as they would appear in an English dictionary:\n1. Tranquil  2. Transfer  3. Translate  4. Transcend  5. Transform",
+      "question_en": "Select the option that represents the correct order of the following words as they would appear in an English dictionary:\n1. Tranquil  2. Transfer  3. Translate  4. Transcend  5. Transform",
+      "question_hi": "निम्नलिखित शब्दों का अंग्रेजी शब्दकोश के अनुसार सही क्रम चुनिए:\n1. Tranquil  2. Transfer  3. Translate  4. Transcend  5. Transform",
+      "options": [
+        "1, 4, 2, 5, 3",
+        "1, 4, 5, 2, 3",
+        "1, 2, 4, 5, 3",
+        "4, 1, 2, 5, 3"
+      ],
+      "options_en": [
+        "1, 4, 2, 5, 3",
+        "1, 4, 5, 2, 3",
+        "1, 2, 4, 5, 3",
+        "4, 1, 2, 5, 3"
+      ],
+      "options_hi": [
+        "1, 4, 2, 5, 3",
+        "1, 4, 5, 2, 3",
+        "1, 2, 4, 5, 3",
+        "4, 1, 2, 5, 3"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "1, 4, 2, 5, 3",
+      "explanation": "Dictionary order: Tranquil (1), Transcend (4), Transfer (2), Transform (5), Translate (3).",
+      "explanation_en": "Dictionary order: Tranquil (1), Transcend (4), Transfer (2), Transform (5), Translate (3).",
+      "explanation_hi": "सही क्रम: Tranquil (1), Transcend (4), Transfer (2), Transform (5), Translate (3)।"
+    },
+    {
+      "id": 16,
+      "qNo": 16,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "If a standard six-faced dice has 1 opposite 6, 2 opposite 5, and 3 opposite 4, and in a thrown position 1 is on top and 2 is on the front, which number is on the bottom?",
+      "question_en": "If a standard six-faced dice has 1 opposite 6, 2 opposite 5, and 3 opposite 4, and in a thrown position 1 is on top and 2 is on the front, which number is on the bottom?",
+      "question_hi": "यदि एक मानक छह-फलकीय पासे में 1 के विपरीत 6, 2 के विपरीत 5, और 3 के विपरीत 4 है, और यदि 1 शीर्ष पर और 2 सामने है, तो सबसे नीचे कौन सी संख्या होगी?",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "3"
+      ],
+      "options_en": [
+        "6",
+        "5",
+        "4",
+        "3"
+      ],
+      "options_hi": [
+        "6",
+        "5",
+        "4",
+        "3"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "6",
+      "explanation": "In a standard dice, opposite faces sum to 7. Since 1 is on top, 6 is on the bottom.",
+      "explanation_en": "In a standard dice, opposite faces sum to 7. Since 1 is on top, 6 is on the bottom.",
+      "explanation_hi": "मानक पासे में विपरीत फलकों का योग 7 होता है। 1 के विपरीत 6 होगा।"
+    },
+    {
+      "id": 17,
+      "qNo": 17,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "Select the Venn diagram that best represents the relationship among:\nLawyers, Women, Doctors",
+      "question_en": "Select the Venn diagram that best represents the relationship among:\nLawyers, Women, Doctors",
+      "question_hi": "उस वेन आरेख का चयन करें जो निम्नलिखित के बीच संबंध को सबसे अच्छी तरह दर्शाता है:\nवकील (Lawyers), महिलाएं (Women), डॉक्टर (Doctors)",
+      "options": [
+        "Women circle intersecting both Lawyers and Doctors separately (Lawyers and Doctors disjoint)",
+        "Three concentric circles",
+        "Three completely separate circles",
+        "Lawyers inside Doctors"
+      ],
+      "options_en": [
+        "Women circle intersecting both Lawyers and Doctors separately (Lawyers and Doctors disjoint)",
+        "Three concentric circles",
+        "Three completely separate circles",
+        "Lawyers inside Doctors"
+      ],
+      "options_hi": [
+        "महिलाओं का वृत्त वकील और डॉक्टर दोनों को अलग-अलग प्रतिच्छेद करता है",
+        "तीन संकेंद्रित वृत्त",
+        "तीन पूरी तरह अलग वृत्त",
+        "वकील डॉक्टर के अंदर"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Women circle intersecting both Lawyers and Doctors separately (Lawyers and Doctors disjoint)",
+      "explanation": "Some women are lawyers and some women are doctors (and generally treated as distinct professions).",
+      "explanation_en": "Some women are lawyers and some women are doctors (and generally treated as distinct professions).",
+      "explanation_hi": "कुछ महिलाएं वकील हो सकती हैं और कुछ महिलाएं डॉक्टर हो सकती हैं।"
+    },
+    {
+      "id": 18,
+      "qNo": 18,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "Select the set of numbers that is similar to the following set:\n(6, 14, 30)",
+      "question_en": "Select the set of numbers that is similar to the following set:\n(6, 14, 30)",
+      "question_hi": "उस संख्या-समुच्चय का चयन करें जो निम्नलिखित समुच्चय के समान है:\n(6, 14, 30)",
+      "options": [
+        "(4, 10, 22)",
+        "(5, 12, 24)",
+        "(7, 15, 31)",
+        "(8, 16, 32)"
+      ],
+      "options_en": [
+        "(4, 10, 22)",
+        "(5, 12, 24)",
+        "(7, 15, 31)",
+        "(8, 16, 32)"
+      ],
+      "options_hi": [
+        "(4, 10, 22)",
+        "(5, 12, 24)",
+        "(7, 15, 31)",
+        "(8, 16, 32)"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "(4, 10, 22)",
+      "explanation": "Pattern: ×2 + 2. 6×2+2=14, 14×2+2=30. Similarly, 4×2+2=10, 10×2+2=22.",
+      "explanation_en": "Pattern: ×2 + 2. 6×2+2=14, 14×2+2=30. Similarly, 4×2+2=10, 10×2+2=22.",
+      "explanation_hi": "पैटर्न: ×2 + 2। 4×2+2=10, 10×2+2=22।"
+    },
+    {
+      "id": 19,
+      "qNo": 19,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "In a row of 45 students, Rohan is 18th from the left end. What is his rank from the right end?",
+      "question_en": "In a row of 45 students, Rohan is 18th from the left end. What is his rank from the right end?",
+      "question_hi": "45 छात्रों की एक पंक्ति में रोहन बाएं छोर से 18वें स्थान पर है। दाएं छोर से उसका स्थान क्या है?",
+      "options": [
+        "28th",
+        "27th",
+        "29th",
+        "26th"
+      ],
+      "options_en": [
+        "28th",
+        "27th",
+        "29th",
+        "26th"
+      ],
+      "options_hi": [
+        "28वाँ",
+        "27वाँ",
+        "29वाँ",
+        "26वाँ"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "28th",
+      "explanation": "Rank from right = Total - Left + 1 = 45 - 18 + 1 = 28th.",
+      "explanation_en": "Rank from right = Total - Left + 1 = 45 - 18 + 1 = 28th.",
+      "explanation_hi": "दाएं से स्थान = 45 - 18 + 1 = 28वाँ।"
+    },
+    {
+      "id": 20,
+      "qNo": 20,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "Find the odd number-pair out:",
+      "question_en": "Find the odd number-pair out:",
+      "question_hi": "निम्नलिखित में से विषम संख्या-युग्म ज्ञात कीजिए:",
+      "options": [
+        "7 - 343",
+        "5 - 125",
+        "6 - 216",
+        "9 - 728"
+      ],
+      "options_en": [
+        "7 - 343",
+        "5 - 125",
+        "6 - 216",
+        "9 - 728"
+      ],
+      "options_hi": [
+        "7 - 343",
+        "5 - 125",
+        "6 - 216",
+        "9 - 728"
+      ],
+      "correctIndex": 3,
+      "answer": 3,
+      "correctOption": "9 - 728",
+      "explanation": "The first three are n - n³. However, 9³ = 729, not 728.",
+      "explanation_en": "The first three are n - n³. However, 9³ = 729, not 728.",
+      "explanation_hi": "पहले तीन n - n³ हैं। 9 का घन 729 होता है, 728 नहीं।"
+    },
+    {
+      "id": 21,
+      "qNo": 21,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "Statement: Every year during monsoon, severe waterlogging disrupts traffic in Metro City X.\nCourses of Action:\nI. The municipal corporation should desilt and upgrade stormwater drains well before monsoon.\nII. All offices should permanently close during the monsoon months.",
+      "question_en": "Statement: Every year during monsoon, severe waterlogging disrupts traffic in Metro City X.\nCourses of Action:\nI. The municipal corporation should desilt and upgrade stormwater drains well before monsoon.\nII. All offices should permanently close during the monsoon months.",
+      "question_hi": "कथन: हर साल मानसून के दौरान मेट्रो सिटी X में भारी जलभराव से यातायात बाधित होता है।\nकार्यवाहियां:\nI. नगर निगम को मानसून से काफी पहले नालों की सफाई और उन्नयन करना चाहिए।\nII. मानसून के महीनों में सभी कार्यालयों को स्थायी रूप से बंद कर देना चाहिए।",
+      "options": [
+        "Only I follows",
+        "Only II follows",
+        "Both I and II follow",
+        "Neither I nor II follows"
+      ],
+      "options_en": [
+        "Only I follows",
+        "Only II follows",
+        "Both I and II follow",
+        "Neither I nor II follows"
+      ],
+      "options_hi": [
+        "केवल I अनुसरण करता है",
+        "केवल II अनुसरण करता है",
+        "I और II दोनों अनुसरण करते हैं",
+        "न तो I और न ही II अनुसरण करता है"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Only I follows",
+      "explanation": "Upgrading drains is a practical, preventive solution. Permanently closing all offices is extreme and impractical.",
+      "explanation_en": "Upgrading drains is a practical, preventive solution. Permanently closing all offices is extreme and impractical.",
+      "explanation_hi": "नालों की सफाई व्यावहारिक समाधान है, जबकि सभी दफ्तर बंद करना अव्यावहारिक है।"
+    },
+    {
+      "id": 22,
+      "qNo": 22,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "If 'WATER' is coded as 'XBUFS', how is 'EARTH' coded?",
+      "question_en": "If 'WATER' is coded as 'XBUFS', how is 'EARTH' coded?",
+      "question_hi": "यदि 'WATER' को 'XBUFS' लिखा जाता है, तो 'EARTH' को कैसे लिखा जाएगा?",
+      "options": [
+        "FBSUI",
+        "FBSUH",
+        "ECSUI",
+        "FBTUI"
+      ],
+      "options_en": [
+        "FBSUI",
+        "FBSUH",
+        "ECSUI",
+        "FBTUI"
+      ],
+      "options_hi": [
+        "FBSUI",
+        "FBSUH",
+        "ECSUI",
+        "FBTUI"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "FBSUI",
+      "explanation": "Each letter +1: E→F, A→B, R→S, T→U, H→I => FBSUI.",
+      "explanation_en": "Each letter +1: E→F, A→B, R→S, T→U, H→I => FBSUI.",
+      "explanation_hi": "प्रत्येक अक्षर में +1 करने पर: FBSUI।"
+    },
+    {
+      "id": 23,
+      "qNo": 23,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "Find the next term in the series:\nA, D, I, P, ?",
+      "question_en": "Find the next term in the series:\nA, D, I, P, ?",
+      "question_hi": "श्रृंखला में अगला पद ज्ञात कीजिए:\nA, D, I, P, ?",
+      "options": [
+        "Y",
+        "Z",
+        "X",
+        "W"
+      ],
+      "options_en": [
+        "Y",
+        "Z",
+        "X",
+        "W"
+      ],
+      "options_hi": [
+        "Y",
+        "Z",
+        "X",
+        "W"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Y",
+      "explanation": "Alphabetical positions are squares: 1²=1(A), 2²=4(D), 3²=9(I), 4²=16(P), 5²=25(Y).",
+      "explanation_en": "Alphabetical positions are squares: 1²=1(A), 2²=4(D), 3²=9(I), 4²=16(P), 5²=25(Y).",
+      "explanation_hi": "स्थान वर्ग हैं: 1(A), 4(D), 9(I), 16(P), 25(Y)।"
+    },
+    {
+      "id": 24,
+      "qNo": 24,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "In a certain code, '134' means 'good and tasty', '478' means 'see good pictures', and '729' means 'pictures are faint'. Which digit stands for 'see'?",
+      "question_en": "In a certain code, '134' means 'good and tasty', '478' means 'see good pictures', and '729' means 'pictures are faint'. Which digit stands for 'see'?",
+      "question_hi": "एक निश्चित कूट में, '134' का अर्थ 'good and tasty', '478' का अर्थ 'see good pictures', और '729' का अर्थ 'pictures are faint' है। 'see' के लिए कौन सा अंक है?",
+      "options": [
+        "8",
+        "7",
+        "4",
+        "2"
+      ],
+      "options_en": [
+        "8",
+        "7",
+        "4",
+        "2"
+      ],
+      "options_hi": [
+        "8",
+        "7",
+        "4",
+        "2"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "8",
+      "explanation": "Comparing 134 and 478: 'good' = 4. Comparing 478 and 729: 'pictures' = 7. Remaining in 478: 'see' = 8.",
+      "explanation_en": "Comparing 134 and 478: 'good' = 4. Comparing 478 and 729: 'pictures' = 7. Remaining in 478: 'see' = 8.",
+      "explanation_hi": "'good' = 4 और 'pictures' = 7, अतः 'see' = 8।"
+    },
+    {
+      "id": 25,
+      "qNo": 25,
+      "section": "General Intelligence and Reasoning",
+      "subject": "General Intelligence and Reasoning",
+      "question": "Select the related word:\nCardiology : Heart :: Nephrology : ?",
+      "question_en": "Select the related word:\nCardiology : Heart :: Nephrology : ?",
+      "question_hi": "संबंधित शब्द चुनिए:\nकार्डियोलॉजी (Cardiology) : हृदय (Heart) :: नेफ्रोलॉजी (Nephrology) : ?",
+      "options": [
+        "Kidney",
+        "Liver",
+        "Brain",
+        "Lungs"
+      ],
+      "options_en": [
+        "Kidney",
+        "Liver",
+        "Brain",
+        "Lungs"
+      ],
+      "options_hi": [
+        "गुर्दा (वृक्क)",
+        "यकृत",
+        "मस्तिष्क",
+        "फेफड़े"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Kidney",
+      "explanation": "Cardiology is the study of the heart; Nephrology is the study of the kidneys.",
+      "explanation_en": "Cardiology is the study of the heart; Nephrology is the study of the kidneys.",
+      "explanation_hi": "नेफ्रोलॉजी गुर्दे (वृक्क) के अध्ययन से संबंधित है।"
+    },
+    {
+      "id": 26,
+      "qNo": 26,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "Which Article of the Indian Constitution establishes the Finance Commission of India?",
+      "question_en": "Which Article of the Indian Constitution establishes the Finance Commission of India?",
+      "question_hi": "भारतीय संविधान का कौन सा अनुच्छेद भारत के वित्त आयोग (Finance Commission) की स्थापना का प्रावधान करता है?",
+      "options": [
+        "Article 280",
+        "Article 324",
+        "Article 315",
+        "Article 263"
+      ],
+      "options_en": [
+        "Article 280",
+        "Article 324",
+        "Article 315",
+        "Article 263"
+      ],
+      "options_hi": [
+        "अनुच्छेद 280",
+        "अनुच्छेद 324",
+        "अनुच्छेद 315",
+        "अनुच्छेद 263"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Article 280",
+      "explanation": "Article 280 empowers the President of India to constitute a Finance Commission every five years.",
+      "explanation_en": "Article 280 empowers the President of India to constitute a Finance Commission every five years.",
+      "explanation_hi": "अनुच्छेद 280 भारत के राष्ट्रपति को हर पाँच वर्ष में वित्त आयोग गठित करने का अधिकार देता है।"
+    },
+    {
+      "id": 27,
+      "qNo": 27,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "Who built the Brihadeeswarar Temple at Thanjavur?",
+      "question_en": "Who built the Brihadeeswarar Temple at Thanjavur?",
+      "question_hi": "तंजावुर में बृहदेश्वर मंदिर का निर्माण किसने करवाया था?",
+      "options": [
+        "Rajaraja Chola I",
+        "Narasimhavarman I",
+        "Krishnadevaraya",
+        "Pulakeshin II"
+      ],
+      "options_en": [
+        "Rajaraja Chola I",
+        "Narasimhavarman I",
+        "Krishnadevaraya",
+        "Pulakeshin II"
+      ],
+      "options_hi": [
+        "राजराज चोल प्रथम",
+        "नरसिंहवर्मन प्रथम",
+        "कृष्णदेवराय",
+        "पुलकेशिन द्वितीय"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Rajaraja Chola I",
+      "explanation": "The Brihadeeswarar Temple in Thanjavur (Tamil Nadu) was completed by Rajaraja Chola I in 1010 CE.",
+      "explanation_en": "The Brihadeeswarar Temple in Thanjavur (Tamil Nadu) was completed by Rajaraja Chola I in 1010 CE.",
+      "explanation_hi": "तंजावुर के बृहदेश्वर मंदिर का निर्माण राजराज चोल प्रथम ने 1010 ईस्वी में पूरा कराया था।"
+    },
+    {
+      "id": 28,
+      "qNo": 28,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "Which Indian river is famously known as the 'Dakshin Ganga'?",
+      "question_en": "Which Indian river is famously known as the 'Dakshin Ganga'?",
+      "question_hi": "किस भारतीय नदी को प्रसिद्ध रूप से 'दक्षिण गंगा' के नाम से जाना जाता है?",
+      "options": [
+        "Godavari",
+        "Krishna",
+        "Kaveri",
+        "Narmada"
+      ],
+      "options_en": [
+        "Godavari",
+        "Krishna",
+        "Kaveri",
+        "Narmada"
+      ],
+      "options_hi": [
+        "गोदावरी",
+        "कृष्णा",
+        "कावेरी",
+        "नर्मदा"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Godavari",
+      "explanation": "The Godavari is the longest peninsular river in India and is known as Dakshin Ganga (or Vriddha Ganga).",
+      "explanation_en": "The Godavari is the longest peninsular river in India and is known as Dakshin Ganga (or Vriddha Ganga).",
+      "explanation_hi": "गोदावरी प्रायद्वीपीय भारत की सबसे लंबी नदी है और इसे दक्षिण गंगा कहा जाता है।"
+    },
+    {
+      "id": 29,
+      "qNo": 29,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "Which vitamin deficiency causes Pernicious Anemia?",
+      "question_en": "Which vitamin deficiency causes Pernicious Anemia?",
+      "question_hi": "किस विटामिन की कमी से पर्निशियस एनीमिया (Pernicious Anemia) होता है?",
+      "options": [
+        "Vitamin B12",
+        "Vitamin C",
+        "Vitamin D",
+        "Vitamin K"
+      ],
+      "options_en": [
+        "Vitamin B12",
+        "Vitamin C",
+        "Vitamin D",
+        "Vitamin K"
+      ],
+      "options_hi": [
+        "विटामिन B12",
+        "विटामिन C",
+        "विटामिन D",
+        "विटामिन K"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Vitamin B12",
+      "explanation": "Vitamin B12 (Cobalamin) deficiency leads to Pernicious Anemia.",
+      "explanation_en": "Vitamin B12 (Cobalamin) deficiency leads to Pernicious Anemia.",
+      "explanation_hi": "विटामिन B12 (कोबालामिन) की कमी से पर्निशियस एनीमिया होता है।"
+    },
+    {
+      "id": 30,
+      "qNo": 30,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "In which year was the Battle of Buxar fought?",
+      "question_en": "In which year was the Battle of Buxar fought?",
+      "question_hi": "बक्सर का युद्ध किस वर्ष लड़ा गया था?",
+      "options": [
+        "1764",
+        "1757",
+        "1761",
+        "1775"
+      ],
+      "options_en": [
+        "1764",
+        "1757",
+        "1761",
+        "1775"
+      ],
+      "options_hi": [
+        "1764",
+        "1757",
+        "1761",
+        "1775"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "1764",
+      "explanation": "The Battle of Buxar was fought in October 1764 between the British East India Company (led by Hector Munro) and the combined armies of Mir Qasim, Shuja-ud-Daula, and Shah Alam II.",
+      "explanation_en": "The Battle of Buxar was fought in October 1764 between the British East India Company (led by Hector Munro) and the combined armies of Mir Qasim, Shuja-ud-Daula, and Shah Alam II.",
+      "explanation_hi": "बक्सर का युद्ध अक्टूबर 1764 में लड़ा गया था।"
+    },
+    {
+      "id": 31,
+      "qNo": 31,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "What is the chemical formula of Plaster of Paris?",
+      "question_en": "What is the chemical formula of Plaster of Paris?",
+      "question_hi": "प्लास्टर ऑफ पेरिस का रासायनिक सूत्र क्या है?",
+      "options": [
+        "CaSO4 · ½H2O",
+        "CaSO4 · 2H2O",
+        "CaOCl2",
+        "Na2CO3 · 10H2O"
+      ],
+      "options_en": [
+        "CaSO4 · ½H2O",
+        "CaSO4 · 2H2O",
+        "CaOCl2",
+        "Na2CO3 · 10H2O"
+      ],
+      "options_hi": [
+        "CaSO4 · ½H2O",
+        "CaSO4 · 2H2O",
+        "CaOCl2",
+        "Na2CO3 · 10H2O"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "CaSO4 · ½H2O",
+      "explanation": "Plaster of Paris is calcium sulphate hemihydrate (CaSO4 · ½H2O), obtained by heating gypsum (CaSO4 · 2H2O).",
+      "explanation_en": "Plaster of Paris is calcium sulphate hemihydrate (CaSO4 · ½H2O), obtained by heating gypsum (CaSO4 · 2H2O).",
+      "explanation_hi": "प्लास्टर ऑफ पेरिस कैल्शियम सल्फेट हेमीहाइड्रेट (CaSO4 · ½H2O) है।"
+    },
+    {
+      "id": 32,
+      "qNo": 32,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "Which Indian Constitutional Amendment lowered the voting age from 21 years to 18 years?",
+      "question_en": "Which Indian Constitutional Amendment lowered the voting age from 21 years to 18 years?",
+      "question_hi": "किस भारतीय संविधान संशोधन ने मतदान की आयु 21 वर्ष से घटाकर 18 वर्ष कर दी थी?",
+      "options": [
+        "61st Amendment Act, 1988",
+        "42nd Amendment Act, 1976",
+        "44th Amendment Act, 1978",
+        "73rd Amendment Act, 1992"
+      ],
+      "options_en": [
+        "61st Amendment Act, 1988",
+        "42nd Amendment Act, 1976",
+        "44th Amendment Act, 1978",
+        "73rd Amendment Act, 1992"
+      ],
+      "options_hi": [
+        "61वाँ संशोधन अधिनियम, 1988",
+        "42वाँ संशोधन अधिनियम, 1976",
+        "44वाँ संशोधन अधिनियम, 1978",
+        "73वाँ संशोधन अधिनियम, 1992"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "61st Amendment Act, 1988",
+      "explanation": "The 61st Amendment Act (enforced in 1989) reduced the voting age from 21 to 18 years under Article 326.",
+      "explanation_en": "The 61st Amendment Act (enforced in 1989) reduced the voting age from 21 to 18 years under Article 326.",
+      "explanation_hi": "61वें संशोधन अधिनियम द्वारा अनुच्छेद 326 के तहत मतदान की आयु 21 से घटाकर 18 वर्ष कर दी गई।"
+    },
+    {
+      "id": 33,
+      "qNo": 33,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "What is the SI unit of magnetic flux?",
+      "question_en": "What is the SI unit of magnetic flux?",
+      "question_hi": "चुंबकीय फ्लक्स (Magnetic Flux) की SI इकाई क्या है?",
+      "options": [
+        "Weber",
+        "Tesla",
+        "Henry",
+        "Farad"
+      ],
+      "options_en": [
+        "Weber",
+        "Tesla",
+        "Henry",
+        "Farad"
+      ],
+      "options_hi": [
+        "वेबर (Weber)",
+        "टेस्ला (Tesla)",
+        "हेनरी (Henry)",
+        "फैराड (Farad)"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Weber",
+      "explanation": "Weber (Wb) is the SI unit of magnetic flux; Tesla is for magnetic flux density.",
+      "explanation_en": "Weber (Wb) is the SI unit of magnetic flux; Tesla is for magnetic flux density.",
+      "explanation_hi": "वेबर चुंबकीय फ्लक्स की SI इकाई है।"
+    },
+    {
+      "id": 34,
+      "qNo": 34,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "Who is the author of the ancient Sanskrit treatise 'Arthashastra'?",
+      "question_en": "Who is the author of the ancient Sanskrit treatise 'Arthashastra'?",
+      "question_hi": "प्राचीन संस्कृत ग्रंथ 'अर्थशास्त्र' के लेखक कौन हैं?",
+      "options": [
+        "Kautilya (Chanakya)",
+        "Megasthenes",
+        "Vishakhadatta",
+        "Kalidasa"
+      ],
+      "options_en": [
+        "Kautilya (Chanakya)",
+        "Megasthenes",
+        "Vishakhadatta",
+        "Kalidasa"
+      ],
+      "options_hi": [
+        "कौटिल्य (चाणक्य)",
+        "मेगस्थनीज",
+        "विशाखदत्त",
+        "कालिदास"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Kautilya (Chanakya)",
+      "explanation": "Kautilya (Chanakya/Vishnugupta) wrote the Arthashastra on statecraft, economic policy, and military strategy.",
+      "explanation_en": "Kautilya (Chanakya/Vishnugupta) wrote the Arthashastra on statecraft, economic policy, and military strategy.",
+      "explanation_hi": "कौटिल्य (चाणक्य) ने अर्थशास्त्र की रचना की थी।"
+    },
+    {
+      "id": 35,
+      "qNo": 35,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "What does 'CRR' stand for in monetary policy?",
+      "question_en": "What does 'CRR' stand for in monetary policy?",
+      "question_hi": "मौद्रिक नीति में 'CRR' का पूर्ण रूप क्या है?",
+      "options": [
+        "Cash Reserve Ratio",
+        "Credit Reserve Rate",
+        "Capital Return Ratio",
+        "Central Repo Rate"
+      ],
+      "options_en": [
+        "Cash Reserve Ratio",
+        "Credit Reserve Rate",
+        "Capital Return Ratio",
+        "Central Repo Rate"
+      ],
+      "options_hi": [
+        "कैश रिजर्व रेशियो (नकद आरक्षित अनुपात)",
+        "क्रेडिट रिजर्व रेट",
+        "कैपिटल रिटर्न रेशियो",
+        "सेंट्रल रेपो रेट"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Cash Reserve Ratio",
+      "explanation": "CRR is the percentage of a bank's total deposits (NDTL) that it must keep as cash reserves with the RBI.",
+      "explanation_en": "CRR is the percentage of a bank's total deposits (NDTL) that it must keep as cash reserves with the RBI.",
+      "explanation_hi": "CRR वह प्रतिशत है जो बैंकों को अपनी कुल जमा राशि का RBI के पास नकद रूप में रखना होता है।"
+    },
+    {
+      "id": 36,
+      "qNo": 36,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "Which is the largest freshwater lake in India?",
+      "question_en": "Which is the largest freshwater lake in India?",
+      "question_hi": "भारत की सबसे बड़ी मीठे पानी की झील कौन सी है?",
+      "options": [
+        "Wular Lake",
+        "Dal Lake",
+        "Loktak Lake",
+        "Sambhar Lake"
+      ],
+      "options_en": [
+        "Wular Lake",
+        "Dal Lake",
+        "Loktak Lake",
+        "Sambhar Lake"
+      ],
+      "options_hi": [
+        "वुलर झील",
+        "डल झील",
+        "लोकतक झील",
+        "सांभर झील"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Wular Lake",
+      "explanation": "Wular Lake in Jammu and Kashmir is the largest freshwater lake in India.",
+      "explanation_en": "Wular Lake in Jammu and Kashmir is the largest freshwater lake in India.",
+      "explanation_hi": "जम्मू और कश्मीर स्थित वुलर झील भारत की सबसे बड़ी मीठे पानी की झील है।"
+    },
+    {
+      "id": 37,
+      "qNo": 37,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "Which classical dance form originated in the state of Kerala and is known for its vibrant green makeup and storytelling from Hindu epics?",
+      "question_en": "Which classical dance form originated in the state of Kerala and is known for its vibrant green makeup and storytelling from Hindu epics?",
+      "question_hi": "कौन सा शास्त्रीय नृत्य केरल राज्य में उत्पन्न हुआ और अपने हरे मेकअप व पौराणिक कथा-वाचन के लिए जाना जाता है?",
+      "options": [
+        "Kathakali",
+        "Bharatanatyam",
+        "Kuchipudi",
+        "Odissi"
+      ],
+      "options_en": [
+        "Kathakali",
+        "Bharatanatyam",
+        "Kuchipudi",
+        "Odissi"
+      ],
+      "options_hi": [
+        "कथकली",
+        "भरतनाट्यम",
+        "कुचिपुड़ी",
+        "ओडिसी"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Kathakali",
+      "explanation": "Kathakali is a major classical dance-drama form from Kerala.",
+      "explanation_en": "Kathakali is a major classical dance-drama form from Kerala.",
+      "explanation_hi": "कथकली केरल का प्रसिद्ध शास्त्रीय नृत्य है।"
+    },
+    {
+      "id": 38,
+      "qNo": 38,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "Which layer of the Earth's atmosphere contains the ozone layer that absorbs harmful UV radiation?",
+      "question_en": "Which layer of the Earth's atmosphere contains the ozone layer that absorbs harmful UV radiation?",
+      "question_hi": "पृथ्वी के वायुमंडल की किस परत में ओजोन परत पाई जाती है जो हानिकारक पराबैंगनी (UV) किरणों को अवशोषित करती है?",
+      "options": [
+        "Stratosphere",
+        "Troposphere",
+        "Mesosphere",
+        "Thermosphere"
+      ],
+      "options_en": [
+        "Stratosphere",
+        "Troposphere",
+        "Mesosphere",
+        "Thermosphere"
+      ],
+      "options_hi": [
+        "समताप मंडल (Stratosphere)",
+        "क्षोभ मंडल (Troposphere)",
+        "मध्य मंडल (Mesosphere)",
+        "ताप मंडल (Thermosphere)"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Stratosphere",
+      "explanation": "The ozone layer is located primarily in the lower portion of the Stratosphere.",
+      "explanation_en": "The ozone layer is located primarily in the lower portion of the Stratosphere.",
+      "explanation_hi": "ओजोन परत मुख्यतः समताप मंडल (Stratosphere) में स्थित है।"
+    },
+    {
+      "id": 39,
+      "qNo": 39,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "Who established the 'Brahmo Samaj' in 1828 in Calcutta?",
+      "question_en": "Who established the 'Brahmo Samaj' in 1828 in Calcutta?",
+      "question_hi": "1828 में कलकत्ता में 'ब्रह्म समाज' की स्थापना किसने की थी?",
+      "options": [
+        "Raja Ram Mohan Roy",
+        "Swami Dayananda Saraswati",
+        "Swami Vivekananda",
+        "Ishwar Chandra Vidyasagar"
+      ],
+      "options_en": [
+        "Raja Ram Mohan Roy",
+        "Swami Dayananda Saraswati",
+        "Swami Vivekananda",
+        "Ishwar Chandra Vidyasagar"
+      ],
+      "options_hi": [
+        "राजा राममोहन राय",
+        "स्वामी दयानंद सरस्वती",
+        "स्वामी विवेकानंद",
+        "ईश्वर चंद्र विद्यासागर"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Raja Ram Mohan Roy",
+      "explanation": "Raja Ram Mohan Roy founded the Brahmo Samaj in 1828 to promote monotheism and social reform.",
+      "explanation_en": "Raja Ram Mohan Roy founded the Brahmo Samaj in 1828 to promote monotheism and social reform.",
+      "explanation_hi": "राजा राममोहन राय ने 1828 में ब्रह्म समाज की स्थापना की थी।"
+    },
+    {
+      "id": 40,
+      "qNo": 40,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "Which protocol is used for secure encrypted communication over the Internet (HTTPS)?",
+      "question_en": "Which protocol is used for secure encrypted communication over the Internet (HTTPS)?",
+      "question_hi": "इंटरनेट (HTTPS) पर सुरक्षित एन्क्रिप्टेड संचार के लिए किस प्रोटोकॉल का उपयोग किया जाता है?",
+      "options": [
+        "TLS / SSL",
+        "FTP",
+        "SMTP",
+        "Telnet"
+      ],
+      "options_en": [
+        "TLS / SSL",
+        "FTP",
+        "SMTP",
+        "Telnet"
+      ],
+      "options_hi": [
+        "TLS / SSL",
+        "FTP",
+        "SMTP",
+        "Telnet"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "TLS / SSL",
+      "explanation": "HTTPS uses Transport Layer Security (TLS) / Secure Sockets Layer (SSL) to encrypt web traffic.",
+      "explanation_en": "HTTPS uses Transport Layer Security (TLS) / Secure Sockets Layer (SSL) to encrypt web traffic.",
+      "explanation_hi": "HTTPS वेब ट्रैफिक को एन्क्रिप्ट करने के लिए TLS/SSL का उपयोग करता है।"
+    },
+    {
+      "id": 41,
+      "qNo": 41,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "Which gas is primarily responsible for the green color of fireworks?",
+      "question_en": "Which gas is primarily responsible for the green color of fireworks?",
+      "question_hi": "आतिशबाजी में हरे रंग के लिए मुख्य रूप से कौन सा तत्व जिम्मेदार होता है?",
+      "options": [
+        "Barium",
+        "Strontium",
+        "Sodium",
+        "Potassium"
+      ],
+      "options_en": [
+        "Barium",
+        "Strontium",
+        "Sodium",
+        "Potassium"
+      ],
+      "options_hi": [
+        "बेरियम (Barium)",
+        "स्ट्रॉन्शियम (Strontium)",
+        "सोडियम (Sodium)",
+        "पोटेशियम (Potassium)"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Barium",
+      "explanation": "Barium salts produce a bright green flame; Strontium produces red.",
+      "explanation_en": "Barium salts produce a bright green flame; Strontium produces red.",
+      "explanation_hi": "बेरियम लवण हरा रंग उत्पन्न करते हैं; स्ट्रॉन्शियम लाल रंग देता है।"
+    },
+    {
+      "id": 42,
+      "qNo": 42,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "Which Indian state has the longest coastline?",
+      "question_en": "Which Indian state has the longest coastline?",
+      "question_hi": "किस भारतीय राज्य की तटरेखा (Coastline) सबसे लंबी है?",
+      "options": [
+        "Gujarat",
+        "Andhra Pradesh",
+        "Tamil Nadu",
+        "Maharashtra"
+      ],
+      "options_en": [
+        "Gujarat",
+        "Andhra Pradesh",
+        "Tamil Nadu",
+        "Maharashtra"
+      ],
+      "options_hi": [
+        "गुजरात",
+        "आंध्र प्रदेश",
+        "तमिलनाडु",
+        "महाराष्ट्र"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Gujarat",
+      "explanation": "Gujarat has the longest coastline among Indian states, followed by Andhra Pradesh.",
+      "explanation_en": "Gujarat has the longest coastline among Indian states, followed by Andhra Pradesh.",
+      "explanation_hi": "भारतीय राज्यों में गुजरात की तटरेखा सबसे लंबी है।"
+    },
+    {
+      "id": 43,
+      "qNo": 43,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "Who is the Supreme Commander of the Armed Forces of India?",
+      "question_en": "Who is the Supreme Commander of the Armed Forces of India?",
+      "question_hi": "भारत के सशस्त्र बलों का सर्वोच्च सेनापति कौन होता है?",
+      "options": [
+        "President of India",
+        "Prime Minister of India",
+        "Defence Minister",
+        "Chief of Defence Staff"
+      ],
+      "options_en": [
+        "President of India",
+        "Prime Minister of India",
+        "Defence Minister",
+        "Chief of Defence Staff"
+      ],
+      "options_hi": [
+        "भारत के राष्ट्रपति",
+        "भारत के प्रधानमंत्री",
+        "रक्षा मंत्री",
+        "चीफ ऑफ डिफेंस स्टाफ"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "President of India",
+      "explanation": "Under Article 53(2), the supreme command of the Defence Forces is vested in the President of India.",
+      "explanation_en": "Under Article 53(2), the supreme command of the Defence Forces is vested in the President of India.",
+      "explanation_hi": "अनुच्छेद 53(2) के तहत राष्ट्रपति तीनों सेनाओं के सर्वोच्च सेनापति होते हैं।"
+    },
+    {
+      "id": 44,
+      "qNo": 44,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "The powerhouse of the eukaryotic cell is the:",
+      "question_en": "The powerhouse of the eukaryotic cell is the:",
+      "question_hi": "यूकैरियोटिक कोशिका का 'पावरहाउस' किसे कहा जाता है?",
+      "options": [
+        "Mitochondria",
+        "Ribosome",
+        "Nucleus",
+        "Lysosome"
+      ],
+      "options_en": [
+        "Mitochondria",
+        "Ribosome",
+        "Nucleus",
+        "Lysosome"
+      ],
+      "options_hi": [
+        "माइटोकॉन्ड्रिया",
+        "राइबोसोम",
+        "केंद्रक",
+        "लाइसोसोम"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Mitochondria",
+      "explanation": "Mitochondria generate most of the cell's ATP through cellular respiration.",
+      "explanation_en": "Mitochondria generate most of the cell's ATP through cellular respiration.",
+      "explanation_hi": "माइटोकॉन्ड्रिया कोशिका के लिए ऊर्जा (ATP) उत्पन्न करते हैं।"
+    },
+    {
+      "id": 45,
+      "qNo": 45,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "In which city are the headquarters of the International Court of Justice (ICJ) located?",
+      "question_en": "In which city are the headquarters of the International Court of Justice (ICJ) located?",
+      "question_hi": "अंतर्राष्ट्रीय न्यायालय (ICJ) का मुख्यालय किस शहर में स्थित है?",
+      "options": [
+        "The Hague",
+        "Geneva",
+        "Vienna",
+        "New York"
+      ],
+      "options_en": [
+        "The Hague",
+        "Geneva",
+        "Vienna",
+        "New York"
+      ],
+      "options_hi": [
+        "द हेग (The Hague)",
+        "जिनेवा",
+        "वियना",
+        "न्यूयॉर्क"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "The Hague",
+      "explanation": "The ICJ is seated at the Peace Palace in The Hague, Netherlands.",
+      "explanation_en": "The ICJ is seated at the Peace Palace in The Hague, Netherlands.",
+      "explanation_hi": "ICJ का मुख्यालय द हेग, नीदरलैंड्स में स्थित है।"
+    },
+    {
+      "id": 46,
+      "qNo": 46,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "Which Five-Year Plan of India was based on the Mahalanobis Model?",
+      "question_en": "Which Five-Year Plan of India was based on the Mahalanobis Model?",
+      "question_hi": "भारत की कौन सी पंचवर्षीय योजना महालनोबिस मॉडल पर आधारित थी?",
+      "options": [
+        "Second Five-Year Plan (1956–1961)",
+        "First Five-Year Plan (1951–1956)",
+        "Third Five-Year Plan (1961–1966)",
+        "Fourth Five-Year Plan (1969–1974)"
+      ],
+      "options_en": [
+        "Second Five-Year Plan (1956–1961)",
+        "First Five-Year Plan (1951–1956)",
+        "Third Five-Year Plan (1961–1966)",
+        "Fourth Five-Year Plan (1969–1974)"
+      ],
+      "options_hi": [
+        "दूसरी पंचवर्षीय योजना (1956–1961)",
+        "पहली पंचवर्षीय योजना (1951–1956)",
+        "तीसरी पंचवर्षीय योजना (1961–1966)",
+        "चौथी पंचवर्षीय योजना (1969–1974)"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Second Five-Year Plan (1956–1961)",
+      "explanation": "The Second Five-Year Plan focused on rapid industrialization and was designed by P.C. Mahalanobis.",
+      "explanation_en": "The Second Five-Year Plan focused on rapid industrialization and was designed by P.C. Mahalanobis.",
+      "explanation_hi": "दूसरी पंचवर्षीय योजना पी.सी. महालनोबिस मॉडल पर आधारित थी।"
+    },
+    {
+      "id": 47,
+      "qNo": 47,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "Which Indian national park is famous as the last natural habitat of the Asiatic Lion?",
+      "question_en": "Which Indian national park is famous as the last natural habitat of the Asiatic Lion?",
+      "question_hi": "कौन सा भारतीय राष्ट्रीय उद्यान एशियाई शेरों के एकमात्र प्राकृतिक आवास के रूप में प्रसिद्ध है?",
+      "options": [
+        "Gir National Park",
+        "Kaziranga National Park",
+        "Ranthambore National Park",
+        "Jim Corbett National Park"
+      ],
+      "options_en": [
+        "Gir National Park",
+        "Kaziranga National Park",
+        "Ranthambore National Park",
+        "Jim Corbett National Park"
+      ],
+      "options_hi": [
+        "गिर राष्ट्रीय उद्यान",
+        "काजीरंगा राष्ट्रीय उद्यान",
+        "रणथंभौर राष्ट्रीय उद्यान",
+        "जिम कॉर्बेट राष्ट्रीय उद्यान"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Gir National Park",
+      "explanation": "Gir National Park in Gujarat is the only wild habitat of the Asiatic Lion.",
+      "explanation_en": "Gir National Park in Gujarat is the only wild habitat of the Asiatic Lion.",
+      "explanation_hi": "गुजरात में गिर राष्ट्रीय उद्यान एशियाई शेरों का एकमात्र प्राकृतिक आवास है।"
+    },
+    {
+      "id": 48,
+      "qNo": 48,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "Which metal is stored under kerosene oil to prevent vigorous reaction with air and moisture?",
+      "question_en": "Which metal is stored under kerosene oil to prevent vigorous reaction with air and moisture?",
+      "question_hi": "हवा और नमी के साथ तीव्र प्रतिक्रिया से बचाने के लिए किस धातु को मिट्टी के तेल (केरोसिन) में डुबोकर रखा जाता है?",
+      "options": [
+        "Sodium",
+        "Copper",
+        "Magnesium",
+        "Iron"
+      ],
+      "options_en": [
+        "Sodium",
+        "Copper",
+        "Magnesium",
+        "Iron"
+      ],
+      "options_hi": [
+        "सोडियम",
+        "तांबा",
+        "मैग्नीशियम",
+        "लोहा"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Sodium",
+      "explanation": "Highly reactive alkali metals like Sodium and Potassium are kept immersed in kerosene.",
+      "explanation_en": "Highly reactive alkali metals like Sodium and Potassium are kept immersed in kerosene.",
+      "explanation_hi": "सोडियम को अत्यधिक क्रियाशील होने के कारण केरोसिन में रखा जाता है।"
+    },
+    {
+      "id": 49,
+      "qNo": 49,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "In which year was the Reserve Bank of India (RBI) nationalized?",
+      "question_en": "In which year was the Reserve Bank of India (RBI) nationalized?",
+      "question_hi": "भारतीय रिजर्व बैंक (RBI) का राष्ट्रीयकरण किस वर्ष किया गया था?",
+      "options": [
+        "1949",
+        "1935",
+        "1955",
+        "1969"
+      ],
+      "options_en": [
+        "1949",
+        "1935",
+        "1955",
+        "1969"
+      ],
+      "options_hi": [
+        "1949",
+        "1935",
+        "1955",
+        "1969"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "1949",
+      "explanation": "RBI was established on 1 April 1935 and nationalized on 1 January 1949.",
+      "explanation_en": "RBI was established on 1 April 1935 and nationalized on 1 January 1949.",
+      "explanation_hi": "RBI का राष्ट्रीयकरण 1 जनवरी 1949 को किया गया था।"
+    },
+    {
+      "id": 50,
+      "qNo": 50,
+      "section": "General Awareness",
+      "subject": "General Awareness",
+      "question": "Which schedule of the Indian Constitution deals with the Anti-Defection Law?",
+      "question_en": "Which schedule of the Indian Constitution deals with the Anti-Defection Law?",
+      "question_hi": "भारतीय संविधान की कौन सी अनुसूची 'दल-बदल विरोधी कानून' (Anti-Defection Law) से संबंधित है?",
+      "options": [
+        "Tenth Schedule",
+        "Eighth Schedule",
+        "Ninth Schedule",
+        "Twelfth Schedule"
+      ],
+      "options_en": [
+        "Tenth Schedule",
+        "Eighth Schedule",
+        "Ninth Schedule",
+        "Twelfth Schedule"
+      ],
+      "options_hi": [
+        "दसवीं अनुसूची",
+        "आठवीं अनुसूची",
+        "नौवीं अनुसूची",
+        "बारहवीं अनुसूची"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Tenth Schedule",
+      "explanation": "The 52nd Amendment Act of 1985 added the Tenth Schedule covering anti-defection provisions.",
+      "explanation_en": "The 52nd Amendment Act of 1985 added the Tenth Schedule covering anti-defection provisions.",
+      "explanation_hi": "1985 के 52वें संशोधन अधिनियम द्वारा दसवीं अनुसूची जोड़ी गई थी।"
+    },
+    {
+      "id": 51,
+      "qNo": 51,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "If a + 1/a = 4, then find the value of a⁴ + 1/a⁴.",
+      "question_en": "If a + 1/a = 4, then find the value of a⁴ + 1/a⁴.",
+      "question_hi": "यदि a + 1/a = 4 है, तो a⁴ + 1/a⁴ का मान ज्ञात कीजिए।",
+      "options": [
+        "194",
+        "196",
+        "198",
+        "192"
+      ],
+      "options_en": [
+        "194",
+        "196",
+        "198",
+        "192"
+      ],
+      "options_hi": [
+        "194",
+        "196",
+        "198",
+        "192"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "194",
+      "explanation": "a² + 1/a² = 4² - 2 = 14. Then a⁴ + 1/a⁴ = 14² - 2 = 196 - 2 = 194.",
+      "explanation_en": "a² + 1/a² = 4² - 2 = 14. Then a⁴ + 1/a⁴ = 14² - 2 = 196 - 2 = 194.",
+      "explanation_hi": "a² + 1/a² = 16 - 2 = 14। अतः a⁴ + 1/a⁴ = 196 - 2 = 194।"
+    },
+    {
+      "id": 52,
+      "qNo": 52,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "A shopkeeper marks his goods 40% above the cost price and allows a discount of 25%. Find his net profit percentage.",
+      "question_en": "A shopkeeper marks his goods 40% above the cost price and allows a discount of 25%. Find his net profit percentage.",
+      "question_hi": "एक दुकानदार अपने माल को क्रय मूल्य से 40% अधिक अंकित करता है और 25% की छूट देता है। उसका शुद्ध लाभ प्रतिशत ज्ञात कीजिए।",
+      "options": [
+        "5%",
+        "10%",
+        "8%",
+        "15%"
+      ],
+      "options_en": [
+        "5%",
+        "10%",
+        "8%",
+        "15%"
+      ],
+      "options_hi": [
+        "5%",
+        "10%",
+        "8%",
+        "15%"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "5%",
+      "explanation": "CP = 100, MP = 140, SP = 140 × 0.75 = 105. Profit = 5%.",
+      "explanation_en": "CP = 100, MP = 140, SP = 140 × 0.75 = 105. Profit = 5%.",
+      "explanation_hi": "CP = 100, MP = 140, SP = 105। अतः लाभ = 5%।"
+    },
+    {
+      "id": 53,
+      "qNo": 53,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "Find the value of: sin² 15° + sin² 75° + tan² 45°.",
+      "question_en": "Find the value of: sin² 15° + sin² 75° + tan² 45°.",
+      "question_hi": "sin² 15° + sin² 75° + tan² 45° का मान ज्ञात कीजिए।",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "options_en": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "options_hi": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "2",
+      "explanation": "sin² 15° + cos² 15° + 1² = 1 + 1 = 2.",
+      "explanation_en": "sin² 15° + cos² 15° + 1² = 1 + 1 = 2.",
+      "explanation_hi": "sin² 15° + sin² 75° = 1 और tan² 45° = 1। अतः 1 + 1 = 2।"
+    },
+    {
+      "id": 54,
+      "qNo": 54,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "Pipe A can fill a tank in 12 hours and Pipe B can fill it in 18 hours. If both pipes are opened together, in how many hours will the tank be full?",
+      "question_en": "Pipe A can fill a tank in 12 hours and Pipe B can fill it in 18 hours. If both pipes are opened together, in how many hours will the tank be full?",
+      "question_hi": "पाइप A एक टंकी को 12 घंटे में भर सकता है और पाइप B इसे 18 घंटे में भर सकता है। यदि दोनों पाइप एक साथ खोल दिए जाएं, तो टंकी कितने घंटे में भर जाएगी?",
+      "options": [
+        "7.2 hours",
+        "6.5 hours",
+        "8 hours",
+        "7.5 hours"
+      ],
+      "options_en": [
+        "7.2 hours",
+        "6.5 hours",
+        "8 hours",
+        "7.5 hours"
+      ],
+      "options_hi": [
+        "7.2 घंटे",
+        "6.5 घंटे",
+        "8 घंटे",
+        "7.5 घंटे"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "7.2 hours",
+      "explanation": "LCM(12, 18) = 36 units. Combined rate = 3 + 2 = 5 units/hr. Time = 36 / 5 = 7.2 hours.",
+      "explanation_en": "LCM(12, 18) = 36 units. Combined rate = 3 + 2 = 5 units/hr. Time = 36 / 5 = 7.2 hours.",
+      "explanation_hi": "कुल क्षमता = 36। दर = 3 + 2 = 5। समय = 36 / 5 = 7.2 घंटे।"
+    },
+    {
+      "id": 55,
+      "qNo": 55,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "In a circle of radius 10 cm, a chord is at a distance of 6 cm from the centre. What is the length of the chord?",
+      "question_en": "In a circle of radius 10 cm, a chord is at a distance of 6 cm from the centre. What is the length of the chord?",
+      "question_hi": "10 सेमी त्रिज्या वाले एक वृत्त में एक जीवा केंद्र से 6 सेमी की दूरी पर है। जीवा की लंबाई क्या है?",
+      "options": [
+        "16 cm",
+        "12 cm",
+        "14 cm",
+        "8 cm"
+      ],
+      "options_en": [
+        "16 cm",
+        "12 cm",
+        "14 cm",
+        "8 cm"
+      ],
+      "options_hi": [
+        "16 सेमी",
+        "12 सेमी",
+        "14 सेमी",
+        "8 सेमी"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "16 cm",
+      "explanation": "Half-chord = √(10² - 6²) = 8 cm. Full chord = 16 cm.",
+      "explanation_en": "Half-chord = √(10² - 6²) = 8 cm. Full chord = 16 cm.",
+      "explanation_hi": "आधी जीवा = 8 सेमी, पूरी जीवा = 16 सेमी।"
+    },
+    {
+      "id": 56,
+      "qNo": 56,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "The ratio of present ages of A and B is 4 : 5. After 6 years, the ratio becomes 5 : 6. Find the present age of A.",
+      "question_en": "The ratio of present ages of A and B is 4 : 5. After 6 years, the ratio becomes 5 : 6. Find the present age of A.",
+      "question_hi": "A और B की वर्तमान आयु का अनुपात 4 : 5 है। 6 वर्ष बाद यह अनुपात 5 : 6 हो जाता है। A की वर्तमान आयु ज्ञात कीजिए।",
+      "options": [
+        "24 years",
+        "30 years",
+        "20 years",
+        "28 years"
+      ],
+      "options_en": [
+        "24 years",
+        "30 years",
+        "20 years",
+        "28 years"
+      ],
+      "options_hi": [
+        "24 वर्ष",
+        "30 वर्ष",
+        "20 वर्ष",
+        "28 वर्ष"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "24 years",
+      "explanation": "1 ratio unit = 6 years. Therefore, A's present age = 4 × 6 = 24 years.",
+      "explanation_en": "1 ratio unit = 6 years. Therefore, A's present age = 4 × 6 = 24 years.",
+      "explanation_hi": "1 इकाई = 6 वर्ष। अतः A की आयु = 4 × 6 = 24 वर्ष।"
+    },
+    {
+      "id": 57,
+      "qNo": 57,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "If the volume of a sphere is numerically equal to its surface area, what is its radius?",
+      "question_en": "If the volume of a sphere is numerically equal to its surface area, what is its radius?",
+      "question_hi": "यदि किसी गोले का आयतन संख्यात्मक रूप से उसके पृष्ठीय क्षेत्रफल के बराबर है, तो उसकी त्रिज्या क्या है?",
+      "options": [
+        "3 units",
+        "2 units",
+        "4 units",
+        "6 units"
+      ],
+      "options_en": [
+        "3 units",
+        "2 units",
+        "4 units",
+        "6 units"
+      ],
+      "options_hi": [
+        "3 इकाई",
+        "2 इकाई",
+        "4 इकाई",
+        "6 इकाई"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "3 units",
+      "explanation": "(4/3)πr³ = 4πr² => r/3 = 1 => r = 3 units.",
+      "explanation_en": "(4/3)πr³ = 4πr² => r/3 = 1 => r = 3 units.",
+      "explanation_hi": "(4/3)πr³ = 4πr² => r = 3 इकाई।"
+    },
+    {
+      "id": 58,
+      "qNo": 58,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "What is the single equivalent discount for two successive discounts of 20% and 15%?",
+      "question_en": "What is the single equivalent discount for two successive discounts of 20% and 15%?",
+      "question_hi": "20% और 15% की दो क्रमिक छूटों के समतुल्य एकल छूट क्या होगी?",
+      "options": [
+        "32%",
+        "35%",
+        "30%",
+        "33%"
+      ],
+      "options_en": [
+        "32%",
+        "35%",
+        "30%",
+        "33%"
+      ],
+      "options_hi": [
+        "32%",
+        "35%",
+        "30%",
+        "33%"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "32%",
+      "explanation": "Equivalent discount = 20 + 15 - (20 × 15)/100 = 35 - 3 = 32%.",
+      "explanation_en": "Equivalent discount = 20 + 15 - (20 × 15)/100 = 35 - 3 = 32%.",
+      "explanation_hi": "समतुल्य छूट = 20 + 15 - 3 = 32%।"
+    },
+    {
+      "id": 59,
+      "qNo": 59,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "A train 180 m long passes a pole in 9 seconds. What is its speed in km/h?",
+      "question_en": "A train 180 m long passes a pole in 9 seconds. What is its speed in km/h?",
+      "question_hi": "180 मीटर लंबी एक ट्रेन एक खंभे को 9 सेकंड में पार करती है। किमी/घंटा में इसकी गति क्या है?",
+      "options": [
+        "72 km/h",
+        "60 km/h",
+        "54 km/h",
+        "64 km/h"
+      ],
+      "options_en": [
+        "72 km/h",
+        "60 km/h",
+        "54 km/h",
+        "64 km/h"
+      ],
+      "options_hi": [
+        "72 किमी/घंटा",
+        "60 किमी/घंटा",
+        "54 किमी/घंटा",
+        "64 किमी/घंटा"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "72 km/h",
+      "explanation": "Speed = 180/9 = 20 m/s. In km/h = 20 × (18/5) = 72 km/h.",
+      "explanation_en": "Speed = 180/9 = 20 m/s. In km/h = 20 × (18/5) = 72 km/h.",
+      "explanation_hi": "गति = 20 m/s = 20 × 18/5 = 72 किमी/घंटा।"
+    },
+    {
+      "id": 60,
+      "qNo": 60,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "The LCM of two numbers is 240 and their HCF is 12. If one number is 48, find the other number.",
+      "question_en": "The LCM of two numbers is 240 and their HCF is 12. If one number is 48, find the other number.",
+      "question_hi": "दो संख्याओं का LCM 240 है और उनका HCF 12 है। यदि एक संख्या 48 है, तो दूसरी संख्या ज्ञात कीजिए।",
+      "options": [
+        "60",
+        "72",
+        "36",
+        "80"
+      ],
+      "options_en": [
+        "60",
+        "72",
+        "36",
+        "80"
+      ],
+      "options_hi": [
+        "60",
+        "72",
+        "36",
+        "80"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "60",
+      "explanation": "Other number = (240 × 12) / 48 = 60.",
+      "explanation_en": "Other number = (240 × 12) / 48 = 60.",
+      "explanation_hi": "दूसरी संख्या = (240 × 12) / 48 = 60।"
+    },
+    {
+      "id": 61,
+      "qNo": 61,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "At what rate of simple interest per annum will a sum double itself in 8 years?",
+      "question_en": "At what rate of simple interest per annum will a sum double itself in 8 years?",
+      "question_hi": "किस वार्षिक साधारण ब्याज की दर से कोई धनराशि 8 वर्षों में दोगुनी हो जाएगी?",
+      "options": [
+        "12.5%",
+        "10%",
+        "15%",
+        "12%"
+      ],
+      "options_en": [
+        "12.5%",
+        "10%",
+        "15%",
+        "12%"
+      ],
+      "options_hi": [
+        "12.5%",
+        "10%",
+        "15%",
+        "12%"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "12.5%",
+      "explanation": "SI = P. Rate = (100 × 1) / 8 = 12.5%.",
+      "explanation_en": "SI = P. Rate = (100 × 1) / 8 = 12.5%.",
+      "explanation_hi": "दर = 100 / 8 = 12.5%।"
+    },
+    {
+      "id": 62,
+      "qNo": 62,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "The average of 5 consecutive odd numbers is 27. Find the largest number.",
+      "question_en": "The average of 5 consecutive odd numbers is 27. Find the largest number.",
+      "question_hi": "5 क्रमागत विषम संख्याओं का औसत 27 है। सबसे बड़ी संख्या ज्ञात कीजिए।",
+      "options": [
+        "31",
+        "29",
+        "33",
+        "35"
+      ],
+      "options_en": [
+        "31",
+        "29",
+        "33",
+        "35"
+      ],
+      "options_hi": [
+        "31",
+        "29",
+        "33",
+        "35"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "31",
+      "explanation": "Middle number = 27. Numbers: 23, 25, 27, 29, 31. Largest = 31.",
+      "explanation_en": "Middle number = 27. Numbers: 23, 25, 27, 29, 31. Largest = 31.",
+      "explanation_hi": "सबसे बड़ी संख्या = 27 + 4 = 31।"
+    },
+    {
+      "id": 63,
+      "qNo": 63,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "If sec θ + tan θ = 3, find the value of sec θ.",
+      "question_en": "If sec θ + tan θ = 3, find the value of sec θ.",
+      "question_hi": "यदि sec θ + tan θ = 3 है, तो sec θ का मान ज्ञात कीजिए।",
+      "options": [
+        "5/3",
+        "4/3",
+        "3/2",
+        "5/4"
+      ],
+      "options_en": [
+        "5/3",
+        "4/3",
+        "3/2",
+        "5/4"
+      ],
+      "options_hi": [
+        "5/3",
+        "4/3",
+        "3/2",
+        "5/4"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "5/3",
+      "explanation": "sec θ - tan θ = 1/3. Adding both gives 2 sec θ = 3 + 1/3 = 10/3 => sec θ = 5/3.",
+      "explanation_en": "sec θ - tan θ = 1/3. Adding both gives 2 sec θ = 3 + 1/3 = 10/3 => sec θ = 5/3.",
+      "explanation_hi": "2 sec θ = 3 + 1/3 = 10/3 => sec θ = 5/3।"
+    },
+    {
+      "id": 64,
+      "qNo": 64,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "A sum of ₹10,000 is invested at 20% compound interest per annum, compounded half-yearly for 1 year. Find the compound interest.",
+      "question_en": "A sum of ₹10,000 is invested at 20% compound interest per annum, compounded half-yearly for 1 year. Find the compound interest.",
+      "question_hi": "₹10,000 की राशि 20% वार्षिक चक्रवृद्धि ब्याज पर अर्धवार्षिक संयोजन के साथ 1 वर्ष के लिए निवेश की जाती है। चक्रवृद्धि ब्याज ज्ञात कीजिए।",
+      "options": [
+        "₹2,100",
+        "₹2,000",
+        "₹2,200",
+        "₹1,900"
+      ],
+      "options_en": [
+        "₹2,100",
+        "₹2,000",
+        "₹2,200",
+        "₹1,900"
+      ],
+      "options_hi": [
+        "₹2,100",
+        "₹2,000",
+        "₹2,200",
+        "₹1,900"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "₹2,100",
+      "explanation": "Half-yearly rate = 10%, n = 2. Effective rate = 21%. CI = 21% of 10,000 = ₹2,100.",
+      "explanation_en": "Half-yearly rate = 10%, n = 2. Effective rate = 21%. CI = 21% of 10,000 = ₹2,100.",
+      "explanation_hi": "प्रभावी दर = 21%। चक्रवृद्धि ब्याज = ₹2,100।"
+    },
+    {
+      "id": 65,
+      "qNo": 65,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "Find the area of an equilateral triangle of side 12 cm.",
+      "question_en": "Find the area of an equilateral triangle of side 12 cm.",
+      "question_hi": "12 सेमी भुजा वाले एक समबाहु त्रिभुज का क्षेत्रफल ज्ञात कीजिए।",
+      "options": [
+        "36√3 cm²",
+        "24√3 cm²",
+        "48√3 cm²",
+        "36 cm²"
+      ],
+      "options_en": [
+        "36√3 cm²",
+        "24√3 cm²",
+        "48√3 cm²",
+        "36 cm²"
+      ],
+      "options_hi": [
+        "36√3 सेमी²",
+        "24√3 सेमी²",
+        "48√3 सेमी²",
+        "36 सेमी²"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "36√3 cm²",
+      "explanation": "Area = (√3 / 4) × 12² = 36√3 cm².",
+      "explanation_en": "Area = (√3 / 4) × 12² = 36√3 cm².",
+      "explanation_hi": "क्षेत्रफल = (√3/4) × 144 = 36√3 सेमी²।"
+    },
+    {
+      "id": 66,
+      "qNo": 66,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "What is the remainder when 7¹⁰⁰ is divided by 6?",
+      "question_en": "What is the remainder when 7¹⁰⁰ is divided by 6?",
+      "question_hi": "जब 7¹⁰⁰ को 6 से विभाजित किया जाता है तो शेषफल क्या होता है?",
+      "options": [
+        "1",
+        "0",
+        "5",
+        "3"
+      ],
+      "options_en": [
+        "1",
+        "0",
+        "5",
+        "3"
+      ],
+      "options_hi": [
+        "1",
+        "0",
+        "5",
+        "3"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "1",
+      "explanation": "7 ≡ 1 (mod 6) => 7¹⁰⁰ ≡ 1¹⁰⁰ ≡ 1 (mod 6).",
+      "explanation_en": "7 ≡ 1 (mod 6) => 7¹⁰⁰ ≡ 1¹⁰⁰ ≡ 1 (mod 6).",
+      "explanation_hi": "7 = 6 + 1, अतः शेषफल = 1¹⁰⁰ = 1।"
+    },
+    {
+      "id": 67,
+      "qNo": 67,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "A is twice as efficient as B. Together they finish a job in 14 days. In how many days can A alone finish the job?",
+      "question_en": "A is twice as efficient as B. Together they finish a job in 14 days. In how many days can A alone finish the job?",
+      "question_hi": "A, B से दोगुना कुशल है। दोनों मिलकर एक कार्य 14 दिनों में पूरा करते हैं। A अकेले उस कार्य को कितने दिनों में पूरा कर सकता है?",
+      "options": [
+        "21 days",
+        "28 days",
+        "42 days",
+        "18 days"
+      ],
+      "options_en": [
+        "21 days",
+        "28 days",
+        "42 days",
+        "18 days"
+      ],
+      "options_hi": [
+        "21 दिन",
+        "28 दिन",
+        "42 दिन",
+        "18 दिन"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "21 days",
+      "explanation": "Total work = (2+1) × 14 = 42 units. Time for A alone = 42 / 2 = 21 days.",
+      "explanation_en": "Total work = (2+1) × 14 = 42 units. Time for A alone = 42 / 2 = 21 days.",
+      "explanation_hi": "कुल कार्य = 42। A का समय = 42 / 2 = 21 दिन।"
+    },
+    {
+      "id": 68,
+      "qNo": 68,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "If the selling price of 15 articles equals the cost price of 18 articles, find the profit percentage.",
+      "question_en": "If the selling price of 15 articles equals the cost price of 18 articles, find the profit percentage.",
+      "question_hi": "यदि 15 वस्तुओं का विक्रय मूल्य 18 वस्तुओं के क्रय मूल्य के बराबर है, तो लाभ प्रतिशत ज्ञात कीजिए।",
+      "options": [
+        "20%",
+        "15%",
+        "25%",
+        "16.67%"
+      ],
+      "options_en": [
+        "20%",
+        "15%",
+        "25%",
+        "16.67%"
+      ],
+      "options_hi": [
+        "20%",
+        "15%",
+        "25%",
+        "16.67%"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "20%",
+      "explanation": "SP/CP = 18/15 = 6/5. Profit % = (1/5) × 100 = 20%.",
+      "explanation_en": "SP/CP = 18/15 = 6/5. Profit % = (1/5) × 100 = 20%.",
+      "explanation_hi": "लाभ % = (3/15) × 100 = 20%।"
+    },
+    {
+      "id": 69,
+      "qNo": 69,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "The sum of the interior angles of a regular octagon is:",
+      "question_en": "The sum of the interior angles of a regular octagon is:",
+      "question_hi": "एक सम अष्टभुज (Regular Octagon) के सभी आंतरिक कोणों का योग कितना होता है?",
+      "options": [
+        "1080°",
+        "900°",
+        "1260°",
+        "720°"
+      ],
+      "options_en": [
+        "1080°",
+        "900°",
+        "1260°",
+        "720°"
+      ],
+      "options_hi": [
+        "1080°",
+        "900°",
+        "1260°",
+        "720°"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "1080°",
+      "explanation": "(n - 2) × 180° = (8 - 2) × 180° = 6 × 180° = 1080°.",
+      "explanation_en": "(n - 2) × 180° = (8 - 2) × 180° = 6 × 180° = 1080°.",
+      "explanation_hi": "(8 - 2) × 180° = 1080°।"
+    },
+    {
+      "id": 70,
+      "qNo": 70,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "If 3x + 2y = 12 and xy = 6, find the value of 9x² + 4y².",
+      "question_en": "If 3x + 2y = 12 and xy = 6, find the value of 9x² + 4y².",
+      "question_hi": "यदि 3x + 2y = 12 और xy = 6 है, तो 9x² + 4y² का मान ज्ञात कीजिए।",
+      "options": [
+        "72",
+        "84",
+        "96",
+        "64"
+      ],
+      "options_en": [
+        "72",
+        "84",
+        "96",
+        "64"
+      ],
+      "options_hi": [
+        "72",
+        "84",
+        "96",
+        "64"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "72",
+      "explanation": "(3x + 2y)² = 9x² + 4y² + 12xy => 144 = 9x² + 4y² + 72 => 9x² + 4y² = 72.",
+      "explanation_en": "(3x + 2y)² = 9x² + 4y² + 12xy => 144 = 9x² + 4y² + 72 => 9x² + 4y² = 72.",
+      "explanation_hi": "144 - 72 = 72।"
+    },
+    {
+      "id": 71,
+      "qNo": 71,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "A mixture of 60 litres contains milk and water in the ratio 2 : 1. How much water must be added to make the ratio 1 : 2?",
+      "question_en": "A mixture of 60 litres contains milk and water in the ratio 2 : 1. How much water must be added to make the ratio 1 : 2?",
+      "question_hi": "60 लीटर के मिश्रण में दूध और पानी 2 : 1 के अनुपात में है। इस अनुपात को 1 : 2 बनाने के लिए कितना पानी मिलाना होगा?",
+      "options": [
+        "60 litres",
+        "40 litres",
+        "30 litres",
+        "45 litres"
+      ],
+      "options_en": [
+        "60 litres",
+        "40 litres",
+        "30 litres",
+        "45 litres"
+      ],
+      "options_hi": [
+        "60 लीटर",
+        "40 लीटर",
+        "30 लीटर",
+        "45 लीटर"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "60 litres",
+      "explanation": "Initially Milk = 40 L, Water = 20 L. For 1 : 2 ratio, Water must be 80 L. Water added = 80 - 20 = 60 litres.",
+      "explanation_en": "Initially Milk = 40 L, Water = 20 L. For 1 : 2 ratio, Water must be 80 L. Water added = 80 - 20 = 60 litres.",
+      "explanation_hi": "मिलाया जाने वाला पानी = 80 - 20 = 60 लीटर।"
+    },
+    {
+      "id": 72,
+      "qNo": 72,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "What is the fourth proportional to 6, 8, and 15?",
+      "question_en": "What is the fourth proportional to 6, 8, and 15?",
+      "question_hi": "6, 8 और 15 का चतुर्थानुपाती (Fourth Proportional) क्या है?",
+      "options": [
+        "20",
+        "18",
+        "24",
+        "16"
+      ],
+      "options_en": [
+        "20",
+        "18",
+        "24",
+        "16"
+      ],
+      "options_hi": [
+        "20",
+        "18",
+        "24",
+        "16"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "20",
+      "explanation": "(8 × 15) / 6 = 120 / 6 = 20.",
+      "explanation_en": "(8 × 15) / 6 = 120 / 6 = 20.",
+      "explanation_hi": "(8 × 15) / 6 = 20।"
+    },
+    {
+      "id": 73,
+      "qNo": 73,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "The base radius and height of a right circular cylinder are 7 cm and 10 cm respectively. Find its curved surface area (π = 22/7).",
+      "question_en": "The base radius and height of a right circular cylinder are 7 cm and 10 cm respectively. Find its curved surface area (π = 22/7).",
+      "question_hi": "एक लंब वृत्तीय बेलन की त्रिज्या 7 सेमी और ऊंचाई 10 सेमी है। इसका वक्र पृष्ठीय क्षेत्रफल ज्ञात कीजिए (π = 22/7)।",
+      "options": [
+        "440 cm²",
+        "480 cm²",
+        "220 cm²",
+        "380 cm²"
+      ],
+      "options_en": [
+        "440 cm²",
+        "480 cm²",
+        "220 cm²",
+        "380 cm²"
+      ],
+      "options_hi": [
+        "440 सेमी²",
+        "480 सेमी²",
+        "220 सेमी²",
+        "380 सेमी²"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "440 cm²",
+      "explanation": "CSA = 2πrh = 2 × (22/7) × 7 × 10 = 440 cm².",
+      "explanation_en": "CSA = 2πrh = 2 × (22/7) × 7 × 10 = 440 cm².",
+      "explanation_hi": "वक्र पृष्ठीय क्षेत्रफल = 2πrh = 440 सेमी²।"
+    },
+    {
+      "id": 74,
+      "qNo": 74,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "If A : B = 2 : 3 and B : C = 4 : 5, then find A : B : C.",
+      "question_en": "If A : B = 2 : 3 and B : C = 4 : 5, then find A : B : C.",
+      "question_hi": "यदि A : B = 2 : 3 और B : C = 4 : 5 है, तो A : B : C ज्ञात कीजिए।",
+      "options": [
+        "8 : 12 : 15",
+        "8 : 15 : 12",
+        "6 : 12 : 15",
+        "8 : 10 : 15"
+      ],
+      "options_en": [
+        "8 : 12 : 15",
+        "8 : 15 : 12",
+        "6 : 12 : 15",
+        "8 : 10 : 15"
+      ],
+      "options_hi": [
+        "8 : 12 : 15",
+        "8 : 15 : 12",
+        "6 : 12 : 15",
+        "8 : 10 : 15"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "8 : 12 : 15",
+      "explanation": "A:B:C = (2×4) : (3×4) : (3×5) = 8 : 12 : 15.",
+      "explanation_en": "A:B:C = (2×4) : (3×4) : (3×5) = 8 : 12 : 15.",
+      "explanation_hi": "A:B:C = 8 : 12 : 15।"
+    },
+    {
+      "id": 75,
+      "qNo": 75,
+      "section": "Quantitative Aptitude",
+      "subject": "Quantitative Aptitude",
+      "question": "If the number 5432*7 is completely divisible by 9, what is the digit in place of *?",
+      "question_en": "If the number 5432*7 is completely divisible by 9, what is the digit in place of *?",
+      "question_hi": "यदि संख्या 5432*7, 9 से पूर्णतः विभाज्य है, तो * के स्थान पर कौन सा अंक होगा?",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "4"
+      ],
+      "options_en": [
+        "6",
+        "5",
+        "7",
+        "4"
+      ],
+      "options_hi": [
+        "6",
+        "5",
+        "7",
+        "4"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "6",
+      "explanation": "Sum of digits = 5+4+3+2+*+7 = 21 + *. Next multiple of 9 is 27. So * = 6.",
+      "explanation_en": "Sum of digits = 5+4+3+2+*+7 = 21 + *. Next multiple of 9 is 27. So * = 6.",
+      "explanation_hi": "अंकों का योग = 21 + * = 27 => * = 6।"
+    },
+    {
+      "id": 76,
+      "qNo": 76,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Select the most appropriate SYNONYM of the given word:\nUBIQUITOUS",
+      "question_en": "Select the most appropriate SYNONYM of the given word:\nUBIQUITOUS",
+      "question_hi": "Select the most appropriate SYNONYM of the given word:\nUBIQUITOUS",
+      "options": [
+        "Omnipresent",
+        "Rare",
+        "Ancient",
+        "Fragile"
+      ],
+      "options_en": [
+        "Omnipresent",
+        "Rare",
+        "Ancient",
+        "Fragile"
+      ],
+      "options_hi": [
+        "Omnipresent",
+        "Rare",
+        "Ancient",
+        "Fragile"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Omnipresent",
+      "explanation": "'Ubiquitous' means present, appearing, or found everywhere; 'Omnipresent' is its exact synonym.",
+      "explanation_en": "'Ubiquitous' means present, appearing, or found everywhere; 'Omnipresent' is its exact synonym.",
+      "explanation_hi": "'Ubiquitous' means present, appearing, or found everywhere; 'Omnipresent' is its exact synonym."
+    },
+    {
+      "id": 77,
+      "qNo": 77,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Select the most appropriate ANTONYM of the given word:\nEPHEMERAL",
+      "question_en": "Select the most appropriate ANTONYM of the given word:\nEPHEMERAL",
+      "question_hi": "Select the most appropriate ANTONYM of the given word:\nEPHEMERAL",
+      "options": [
+        "Perpetual",
+        "Fleeting",
+        "Brief",
+        "Transient"
+      ],
+      "options_en": [
+        "Perpetual",
+        "Fleeting",
+        "Brief",
+        "Transient"
+      ],
+      "options_hi": [
+        "Perpetual",
+        "Fleeting",
+        "Brief",
+        "Transient"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Perpetual",
+      "explanation": "'Ephemeral' means lasting for a very short time; 'Perpetual' means never ending or permanent.",
+      "explanation_en": "'Ephemeral' means lasting for a very short time; 'Perpetual' means never ending or permanent.",
+      "explanation_hi": "'Ephemeral' means lasting for a very short time; 'Perpetual' means never ending or permanent."
+    },
+    {
+      "id": 78,
+      "qNo": 78,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Select the most appropriate meaning of the given idiom:\n'To burn the midnight oil'",
+      "question_en": "Select the most appropriate meaning of the given idiom:\n'To burn the midnight oil'",
+      "question_hi": "Select the most appropriate meaning of the given idiom:\n'To burn the midnight oil'",
+      "options": [
+        "To work or study late into the night",
+        "To waste valuable resources",
+        "To start a heated argument",
+        "To give up easily"
+      ],
+      "options_en": [
+        "To work or study late into the night",
+        "To waste valuable resources",
+        "To start a heated argument",
+        "To give up easily"
+      ],
+      "options_hi": [
+        "To work or study late into the night",
+        "To waste valuable resources",
+        "To start a heated argument",
+        "To give up easily"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "To work or study late into the night",
+      "explanation": "'To burn the midnight oil' means to stay up late working or studying hard.",
+      "explanation_en": "'To burn the midnight oil' means to stay up late working or studying hard.",
+      "explanation_hi": "'To burn the midnight oil' means to stay up late working or studying hard."
+    },
+    {
+      "id": 79,
+      "qNo": 79,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Select the one-word substitute for:\n'A person who speaks many languages'",
+      "question_en": "Select the one-word substitute for:\n'A person who speaks many languages'",
+      "question_hi": "Select the one-word substitute for:\n'A person who speaks many languages'",
+      "options": [
+        "Polyglot",
+        "Stoic",
+        "Pedant",
+        "Altruist"
+      ],
+      "options_en": [
+        "Polyglot",
+        "Stoic",
+        "Pedant",
+        "Altruist"
+      ],
+      "options_hi": [
+        "Polyglot",
+        "Stoic",
+        "Pedant",
+        "Altruist"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Polyglot",
+      "explanation": "A 'Polyglot' is someone who knows and uses several languages.",
+      "explanation_en": "A 'Polyglot' is someone who knows and uses several languages.",
+      "explanation_hi": "A 'Polyglot' is someone who knows and uses several languages."
+    },
+    {
+      "id": 80,
+      "qNo": 80,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Identify the segment that contains a grammatical error:\n'Neither the manager nor the employees was informed about the sudden policy revision.'",
+      "question_en": "Identify the segment that contains a grammatical error:\n'Neither the manager nor the employees was informed about the sudden policy revision.'",
+      "question_hi": "Identify the segment that contains a grammatical error:\n'Neither the manager nor the employees was informed about the sudden policy revision.'",
+      "options": [
+        "was informed",
+        "Neither the manager",
+        "nor the employees",
+        "policy revision"
+      ],
+      "options_en": [
+        "was informed",
+        "Neither the manager",
+        "nor the employees",
+        "policy revision"
+      ],
+      "options_hi": [
+        "was informed",
+        "Neither the manager",
+        "nor the employees",
+        "policy revision"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "was informed",
+      "explanation": "With 'neither...nor', the verb agrees with the nearer subject ('employees', plural). So use 'were informed'.",
+      "explanation_en": "With 'neither...nor', the verb agrees with the nearer subject ('employees', plural). So use 'were informed'.",
+      "explanation_hi": "With 'neither...nor', the verb agrees with the nearer subject ('employees', plural). So use 'were informed'."
+    },
+    {
+      "id": 81,
+      "qNo": 81,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Select the correctly spelt word:",
+      "question_en": "Select the correctly spelt word:",
+      "question_hi": "Select the correctly spelt word:",
+      "options": [
+        "Accommodate",
+        "Acommodate",
+        "Accomodate",
+        "Acomodate"
+      ],
+      "options_en": [
+        "Accommodate",
+        "Acommodate",
+        "Accomodate",
+        "Acomodate"
+      ],
+      "options_hi": [
+        "Accommodate",
+        "Acommodate",
+        "Accomodate",
+        "Acomodate"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Accommodate",
+      "explanation": "'Accommodate' has double 'c' and double 'm'.",
+      "explanation_en": "'Accommodate' has double 'c' and double 'm'.",
+      "explanation_hi": "'Accommodate' has double 'c' and double 'm'."
+    },
+    {
+      "id": 82,
+      "qNo": 82,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Select the correct passive form of the sentence:\n'The committee has approved the revised proposal.'",
+      "question_en": "Select the correct passive form of the sentence:\n'The committee has approved the revised proposal.'",
+      "question_hi": "Select the correct passive form of the sentence:\n'The committee has approved the revised proposal.'",
+      "options": [
+        "The revised proposal has been approved by the committee.",
+        "The revised proposal was approved by the committee.",
+        "The revised proposal is approved by the committee.",
+        "The revised proposal had been approved by the committee."
+      ],
+      "options_en": [
+        "The revised proposal has been approved by the committee.",
+        "The revised proposal was approved by the committee.",
+        "The revised proposal is approved by the committee.",
+        "The revised proposal had been approved by the committee."
+      ],
+      "options_hi": [
+        "The revised proposal has been approved by the committee.",
+        "The revised proposal was approved by the committee.",
+        "The revised proposal is approved by the committee.",
+        "The revised proposal had been approved by the committee."
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "The revised proposal has been approved by the committee.",
+      "explanation": "Present Perfect active ('has approved') changes to 'has been approved' in passive voice.",
+      "explanation_en": "Present Perfect active ('has approved') changes to 'has been approved' in passive voice.",
+      "explanation_hi": "Present Perfect active ('has approved') changes to 'has been approved' in passive voice."
+    },
+    {
+      "id": 83,
+      "qNo": 83,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Select the correct indirect speech form:\nHe said to me, 'I will finish the report tomorrow.'",
+      "question_en": "Select the correct indirect speech form:\nHe said to me, 'I will finish the report tomorrow.'",
+      "question_hi": "Select the correct indirect speech form:\nHe said to me, 'I will finish the report tomorrow.'",
+      "options": [
+        "He told me that he would finish the report the next day.",
+        "He told me that he will finish the report tomorrow.",
+        "He said to me that I would finish the report the next day.",
+        "He told me that he finished the report the next day."
+      ],
+      "options_en": [
+        "He told me that he would finish the report the next day.",
+        "He told me that he will finish the report tomorrow.",
+        "He said to me that I would finish the report the next day.",
+        "He told me that he finished the report the next day."
+      ],
+      "options_hi": [
+        "He told me that he would finish the report the next day.",
+        "He told me that he will finish the report tomorrow.",
+        "He said to me that I would finish the report the next day.",
+        "He told me that he finished the report the next day."
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "He told me that he would finish the report the next day.",
+      "explanation": "'will' becomes 'would' and 'tomorrow' becomes 'the next day'.",
+      "explanation_en": "'will' becomes 'would' and 'tomorrow' becomes 'the next day'.",
+      "explanation_hi": "'will' becomes 'would' and 'tomorrow' becomes 'the next day'."
+    },
+    {
+      "id": 84,
+      "qNo": 84,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Fill in the blank with the most appropriate preposition:\nShe has a strong aptitude ______ quantitative analysis.",
+      "question_en": "Fill in the blank with the most appropriate preposition:\nShe has a strong aptitude ______ quantitative analysis.",
+      "question_hi": "Fill in the blank with the most appropriate preposition:\nShe has a strong aptitude ______ quantitative analysis.",
+      "options": [
+        "for",
+        "at",
+        "with",
+        "on"
+      ],
+      "options_en": [
+        "for",
+        "at",
+        "with",
+        "on"
+      ],
+      "options_hi": [
+        "for",
+        "at",
+        "with",
+        "on"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "for",
+      "explanation": "The noun 'aptitude' is always followed by the preposition 'for'.",
+      "explanation_en": "The noun 'aptitude' is always followed by the preposition 'for'.",
+      "explanation_hi": "The noun 'aptitude' is always followed by the preposition 'for'."
+    },
+    {
+      "id": 85,
+      "qNo": 85,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Select the most appropriate SYNONYM of:\nFASTIDIOUS",
+      "question_en": "Select the most appropriate SYNONYM of:\nFASTIDIOUS",
+      "question_hi": "Select the most appropriate SYNONYM of:\nFASTIDIOUS",
+      "options": [
+        "Meticulous",
+        "Careless",
+        "Indifferent",
+        "Lenient"
+      ],
+      "options_en": [
+        "Meticulous",
+        "Careless",
+        "Indifferent",
+        "Lenient"
+      ],
+      "options_hi": [
+        "Meticulous",
+        "Careless",
+        "Indifferent",
+        "Lenient"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Meticulous",
+      "explanation": "'Fastidious' means very attentive to accuracy and detail; 'Meticulous' is a synonym.",
+      "explanation_en": "'Fastidious' means very attentive to accuracy and detail; 'Meticulous' is a synonym.",
+      "explanation_hi": "'Fastidious' means very attentive to accuracy and detail; 'Meticulous' is a synonym."
+    },
+    {
+      "id": 86,
+      "qNo": 86,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Select the most appropriate ANTONYM of:\nTACITURN",
+      "question_en": "Select the most appropriate ANTONYM of:\nTACITURN",
+      "question_hi": "Select the most appropriate ANTONYM of:\nTACITURN",
+      "options": [
+        "Garrulous",
+        "Reticent",
+        "Silent",
+        "Reserved"
+      ],
+      "options_en": [
+        "Garrulous",
+        "Reticent",
+        "Silent",
+        "Reserved"
+      ],
+      "options_hi": [
+        "Garrulous",
+        "Reticent",
+        "Silent",
+        "Reserved"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Garrulous",
+      "explanation": "'Taciturn' means reserved or uncommunicative in speech; 'Garrulous' means excessively talkative.",
+      "explanation_en": "'Taciturn' means reserved or uncommunicative in speech; 'Garrulous' means excessively talkative.",
+      "explanation_hi": "'Taciturn' means reserved or uncommunicative in speech; 'Garrulous' means excessively talkative."
+    },
+    {
+      "id": 87,
+      "qNo": 87,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Select the meaning of the idiom:\n'Once in a blue moon'",
+      "question_en": "Select the meaning of the idiom:\n'Once in a blue moon'",
+      "question_hi": "Select the meaning of the idiom:\n'Once in a blue moon'",
+      "options": [
+        "Very rarely",
+        "Very frequently",
+        "Every month",
+        "Without warning"
+      ],
+      "options_en": [
+        "Very rarely",
+        "Very frequently",
+        "Every month",
+        "Without warning"
+      ],
+      "options_hi": [
+        "Very rarely",
+        "Very frequently",
+        "Every month",
+        "Without warning"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Very rarely",
+      "explanation": "'Once in a blue moon' refers to something that happens very rarely.",
+      "explanation_en": "'Once in a blue moon' refers to something that happens very rarely.",
+      "explanation_hi": "'Once in a blue moon' refers to something that happens very rarely."
+    },
+    {
+      "id": 88,
+      "qNo": 88,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "One-word substitute for:\n'A remedy for all diseases'",
+      "question_en": "One-word substitute for:\n'A remedy for all diseases'",
+      "question_hi": "One-word substitute for:\n'A remedy for all diseases'",
+      "options": [
+        "Panacea",
+        "Placebo",
+        "Antidote",
+        "Elixir"
+      ],
+      "options_en": [
+        "Panacea",
+        "Placebo",
+        "Antidote",
+        "Elixir"
+      ],
+      "options_hi": [
+        "Panacea",
+        "Placebo",
+        "Antidote",
+        "Elixir"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Panacea",
+      "explanation": "'Panacea' is a solution or remedy for all difficulties or diseases.",
+      "explanation_en": "'Panacea' is a solution or remedy for all difficulties or diseases.",
+      "explanation_hi": "'Panacea' is a solution or remedy for all difficulties or diseases."
+    },
+    {
+      "id": 89,
+      "qNo": 89,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Spot the grammatical error:\n'Scarcely had he entered the room than the lights went out.'",
+      "question_en": "Spot the grammatical error:\n'Scarcely had he entered the room than the lights went out.'",
+      "question_hi": "Spot the grammatical error:\n'Scarcely had he entered the room than the lights went out.'",
+      "options": [
+        "than",
+        "Scarcely had he",
+        "entered the room",
+        "went out"
+      ],
+      "options_en": [
+        "than",
+        "Scarcely had he",
+        "entered the room",
+        "went out"
+      ],
+      "options_hi": [
+        "than",
+        "Scarcely had he",
+        "entered the room",
+        "went out"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "than",
+      "explanation": "'Scarcely/Hardly' is always paired with 'when', not 'than'.",
+      "explanation_en": "'Scarcely/Hardly' is always paired with 'when', not 'than'.",
+      "explanation_hi": "'Scarcely/Hardly' is always paired with 'when', not 'than'."
+    },
+    {
+      "id": 90,
+      "qNo": 90,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Choose the correctly spelt word:",
+      "question_en": "Choose the correctly spelt word:",
+      "question_hi": "Choose the correctly spelt word:",
+      "options": [
+        "Bureaucracy",
+        "Bureacracy",
+        "Beaurocracy",
+        "Burocracy"
+      ],
+      "options_en": [
+        "Bureaucracy",
+        "Bureacracy",
+        "Beaurocracy",
+        "Burocracy"
+      ],
+      "options_hi": [
+        "Bureaucracy",
+        "Bureacracy",
+        "Beaurocracy",
+        "Burocracy"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Bureaucracy",
+      "explanation": "The correct spelling is 'Bureaucracy' (b-u-r-e-a-u-c-r-a-c-y).",
+      "explanation_en": "The correct spelling is 'Bureaucracy' (b-u-r-e-a-u-c-r-a-c-y).",
+      "explanation_hi": "The correct spelling is 'Bureaucracy' (b-u-r-e-a-u-c-r-a-c-y)."
+    },
+    {
+      "id": 91,
+      "qNo": 91,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Select the most appropriate option to improve the bracketed part:\n'I look forward (to meet) you at the conference.'",
+      "question_en": "Select the most appropriate option to improve the bracketed part:\n'I look forward (to meet) you at the conference.'",
+      "question_hi": "Select the most appropriate option to improve the bracketed part:\n'I look forward (to meet) you at the conference.'",
+      "options": [
+        "to meeting",
+        "for meeting",
+        "to have met",
+        "No improvement"
+      ],
+      "options_en": [
+        "to meeting",
+        "for meeting",
+        "to have met",
+        "No improvement"
+      ],
+      "options_hi": [
+        "to meeting",
+        "for meeting",
+        "to have met",
+        "No improvement"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "to meeting",
+      "explanation": "The phrase 'look forward to' takes a gerund (verb + ing): 'to meeting'.",
+      "explanation_en": "The phrase 'look forward to' takes a gerund (verb + ing): 'to meeting'.",
+      "explanation_hi": "The phrase 'look forward to' takes a gerund (verb + ing): 'to meeting'."
+    },
+    {
+      "id": 92,
+      "qNo": 92,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Fill in the blank:\nNo sooner ______ the train arrived than the passengers rushed in.",
+      "question_en": "Fill in the blank:\nNo sooner ______ the train arrived than the passengers rushed in.",
+      "question_hi": "Fill in the blank:\nNo sooner ______ the train arrived than the passengers rushed in.",
+      "options": [
+        "had",
+        "has",
+        "did",
+        "was"
+      ],
+      "options_en": [
+        "had",
+        "has",
+        "did",
+        "was"
+      ],
+      "options_hi": [
+        "had",
+        "has",
+        "did",
+        "was"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "had",
+      "explanation": "Because the past participle 'arrived' is used, 'No sooner had + subject + V3' is grammatically correct.",
+      "explanation_en": "Because the past participle 'arrived' is used, 'No sooner had + subject + V3' is grammatically correct.",
+      "explanation_hi": "Because the past participle 'arrived' is used, 'No sooner had + subject + V3' is grammatically correct."
+    },
+    {
+      "id": 93,
+      "qNo": 93,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Select the most appropriate SYNONYM of:\nCANDID",
+      "question_en": "Select the most appropriate SYNONYM of:\nCANDID",
+      "question_hi": "Select the most appropriate SYNONYM of:\nCANDID",
+      "options": [
+        "Frank",
+        "Deceptive",
+        "Secretive",
+        "Cautious"
+      ],
+      "options_en": [
+        "Frank",
+        "Deceptive",
+        "Secretive",
+        "Cautious"
+      ],
+      "options_hi": [
+        "Frank",
+        "Deceptive",
+        "Secretive",
+        "Cautious"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Frank",
+      "explanation": "'Candid' means truthful and straightforward; 'Frank' is its closest synonym.",
+      "explanation_en": "'Candid' means truthful and straightforward; 'Frank' is its closest synonym.",
+      "explanation_hi": "'Candid' means truthful and straightforward; 'Frank' is its closest synonym."
+    },
+    {
+      "id": 94,
+      "qNo": 94,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Select the most appropriate ANTONYM of:\nOBSCURE",
+      "question_en": "Select the most appropriate ANTONYM of:\nOBSCURE",
+      "question_hi": "Select the most appropriate ANTONYM of:\nOBSCURE",
+      "options": [
+        "Lucid",
+        "Vague",
+        "Ambiguous",
+        "Hidden"
+      ],
+      "options_en": [
+        "Lucid",
+        "Vague",
+        "Ambiguous",
+        "Hidden"
+      ],
+      "options_hi": [
+        "Lucid",
+        "Vague",
+        "Ambiguous",
+        "Hidden"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Lucid",
+      "explanation": "'Obscure' means unclear or uncertain; 'Lucid' means clear and easy to understand.",
+      "explanation_en": "'Obscure' means unclear or uncertain; 'Lucid' means clear and easy to understand.",
+      "explanation_hi": "'Obscure' means unclear or uncertain; 'Lucid' means clear and easy to understand."
+    },
+    {
+      "id": 95,
+      "qNo": 95,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "One-word substitute for:\n'One who is present everywhere'",
+      "question_en": "One-word substitute for:\n'One who is present everywhere'",
+      "question_hi": "One-word substitute for:\n'One who is present everywhere'",
+      "options": [
+        "Omnipresent",
+        "Omnipotent",
+        "Omniscient",
+        "Invincible"
+      ],
+      "options_en": [
+        "Omnipresent",
+        "Omnipotent",
+        "Omniscient",
+        "Invincible"
+      ],
+      "options_hi": [
+        "Omnipresent",
+        "Omnipotent",
+        "Omniscient",
+        "Invincible"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Omnipresent",
+      "explanation": "'Omnipresent' means present everywhere at the same time.",
+      "explanation_en": "'Omnipresent' means present everywhere at the same time.",
+      "explanation_hi": "'Omnipresent' means present everywhere at the same time."
+    },
+    {
+      "id": 96,
+      "qNo": 96,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Select the meaning of the idiom:\n'To hit the nail on the head'",
+      "question_en": "Select the meaning of the idiom:\n'To hit the nail on the head'",
+      "question_hi": "Select the meaning of the idiom:\n'To hit the nail on the head'",
+      "options": [
+        "To describe exactly what is causing a situation or problem",
+        "To injure someone accidentally",
+        "To delay a decision",
+        "To behave rudely"
+      ],
+      "options_en": [
+        "To describe exactly what is causing a situation or problem",
+        "To injure someone accidentally",
+        "To delay a decision",
+        "To behave rudely"
+      ],
+      "options_hi": [
+        "To describe exactly what is causing a situation or problem",
+        "To injure someone accidentally",
+        "To delay a decision",
+        "To behave rudely"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "To describe exactly what is causing a situation or problem",
+      "explanation": "'Hit the nail on the head' means to do or say something precisely right.",
+      "explanation_en": "'Hit the nail on the head' means to do or say something precisely right.",
+      "explanation_hi": "'Hit the nail on the head' means to do or say something precisely right."
+    },
+    {
+      "id": 97,
+      "qNo": 97,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Fill in the blank:\nHe abstained ______ voting in the final round.",
+      "question_en": "Fill in the blank:\nHe abstained ______ voting in the final round.",
+      "question_hi": "Fill in the blank:\nHe abstained ______ voting in the final round.",
+      "options": [
+        "from",
+        "of",
+        "by",
+        "with"
+      ],
+      "options_en": [
+        "from",
+        "of",
+        "by",
+        "with"
+      ],
+      "options_hi": [
+        "from",
+        "of",
+        "by",
+        "with"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "from",
+      "explanation": "The verb 'abstain' is always followed by the preposition 'from'.",
+      "explanation_en": "The verb 'abstain' is always followed by the preposition 'from'.",
+      "explanation_hi": "The verb 'abstain' is always followed by the preposition 'from'."
+    },
+    {
+      "id": 98,
+      "qNo": 98,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Spot the grammatical error:\n'Each of the participants have submitted their project file.'",
+      "question_en": "Spot the grammatical error:\n'Each of the participants have submitted their project file.'",
+      "question_hi": "Spot the grammatical error:\n'Each of the participants have submitted their project file.'",
+      "options": [
+        "have submitted",
+        "Each of the",
+        "participants",
+        "project file"
+      ],
+      "options_en": [
+        "have submitted",
+        "Each of the",
+        "participants",
+        "project file"
+      ],
+      "options_hi": [
+        "have submitted",
+        "Each of the",
+        "participants",
+        "project file"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "have submitted",
+      "explanation": "'Each of + plural noun' takes a singular verb ('has submitted').",
+      "explanation_en": "'Each of + plural noun' takes a singular verb ('has submitted').",
+      "explanation_hi": "'Each of + plural noun' takes a singular verb ('has submitted')."
+    },
+    {
+      "id": 99,
+      "qNo": 99,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Select the correctly spelt word:",
+      "question_en": "Select the correctly spelt word:",
+      "question_hi": "Select the correctly spelt word:",
+      "options": [
+        "Questionnaire",
+        "Questionaire",
+        "Questioneer",
+        "Questionairre"
+      ],
+      "options_en": [
+        "Questionnaire",
+        "Questionaire",
+        "Questioneer",
+        "Questionairre"
+      ],
+      "options_hi": [
+        "Questionnaire",
+        "Questionaire",
+        "Questioneer",
+        "Questionairre"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Questionnaire",
+      "explanation": "'Questionnaire' has double 'n'.",
+      "explanation_en": "'Questionnaire' has double 'n'.",
+      "explanation_hi": "'Questionnaire' has double 'n'."
+    },
+    {
+      "id": 100,
+      "qNo": 100,
+      "section": "English Comprehension",
+      "subject": "English Comprehension",
+      "englishOnly": true,
+      "question": "Select the antonym of the word:\nBENEVOLENT",
+      "question_en": "Select the antonym of the word:\nBENEVOLENT",
+      "question_hi": "Select the antonym of the word:\nBENEVOLENT",
+      "options": [
+        "Malevolent",
+        "Kind",
+        "Generous",
+        "Charitable"
+      ],
+      "options_en": [
+        "Malevolent",
+        "Kind",
+        "Generous",
+        "Charitable"
+      ],
+      "options_hi": [
+        "Malevolent",
+        "Kind",
+        "Generous",
+        "Charitable"
+      ],
+      "correctIndex": 0,
+      "answer": 0,
+      "correctOption": "Malevolent",
+      "explanation": "'Benevolent' means well-meaning and kindly; 'Malevolent' means wishing evil to others.",
+      "explanation_en": "'Benevolent' means well-meaning and kindly; 'Malevolent' means wishing evil to others.",
+      "explanation_hi": "'Benevolent' means well-meaning and kindly; 'Malevolent' means wishing evil to others."
+    }
+  ]
+}

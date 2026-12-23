@@ -1,0 +1,513 @@
+{
+  "id": "railway-science-set-2",
+  "section": "railway",
+  "title": "Railway science set 2",
+  "category": "Railway",
+  "group": "science",
+  "subSection": "science",
+  "durationMinutes": 20,
+  "positiveMarks": 1,
+  "negativeMarks": 0.33,
+  "questions": [
+    {
+      "id": 1,
+      "question_en": "What is the commercial unit of electrical energy used in household electricity bills?",
+      "question_hi": "घरेलू बिजली बिलों में प्रयुक्त विद्युत ऊर्जा का व्यावसायिक मात्रक (commercial unit) क्या है?",
+      "options_en": [
+        "Joule (J)",
+        "Watt (W)",
+        "Kilowatt-hour (kWh)",
+        "Volt-ampere (VA)"
+      ],
+      "options_hi": [
+        "जूल (J)",
+        "वाट (W)",
+        "किलोवाट-घंटा (kWh)",
+        "वोल्ट-एम्पियर (VA)"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ J (commonly called 1 unit of electricity).",
+      "explanation_hi": "1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ J (जिसे सामान्यतः 1 यूनिट बिजली कहा जाता है)।"
+    },
+    {
+      "id": 2,
+      "question_en": "Which part of the human eye controls the size of the pupil and thus regulates the amount of light entering the eye?",
+      "question_hi": "मानव नेत्र का कौन-सा भाग पुतली (pupil) के आकार को नियंत्रित करता है और नेत्र में प्रवेश करने वाले प्रकाश की मात्रा को नियमित करता है?",
+      "options_en": [
+        "Cornea",
+        "Iris",
+        "Ciliary muscles",
+        "Retina"
+      ],
+      "options_hi": [
+        "कॉर्निया",
+        "परितारिका (Iris)",
+        "पक्ष्माभी पेशियां",
+        "दृष्टिपटल (Retina)"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The iris is a dark muscular diaphragm behind the cornea that controls the size of the pupil.",
+      "explanation_hi": "परितारिका (Iris) कॉर्निया के पीछे स्थित एक गहरे रंग का पेशीय डायाफ्राम है जो पुतली के आकार को नियंत्रित करता है।"
+    },
+    {
+      "id": 3,
+      "question_en": "A concave lens has a focal length of 25 cm. What is the power of this lens in dioptres?",
+      "question_hi": "एक अवतल लेंस की फोकस दूरी 25 cm है। इस लेंस की क्षमता डायोप्टर (D) में कितनी है?",
+      "options_en": [
+        "+4.0 D",
+        "-4.0 D",
+        "+0.04 D",
+        "-0.04 D"
+      ],
+      "options_hi": [
+        "+4.0 D",
+        "-4.0 D",
+        "+0.04 D",
+        "-0.04 D"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "For a concave lens, f = -25 cm = -0.25 m. Power P = 1 / f (in m) = 1 / (-0.25) = -4.0 D.",
+      "explanation_hi": "अवतल लेंस के लिए f = -25 cm = -0.25 m। क्षमता P = 1 / f (मीटर में) = 1 / (-0.25) = -4.0 D।"
+    },
+    {
+      "id": 4,
+      "question_en": "Why is the danger signal light red in colour?",
+      "question_hi": "खतरे के संकेत का प्रकाश लाल रंग का क्यों होता है?",
+      "options_en": [
+        "Red light has the shortest wavelength",
+        "Red light is scattered the least by fog and smoke",
+        "Red light travels slowest in air",
+        "Red light undergoes maximum refraction"
+      ],
+      "options_hi": [
+        "लाल प्रकाश की तरंगदैर्ध्य सबसे कम होती है",
+        "कोहरे और धुएं द्वारा लाल प्रकाश का प्रकीर्णन सबसे कम होता है",
+        "वायु में लाल प्रकाश की चाल सबसे कम होती है",
+        "लाल प्रकाश का अपवर्तन अधिकतम होता है"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Red light has the longest wavelength among visible colours, so it is least scattered by fog or smoke and can be seen from a distance.",
+      "explanation_hi": "दृश्य प्रकाश में लाल रंग की तरंगदैर्ध्य सबसे अधिक होती है, जिससे कोहरे या धुएं में इसका प्रकीर्णन सबसे कम होता है और यह दूर से स्पष्ट दिखता है।"
+    },
+    {
+      "id": 5,
+      "question_en": "A force of 20 N acts on a body of mass 5 kg initially at rest for 3 seconds. What is the velocity acquired by the body?",
+      "question_hi": "विराम अवस्था में स्थित 5 kg द्रव्यमान की वस्तु पर 20 N का बल 3 सेकंड तक कार्य करता है। वस्तु द्वारा प्राप्त वेग कितना है?",
+      "options_en": [
+        "6 m/s",
+        "12 m/s",
+        "15 m/s",
+        "30 m/s"
+      ],
+      "options_hi": [
+        "6 m/s",
+        "12 m/s",
+        "15 m/s",
+        "30 m/s"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Acceleration a = F / m = 20 / 5 = 4 m/s². Since u = 0, v = u + at = 0 + 4 × 3 = 12 m/s.",
+      "explanation_hi": "त्वरण a = F / m = 20 / 5 = 4 m/s²। चूंकि u = 0, v = u + at = 0 + 4 × 3 = 12 m/s।"
+    },
+    {
+      "id": 6,
+      "question_en": "Inside a long straight solenoid carrying steady current, the magnetic field lines are:",
+      "question_hi": "स्थायी धारा प्रवाहित करने वाली एक लंबी सीधी परिनालिका (solenoid) के भीतर चुंबकीय क्षेत्र रेखाएं कैसी होती हैं?",
+      "options_en": [
+        "Circular and concentric",
+        "Parallel straight lines indicating a uniform magnetic field",
+        "Radial outward from the axis",
+        "Zero at every point"
+      ],
+      "options_hi": [
+        "वृत्ताकार और संकेंद्रित",
+        "समानांतर सीधी रेखाएं, जो एकसमान चुंबकीय क्षेत्र दर्शाती हैं",
+        "अक्ष से बाहर की ओर त्रिज्यीय",
+        "प्रत्येक बिंदु पर शून्य"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The magnetic field inside a current-carrying solenoid is uniform, represented by parallel straight field lines.",
+      "explanation_hi": "धारावाही परिनालिका के भीतर चुंबकीय क्षेत्र एकसमान होता है, जिसे समानांतर सीधी क्षेत्र रेखाओं द्वारा दर्शाया जाता है।"
+    },
+    {
+      "id": 7,
+      "question_en": "What is the value of acceleration due to gravity (g) on the surface of the Earth approximately?",
+      "question_hi": "पृथ्वी की सतह पर गुरुत्वीय त्वरण (g) का मान लगभग कितना होता है?",
+      "options_en": [
+        "6.67 m/s²",
+        "9.8 m/s²",
+        "11.2 m/s²",
+        "8.9 m/s²"
+      ],
+      "options_hi": [
+        "6.67 m/s²",
+        "9.8 m/s²",
+        "11.2 m/s²",
+        "8.9 m/s²"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The standard value of acceleration due to gravity near Earth's surface is approximately 9.8 m/s².",
+      "explanation_hi": "पृथ्वी की सतह के निकट गुरुत्वीय त्वरण का मान लगभग 9.8 m/s² होता है।"
+    },
+    {
+      "id": 8,
+      "question_en": "Which of the following is a non-contact force?",
+      "question_hi": "निम्नलिखित में से कौन-सा एक असंपर्क बल (non-contact force) है?",
+      "options_en": [
+        "Frictional force",
+        "Normal reaction force",
+        "Magnetic force",
+        "Tension in a string"
+      ],
+      "options_hi": [
+        "घर्षण बल",
+        "अभिलंब प्रतिक्रिया बल",
+        "चुंबकीय बल",
+        "डोरी में तनाव बल"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Magnetic force, gravitational force, and electrostatic force can act from a distance without physical contact.",
+      "explanation_hi": "चुंबकीय बल, गुरुत्वाकर्षण बल और स्थिरविद्युत बल बिना भौतिक संपर्क के दूरी से भी कार्य कर सकते हैं।"
+    },
+    {
+      "id": 9,
+      "question_en": "Which of the following chemical reactions is an example of a decomposition reaction?",
+      "question_hi": "निम्नलिखित में से कौन-सी रासायनिक अभिक्रिया वियोजन अभिक्रिया (decomposition reaction) का उदाहरण है?",
+      "options_en": [
+        "Zn + CuSO₄ → ZnSO₄ + Cu",
+        "2FeSO₄ → Fe₂O₃ + SO₂ + SO₃",
+        "NaOH + HCl → NaCl + H₂O",
+        "C + O₂ → CO₂"
+      ],
+      "options_hi": [
+        "Zn + CuSO₄ → ZnSO₄ + Cu",
+        "2FeSO₄ → Fe₂O₃ + SO₂ + SO₃",
+        "NaOH + HCl → NaCl + H₂O",
+        "C + O₂ → CO₂"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "On heating, ferrous sulphate crystals (FeSO₄·7H₂O) lose water and decompose into ferric oxide (Fe₂O₃), SO₂, and SO₃.",
+      "explanation_hi": "गर्म करने पर फेरस सल्फेट क्रिस्टल (FeSO₄·7H₂O) जल त्यागकर फेरिक ऑक्साइड (Fe₂O₃), SO₂ और SO₃ में विघटित हो जाते हैं।"
+    },
+    {
+      "id": 10,
+      "question_en": "What is the pH range of the human body for normal physiological functioning?",
+      "question_hi": "सामान्य जैविक क्रियाओं के लिए मानव शरीर का pH परास (range) क्या है?",
+      "options_en": [
+        "5.5 to 6.5",
+        "7.0 to 7.8",
+        "8.0 to 9.0",
+        "6.0 to 6.8"
+      ],
+      "options_hi": [
+        "5.5 से 6.5",
+        "7.0 से 7.8",
+        "8.0 से 9.0",
+        "6.0 से 6.8"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Living organisms can survive only in a narrow range of pH change; the human body works within the pH range of 7.0 to 7.8.",
+      "explanation_hi": "जीवित प्राणी केवल pH के एक संकीर्ण परास में ही जीवित रह सकते हैं; मानव शरीर 7.0 से 7.8 के pH परास में कार्य करता है।"
+    },
+    {
+      "id": 11,
+      "question_en": "Which acid is present in nettle plant stinging hair and ant stings?",
+      "question_hi": "नेटल पौधे के दंश वाले बालों और चींटी के डंक में कौन-सा अम्ल पाया जाता है?",
+      "options_en": [
+        "Acetic acid",
+        "Methanoic acid (Formic acid)",
+        "Citric acid",
+        "Tartaric acid"
+      ],
+      "options_hi": [
+        "एसिटिक अम्ल",
+        "मेथेनॉइक अम्ल (फॉर्मिक अम्ल)",
+        "सिट्रिक अम्ल",
+        "टार्टरिक अम्ल"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Stinging hair of nettle leaves and ant stings inject methanoic acid (HCOOH), causing a burning sensation.",
+      "explanation_hi": "नेटल की पत्तियों के चुभने वाले बाल और चींटी का डंक मेथेनॉइक अम्ल (HCOOH) छोड़ते हैं, जिससे जलन महसूस होती है।"
+    },
+    {
+      "id": 12,
+      "question_en": "Which metal is a liquid at room temperature and is extracted from its sulfide ore cinnabar (HgS)?",
+      "question_hi": "कौन-सी धातु कमरे के ताप पर द्रव अवस्था में होती है और अपने सल्फाइड अयस्क सिनेबार (HgS) से प्राप्त की जाती है?",
+      "options_en": [
+        "Gallium",
+        "Mercury",
+        "Bromine",
+        "Sodium"
+      ],
+      "options_hi": [
+        "गैलियम",
+        "पारा (Mercury)",
+        "ब्रोमीन",
+        "सोडियम"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Mercury (Hg) is a liquid metal at room temperature and is obtained by roasting cinnabar (HgS).",
+      "explanation_hi": "पारा (Hg) कमरे के ताप पर द्रव धातु है और सिनेबार (HgS) के भर्जन से प्राप्त किया जाता है।"
+    },
+    {
+      "id": 13,
+      "question_en": "What is the functional group present in carboxylic acids?",
+      "question_hi": "कार्बोक्सिलिक अम्लों में कौन-सा प्रकार्यात्मक समूह (functional group) उपस्थित होता है?",
+      "options_en": [
+        "-OH",
+        "-CHO",
+        "-COOH",
+        ">C=O"
+      ],
+      "options_hi": [
+        "-OH",
+        "-CHO",
+        "-COOH",
+        ">C=O"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "-COOH is the carboxylic acid group, -OH is alcohol, -CHO is aldehyde, and >C=O is ketone.",
+      "explanation_hi": "-COOH कार्बोक्सिलिक अम्ल समूह है, -OH ऐल्कोहॉल, -CHO ऐल्डिहाइड और >C=O कीटोन समूह है।"
+    },
+    {
+      "id": 14,
+      "question_en": "In the Modern Periodic Table, how does atomic size (atomic radius) vary across a period from left to right?",
+      "question_hi": "आधुनिक आवर्त सारणी में किसी आवर्त में बाएं से दाएं जाने पर परमाणु आकार (परमाणु त्रिज्या) में क्या परिवर्तन होता है?",
+      "options_en": [
+        "Increases",
+        "Decreases",
+        "Remains constant",
+        "First increases then becomes infinite"
+      ],
+      "options_hi": [
+        "बढ़ता है",
+        "घटता है",
+        "अपरिवर्तित रहता है",
+        "पहले बढ़ता है फिर अनंत हो जाता है"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Across a period from left to right, nuclear charge increases while electrons are added to the same shell, pulling electrons closer and decreasing atomic radius.",
+      "explanation_hi": "आवर्त में बाएं से दाएं जाने पर नाभिकीय आवेश बढ़ता है और इलेक्ट्रॉन उसी कोश में जुड़ते हैं, जिससे आकर्षण बढ़ता है और परमाणु त्रिज्या घटती है।"
+    },
+    {
+      "id": 15,
+      "question_en": "What is the chemical formula of bleaching powder?",
+      "question_hi": "विरंजक चूर्ण (bleaching powder) का रासायनिक सूत्र क्या है?",
+      "options_en": [
+        "CaCO₃",
+        "CaOCl₂",
+        "Na₂CO₃·10H₂O",
+        "Ca(OH)₂"
+      ],
+      "options_hi": [
+        "CaCO₃",
+        "CaOCl₂",
+        "Na₂CO₃·10H₂O",
+        "Ca(OH)₂"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Bleaching powder is produced by the action of chlorine on dry slaked lime [Ca(OH)₂] and has formula CaOCl₂.",
+      "explanation_hi": "शुष्क बुझे हुए चूने [Ca(OH)₂] पर क्लोरीन की क्रिया से विरंजक चूर्ण बनता है, जिसका सूत्र CaOCl₂ है।"
+    },
+    {
+      "id": 16,
+      "question_en": "Which property of carbon allows it to form long chains, branched chains, or rings with other carbon atoms?",
+      "question_hi": "कार्बन का कौन-सा गुण उसे अन्य कार्बन परमाणुओं के साथ लंबी श्रृंखला, शाखित श्रृंखला या वलय बनाने की क्षमता देता है?",
+      "options_en": [
+        "Allotropy",
+        "Catenation",
+        "Sublimation",
+        "Ductility"
+      ],
+      "options_hi": [
+        "अपरूपता",
+        "शृंखलन (Catenation)",
+        "ऊर्ध्वपातन",
+        "तन्यता"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Catenation is the unique ability of carbon to form strong covalent bonds with other carbon atoms, giving rise to large molecules.",
+      "explanation_hi": "शृंखलन (Catenation) कार्बन का वह गुण है जिससे वह अन्य कार्बन परमाणुओं के साथ प्रबल सहसंयोजक आबंध बनाकर बड़े अणु बनाता है।"
+    },
+    {
+      "id": 17,
+      "question_en": "Bile juice is produced by which organ and stored temporarily in which sac?",
+      "question_hi": "पित्त रस (bile juice) किस अंग द्वारा बनता है और किस थैली में अस्थायी रूप से संचित होता है?",
+      "options_en": [
+        "Produced by pancreas, stored in liver",
+        "Produced by liver, stored in gall bladder",
+        "Produced by stomach, stored in spleen",
+        "Produced by gall bladder, stored in liver"
+      ],
+      "options_hi": [
+        "अग्न्याशय में बनता है, यकृत में संचित होता है",
+        "यकृत में बनता है, पित्ताशय में संचित होता है",
+        "आमाशय में बनता है, प्लीहा में संचित होता है",
+        "पित्ताशय में बनता है, यकृत में संचित होता है"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Bile juice is secreted by the liver and stored in the gall bladder; it emulsifies large fat globules into smaller ones.",
+      "explanation_hi": "पित्त रस यकृत द्वारा स्रावित होता है और पित्ताशय में संचित रहता है; यह वसा की बड़ी गोलिकाओं को छोटी गोलिकाओं में पायसीकृत करता है।"
+    },
+    {
+      "id": 18,
+      "question_en": "Which structural and functional unit of the kidney filters blood to form urine?",
+      "question_hi": "वृक्क (kidney) की कौन-सी संरचनात्मक एवं क्रियात्मक इकाई रक्त को छानकर मूत्र बनाती है?",
+      "options_en": [
+        "Neuron",
+        "Nephron",
+        "Alveolus",
+        "Glomerulus alone"
+      ],
+      "options_hi": [
+        "न्यूरॉन",
+        "नेफ्रॉन (वृक्काणु)",
+        "कूपिका (Alveolus)",
+        "केवल ग्लोमेरुलस"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Each kidney contains a large number of filtration units called nephrons that filter nitrogenous wastes from blood.",
+      "explanation_hi": "प्रत्येक वृक्क में अनेक निस्यंदन इकाइयां होती हैं जिन्हें नेफ्रॉन कहते हैं, जो रक्त से नाइट्रोजनी अपशिष्ट छानती हैं।"
+    },
+    {
+      "id": 19,
+      "question_en": "In human beings, where does fertilization of the egg by sperm normally take place?",
+      "question_hi": "मनुष्यों में शुक्राणु द्वारा अंडाणु का निषेचन सामान्यतः कहां होता है?",
+      "options_en": [
+        "Uterus",
+        "Oviduct (Fallopian tube)",
+        "Ovary",
+        "Cervix"
+      ],
+      "options_hi": [
+        "गर्भाशय में",
+        "अंडवाहिनी (फैलोपियन ट्यूब) में",
+        "अंडाशय में",
+        "ग्रीवा में"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Fertilization typically takes place in the oviduct (fallopian tube), after which the fertilized egg (zygote) implants in the lining of the uterus.",
+      "explanation_hi": "निषेचन सामान्यतः अंडवाहिनी (फैलोपियन ट्यूब) में होता है, जिसके बाद युग्मनज गर्भाशय के स्तर में स्थापित होता है।"
+    },
+    {
+      "id": 20,
+      "question_en": "Which hormone regulates blood sugar levels and is secreted by the pancreas?",
+      "question_hi": "कौन-सा हार्मोन रक्त शर्करा (sugar) के स्तर को नियंत्रित करता है और अग्न्याशय द्वारा स्रावित होता है?",
+      "options_en": [
+        "Thyroxine",
+        "Adrenaline",
+        "Insulin",
+        "Estrogen"
+      ],
+      "options_hi": [
+        "थायरॉक्सिन",
+        "एड्रेनेलिन",
+        "इंसुलिन",
+        "एस्ट्रोजन"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Insulin, synthesized in the pancreas, helps regulate blood glucose levels; insufficient insulin secretion can lead to diabetes.",
+      "explanation_hi": "अग्न्याशय में बनने वाला इंसुलिन रक्त में शर्करा के स्तर को नियंत्रित करता है; इसकी कमी से मधुमेह (diabetes) हो सकता है।"
+    },
+    {
+      "id": 21,
+      "question_en": "Which of the following is a biodegradable substance?",
+      "question_hi": "निम्नलिखित में से कौन-सा एक जैव निम्नीकरणीय (biodegradable) पदार्थ है?",
+      "options_en": [
+        "DDT",
+        "Polythene bag",
+        "Vegetable peels",
+        "Aluminium foil"
+      ],
+      "options_hi": [
+        "DDT",
+        "पॉलिथीन बैग",
+        "सब्जियों के छिलके",
+        "एल्युमिनियम फॉयल"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Vegetable peels can be broken down into simpler substances by biological processes (saprophytes/decomposers), whereas plastics and DDT persist.",
+      "explanation_hi": "सब्जियों के छिलके जैविक प्रक्रियाओं द्वारा सरल पदार्थों में अपघटित हो जाते हैं, जबकि प्लास्टिक और DDT लंबे समय तक बने रहते हैं।"
+    },
+    {
+      "id": 22,
+      "question_en": "Which chemical is primarily responsible for the depletion of the stratospheric ozone layer?",
+      "question_hi": "समताप मंडल की ओजोन परत के क्षय (depletion) के लिए मुख्य रूप से कौन-सा रसायन उत्तरदायी है?",
+      "options_en": [
+        "Methane (CH₄)",
+        "Chlorofluorocarbons (CFCs)",
+        "Sulphur dioxide (SO₂)",
+        "Carbon monoxide (CO)"
+      ],
+      "options_hi": [
+        "मीथेन (CH₄)",
+        "क्लोरोफ्लोरोकार्बन (CFCs)",
+        "सल्फर डाइऑक्साइड (SO₂)",
+        "कार्बन मोनोऑक्साइड (CO)"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Chlorofluorocarbons (CFCs), used in refrigerants and fire extinguishers, are a major cause of ozone layer depletion.",
+      "explanation_hi": "प्रशीतकों और अग्निशामकों में प्रयुक्त क्लोरोफ्लोरोकार्बन (CFCs) ओजोन परत के क्षय का प्रमुख कारण हैं।"
+    },
+    {
+      "id": 23,
+      "question_en": "What is the role of platelets in human blood?",
+      "question_hi": "मानव रक्त में प्लेटलेट्स (बिंबाणु) की क्या भूमिका है?",
+      "options_en": [
+        "Transport of oxygen",
+        "Fighting pathogens",
+        "Blood clotting at the site of injury",
+        "Carrying digested food"
+      ],
+      "options_hi": [
+        "ऑक्सीजन का परिवहन",
+        "रोगजनकों से लड़ना",
+        "चोट के स्थान पर रक्त का थक्का जमाना",
+        "पचे हुए भोजन का वहन"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Platelets help plug leaks and clot blood at injury sites to prevent excessive blood loss.",
+      "explanation_hi": "प्लेटलेट्स चोट लगने पर रक्तस्राव रोकने के लिए रक्त का थक्का बनाने में मदद करते हैं।"
+    },
+    {
+      "id": 24,
+      "question_en": "Asexual reproduction by budding is commonly observed in which organism?",
+      "question_hi": "मुकुलन (budding) द्वारा अलैंगिक जनन सामान्यतः किस जीव में देखा जाता है?",
+      "options_en": [
+        "Amoeba",
+        "Hydra",
+        "Planaria",
+        "Spirogyra"
+      ],
+      "options_hi": [
+        "अमीबा",
+        "हाइड्रा",
+        "प्लेनेरिया",
+        "स्पाइरोगायरा"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Hydra reproduces asexually by budding using regenerative cells, where a bud grows into an outgrowth and detaches as a new individual.",
+      "explanation_hi": "हाइड्रा पुनरुद्भवन कोशिकाओं की मदद से मुकुलन द्वारा अलैंगिक जनन करता है, जिसमें उभार विकसित होकर नया जीव बनता है।"
+    },
+    {
+      "id": 25,
+      "question_en": "Which part of a flower develops into a fruit after fertilization?",
+      "question_hi": "निषेचन के बाद पुष्प का कौन-सा भाग फल (fruit) के रूप में विकसित होता है?",
+      "options_en": [
+        "Ovule",
+        "Ovary",
+        "Stigma",
+        "Sepal"
+      ],
+      "options_hi": [
+        "बीजांड (Ovule)",
+        "अंडाशय (Ovary)",
+        "वर्तिकाग्र (Stigma)",
+        "बाह्यदल"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "After fertilization, the ovary grows rapidly and ripens to form a fruit, while the ovules develop into seeds.",
+      "explanation_hi": "निषेचन के बाद अंडाशय तेजी से बढ़कर पकता है और फल बनाता है, जबकि बीजांड बीज में विकसित होते हैं।"
+    }
+  ]
+}

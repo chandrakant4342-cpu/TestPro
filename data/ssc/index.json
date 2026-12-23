@@ -1,0 +1,25 @@
+{
+  "exam": "SSC",
+  "section": "ssc",
+  "childIndexes": [
+    "./data/ssc/current-affairs/index.json",
+    "./data/ssc/economy/index.json",
+    "./data/ssc/english/index.json",
+    "./data/ssc/geography/index.json",
+    "./data/ssc/history/index.json",
+    "./data/ssc/maths/index.json",
+    "./data/ssc/polity/index.json",
+    "./data/ssc/reasoning/index.json",
+    "./data/ssc/science/index.json",
+    "./data/ssc/sectional/index.json",
+    "./data/ssc/ssc-cgl/index.json",
+    "./data/ssc/ssc-chsl/index.json",
+    "./data/ssc/ssc-cpo/index.json",
+    "./data/ssc/ssc-gd/index.json",
+    "./data/ssc/ssc-je/index.json",
+    "./data/ssc/ssc-mts/index.json",
+    "./data/ssc/ssc-steno/index.json",
+    "./data/ssc/static-gk/index.json"
+  ],
+  "sets": []
+}

@@ -1,0 +1,21 @@
+{
+  "exam": "Railway",
+  "section": "railway",
+  "group": "full-mock",
+  "subSection": "rrb-ntpc",
+  "subject": "RRB NTPC",
+  "marking": {
+    "correct": 1,
+    "wrong": -0.33,
+    "unattempted": 0
+  },
+  "defaultDurationMinutes": 90,
+  "setFiles": [
+    "./data/railway/rrb-ntpc/station-master-full-mock-1.json",
+    "./data/railway/rrb-ntpc/ntpc-cbt1-full-mock-2.json",
+    "./data/railway/rrb-ntpc/ntpc-cbt1-full-mock-3.json",
+    "./data/railway/rrb-ntpc/ntpc-cbt1-full-mock-4.json",
+    "./data/railway/rrb-ntpc/railway-ntpc-cbt-1.json"
+  ],
+  "sets": []
+}

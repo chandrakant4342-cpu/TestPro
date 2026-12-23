@@ -1,0 +1,21 @@
+{
+  "exam": "Railway",
+  "section": "railway",
+  "childIndexes": [
+    "./data/railway/current-affairs/index.json",
+    "./data/railway/economy/index.json",
+    "./data/railway/geography/index.json",
+    "./data/railway/group-d/index.json",
+    "./data/railway/history/index.json",
+    "./data/railway/maths/index.json",
+    "./data/railway/polity/index.json",
+    "./data/railway/reasoning/index.json",
+    "./data/railway/rpf-constable/index.json",
+    "./data/railway/rrb-alp/index.json",
+    "./data/railway/rrb-ntpc/index.json",
+    "./data/railway/science/index.json",
+    "./data/railway/sectional/index.json",
+    "./data/railway/static-gk/index.json"
+  ],
+  "sets": []
+}

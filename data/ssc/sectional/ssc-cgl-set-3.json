@@ -1,0 +1,513 @@
+{
+  "id": "ssc-cgl-set-3",
+  "section": "ssc",
+  "title": "SSC CGL SET 3",
+  "category": "SSC",
+  "group": "sectional",
+  "subSection": "sectional-test",
+  "durationMinutes": 15,
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "questions": [
+    {
+      "id": 1,
+      "question_en": "Consider the following statements regarding the India AI Impact Summit 2026:\n1. It was hosted at Bharat Mandapam in New Delhi under the IndiaAI Mission.\n2. Its theme focused on 'People, Planet, Progress'.\nWhich of the statements given above is/are correct?",
+      "question_hi": "इंडिया एआई इम्पैक्ट समिट (India AI Impact Summit) 2026 के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. इसका आयोजन इंडियाएआई मिशन (IndiaAI Mission) के तहत नई दिल्ली के भारत मंडपम में किया गया था।\n2. इसकी थीम 'पीपल, प्लैनेट, प्रोग्रेस' (People, Planet, Progress) पर केंद्रित थी।\nऊपर दिए गए कथनों में से कौन-सा/से सही है/हैं?",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. The India AI Impact Summit 2026 was held at Bharat Mandapam, New Delhi, under the IndiaAI Mission with the theme 'People, Planet, Progress'.",
+      "explanation_hi": "दोनों कथन सही हैं। इंडिया एआई इम्पैक्ट समिट 2026 का आयोजन इंडियाएआई मिशन के अंतर्गत नई दिल्ली के भारत मंडपम में 'पीपल, प्लैनेट, प्रोग्रेस' थीम के साथ किया गया था।"
+    },
+    {
+      "id": 2,
+      "question_en": "Consider the following pairs of summits/conferences in 2026 and their host cities:\n1. 9th Indian Ocean Conference – Port Louis\n2. 16th India-EU Summit – New Delhi\n3. 23rd BioAsia International Summit – Mumbai\nHow many of the pairs given above are correctly matched?",
+      "question_hi": "2026 के शिखर सम्मेलनों/आयोजनों और उनके मेजबान शहरों के निम्नलिखित युग्मों पर विचार कीजिए:\n1. 9वां हिंद महासागर सम्मेलन – पोर्ट लुइस\n2. 16वां भारत-ईयू शिखर सम्मेलन – नई दिल्ली\n3. 23वां बायोएशिया अंतर्राष्ट्रीय शिखर सम्मेलन – मुंबई\nऊपर दिए गए युग्मों में से कितने सही सुमेलित हैं?",
+      "options_en": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "options_hi": [
+        "केवल एक युग्म",
+        "केवल दो युग्म",
+        "सभी तीन युग्म",
+        "कोई भी युग्म नहीं"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Pairs 1 and 2 are correctly matched: the 9th Indian Ocean Conference was held in Port Louis (Mauritius) and the 16th India-EU Summit in New Delhi. The 23rd BioAsia International Summit was hosted in Hyderabad, not Mumbai.",
+      "explanation_hi": "युग्म 1 और 2 सही सुमेलित हैं: 9वां हिंद महासागर सम्मेलन पोर्ट लुइस (मॉरीशस) में और 16वां भारत-ईयू शिखर सम्मेलन नई दिल्ली में आयोजित हुआ। 23वां बायोएशिया अंतर्राष्ट्रीय शिखर सम्मेलन हैदराबाद में हुआ था, मुंबई में नहीं।"
+    },
+    {
+      "id": 3,
+      "question_en": "Consider the following statements regarding the Rajya Sabha in India:\n1. It is a permanent body and is not subject to dissolution.\n2. One-third of its members retire every second year.\nWhich of the statements given above is/are correct?",
+      "question_hi": "भारत में राज्यसभा के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. यह एक स्थायी सदन है और इसका विघटन नहीं होता है।\n2. इसके एक-तिहाई सदस्य प्रत्येक दूसरे वर्ष सेवानिवृत्त होते हैं।\nऊपर दिए गए कथनों में से कौन-सा/से सही है/हैं?",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. Under Article 83(1) of the Constitution, the Rajya Sabha is a continuous chamber with one-third of its members retiring every two years.",
+      "explanation_hi": "दोनों कथन सही हैं। संविधान के अनुच्छेद 83(1) के अनुसार राज्यसभा एक स्थायी सदन है और इसके एक-तिहाई सदस्य प्रत्येक दो वर्ष पर सेवानिवृत्त होते हैं।"
+    },
+    {
+      "id": 4,
+      "question_en": "With reference to the 2026 international events involving India, which of the following statements is/are correct?\n1. India hosted the 7th Agrivoltaics World Conference 2026 in New Delhi.\n2. India hosted the 10th India Mobile Congress 2026 at Yashobhoomi in New Delhi.",
+      "question_hi": "भारत से जुड़े 2026 के अंतर्राष्ट्रीय/प्रमुख आयोजनों के संदर्भ में निम्नलिखित में से कौन-सा/से कथन सही है/हैं?\n1. भारत ने नई दिल्ली में 7वें एग्रीवोल्टाइक्स वर्ल्ड कॉन्फ्रेंस 2026 की मेजबानी की।\n2. भारत ने नई दिल्ली के यशोभूमि में 10वें इंडिया मोबाइल कांग्रेस 2026 की मेजबानी की।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. In October 2026, India hosted the 7th Agrivoltaics World Conference in New Delhi and the 10th India Mobile Congress at Yashobhoomi, New Delhi.",
+      "explanation_hi": "दोनों कथन सही हैं। अक्टूबर 2026 में भारत ने नई दिल्ली में 7वें एग्रीवोल्टाइक्स वर्ल्ड कॉन्फ्रेंस और नई दिल्ली के यशोभूमि में 10वें इंडिया मोबाइल कांग्रेस की मेजबानी की।"
+    },
+    {
+      "id": 5,
+      "question_en": "Which of the following statements about the 'Money Bill' under Article 110 of the Indian Constitution is correct?",
+      "question_hi": "भारतीय संविधान के अनुच्छेद 110 के तहत 'धन विधेयक' (Money Bill) के बारे में निम्नलिखित में से कौन-सा कथन सही है?",
+      "options_en": [
+        "A Money Bill can be introduced in either House of Parliament",
+        "A Money Bill can be introduced only in the Lok Sabha with the prior recommendation of the President",
+        "The Rajya Sabha can reject or amend a Money Bill",
+        "A joint sitting of both Houses can be called to resolve a deadlock over a Money Bill"
+      ],
+      "options_hi": [
+        "धन विधेयक को संसद के किसी भी सदन में पेश किया जा सकता है",
+        "धन विधेयक केवल राष्ट्रपति की पूर्व सिफारिश से लोकसभा में पेश किया जा सकता है",
+        "राज्यसभा धन विधेयक को अस्वीकार या संशोधित कर सकती है",
+        "धन विधेयक पर गतिरोध दूर करने के लिए दोनों सदनों की संयुक्त बैठक बुलाई जा सकती है"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "A Money Bill can be introduced only in the Lok Sabha on the President's recommendation. The Rajya Sabha cannot amend or reject it (it may return it within 14 days with recommendations), and no joint sitting applies to a Money Bill.",
+      "explanation_hi": "धन विधेयक केवल राष्ट्रपति की पूर्व सिफारिश से लोकसभा में पेश किया जा सकता है। राज्यसभा इसे अस्वीकार या संशोधित नहीं कर सकती (14 दिनों के भीतर सिफारिशों सहित लौटा सकती है) और इस पर संयुक्त बैठक का प्रावधान नहीं है।"
+    },
+    {
+      "id": 6,
+      "question_en": "Consider the following statements regarding the 'Prakriti 2026' conference in New Delhi:\n1. It was an international conference focused on carbon markets.\n2. It was organised in New Delhi as part of India's carbon market framework.",
+      "question_hi": "नई दिल्ली में आयोजित 'प्रकृति 2026' (Prakriti 2026) सम्मेलन के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. यह कार्बन बाजारों (Carbon Markets) पर केंद्रित एक अंतर्राष्ट्रीय सम्मेलन था।\n2. इसका आयोजन भारत के कार्बन बाजार दृष्टिकोण को आगे बढ़ाने के लिए नई दिल्ली में किया गया था।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. Prakriti 2026 was held in New Delhi as the International Conference on Carbon Markets to advance India's carbon market initiatives.",
+      "explanation_hi": "दोनों कथन सही हैं। भारत के कार्बन बाजार दृष्टिकोण को आगे बढ़ाने के लिए नई दिल्ली में 'प्रकृति 2026' नामक अंतर्राष्ट्रीय कार्बन बाजार सम्मेलन आयोजित किया गया।"
+    },
+    {
+      "id": 7,
+      "question_en": "Match the following Indus Valley Civilization sites with their present-day Indian states:\n1. Lothal – Gujarat\n2. Kalibangan – Rajasthan\n3. Rakhigarhi – Haryana\nWhich of the pairs given above are correctly matched?",
+      "question_hi": "सिंधु घाटी सभ्यता के निम्नलिखित स्थलों और उनके वर्तमान भारतीय राज्यों का मिलान कीजिए:\n1. लोथल – गुजरात\n2. कालीबंगा – राजस्थान\n3. राखीगढ़ी – हरियाणा\nऊपर दिए गए युग्मों में से कौन-से सही सुमेलित हैं?",
+      "options_en": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "options_hi": [
+        "केवल 1 और 2",
+        "केवल 2 और 3",
+        "केवल 1 और 3",
+        "1, 2 और 3"
+      ],
+      "correctIndex": 3,
+      "explanation_en": "All three pairs are correctly matched: Lothal is in Gujarat (known for dockyard remains), Kalibangan is in Rajasthan, and Rakhigarhi is in Haryana.",
+      "explanation_hi": "तीनों युग्म सही सुमेलित हैं: लोथल गुजरात में है, कालीबंगा राजस्थान में है और राखीगढ़ी हरियाणा में स्थित है।"
+    },
+    {
+      "id": 8,
+      "question_en": "Consider the following statements regarding the '9th IONS Conclave of Chiefs 2026':\n1. It was hosted by the Indian Navy in Visakhapatnam.\n2. IONS stands for Indian Ocean Naval Symposium.",
+      "question_hi": "'9वें IONS कॉन्क्लेव ऑफ चीफ्स 2026' के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. इसकी मेजबानी भारतीय नौसेना ने विशाखापत्तनम में की।\n2. IONS का पूर्ण रूप इंडियन ओशन नेवल सिम्पोजियम (Indian Ocean Naval Symposium) है।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. The 9th IONS (Indian Ocean Naval Symposium) Conclave of Chiefs 2026 was hosted by the Indian Navy in Visakhapatnam.",
+      "explanation_hi": "दोनों कथन सही हैं। इंडियन ओशन नेवल सिम्पोजियम (IONS) के 9वें कॉन्क्लेव ऑफ चीफ्स 2026 की मेजबानी भारतीय नौसेना द्वारा विशाखापत्तनम में की गई।"
+    },
+    {
+      "id": 9,
+      "question_en": "Which of the following statements about 'Laterite Soil' in India is/are correct?\n1. It develops under conditions of high temperature and heavy rainfall with alternate wet and dry periods.\n2. It is generally rich in humus and nitrogen.",
+      "question_hi": "भारत में 'लैटेराइट मृदा' के बारे में निम्नलिखित में से कौन-सा/से कथन सही है/हैं?\n1. यह उच्च तापमान और भारी वर्षा तथा शुष्क व आर्द्र ऋतुओं के एकांतर क्रम में विकसित होती है।\n2. यह सामान्यतः ह्यूमस और नाइट्रोजन से समृद्ध होती है।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Statement 1 is correct; statement 2 is incorrect. Intense leaching under heavy rain washes away nutrients, leaving laterite soil generally poor in humus, nitrogen, and lime.",
+      "explanation_hi": "कथन 1 सही है, लेकिन कथन 2 गलत है। भारी वर्षा के कारण तीव्र निक्षालन (Leaching) से पोषक तत्व बह जाते हैं, जिससे लैटेराइट मृदा में सामान्यतः ह्यूमस, नाइट्रोजन और चूने की कमी होती है।"
+    },
+    {
+      "id": 10,
+      "question_en": "Consider the following statements regarding the 'Bharat Bodhan AI Conclave 2026':\n1. It was held at Bharat Mandapam in New Delhi.\n2. Its focus was on a sovereign AI ecosystem for education.",
+      "question_hi": "'भारत बोधन एआई कॉन्क्लेव 2026' के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. यह नई दिल्ली के भारत मंडपम में आयोजित हुआ था।\n2. इसका मुख्य फोकस शिक्षा के लिए संप्रभु एआई इकोसिस्टम (Sovereign AI Ecosystem for Education) पर था।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. The Bharat Bodhan AI Conclave 2026 took place at Bharat Mandapam, New Delhi, focusing on an inclusive, India-centric AI ecosystem for education.",
+      "explanation_hi": "दोनों कथन सही हैं। भारत बोधन एआई कॉन्क्लेव 2026 नई दिल्ली के भारत मंडपम में आयोजित हुआ और इसका उद्देश्य शिक्षा के लिए समावेशी व भारत-केंद्रित एआई इकोसिस्टम को बढ़ावा देना था।"
+    },
+    {
+      "id": 11,
+      "question_en": "With reference to the Bhakti and Sufi movements in medieval India, consider the following statements:\n1. Kabir's compositions are preserved in the Adi Granth (Guru Granth Sahib).\n2. Ramanuja propounded the philosophy of Advaita Vedanta.",
+      "question_hi": "मध्यकालीन भारत में भक्ति और सूफी आंदोलनों के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:\n1. कबीर की रचनाएँ आदि ग्रंथ (गुरु ग्रंथ साहिब) में संकलित हैं।\n2. रामानुज ने अद्वैत वेदांत (Advaita Vedanta) के दर्शन का प्रतिपादन किया।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Statement 1 is correct; statement 2 is incorrect. Ramanuja propounded Vishishtadvaita (qualified non-dualism), whereas Adi Shankaracharya is associated with Advaita Vedanta.",
+      "explanation_hi": "कथन 1 सही है, जबकि कथन 2 गलत है। रामानुज ने विशिष्टाद्वैत दर्शन का प्रतिपादन किया था, जबकि अद्वैत वेदांत का संबंध आदि शंकराचार्य से है।"
+    },
+    {
+      "id": 12,
+      "question_en": "Which of the following statements is/are correct about 'Wings India 2026'?\n1. It was held in Hyderabad.\n2. It focused on the civil aviation sector.",
+      "question_hi": "'विंग्स इंडिया 2026' (Wings India 2026) के बारे में निम्नलिखित में से कौन-सा/से कथन सही है/हैं?\n1. इसका आयोजन हैदराबाद में किया गया था।\n2. यह नागरिक उड्डयन क्षेत्र (Civil Aviation) पर केंद्रित था।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. Wings India 2026 was held at Begumpet Airport in Hyderabad focusing on Indian civil aviation.",
+      "explanation_hi": "दोनों कथन सही हैं। विंग्स इंडिया 2026 का आयोजन हैदराबाद के बेगमपेट हवाई अड्डे पर भारतीय नागरिक उड्डयन क्षेत्र पर केंद्रित होकर किया गया।"
+    },
+    {
+      "id": 13,
+      "question_en": "Consider the following statements regarding Photosynthesis in green plants:\n1. Oxygen evolved during photosynthesis comes from water (H2O), not carbon dioxide (CO2).\n2. Chlorophyll primarily absorbs light in the blue and red regions of the visible spectrum.",
+      "question_hi": "हरे पौधों में प्रकाश संश्लेषण (Photosynthesis) के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. प्रकाश संश्लेषण के दौरान निकलने वाली ऑक्सीजन जल (H2O) से आती है, कार्बन डाइऑक्साइड (CO2) से नहीं।\n2. क्लोरोफिल मुख्यतः दृश्य स्पेक्ट्रम के नीले और लाल क्षेत्रों में प्रकाश को अवशोषित करता है।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. Photolysis of water releases oxygen, and chlorophyll absorbs strongly in the blue and red wavelengths while reflecting green.",
+      "explanation_hi": "दोनों कथन सही हैं। जल के प्रकाश-अपघटन से ऑक्सीजन मुक्त होती है और क्लोरोफिल दृश्य प्रकाश के नीले व लाल भाग को अधिक अवशोषित करता है।"
+    },
+    {
+      "id": 14,
+      "question_en": "Consider the following statements regarding the 'World Circular Economy Forum 2026':\n1. India was announced to host it in Gandhinagar, Gujarat.\n2. It deals with resource efficiency and circular economy transitions.",
+      "question_hi": "'वर्ल्ड सर्कुलर इकोनॉमी फोरम 2026' के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. भारत द्वारा इसकी मेजबानी गुजरात के गांधीनगर में किए जाने की घोषणा की गई।\n2. यह संसाधन दक्षता और सर्कुलर इकोनॉमी से संबंधित है।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. Gandhinagar in Gujarat was slated to host the World Circular Economy Forum 2026 focusing on circular economy and sustainable resource use.",
+      "explanation_hi": "दोनों कथन सही हैं। गुजरात के गांधीनगर में वर्ल्ड सर्कुलर इकोनॉमी फोरम 2026 की मेजबानी तय की गई, जो सर्कुलर इकोनॉमी और सतत संसाधन उपयोग से जुड़ा मंच है।"
+    },
+    {
+      "id": 15,
+      "question_en": "Which of the following is a 'Statutory Body' in India rather than a 'Constitutional Body'?",
+      "question_hi": "निम्नलिखित में से कौन-सी संस्था भारत में 'संवैधानिक निकाय' के बजाय 'वैधानिक निकाय' (Statutory Body) है?",
+      "options_en": [
+        "Election Commission of India",
+        "Union Public Service Commission (UPSC)",
+        "National Human Rights Commission (NHRC)",
+        "Comptroller and Auditor General of India (CAG)"
+      ],
+      "options_hi": [
+        "भारत निर्वाचन आयोग",
+        "संघ लोक सेवा आयोग (UPSC)",
+        "राष्ट्रीय मानवाधिकार आयोग (NHRC)",
+        "भारत के नियंत्रक एवं महालेखा परीक्षक (CAG)"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "The National Human Rights Commission (NHRC) is a statutory body established under the Protection of Human Rights Act, 1993, whereas the ECI, UPSC, and CAG are provided directly in the Constitution.",
+      "explanation_hi": "राष्ट्रीय मानवाधिकार आयोग (NHRC) मानव अधिकार संरक्षण अधिनियम, 1993 के तहत स्थापित एक वैधानिक निकाय है, जबकि निर्वाचन आयोग, UPSC और CAG संवैधानिक निकाय हैं।"
+    },
+    {
+      "id": 16,
+      "question_en": "Consider the following statements about 'Sagarmanthan 2026':\n1. It was held in New Delhi.\n2. It brought together maritime leaders and stakeholders.",
+      "question_hi": "'सागरमंथन 2026' (Sagarmanthan 2026) के बारे में निम्नलिखित कथनों पर विचार कीजिए:\n1. इसका आयोजन नई दिल्ली में हुआ।\n2. इसमें समुद्री क्षेत्र के नीति निर्माताओं और हितधारकों ने भाग लिया।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. Sagarmanthan 2026 took place in New Delhi in October 2026 as a major maritime dialogue bringing global maritime leaders together.",
+      "explanation_hi": "दोनों कथन सही हैं। अक्टूबर 2026 में सागरमंथन 2026 का आयोजन नई दिल्ली में हुआ, जिसमें समुद्री क्षेत्र के प्रमुख नेतृत्वकर्ता और विशेषज्ञ शामिल हुए।"
+    },
+    {
+      "id": 17,
+      "question_en": "Consider the following statements regarding 'Fiscal Deficit' in the Union Budget:\n1. Fiscal deficit is the excess of total expenditure over total receipts excluding borrowings.\n2. Revenue deficit is always greater than or equal to fiscal deficit.",
+      "question_hi": "केंद्रीय बजट में 'राजकोषीय घाटे' (Fiscal Deficit) के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. उधार को छोड़कर कुल प्राप्तियों पर कुल व्यय की अधिकता ही राजकोषीय घाटा है।\n2. राजस्व घाटा सदैव राजकोषीय घाटे से अधिक या उसके बराबर होता है।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Statement 1 is correct; statement 2 is incorrect. Fiscal deficit equals total expenditure minus non-debt receipts (and generally indicates total borrowing requirements), whereas capital expenditure can make fiscal deficit larger than revenue deficit.",
+      "explanation_hi": "कथन 1 सही है, लेकिन कथन 2 गलत है। उधार के अलावा कुल प्राप्तियों पर कुल व्यय की अधिकता राजकोषीय घाटा कहलाती है; पूंजीगत व्यय के कारण राजकोषीय घाटा राजस्व घाटे से अधिक हो सकता है।"
+    },
+    {
+      "id": 18,
+      "question_en": "Which of the following statements about 'Sarnath' is/are correct?\n1. Gautama Buddha delivered his first sermon (Dhammachakkapavattana) at Sarnath.\n2. It is located near Varanasi in Uttar Pradesh.",
+      "question_hi": "'सारनाथ' के बारे में निम्नलिखित में से कौन-सा/से कथन सही है/हैं?\n1. गौतम बुद्ध ने सारनाथ में अपना पहला उपदेश (धम्मचक्रप्रवर्तन) दिया था।\n2. यह उत्तर प्रदेश में वाराणसी के समीप स्थित है।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. Located near Varanasi in Uttar Pradesh, Sarnath (ancient Rishipatana/Mrigadava) is where Buddha gave his first teaching after enlightenment.",
+      "explanation_hi": "दोनों कथन सही हैं। उत्तर प्रदेश में वाराणसी के पास स्थित सारनाथ में ज्ञान प्राप्ति के बाद भगवान बुद्ध ने अपना प्रथम उपदेश दिया था।"
+    },
+    {
+      "id": 19,
+      "question_en": "Consider the following statements regarding the '9th National Security Strategies Conference 2026':\n1. It was inaugurated in New Delhi.\n2. It focused on internal and national security dimensions.",
+      "question_hi": "'9वें राष्ट्रीय सुरक्षा रणनीति सम्मेलन 2026' के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. इसका उद्घाटन नई दिल्ली में किया गया।\n2. इसका फोकस आंतरिक और राष्ट्रीय सुरक्षा आयामों पर था।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. The two-day 9th National Security Strategies (NSS) Conference 2026 was inaugurated in New Delhi in August 2026 to deliberate on national and internal security issues.",
+      "explanation_hi": "दोनों कथन सही हैं। अगस्त 2026 में नई दिल्ली में दो दिवसीय 9वें राष्ट्रीय सुरक्षा रणनीति सम्मेलन 2026 का उद्घाटन हुआ, जिसमें राष्ट्रीय व आंतरिक सुरक्षा विषयों पर चर्चा की गई।"
+    },
+    {
+      "id": 20,
+      "question_en": "Which of the following pairs of physical quantities and their SI units is/are correctly matched?\n1. Force – Newton\n2. Power – Watt\n3. Pressure – Pascal",
+      "question_hi": "भौतिक राशियों और उनके SI मात्रकों के निम्नलिखित युग्मों में से कौन-से सही सुमेलित हैं?\n1. बल – न्यूटन\n2. शक्ति – वाट\n3. दाब – पास्कल",
+      "options_en": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "options_hi": [
+        "केवल 1 और 2",
+        "केवल 2 और 3",
+        "केवल 1 और 3",
+        "1, 2 और 3"
+      ],
+      "correctIndex": 3,
+      "explanation_en": "All three pairs are correctly matched: the SI unit of force is Newton (N), power is Watt (W), and pressure is Pascal (Pa).",
+      "explanation_hi": "तीनों युग्म सही सुमेलित हैं: बल का SI मात्रक न्यूटन (N), शक्ति का वाट (W) और दाब का पास्कल (Pa) है।"
+    },
+    {
+      "id": 21,
+      "question_en": "Consider the following statements regarding the 'PM Dhan-Dhaanya Krishi Yojana (DDKY)':\n1. It is related to the agriculture and farmers' welfare domain.\n2. A conclave on leveraging DDKY for farmer prosperity was held in New Delhi in 2026.",
+      "question_hi": "'पीएम धन-धान्य कृषि योजना (DDKY)' के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. यह कृषि और किसान कल्याण क्षेत्र से संबंधित है।\n2. 2026 में किसान समृद्धि के लिए DDKY के उपयोग पर एक कॉन्क्लेव नई दिल्ली में आयोजित हुआ।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. DDKY relates to agricultural development and farmer welfare, and a conclave on leveraging it for farmer prosperity was held in New Delhi in 2026.",
+      "explanation_hi": "दोनों कथन सही हैं। पीएम धन-धान्य कृषि योजना कृषि व किसान कल्याण से जुड़ी है और 2026 में नई दिल्ली में किसान समृद्धि के लिए इसके प्रभावी उपयोग पर कॉन्क्लेव आयोजित किया गया।"
+    },
+    {
+      "id": 22,
+      "question_en": "Which of the following statements about 'Fundamental Rights' in Part III of the Indian Constitution is/are correct?\n1. They are justiciable in nature, meaning citizens can move the Supreme Court for their enforcement.\n2. They are absolute and cannot be subjected to reasonable restrictions.",
+      "question_hi": "भारतीय संविधान के भाग III में वर्णित 'मौलिक अधिकारों' के बारे में निम्नलिखित में से कौन-सा/से कथन सही है/हैं?\n1. ये प्रकृति से वादयोग्य (Justiciable) हैं और नागरिक इनके प्रवर्तन के लिए सर्वोच्च न्यायालय जा सकते हैं।\n2. ये पूर्णतः निरपेक्ष (Absolute) हैं और इन पर युक्तियुक्त निबंधन (Reasonable Restrictions) नहीं लगाए जा सकते।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Statement 1 is correct; statement 2 is incorrect. Fundamental Rights are enforceable by courts (including under Article 32), but they are not absolute and are subject to reasonable restrictions in the interest of sovereignty, public order, morality, etc.",
+      "explanation_hi": "कथन 1 सही है, जबकि कथन 2 गलत है। मौलिक अधिकार न्यायिक रूप से प्रवर्तनीय (अनुच्छेद 32 आदि) हैं, लेकिन ये निरपेक्ष नहीं हैं और इन पर संप्रभुता, लोक व्यवस्था व नैतिकता आदि के आधार पर युक्तियुक्त निबंधन लगाए जा सकते हैं।"
+    },
+    {
+      "id": 23,
+      "question_en": "Consider the following statements regarding the 'National Conference on Cold Water Fisheries' held in 2026:\n1. It was organised in Srinagar, Jammu and Kashmir.\n2. It focused on cold water fisheries development.",
+      "question_hi": "2026 में आयोजित 'कोल्ड वाटर फिशरीज पर राष्ट्रीय सम्मेलन' के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. इसका आयोजन जम्मू-कश्मीर के श्रीनगर में किया गया था।\n2. यह शीत जल मत्स्य पालन (Cold Water Fisheries) के विकास पर केंद्रित था।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. The National Conference on Cold Water Fisheries was held at SKICC in Srinagar, Jammu and Kashmir, focusing on cold water fisheries.",
+      "explanation_hi": "दोनों कथन सही हैं। कोल्ड वाटर फिशरीज पर राष्ट्रीय सम्मेलन जम्मू-कश्मीर के श्रीनगर स्थित SKICC में आयोजित हुआ और यह शीत जल मत्स्य पालन पर केंद्रित था।"
+    },
+    {
+      "id": 24,
+      "question_en": "Which of the following organelles in a eukaryotic cell contains its own circular DNA and ribosomes and is often called the 'powerhouse of the cell'?",
+      "question_hi": "यूकेरियोटिक कोशिका के निम्नलिखित में से किस कोशिकांग में अपना स्वयं का वृत्ताकार DNA और राइबोसोम पाया जाता है तथा इसे 'कोशिका का ऊर्जा गृह' (Powerhouse of the Cell) कहा जाता है?",
+      "options_en": [
+        "Endoplasmic Reticulum",
+        "Mitochondrion",
+        "Lysosome",
+        "Vacuole"
+      ],
+      "options_hi": [
+        "अंतर्द्रव्यी जालिका (Endoplasmic Reticulum)",
+        "माइटोकॉन्ड्रिया (Mitochondrion)",
+        "लाइसोसोम (Lysosome)",
+        "रिक्तिका (Vacuole)"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Mitochondria generate ATP via cellular respiration and possess their own circular DNA and 70S-like ribosomes, supporting the endosymbiotic theory.",
+      "explanation_hi": "माइटोकॉन्ड्रिया कोशिकीय श्वसन के माध्यम से ATP का निर्माण करते हैं और इनमें स्वयं का वृत्ताकार DNA व राइबोसोम होता है, इसलिए इन्हें कोशिका का ऊर्जा गृह कहा जाता है।"
+    },
+    {
+      "id": 25,
+      "question_en": "Consider the following statements regarding 'SHe-Box' conference/initiatives in 2026:\n1. It is associated with women's workplace safety.\n2. The national conference on women's workplace safety (SHe-Box) in 2026 was held in New Delhi.",
+      "question_hi": "2026 में 'SHe-Box' से संबंधित सम्मेलन/पहल के संबंध में निम्नलिखित कथनों पर विचार कीजिए:\n1. यह कार्यस्थल पर महिलाओं की सुरक्षा से जुड़ी है।\n2. 2026 में कार्यस्थल पर महिलाओं की सुरक्षा (SHe-Box) पर राष्ट्रीय सम्मेलन नई दिल्ली में आयोजित हुआ।",
+      "options_en": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "options_hi": [
+        "केवल 1",
+        "केवल 2",
+        "1 और 2 दोनों",
+        "न तो 1 और न ही 2"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Both statements are correct. SHe-Box relates to women's workplace safety, and the national conference on the subject in 2026 was held at Vigyan Bhawan, New Delhi.",
+      "explanation_hi": "दोनों कथन सही हैं। SHe-Box कार्यस्थल पर महिलाओं की सुरक्षा से संबंधित है और 2026 में इस विषय पर राष्ट्रीय सम्मेलन नई दिल्ली के विज्ञान भवन में आयोजित हुआ।"
+    }
+  ]
+}

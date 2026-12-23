@@ -1,0 +1,513 @@
+{
+  "id": "railway-science-set-1",
+  "section": "railway",
+  "title": "Railway science set 1",
+  "category": "Railway",
+  "group": "science",
+  "subSection": "science",
+  "durationMinutes": 20,
+  "positiveMarks": 1,
+  "negativeMarks": 0.33,
+  "questions": [
+    {
+      "id": 1,
+      "question_en": "An object of mass 10 kg is moving with a uniform velocity of 4 m/s. What is the kinetic energy possessed by the object?",
+      "question_hi": "10 kg द्रव्यमान की एक वस्तु 4 m/s के एकसमान वेग से गति कर रही है। वस्तु में निहित गतिज ऊर्जा कितनी है?",
+      "options_en": [
+        "40 J",
+        "80 J",
+        "160 J",
+        "20 J"
+      ],
+      "options_hi": [
+        "40 J",
+        "80 J",
+        "160 J",
+        "20 J"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Kinetic Energy (KE) = 1/2 × m × v² = 1/2 × 10 × 4² = 5 × 16 = 80 J.",
+      "explanation_hi": "गतिज ऊर्जा (KE) = 1/2 × m × v² = 1/2 × 10 × 4² = 5 × 16 = 80 J।"
+    },
+    {
+      "id": 2,
+      "question_en": "If the focal length of a spherical mirror is +20 cm, then the mirror is:",
+      "question_hi": "यदि किसी गोलीय दर्पण की फोकस दूरी +20 cm है, तो वह दर्पण है:",
+      "options_en": [
+        "Concave mirror",
+        "Convex mirror",
+        "Plane mirror",
+        "Cylindrical mirror"
+      ],
+      "options_hi": [
+        "अवतल दर्पण",
+        "उत्तल दर्पण",
+        "समतल दर्पण",
+        "बेलनाकार दर्पण"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "According to the New Cartesian Sign Convention, a convex mirror always has a positive focal length (+f), whereas a concave mirror has a negative focal length (-f).",
+      "explanation_hi": "नई कार्तीय चिह्न परिपाटी के अनुसार, उत्तल दर्पण की फोकस दूरी सदैव धनात्मक (+f) होती है, जबकि अवतल दर्पण की ऋणात्मक (-f) होती है।"
+    },
+    {
+      "id": 3,
+      "question_en": "Two resistors of 6 Ω and 12 Ω are connected in parallel across a battery. What is their equivalent resistance?",
+      "question_hi": "6 Ω और 12 Ω के दो प्रतिरोधक एक बैटरी के साथ समानांतर क्रम (parallel) में जुड़े हैं। उनका तुल्य प्रतिरोध कितना है?",
+      "options_en": [
+        "18 Ω",
+        "9 Ω",
+        "4 Ω",
+        "2 Ω"
+      ],
+      "options_hi": [
+        "18 Ω",
+        "9 Ω",
+        "4 Ω",
+        "2 Ω"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "1/Req = 1/6 + 1/12 = (2 + 1)/12 = 3/12 = 1/4 ⇒ Req = 4 Ω.",
+      "explanation_hi": "1/Req = 1/6 + 1/12 = (2 + 1)/12 = 3/12 = 1/4 ⇒ Req = 4 Ω।"
+    },
+    {
+      "id": 4,
+      "question_en": "Which phenomenon of light is responsible for the twinkling of stars in the night sky?",
+      "question_hi": "रात के आकाश में तारों के टिमटिमाने के लिए प्रकाश की कौन-सी घटना उत्तरदायी है?",
+      "options_en": [
+        "Total internal reflection",
+        "Atmospheric refraction",
+        "Dispersion of light",
+        "Scattering of light"
+      ],
+      "options_hi": [
+        "पूर्ण आंतरिक परावर्तन",
+        "वायुमंडलीय अपवर्तन",
+        "प्रकाश का वर्ण विक्षेपण",
+        "प्रकाश का प्रकीर्णन"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The twinkling of a star is due to atmospheric refraction of starlight passing through Earth's atmosphere with gradually changing refractive index.",
+      "explanation_hi": "तारों का टिमटिमाना पृथ्वी के वायुमंडल के बदलते अपवर्तनांक से गुजरने वाले तारे के प्रकाश के वायुमंडलीय अपवर्तन के कारण होता है।"
+    },
+    {
+      "id": 5,
+      "question_en": "An electric bulb is rated 220 V and 110 W. When it is operated on 110 V, the power consumed will be:",
+      "question_hi": "एक विद्युत बल्ब पर 220 V और 110 W अंकित है। जब इसे 110 V पर चलाया जाता है, तो इसके द्वारा उपभुक्त शक्ति कितनी होगी?",
+      "options_en": [
+        "110 W",
+        "55 W",
+        "27.5 W",
+        "220 W"
+      ],
+      "options_hi": [
+        "110 W",
+        "55 W",
+        "27.5 W",
+        "220 W"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Resistance of bulb R = V²/P = (220 × 220)/110 = 440 Ω. At 110 V, P' = V'²/R = (110 × 110)/440 = 27.5 W.",
+      "explanation_hi": "बल्ब का प्रतिरोध R = V²/P = (220 × 220)/110 = 440 Ω। 110 V पर, P' = V'²/R = (110 × 110)/440 = 27.5 W।"
+    },
+    {
+      "id": 6,
+      "question_en": "Which rule is used to determine the direction of induced current in a conductor moving in a magnetic field?",
+      "question_hi": "चुंबकीय क्षेत्र में गतिमान चालक में प्रेरित धारा की दिशा ज्ञात करने के लिए किस नियम का उपयोग किया जाता है?",
+      "options_en": [
+        "Fleming's Left-Hand Rule",
+        "Fleming's Right-Hand Rule",
+        "Right-Hand Thumb Rule",
+        "Ohm's Law"
+      ],
+      "options_hi": [
+        "फ्लेमिंग का बाएं हाथ का नियम",
+        "फ्लेमिंग का दाएं हाथ का नियम",
+        "दाएं हाथ के अंगूठे का नियम",
+        "ओम का नियम"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Fleming's Right-Hand Rule gives the direction of induced current (generator principle), whereas Fleming's Left-Hand Rule gives the direction of force on a current-carrying conductor (motor principle).",
+      "explanation_hi": "फ्लेमिंग का दाएं हाथ का नियम प्रेरित धारा की दिशा (जनरेटर सिद्धांत) बताता है, जबकि बाएं हाथ का नियम धारावाही चालक पर लगने वाले बल की दिशा (मोटर सिद्धांत) बताता है।"
+    },
+    {
+      "id": 7,
+      "question_en": "What is the SI unit of resistivity of a conductor?",
+      "question_hi": "किसी चालक की प्रतिरोधकता (resistivity) का SI मात्रक क्या है?",
+      "options_en": [
+        "Ohm (Ω)",
+        "Ohm-metre (Ω m)",
+        "Siemens (S)",
+        "Volt/Ampere"
+      ],
+      "options_hi": [
+        "ओम (Ω)",
+        "ओम-मीटर (Ω m)",
+        "सीमेंस (S)",
+        "वोल्ट/एम्पियर"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Since R = ρ(l/A), ρ = R·A/l, so its SI unit is Ω·m²/m = Ω m (Ohm-metre).",
+      "explanation_hi": "चूंकि R = ρ(l/A), इसलिए ρ = R·A/l, जिसका SI मात्रक Ω·m²/m = Ω m (ओम-मीटर) होता है।"
+    },
+    {
+      "id": 8,
+      "question_en": "A sound wave has a frequency of 2 kHz and wavelength 35 cm. How long will it take to travel 1.4 km?",
+      "question_hi": "एक ध्वनि तरंग की आवृत्ति 2 kHz और तरंगदैर्ध्य 35 cm है। इसे 1.4 km की दूरी तय करने में कितना समय लगेगा?",
+      "options_en": [
+        "1 second",
+        "2 seconds",
+        "4 seconds",
+        "0.5 seconds"
+      ],
+      "options_hi": [
+        "1 सेकंड",
+        "2 सेकंड",
+        "4 सेकंड",
+        "0.5 सेकंड"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Speed v = f × λ = 2000 Hz × 0.35 m = 700 m/s. Time t = Distance / Speed = 1400 m / 700 m/s = 2 seconds.",
+      "explanation_hi": "चाल v = f × λ = 2000 Hz × 0.35 m = 700 m/s। समय t = दूरी / चाल = 1400 m / 700 m/s = 2 सेकंड।"
+    },
+    {
+      "id": 9,
+      "question_en": "In the reaction: Fe₂O₃ + 2Al → Al₂O₃ + 2Fe, which substance acts as the reducing agent?",
+      "question_hi": "अभिक्रिया Fe₂O₃ + 2Al → Al₂O₃ + 2Fe में कौन-सा पदार्थ अपचायक (reducing agent) के रूप में कार्य करता है?",
+      "options_en": [
+        "Fe₂O₃",
+        "Al",
+        "Al₂O₃",
+        "Fe"
+      ],
+      "options_hi": [
+        "Fe₂O₃",
+        "Al",
+        "Al₂O₃",
+        "Fe"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Aluminium (Al) gets oxidized to Al₂O₃ and reduces Fe₂O₃ to Fe; hence Al is the reducing agent (Thermite reaction).",
+      "explanation_hi": "एल्युमिनियम (Al) ऑक्सीकृत होकर Al₂O₃ बनाता है और Fe₂O₃ को Fe में अपचयित करता है; अतः Al अपचायक है (थर्मिट अभिक्रिया)।"
+    },
+    {
+      "id": 10,
+      "question_en": "Which gas is evolved when dilute hydrochloric acid reacts with sodium hydrogencarbonate (baking soda)?",
+      "question_hi": "तनु हाइड्रोक्लोरिक अम्ल की सोडियम हाइड्रोजनकार्बोनेट (बेकिंग सोडा) से अभिक्रिया होने पर कौन-सी गैस निकलती है?",
+      "options_en": [
+        "Hydrogen (H₂)",
+        "Oxygen (O₂)",
+        "Carbon dioxide (CO₂)",
+        "Chlorine (Cl₂)"
+      ],
+      "options_hi": [
+        "हाइड्रोजन (H₂)",
+        "ऑक्सीजन (O₂)",
+        "कार्बन डाइऑक्साइड (CO₂)",
+        "क्लोरीन (Cl₂)"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "NaHCO₃ + HCl → NaCl + H₂O + CO₂↑. Carbon dioxide turns lime water milky.",
+      "explanation_hi": "NaHCO₃ + HCl → NaCl + H₂O + CO₂↑। कार्बन डाइऑक्साइड चूने के पानी को दूधिया कर देती है।"
+    },
+    {
+      "id": 11,
+      "question_en": "What is the chemical formula of Plaster of Paris, and at what temperature is gypsum heated to obtain it?",
+      "question_hi": "प्लास्टर ऑफ पेरिस का रासायनिक सूत्र क्या है, और इसे प्राप्त करने के लिए जिप्सम को किस तापमान पर गर्म किया जाता है?",
+      "options_en": [
+        "CaSO₄·2H₂O at 373 K",
+        "CaSO₄·½H₂O at 373 K",
+        "CaSO₄·½H₂O at 273 K",
+        "CaOCl₂ at 373 K"
+      ],
+      "options_hi": [
+        "373 K पर CaSO₄·2H₂O",
+        "373 K पर CaSO₄·½H₂O",
+        "273 K पर CaSO₄·½H₂O",
+        "373 K पर CaOCl₂"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "On heating gypsum (CaSO₄·2H₂O) at 373 K (100°C), it loses water molecules and becomes calcium sulphate hemihydrate (CaSO₄·½H₂O), known as Plaster of Paris.",
+      "explanation_hi": "जिप्सम (CaSO₄·2H₂O) को 373 K (100°C) पर गर्म करने पर यह जल के अणु त्यागकर कैल्शियम सल्फेट हेमीहाइड्रेट (CaSO₄·½H₂O) बनाता है, जिसे प्लास्टर ऑफ पेरिस कहते हैं।"
+    },
+    {
+      "id": 12,
+      "question_en": "Which of the following pairs of metals reacts with cold water violently to produce hydrogen gas?",
+      "question_hi": "निम्नलिखित में से धातुओं का कौन-सा युग्म ठंडे जल के साथ तीव्रता से अभिक्रिया करके हाइड्रोजन गैस उत्पन्न करता है?",
+      "options_en": [
+        "Iron and Zinc",
+        "Sodium and Potassium",
+        "Magnesium and Aluminium",
+        "Copper and Silver"
+      ],
+      "options_hi": [
+        "आयरन और जिंक",
+        "सोडियम और पोटैशियम",
+        "मैग्नीशियम और एल्युमिनियम",
+        "कॉपर और सिल्वर"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Metals like Potassium (K) and Sodium (Na) react violently with cold water in an exothermic reaction where the evolved hydrogen immediately catches fire.",
+      "explanation_hi": "पोटैशियम (K) और सोडियम (Na) जैसी धातुएं ठंडे जल से तीव्र ऊष्माक्षेपी अभिक्रिया करती हैं, जिससे निकली हाइड्रोजन तुरंत आग पकड़ लेती है।"
+    },
+    {
+      "id": 13,
+      "question_en": "What is the general formula of alkynes, a homologous series of unsaturated hydrocarbons?",
+      "question_hi": "असंतृप्त हाइड्रोकार्बन की समजातीय श्रेणी ऐल्काइन (alkynes) का सामान्य सूत्र क्या है?",
+      "options_en": [
+        "CₙH₂ₙ₊₂",
+        "CₙH₂ₙ",
+        "CₙH₂ₙ₋₂",
+        "CₙH₂ₙ₊₁"
+      ],
+      "options_hi": [
+        "CₙH₂ₙ₊₂",
+        "CₙH₂ₙ",
+        "CₙH₂ₙ₋₂",
+        "CₙH₂ₙ₊₁"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Alkanes have general formula CₙH₂ₙ₊₂, Alkenes have CₙH₂ₙ, and Alkynes (containing at least one triple bond) have CₙH₂ₙ₋₂.",
+      "explanation_hi": "ऐल्केन का सामान्य सूत्र CₙH₂ₙ₊₂, ऐल्कीन का CₙH₂ₙ, और ऐल्काइन (कम से कम एक त्रि-आबंध वाले) का CₙH₂ₙ₋₂ होता है।"
+    },
+    {
+      "id": 14,
+      "question_en": "An element 'X' has atomic number 17. To which period and group of the Modern Periodic Table does it belong?",
+      "question_hi": "एक तत्व 'X' का परमाणु क्रमांक 17 है। यह आधुनिक आवर्त सारणी के किस आवर्त और समूह से संबंधित है?",
+      "options_en": [
+        "Period 3, Group 17",
+        "Period 2, Group 17",
+        "Period 3, Group 15",
+        "Period 4, Group 17"
+      ],
+      "options_hi": [
+        "आवर्त 3, समूह 17",
+        "आवर्त 2, समूह 17",
+        "आवर्त 3, समूह 15",
+        "आवर्त 4, समूह 17"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Electronic configuration of atomic number 17 (Chlorine) is 2, 8, 7. Since it has 3 shells, it belongs to Period 3, and with 7 valence electrons, it belongs to Group 17.",
+      "explanation_hi": "परमाणु क्रमांक 17 (क्लोरीन) का इलेक्ट्रॉनिक विन्यास 2, 8, 7 है। 3 कोश होने के कारण यह आवर्त 3 में और 7 संयोजी इलेक्ट्रॉन होने के कारण समूह 17 में आता है।"
+    },
+    {
+      "id": 15,
+      "question_en": "Which process is used to convert sulfide ores into oxides by heating strongly in the presence of excess air?",
+      "question_hi": "अतिरिक्त वायु की उपस्थिति में अधिक तापमान पर गर्म करके सल्फाइड अयस्कों को ऑक्साइड में परिवर्तित करने की प्रक्रिया क्या कहलाती है?",
+      "options_en": [
+        "Calcination",
+        "Roasting",
+        "Smelting",
+        "Electrolysis"
+      ],
+      "options_hi": [
+        "निस्तापन (Calcination)",
+        "भर्जन (Roasting)",
+        "प्रगलन (Smelting)",
+        "विद्युत अपघटन (Electrolysis)"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Roasting heats sulfide ores in excess air to form oxides, whereas Calcination heats carbonate ores in limited air.",
+      "explanation_hi": "भर्जन (Roasting) में सल्फाइड अयस्कों को अधिक वायु में गर्म कर ऑक्साइड बनाया जाता है, जबकि निस्तापन (Calcination) में कार्बोनेट अयस्कों को सीमित वायु में गर्म किया जाता है।"
+    },
+    {
+      "id": 16,
+      "question_en": "Which solution turns red litmus blue and has a pH value of approximately 10?",
+      "question_hi": "कौन-सा विलयन लाल लिटमस को नीला कर देता है और जिसका pH मान लगभग 10 होता है?",
+      "options_en": [
+        "Lemon juice",
+        "Gastric juice",
+        "Milk of magnesia",
+        "Pure distilled water"
+      ],
+      "options_hi": [
+        "नींबू का रस",
+        "जठर रस",
+        "मिल्क ऑफ मैग्नीशिया",
+        "शुद्ध आसुत जल"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Milk of magnesia (Mg(OH)₂) is a mild base with pH ~10 that neutralizes excess stomach acid and turns red litmus blue.",
+      "explanation_hi": "मिल्क ऑफ मैग्नीशिया (Mg(OH)₂) एक दुर्बल क्षारक है जिसका pH ~10 होता है; यह पेट की अतिरिक्त अम्लता को उदासीन करता है और लाल लिटमस को नीला करता है।"
+    },
+    {
+      "id": 17,
+      "question_en": "In human cells, breakdown of pyruvate to give carbon dioxide, water, and energy takes place in which organelle?",
+      "question_hi": "मानव कोशिकाओं में पायरुवेट के विखंडन से कार्बन डाइऑक्साइड, जल और ऊर्जा बनने की क्रिया किस कोशिकांग में होती है?",
+      "options_en": [
+        "Cytoplasm",
+        "Mitochondria",
+        "Ribosome",
+        "Chloroplast"
+      ],
+      "options_hi": [
+        "कोशिकाद्रव्य",
+        "माइटोकॉन्ड्रिया",
+        "राइबोसोम",
+        "हरितलवक"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Aerobic breakdown of pyruvate using oxygen takes place inside the mitochondria, releasing a large amount of ATP energy.",
+      "explanation_hi": "ऑक्सीजन की उपस्थिति में पायरुवेट का वायवीय विखंडन माइटोकॉन्ड्रिया में होता है, जिससे अत्यधिक मात्रा में ATP ऊर्जा मुक्त होती है।"
+    },
+    {
+      "id": 18,
+      "question_en": "Which part of the human brain is responsible for maintaining posture and balance of the body?",
+      "question_hi": "मानव मस्तिष्क का कौन-सा भाग शरीर की संस्थिति (posture) और संतुलन बनाए रखने के लिए उत्तरदायी है?",
+      "options_en": [
+        "Cerebrum",
+        "Medulla",
+        "Cerebellum",
+        "Hypothalamus"
+      ],
+      "options_hi": [
+        "प्रमस्तिष्क (Cerebrum)",
+        "मेडुला (Medulla)",
+        "अनुमस्तिष्क (Cerebellum)",
+        "हाइपोथैलेमस (Hypothalamus)"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "The cerebellum (part of hindbrain) controls precision of voluntary actions and maintains posture and equilibrium of the body.",
+      "explanation_hi": "अनुमस्तिष्क (पश्चमस्तिष्क का भाग) ऐच्छिक क्रियाओं की परिशुद्धि तथा शरीर की संस्थिति और संतुलन को नियंत्रित करता है।"
+    },
+    {
+      "id": 19,
+      "question_en": "Which plant hormone promotes cell division and is present in greater concentration in areas of rapid cell division such as fruits and seeds?",
+      "question_hi": "कौन-सा पादप हार्मोन कोशिका विभाजन को प्रेरित करता है और फलों व बीजों जैसे तीव्र कोशिका विभाजन वाले क्षेत्रों में अधिक सांद्रता में पाया जाता है?",
+      "options_en": [
+        "Auxin",
+        "Gibberellin",
+        "Cytokinin",
+        "Abscisic acid"
+      ],
+      "options_hi": [
+        "ऑक्सिन",
+        "जिबरेलिन",
+        "साइटोकाइनिन",
+        "एब्सिसिक अम्ल"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Cytokinins promote cell division in plants, whereas abscisic acid inhibits growth.",
+      "explanation_hi": "साइटोकाइनिन पौधों में कोशिका विभाजन को बढ़ावा देता है, जबकि एब्सिसिक अम्ल वृद्धि को संदमित करता है।"
+    },
+    {
+      "id": 20,
+      "question_en": "What is the site of complete digestion of carbohydrates, proteins, and fats in the human alimentary canal?",
+      "question_hi": "मानव आहार नाल में कार्बोहाइड्रेट, प्रोटीन और वसा के पूर्ण पाचन का स्थल कौन-सा है?",
+      "options_en": [
+        "Stomach",
+        "Small intestine",
+        "Large intestine",
+        "Oesophagus"
+      ],
+      "options_hi": [
+        "आमाशय",
+        "क्षुद्रांत्र (छोटी आंत)",
+        "बृहदान्त्र (बड़ी आंत)",
+        "ग्रसिका"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The small intestine receives secretions from the liver (bile) and pancreas (pancreatic juice) along with intestinal juice to complete digestion.",
+      "explanation_hi": "क्षुद्रांत्र (छोटी आंत) यकृत (पित्त) और अग्न्याशय (अग्न्याशयिक रस) तथा आंत्र रस प्राप्त करके भोजन का पूर्ण पाचन करती है।"
+    },
+    {
+      "id": 21,
+      "question_en": "In Mendel's dihybrid cross between round-yellow (RRYY) and wrinkled-green (rryy) pea seeds, what is the phenotypic ratio obtained in the F₂ generation?",
+      "question_hi": "मेंडल के गोल-पीले (RRYY) और झुर्रीदार-हरे (rryy) मटर के बीजों के द्विसंकर क्रॉस में F₂ पीढ़ी में प्राप्त लक्षणप्ररूप (phenotypic) अनुपात क्या है?",
+      "options_en": [
+        "3 : 1",
+        "1 : 2 : 1",
+        "9 : 3 : 3 : 1",
+        "9 : 7"
+      ],
+      "options_hi": [
+        "3 : 1",
+        "1 : 2 : 1",
+        "9 : 3 : 3 : 1",
+        "9 : 7"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "In a Mendelian dihybrid cross, the F₂ phenotypic ratio is 9 (Round-Yellow) : 3 (Round-Green) : 3 (Wrinkled-Yellow) : 1 (Wrinkled-Green).",
+      "explanation_hi": "मेंडल के द्विसंकर क्रॉस में F₂ पीढ़ी का लक्षणप्ररूप अनुपात 9 (गोल-पीला) : 3 (गोल-हरा) : 3 (झुर्रीदार-पीला) : 1 (झुर्रीदार-हरा) होता है।"
+    },
+    {
+      "id": 22,
+      "question_en": "Which tissue in plants is responsible for the transport of soluble products of photosynthesis (translocation)?",
+      "question_hi": "पौधों में प्रकाश संश्लेषण के विलेय उत्पादों के वहन (स्थानांतरण) के लिए कौन-सा ऊतक उत्तरदायी है?",
+      "options_en": [
+        "Xylem",
+        "Phloem",
+        "Collenchyma",
+        "Sclerenchyma"
+      ],
+      "options_hi": [
+        "जाइलम",
+        "फ्लोएम",
+        "कोलेनकाइमा",
+        "स्क्लेरेनकाइमा"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Phloem transports food (sucrose/amino acids) both upward and downward using ATP energy, whereas xylem transports water and minerals.",
+      "explanation_hi": "फ्लोएम ATP ऊर्जा का उपयोग करके भोजन (सुक्रोज/अमीनो अम्ल) का ऊपर और नीचे दोनों दिशाओं में वहन करता है, जबकि जाइलम जल और खनिजों का वहन करता है।"
+    },
+    {
+      "id": 23,
+      "question_en": "Which blood vessels carry oxygenated blood from the lungs to the left atrium of the human heart?",
+      "question_hi": "कौन-सी रक्त वाहिकाएं फेफड़ों से ऑक्सीजनयुक्त रक्त को मानव हृदय के बाएं अलिंद (left atrium) तक लाती हैं?",
+      "options_en": [
+        "Pulmonary arteries",
+        "Pulmonary veins",
+        "Vena cava",
+        "Aorta"
+      ],
+      "options_hi": [
+        "फुफ्फुस धमनियां",
+        "फुफ्फुस शिराएं",
+        "महाशिरा",
+        "महाधमनी"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Pulmonary veins are the only veins in the body that carry oxygenated blood, bringing it from the lungs to the left atrium.",
+      "explanation_hi": "फुफ्फुस शिराएं शरीर की एकमात्र शिराएं हैं जो ऑक्सीजनयुक्त रक्त का वहन करती हैं और इसे फेफड़ों से बाएं अलिंद में लाती हैं।"
+    },
+    {
+      "id": 24,
+      "question_en": "According to the 10% law of energy transfer in an ecosystem, if 10,000 J of solar energy is captured by green plants (producers), how much energy will be available to the secondary consumers (third trophic level)?",
+      "question_hi": "पारिस्थितिकी तंत्र में ऊर्जा स्थानांतरण के 10% नियम के अनुसार, यदि हरे पौधे (उत्पादक) 10,000 J सौर ऊर्जा ग्रहण करते हैं, तो द्वितीयक उपभोक्ताओं (तीसरे पोषी स्तर) को कितनी ऊर्जा उपलब्ध होगी?",
+      "options_en": [
+        "1,000 J",
+        "100 J",
+        "10 J",
+        "1 J"
+      ],
+      "options_hi": [
+        "1,000 J",
+        "100 J",
+        "10 J",
+        "1 J"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Producers = 10,000 J → Primary consumers (2nd trophic level) = 1,000 J → Secondary consumers (3rd trophic level) = 100 J.",
+      "explanation_hi": "उत्पादक = 10,000 J → प्राथमिक उपभोक्ता (दूसरा पोषी स्तर) = 1,000 J → द्वितीयक उपभोक्ता (तीसरा पोषी स्तर) = 100 J।"
+    },
+    {
+      "id": 25,
+      "question_en": "Which organelle contains its own DNA and ribosomes, enabling it to synthesize some of its own proteins?",
+      "question_hi": "किस कोशिकांग के पास अपना स्वयं का DNA और राइबोसोम होता है, जिससे वह अपने कुछ प्रोटीन स्वयं बना सकता है?",
+      "options_en": [
+        "Golgi apparatus",
+        "Lysosome",
+        "Mitochondria",
+        "Endoplasmic reticulum"
+      ],
+      "options_hi": [
+        "गॉल्जी उपकरण",
+        "लाइसोसोम",
+        "माइटोकॉन्ड्रिया",
+        "अंतर्द्रव्यी जालिका"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Mitochondria (and plastids in plants) are semi-autonomous organelles possessing their own circular DNA and 70S ribosomes.",
+      "explanation_hi": "माइटोकॉन्ड्रिया (और पौधों में प्लैस्टिड) अर्ध-स्वायत्त कोशिकांग हैं जिनके पास अपना स्वयं का DNA और राइबोसोम होता है।"
+    }
+  ]
+}

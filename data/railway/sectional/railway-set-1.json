@@ -1,0 +1,613 @@
+{
+  "id": "railway-set-1",
+  "section": "railway",
+  "title": "RAILWAY SET 1",
+  "category": "Railway",
+  "group": "sectional",
+  "subSection": "sectional-test",
+  "durationMinutes": 30,
+  "positiveMarks": 1,
+  "negativeMarks": 0.33,
+  "questions": [
+    {
+      "id": 1,
+      "question_en": "In Union Budget 2026–27, approximately how much record capital expenditure was planned for Indian Railways?",
+      "question_hi": "केंद्रीय बजट 2026–27 में भारतीय रेलवे के लिए लगभग कितने रिकॉर्ड पूंजीगत व्यय (Capital Expenditure) का प्रावधान किया गया?",
+      "options_en": [
+        "₹1.85 lakh crore",
+        "₹2.40 lakh crore",
+        "₹2.93 lakh crore",
+        "₹3.50 lakh crore"
+      ],
+      "options_hi": [
+        "₹1.85 लाख करोड़",
+        "₹2.40 लाख करोड़",
+        "₹2.93 लाख करोड़",
+        "₹3.50 लाख करोड़"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Union Budget 2026–27 planned a record capital expenditure of around ₹2.93 lakh crore (₹2,93,030 crore) for Indian Railways.",
+      "explanation_hi": "केंद्रीय बजट 2026–27 में भारतीय रेलवे के लिए लगभग ₹2.93 लाख करोड़ (₹2,93,030 करोड़) का रिकॉर्ड पूंजीगत व्यय निर्धारित किया गया।"
+    },
+    {
+      "id": 2,
+      "question_en": "In March 2026, India's first hydrogen train successfully completed trials between which two stations?",
+      "question_hi": "मार्च 2026 में भारत की पहली हाइड्रोजन ट्रेन का सफल परीक्षण किन दो स्टेशनों के बीच किया गया?",
+      "options_en": [
+        "Delhi and Panipat",
+        "Jind and Sonipat",
+        "Rohtak and Rewari",
+        "Ambala and Kurukshetra"
+      ],
+      "options_hi": [
+        "दिल्ली और पानीपत",
+        "जींद और सोनीपत",
+        "रोहतक और रेवाड़ी",
+        "अंबाला और कुरुक्षेत्र"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "India's first hydrogen train successfully completed trials between Jind and Sonipat in Haryana in March 2026.",
+      "explanation_hi": "मार्च 2026 में भारत की पहली हाइड्रोजन ट्रेन का हरियाणा के जींद और सोनीपत के बीच सफल परीक्षण पूरा हुआ।"
+    },
+    {
+      "id": 3,
+      "question_en": "Which two major Golden Quadrilateral rail routes (New Delhi – Mumbai and New Delhi – Howrah) have been taken up under 'Mission Raftaar' to enhance speed potential up to 160 kmph?",
+      "question_hi": "'मिशन रफ्तार' (Mission Raftaar) के तहत गति क्षमता को 160 किमी/घंटा तक बढ़ाने के लिए स्वर्णिम चतुर्भुज के किन दो प्रमुख रेल मार्गों को लिया गया है?",
+      "options_en": [
+        "New Delhi – Chennai and Mumbai – Howrah",
+        "New Delhi – Mumbai and New Delhi – Howrah",
+        "Howrah – Chennai and Mumbai – Chennai",
+        "New Delhi – Bengaluru and Howrah – Mumbai"
+      ],
+      "options_hi": [
+        "नई दिल्ली – चेन्नई और मुंबई – हावड़ा",
+        "नई दिल्ली – मुंबई और नई दिल्ली – हावड़ा",
+        "हावड़ा – चेन्नई और मुंबई – चेन्नई",
+        "नई दिल्ली – बेंगलुरु और हावड़ा – मुंबई"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Under Mission Raftaar, the New Delhi – Mumbai and New Delhi – Howrah routes of the Golden Quadrilateral are being upgraded to raise sectional speed potential up to 160 kmph.",
+      "explanation_hi": "मिशन रफ्तार के अंतर्गत स्वर्णिम चतुर्भुज के नई दिल्ली – मुंबई और नई दिल्ली – हावड़ा रेल मार्गों की गति क्षमता को 160 किमी/घंटा तक बढ़ाने का कार्य किया जा रहा है।"
+    },
+    {
+      "id": 4,
+      "question_en": "On 31 October 2026, Prime Minister Narendra Modi approved which proposed bullet train corridor that will provide Uttar Pradesh's first bullet train service?",
+      "question_hi": "31 अक्टूबर 2026 को प्रधानमंत्री नरेंद्र मोदी ने किस प्रस्तावित बुलेट ट्रेन कॉरिडोर को मंजूरी दी, जिससे उत्तर प्रदेश को पहली बुलेट ट्रेन सेवा मिलेगी?",
+      "options_en": [
+        "Southern Bullet Train Corridor",
+        "Northern Bullet Train Corridor",
+        "Eastern Coastal Bullet Train Corridor",
+        "Western Deccan Bullet Train Corridor"
+      ],
+      "options_hi": [
+        "सदर्न बुलेट ट्रेन कॉरिडोर",
+        "नॉर्दर्न बुलेट ट्रेन कॉरिडोर",
+        "ईस्टर्न कोस्टल बुलेट ट्रेन कॉरिडोर",
+        "वेस्टर्न डेक्कन बुलेट ट्रेन कॉरिडोर"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "On 31 October 2026, approval was given for the Northern Bullet Train Corridor, connecting key centres including Delhi, Agra, Kanpur, Lucknow, and Varanasi.",
+      "explanation_hi": "31 अक्टूबर 2026 को नॉर्दर्न बुलेट ट्रेन कॉरिडोर को स्वीकृति दी गई, जो दिल्ली, आगरा, कानपुर, लखनऊ और वाराणसी जैसे प्रमुख केंद्रों को जोड़ेगा।"
+    },
+    {
+      "id": 5,
+      "question_en": "Which indigenous Automatic Train Protection (ATP) system is deployed on Indian Railways to prevent Signal Passed At Danger (SPAD) and collisions?",
+      "question_hi": "सिग्नल पासिंग एट डेंजर (SPAD) और रेल दुर्घटनाओं को रोकने के लिए भारतीय रेलवे में कौन-सी स्वदेशी स्वचालित ट्रेन सुरक्षा (ATP) प्रणाली लागू की जा रही है?",
+      "options_en": [
+        "Suraksha",
+        "Kavach",
+        "Raksha",
+        "Netra"
+      ],
+      "options_hi": [
+        "सुरक्षा",
+        "कवच (Kavach)",
+        "रक्षा",
+        "नेत्रा"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "'Kavach' is India's indigenous Automatic Train Protection system designed to supervise train speed, apply brakes automatically if required, and prevent collisions.",
+      "explanation_hi": "'कवच' (Kavach) भारतीय रेलवे की स्वदेशी स्वचालित ट्रेन सुरक्षा प्रणाली है, जो ट्रेन की गति पर नजर रखती है और आवश्यकता पड़ने पर स्वचालित रूप से ब्रेक लगाकर टक्कर रोकती है।"
+    },
+    {
+      "id": 6,
+      "question_en": "Where is India's first dedicated national university focused on transportation and logistics, Gati Shakti Vishwavidyalaya, located?",
+      "question_hi": "परिवहन और लॉजिस्टिक्स क्षेत्र को समर्पित भारत का पहला केंद्रीय विश्वविद्यालय 'गति शक्ति विश्वविद्यालय' (Gati Shakti Vishwavidyalaya) कहाँ स्थित है?",
+      "options_en": [
+        "Varanasi",
+        "Vadodara",
+        "Nagpur",
+        "Secunderabad"
+      ],
+      "options_hi": [
+        "वाराणसी",
+        "वडोदरा",
+        "नागपुर",
+        "सिकंदराबाद"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Gati Shakti Vishwavidyalaya (formerly National Rail and Transportation Institute) is located in Vadodara, Gujarat.",
+      "explanation_hi": "गति शक्ति विश्वविद्यालय (पूर्व में नेशनल रेल एंड ट्रांसपोर्टेशन इंस्टीट्यूट) गुजरात के वडोदरा में स्थित है।"
+    },
+    {
+      "id": 7,
+      "question_en": "The Mumbai–Ahmedabad High-Speed Rail (MAHSR) corridor is being developed with technical collaboration from which country?",
+      "question_hi": "मुंबई–अहमदाबाद हाई-स्पीड रेल (MAHSR) कॉरिडोर का विकास किस देश के तकनीकी सहयोग से किया जा रहा है?",
+      "options_en": [
+        "France",
+        "Germany",
+        "Japan",
+        "South Korea"
+      ],
+      "options_hi": [
+        "फ्रांस",
+        "जर्मनी",
+        "जापान",
+        "दक्षिण कोरिया"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "The Mumbai–Ahmedabad High-Speed Rail corridor uses Japanese Shinkansen technology and operational practices.",
+      "explanation_hi": "मुंबई–अहमदाबाद हाई-स्पीड रेल कॉरिडोर जापानी शिंकानसेन (Shinkansen) तकनीक और संचालन प्रणालियों पर आधारित है।"
+    },
+    {
+      "id": 8,
+      "question_en": "Which coach factory in India manufactured the first Vande Bharat Express train set?",
+      "question_hi": "भारत की किस कोच फैक्ट्री ने पहली वंदे भारत एक्सप्रेस ट्रेन सेट का निर्माण किया था?",
+      "options_en": [
+        "Rail Coach Factory, Kapurthala",
+        "Integral Coach Factory (ICF), Chennai",
+        "Modern Coach Factory, Raebareli",
+        "Diesel Locomotive Works, Varanasi"
+      ],
+      "options_hi": [
+        "रेल कोच फैक्ट्री, कपूरथला",
+        "इंटीग्रल कोच फैक्ट्री (ICF), चेन्नई",
+        "मॉडर्न कोच फैक्ट्री, रायबरेली",
+        "डीजल लोकोमोटिव वर्क्स, वाराणसी"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The Integral Coach Factory (ICF) in Chennai developed and manufactured India's indigenously designed semi-high-speed Vande Bharat Express.",
+      "explanation_hi": "चेन्नई स्थित इंटीग्रल कोच फैक्ट्री (ICF) ने भारत की स्वदेशी सेमी-हाई-स्पीड वंदे भारत एक्सप्रेस का विकास और निर्माण किया।"
+    },
+    {
+      "id": 9,
+      "question_en": "In May 2026, ISRO's Chandrayaan-3 mission was honoured with which prestigious international award at AIAA ASCEND 2026?",
+      "question_hi": "मई 2026 में AIAA ASCEND 2026 के दौरान इसरो के चंद्रयान-3 मिशन को किस प्रतिष्ठित अंतर्राष्ट्रीय पुरस्कार से सम्मानित किया गया?",
+      "options_en": [
+        "2026 Goddard Astronautics Award",
+        "2026 Von Karman Award",
+        "2026 Planetary Society Medal",
+        "2026 International Space Medal"
+      ],
+      "options_hi": [
+        "2026 गोडार्ड एस्ट्रोनॉटिक्स अवार्ड (Goddard Astronautics Award)",
+        "2026 वॉन कर्मन अवार्ड",
+        "2026 प्लैनेटरी सोसाइटी मेडल",
+        "2026 इंटरनेशनल स्पेस मेडल"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Chandrayaan-3 was honoured with the 2026 Goddard Astronautics Award for its contributions to lunar exploration and space science.",
+      "explanation_hi": "चंद्र अन्वेषण और अंतरिक्ष विज्ञान में योगदान के लिए चंद्रयान-3 को 2026 गोडार्ड एस्ट्रोनॉटिक्स अवार्ड से सम्मानित किया गया।"
+    },
+    {
+      "id": 10,
+      "question_en": "In August 2026, astrophysicist Annapurni Subramaniam became the first Indian woman scientist to receive which award?",
+      "question_hi": "अगस्त 2026 में खगोल भौतिकीविद् अन्नपूर्णी सुब्रमण्यम यह पुरस्कार पाने वाली पहली भारतीय महिला वैज्ञानिक बनीं—उस पुरस्कार का नाम क्या है?",
+      "options_en": [
+        "COSPAR Vikram Sarabhai Medal",
+        "Aryabhatta Award",
+        "Homi Bhabha Medal",
+        "Srinivasa Ramanujan Medal"
+      ],
+      "options_hi": [
+        "कॉस्पर विक्रम साराभाई मेडल (COSPAR Vikram Sarabhai Medal)",
+        "आर्यभट्ट पुरस्कार",
+        "होमी भाभा मेडल",
+        "श्रीनिवास रामानुजन मेडल"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Annapurni Subramaniam, Director of the Indian Institute of Astrophysics, received the COSPAR Vikram Sarabhai Medal 2026 in August 2026.",
+      "explanation_hi": "इंडियन इंस्टीट्यूट ऑफ एस्ट्रोफिजिक्स की निदेशक अन्नपूर्णी सुब्रमण्यम को अगस्त 2026 में कॉस्पर विक्रम साराभाई मेडल 2026 प्रदान किया गया।"
+    },
+    {
+      "id": 11,
+      "question_en": "What is the relationship between power (P), voltage (V), and current (I) in a DC electrical circuit?",
+      "question_hi": "एक DC विद्युत परिपथ में शक्ति (P), विभवांतर (V) और धारा (I) के बीच क्या संबंध होता है?",
+      "options_en": [
+        "P = V / I",
+        "P = V × I",
+        "P = I / V",
+        "P = V² / R²"
+      ],
+      "options_hi": [
+        "P = V / I",
+        "P = V × I",
+        "P = I / V",
+        "P = V² / R²"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Electrical power is the product of voltage and current: P = V × I (measured in Watts when V is in volts and I is in amperes).",
+      "explanation_hi": "विद्युत शक्ति विभवांतर और धारा के गुणनफल के बराबर होती है: P = V × I (जहाँ V वोल्ट में और I एम्पीयर में होने पर P वाट में आता है)।"
+    },
+    {
+      "id": 12,
+      "question_en": "Which type of mirror is used in vehicle headlights to produce a strong parallel beam of light?",
+      "question_hi": "वाहनों की हेडलाइट्स में प्रकाश की शक्तिशाली समानांतर किरण पुंज प्राप्त करने के लिए किस प्रकार के दर्पण का उपयोग किया जाता है?",
+      "options_en": [
+        "Plane mirror",
+        "Convex mirror",
+        "Concave mirror",
+        "Cylindrical mirror"
+      ],
+      "options_hi": [
+        "समतल दर्पण",
+        "उत्तल दर्पण",
+        "अवतल दर्पण",
+        "बेलनाकार दर्पण"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "A concave mirror reflects light rays coming from its focus into a parallel beam, making it suitable for vehicle headlights and searchlights.",
+      "explanation_hi": "अवतल दर्पण अपने फोकस से आने वाली प्रकाश किरणों को परावर्तित करके समानांतर किरण पुंज बनाता है, इसलिए इसका उपयोग हेडलाइट्स और सर्चलाइट्स में होता है।"
+    },
+    {
+      "id": 13,
+      "question_en": "Which metal is liquid at standard room temperature (~25°C)?",
+      "question_hi": "सामान्य कमरे के तापमान (~25°C) पर कौन-सी धातु द्रव अवस्था में पाई जाती है?",
+      "options_en": [
+        "Sodium",
+        "Mercury",
+        "Zinc",
+        "Aluminium"
+      ],
+      "options_hi": [
+        "सोडियम",
+        "पारा (Mercury)",
+        "जिंक",
+        "एल्युमिनियम"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Mercury (Hg) is a metal that remains liquid at room temperature, whereas bromine is a non-metal that is liquid at room temperature.",
+      "explanation_hi": "पारा (Mercury, Hg) कमरे के तापमान पर द्रव अवस्था में रहने वाली धातु है, जबकि ब्रोमीन एक अधातु है जो कमरे के तापमान पर द्रव होती है।"
+    },
+    {
+      "id": 14,
+      "question_en": "The pH value of a neutral aqueous solution at 25°C is approximately:",
+      "question_hi": "25°C पर एक उदासीन जलीय विलयन का pH मान लगभग कितना होता है?",
+      "options_en": [
+        "0",
+        "5",
+        "7",
+        "14"
+      ],
+      "options_hi": [
+        "0",
+        "5",
+        "7",
+        "14"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "A pH of 7 indicates neutrality; values below 7 are acidic and values above 7 are basic/alkaline.",
+      "explanation_hi": "pH मान 7 उदासीनता को दर्शाता है; 7 से कम मान अम्लीय और 7 से अधिक मान क्षारीय प्रकृति को बताते हैं।"
+    },
+    {
+      "id": 15,
+      "question_en": "Which blood vessels carry oxygenated blood from the heart to different parts of the body (except the pulmonary artery)?",
+      "question_hi": "(फुफ्फुसीय धमनी को छोड़कर) कौन-सी रक्त वाहिकाएँ हृदय से शरीर के विभिन्न भागों तक ऑक्सीजनित रक्त पहुँचाती हैं?",
+      "options_en": [
+        "Veins",
+        "Arteries",
+        "Capillaries",
+        "Venules"
+      ],
+      "options_hi": [
+        "शिराएँ (Veins)",
+        "धमनियाँ (Arteries)",
+        "केशिकाएँ (Capillaries)",
+        "क्षुद्र शिराएँ"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Arteries carry blood away from the heart under higher pressure and generally carry oxygenated blood (except the pulmonary artery).",
+      "explanation_hi": "धमनियाँ रक्त को हृदय से दूर शरीर के अंगों की ओर ले जाती हैं और सामान्यतः ऑक्सीजनित रक्त प्रवाहित करती हैं (फुफ्फुसीय धमनी इसका अपवाद है)।"
+    },
+    {
+      "id": 16,
+      "question_en": "In which year was the first passenger train in India operated, and between which two places?",
+      "question_hi": "भारत में पहली यात्री ट्रेन किस वर्ष और किन दो स्थानों के बीच चलाई गई थी?",
+      "options_en": [
+        "1851; Howrah to Hooghly",
+        "1853; Bombay (Bori Bunder) to Thane",
+        "1857; Madras to Arakkonam",
+        "1861; Allahabad to Kanpur"
+      ],
+      "options_hi": [
+        "1851; हावड़ा से हुगली",
+        "1853; बॉम्बे (बोरी बंदर) से ठाणे",
+        "1857; मद्रास से अराक्कोनम",
+        "1861; इलाहाबाद से कानपुर"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "India's first passenger train ran on 16 April 1853 between Bombay (Bori Bunder) and Thane over a distance of about 34 km.",
+      "explanation_hi": "भारत की पहली यात्री ट्रेन 16 अप्रैल 1853 को बॉम्बे (बोरी बंदर) से ठाणे के बीच लगभग 34 किमी की दूरी पर चलाई गई थी।"
+    },
+    {
+      "id": 17,
+      "question_en": "How many railway zones are currently operational on Indian Railways?",
+      "question_hi": "भारतीय रेलवे में वर्तमान में कुल कितने रेलवे ज़ोन (Zones) कार्यरत हैं?",
+      "options_en": [
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "options_hi": [
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Indian Railways comprises 18 zones (including the South Coast Railway zone headquartered at Visakhapatnam).",
+      "explanation_hi": "भारतीय रेलवे में कुल 18 ज़ोन हैं (जिनमें विशाखापत्तनम मुख्यालय वाला दक्षिण तटीय रेलवे ज़ोन भी शामिल है)।"
+    },
+    {
+      "id": 18,
+      "question_en": "Where is the headquarters of the North Central Railway (NCR) zone located?",
+      "question_hi": "उत्तर मध्य रेलवे (NCR) ज़ोन का मुख्यालय कहाँ स्थित है?",
+      "options_en": [
+        "Lucknow",
+        "Prayagraj",
+        "Agra",
+        "Jhansi"
+      ],
+      "options_hi": [
+        "लखनऊ",
+        "प्रयागराज",
+        "आगरा",
+        "झांसी"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The headquarters of North Central Railway (NCR) is located in Prayagraj, Uttar Pradesh.",
+      "explanation_hi": "उत्तर मध्य रेलवे (NCR) का मुख्यालय उत्तर प्रदेश के प्रयागराज में स्थित है।"
+    },
+    {
+      "id": 19,
+      "question_en": "Which Indian freedom fighter gave the slogan 'Dilli Chalo' and formed the Azad Hind Fauj (Indian National Army)?",
+      "question_hi": "किस भारतीय स्वतंत्रता सेनानी ने 'दिल्ली चलो' का नारा दिया और आज़ाद हिंद फ़ौज का नेतृत्व किया?",
+      "options_en": [
+        "Bhagat Singh",
+        "Subhas Chandra Bose",
+        "Chandra Shekhar Azad",
+        "Lala Lajpat Rai"
+      ],
+      "options_hi": [
+        "भगत सिंह",
+        "सुभाष चंद्र बोस",
+        "चंद्रशेखर आज़ाद",
+        "लाला लाजपत राय"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Netaji Subhas Chandra Bose gave the call 'Dilli Chalo' and led the Indian National Army (Azad Hind Fauj).",
+      "explanation_hi": "नेताजी सुभाष चंद्र बोस ने 'दिल्ली चलो' का नारा दिया और आज़ाद हिंद फ़ौज का नेतृत्व किया।"
+    },
+    {
+      "id": 20,
+      "question_en": "Who was the first Governor-General of independent India?",
+      "question_hi": "स्वतंत्र भारत के पहले गवर्नर-जनरल कौन थे?",
+      "options_en": [
+        "C. Rajagopalachari",
+        "Lord Mountbatten",
+        "Dr. Rajendra Prasad",
+        "Lord Wavell"
+      ],
+      "options_hi": [
+        "सी. राजगोपालाचारी",
+        "लॉर्ड माउंटबेटन",
+        "डॉ. राजेंद्र प्रसाद",
+        "लॉर्ड वेवेल"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Lord Mountbatten was the first Governor-General of independent India, while C. Rajagopalachari was the first and only Indian Governor-General of independent India.",
+      "explanation_hi": "स्वतंत्र भारत के पहले गवर्नर-जनरल लॉर्ड माउंटबेटन थे, जबकि सी. राजगोपालाचारी स्वतंत्र भारत के पहले और अंतिम भारतीय गवर्नर-जनरल थे।"
+    },
+    {
+      "id": 21,
+      "question_en": "Which constitutional amendment lowered the voting age in India from 21 years to 18 years for Lok Sabha and State Legislative Assembly elections?",
+      "question_hi": "किस संविधान संशोधन द्वारा लोकसभा और राज्य विधानसभा चुनावों में मतदान की आयु 21 वर्ष से घटाकर 18 वर्ष की गई?",
+      "options_en": [
+        "44th Amendment Act, 1978",
+        "52nd Amendment Act, 1985",
+        "61st Amendment Act, 1988",
+        "73rd Amendment Act, 1992"
+      ],
+      "options_hi": [
+        "44वां संशोधन अधिनियम, 1978",
+        "52वां संशोधन अधिनियम, 1985",
+        "61वां संशोधन अधिनियम, 1988",
+        "73वां संशोधन अधिनियम, 1992"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "The 61st Constitutional Amendment Act (enforced in 1989) reduced the voting age from 21 to 18 years under Article 326.",
+      "explanation_hi": "61वें संविधान संशोधन अधिनियम द्वारा अनुच्छेद 326 के अंतर्गत मतदान की आयु 21 वर्ष से घटाकर 18 वर्ष की गई।"
+    },
+    {
+      "id": 22,
+      "question_en": "Which Article of the Indian Constitution guarantees 'Equality before law and equal protection of the laws'?",
+      "question_hi": "भारतीय संविधान का कौन-सा अनुच्छेद 'विधि के समक्ष समता और विधियों के समान संरक्षण' की गारंटी देता है?",
+      "options_en": [
+        "Article 14",
+        "Article 17",
+        "Article 19",
+        "Article 21"
+      ],
+      "options_hi": [
+        "अनुच्छेद 14",
+        "अनुच्छेद 17",
+        "अनुच्छेद 19",
+        "अनुच्छेद 21"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Article 14 of the Indian Constitution provides that the State shall not deny to any person equality before the law or the equal protection of the laws within the territory of India.",
+      "explanation_hi": "भारतीय संविधान का अनुच्छेद 14 भारत के राज्यक्षेत्र में किसी व्यक्ति को विधि के समक्ष समता या विधियों के समान संरक्षण से वंचित न करने का अधिकार देता है।"
+    },
+    {
+      "id": 23,
+      "question_en": "Which major river flows through the state of Uttar Pradesh and meets the Yamuna at Prayagraj?",
+      "question_hi": "उत्तर प्रदेश में बहने वाली कौन-सी प्रमुख नदी प्रयागराज में यमुना नदी से मिलती है?",
+      "options_en": [
+        "Ganga",
+        "Godavari",
+        "Narmada",
+        "Mahanadi"
+      ],
+      "options_hi": [
+        "गंगा",
+        "गोदावरी",
+        "नर्मदा",
+        "महानदी"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "The Ganga and Yamuna meet at the Triveni Sangam in Prayagraj, Uttar Pradesh.",
+      "explanation_hi": "उत्तर प्रदेश के प्रयागराज स्थित त्रिवेणी संगम पर गंगा और यमुना नदियों का संगम होता है।"
+    },
+    {
+      "id": 24,
+      "question_en": "Which of the following is the highest peak in the Aravalli Range?",
+      "question_hi": "निम्नलिखित में से कौन-सी अरावली पर्वतमाला की सबसे ऊँची चोटी है?",
+      "options_en": [
+        "Doddabetta",
+        "Guru Shikhar",
+        "Anamudi",
+        "Kanchenjunga"
+      ],
+      "options_hi": [
+        "डोडाबेट्टा",
+        "गुरु शिखर",
+        "अनाईमुडी",
+        "कंचनजंगा"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Guru Shikhar, located in Mount Abu, Rajasthan, is the highest peak of the Aravalli Range.",
+      "explanation_hi": "राजस्थान के माउंट आबू में स्थित गुरु शिखर अरावली पर्वतमाला की सबसे ऊँची चोटी है।"
+    },
+    {
+      "id": 25,
+      "question_en": "What is the SI unit of frequency?",
+      "question_hi": "आवृत्ति (Frequency) का SI मात्रक क्या है?",
+      "options_en": [
+        "Hertz",
+        "Joule",
+        "Newton",
+        "Tesla"
+      ],
+      "options_hi": [
+        "हर्ट्ज़ (Hertz)",
+        "जूल (Joule)",
+        "न्यूटन (Newton)",
+        "टेस्ला (Tesla)"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "The SI unit of frequency is the Hertz (Hz), equal to one cycle per second.",
+      "explanation_hi": "आवृत्ति का SI मात्रक हर्ट्ज़ (Hz) है, जो प्रति सेकंड चक्रों की संख्या को दर्शाता है।"
+    },
+    {
+      "id": 26,
+      "question_en": "Which gas is filled inside standard electric filament bulbs to prolong filament life and reduce evaporation of tungsten?",
+      "question_hi": "सामान्य फिलामेंट वाले बिजली के बल्बों के अंदर टंगस्टन फिलामेंट के वाष्पीकरण को कम करने और उसका जीवन बढ़ाने के लिए कौन-सी गैस भरी जाती है?",
+      "options_en": [
+        "Oxygen",
+        "Argon (often with nitrogen)",
+        "Chlorine",
+        "Hydrogen"
+      ],
+      "options_hi": [
+        "ऑक्सीजन",
+        "आर्गन (अक्सर नाइट्रोजन के साथ)",
+        "क्लोरीन",
+        "हाइड्रोजन"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Inert gases like Argon (often mixed with nitrogen) are filled in incandescent bulbs because they do not react with the hot tungsten filament.",
+      "explanation_hi": "फिलामेंट बल्बों में आर्गन (अक्सर नाइट्रोजन के साथ) जैसी अक्रिय गैस भरी जाती है क्योंकि यह गर्म टंगस्टन फिलामेंट से अभिक्रिया नहीं करती और उसका क्षरण कम करती है।"
+    },
+    {
+      "id": 27,
+      "question_en": "Which organ in the human body produces bile juice, which helps in the emulsification of fats?",
+      "question_hi": "मानव शरीर का कौन-सा अंग पित्त रस (Bile Juice) स्रावित करता है, जो वसा के पायसीकरण (Emulsification) में सहायक होता है?",
+      "options_en": [
+        "Pancreas",
+        "Liver",
+        "Stomach",
+        "Spleen"
+      ],
+      "options_hi": [
+        "अग्न्याशय",
+        "यकृत (Liver)",
+        "आमाशय",
+        "प्लीहा"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The liver produces bile juice, which is stored in the gall bladder and helps emulsify fats in the small intestine.",
+      "explanation_hi": "यकृत (Liver) पित्त रस का निर्माण करता है, जो पित्ताशय (Gall bladder) में संग्रहीत होता है और छोटी आंत में वसा के पायसीकरण में मदद करता है।"
+    },
+    {
+      "id": 28,
+      "question_en": "Who is known as the 'Father of the Indian Constitution'?",
+      "question_hi": "'भारतीय संविधान का जनक' किसे कहा जाता है?",
+      "options_en": [
+        "Jawaharlal Nehru",
+        "Dr. B.R. Ambedkar",
+        "Dr. Rajendra Prasad",
+        "K.M. Munshi"
+      ],
+      "options_hi": [
+        "जवाहरलाल नेहरू",
+        "डॉ. बी.आर. आंबेडकर",
+        "डॉ. राजेंद्र प्रसाद",
+        "के.एम. मुंशी"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Dr. B.R. Ambedkar, Chairman of the Drafting Committee of the Constituent Assembly, is widely regarded as the chief architect / Father of the Indian Constitution.",
+      "explanation_hi": "संविधान सभा की प्रारूप समिति के अध्यक्ष डॉ. बी.आर. आंबेडकर को भारतीय संविधान का प्रमुख शिल्पी या जनक माना जाता है।"
+    },
+    {
+      "id": 29,
+      "question_en": "Which Five-Year Plan had the primary slogan 'Garibi Hatao' (Removal of Poverty)?",
+      "question_hi": "किस पंचवर्षीय योजना का प्रमुख नारा 'गरीबी हटाओ' था?",
+      "options_en": [
+        "Third Five-Year Plan",
+        "Fifth Five-Year Plan",
+        "Seventh Five-Year Plan",
+        "Ninth Five-Year Plan"
+      ],
+      "options_hi": [
+        "तीसरी पंचवर्षीय योजना",
+        "पाँचवीं पंचवर्षीय योजना",
+        "सातवीं पंचवर्षीय योजना",
+        "नौवीं पंचवर्षीय योजना"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The 'Garibi Hatao' slogan became prominent during the early 1970s and is associated with the Fifth Five-Year Plan period (1974–1978).",
+      "explanation_hi": "'गरीबी हटाओ' का नारा 1970 के दशक की शुरुआत में चर्चा में आया और यह पाँचवीं पंचवर्षीय योजना (1974–1978) से जुड़ा है।"
+    },
+    {
+      "id": 30,
+      "question_en": "In which state is the Kaziranga National Park, famous for the greater one-horned rhinoceros, located?",
+      "question_hi": "एक सींग वाले गैंडे के लिए प्रसिद्ध काजीरंगा राष्ट्रीय उद्यान किस राज्य में स्थित है?",
+      "options_en": [
+        "Assam",
+        "West Bengal",
+        "Odisha",
+        "Bihar"
+      ],
+      "options_hi": [
+        "असम",
+        "पश्चिम बंगाल",
+        "ओडिशा",
+        "बिहार"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Kaziranga National Park is located in Assam and is renowned for protecting the Indian greater one-horned rhinoceros.",
+      "explanation_hi": "काजीरंगा राष्ट्रीय उद्यान असम में स्थित है और भारतीय एक सींग वाले गैंडे के संरक्षण के लिए प्रसिद्ध है।"
+    }
+  ]
+}

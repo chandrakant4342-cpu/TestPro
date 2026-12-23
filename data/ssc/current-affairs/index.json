@@ -1,0 +1,14 @@
+{
+  "exam": "SSC",
+  "section": "ssc",
+  "group": "gk",
+  "subSection": "current-affairs",
+  "subject": "Current Affairs",
+  "marking": {
+    "correct": 2,
+    "wrong": -0.5,
+    "unattempted": 0
+  },
+  "defaultDurationMinutes": 20,
+  "sets": []
+}

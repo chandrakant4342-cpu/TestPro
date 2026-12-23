@@ -1,0 +1,18 @@
+{
+  "exam": "State Exams",
+  "section": "state-exams",
+  "examFolder": "up-police",
+  "parent": "state-exams",
+  "group": "sectional",
+  "subSection": "sectional-test",
+  "subject": "UP Police Sectional Test",
+  "marking": {
+    "correct": 2,
+    "wrong": 0,
+    "unattempted": 0
+  },
+  "negative_marking": 0,
+  "negative_marking_enabled": false,
+  "defaultDurationMinutes": 20,
+  "sets": []
+}

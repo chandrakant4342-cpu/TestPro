@@ -1,0 +1,258 @@
+{
+  "sectionStructures": {
+    "ssc": [
+      {
+        "rowLabel": "GK",
+        "group": "gk",
+        "folders": [
+          {
+            "id": "polity",
+            "label": "Polity",
+            "group": "gk"
+          },
+          {
+            "id": "history",
+            "label": "History",
+            "group": "gk"
+          },
+          {
+            "id": "economics",
+            "label": "Economics",
+            "group": "gk"
+          },
+          {
+            "id": "static",
+            "label": "Static",
+            "group": "gk"
+          },
+          {
+            "id": "geography",
+            "label": "Geography",
+            "group": "gk"
+          }
+        ]
+      },
+      {
+        "rowLabel": null,
+        "group": "science",
+        "folders": [
+          {
+            "id": "science",
+            "label": "Science",
+            "group": "science"
+          }
+        ]
+      },
+      {
+        "rowLabel": null,
+        "group": "sectional",
+        "folders": [
+          {
+            "id": "sectional-test",
+            "label": "Sectional Test",
+            "group": "sectional"
+          }
+        ]
+      },
+      {
+        "rowLabel": null,
+        "group": "full-mock",
+        "folders": [
+          {
+            "id": "ssc-cgl",
+            "label": "SSC CGL",
+            "group": "full-mock"
+          },
+          {
+            "id": "ssc-chsl",
+            "label": "SSC CHSL",
+            "group": "full-mock"
+          },
+          {
+            "id": "ssc-mts",
+            "label": "SSC MTS",
+            "group": "full-mock"
+          },
+          {
+            "id": "ssc-cpo",
+            "label": "SSC CPO",
+            "group": "full-mock"
+          },
+          {
+            "id": "ssc-gd",
+            "label": "SSC GD",
+            "group": "full-mock"
+          },
+          {
+            "id": "ssc-steno",
+            "label": "SSC Steno",
+            "group": "full-mock"
+          },
+          {
+            "id": "ssc-je",
+            "label": "SSC JE",
+            "group": "full-mock"
+          }
+        ]
+      }
+    ],
+    "railway": [
+      {
+        "rowLabel": "GK",
+        "group": "gk",
+        "folders": [
+          {
+            "id": "polity",
+            "label": "Polity",
+            "group": "gk"
+          },
+          {
+            "id": "history",
+            "label": "History",
+            "group": "gk"
+          },
+          {
+            "id": "economics",
+            "label": "Economics",
+            "group": "gk"
+          },
+          {
+            "id": "static",
+            "label": "Static",
+            "group": "gk"
+          },
+          {
+            "id": "geography",
+            "label": "Geography",
+            "group": "gk"
+          }
+        ]
+      },
+      {
+        "rowLabel": null,
+        "group": "science",
+        "folders": [
+          {
+            "id": "science",
+            "label": "Science",
+            "group": "science"
+          }
+        ]
+      },
+      {
+        "rowLabel": null,
+        "group": "sectional",
+        "folders": [
+          {
+            "id": "sectional-test",
+            "label": "Sectional Test",
+            "group": "sectional"
+          }
+        ]
+      },
+      {
+        "rowLabel": null,
+        "group": "full-mock",
+        "folders": [
+          {
+            "id": "rrb-ntpc",
+            "label": "RRB NTPC",
+            "group": "full-mock"
+          },
+          {
+            "id": "rrb-alp",
+            "label": "RRB ALP",
+            "group": "full-mock"
+          },
+          {
+            "id": "rpf-constable",
+            "label": "RPF CONSTABLE",
+            "group": "full-mock"
+          },
+          {
+            "id": "group-d",
+            "label": "Group D",
+            "group": "full-mock"
+          }
+        ]
+      }
+    ],
+    "state-exams": [
+      {
+        "rowLabel": "State Exam Folders",
+        "group": "exam-folder",
+        "folders": [
+          {
+            "id": "up-police",
+            "label": "UP Police",
+            "parent": "state-exams",
+            "group": "exam-folder",
+            "iconPng": "./icons/up-police.png",
+            "tabs": [
+              {
+                "id": "sectional-test",
+                "label": "Sectional Test",
+                "group": "sectional"
+              },
+              {
+                "id": "full-mock",
+                "label": "FULL MOCK",
+                "group": "full-mock"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rowLabel": null,
+        "group": "sectional",
+        "folders": [
+          {
+            "id": "sectional-test",
+            "label": "Sectional Test",
+            "parent": "up-police",
+            "group": "sectional"
+          }
+        ]
+      },
+      {
+        "rowLabel": null,
+        "group": "full-mock",
+        "folders": [
+          {
+            "id": "full-mock",
+            "label": "FULL MOCK",
+            "parent": "up-police",
+            "group": "full-mock"
+          }
+        ]
+      }
+    ]
+  },
+  "testFiles": [
+    "./data/ssc/sectional/ssc-cgl-set-1.json",
+    "./data/ssc/sectional/ssc-cgl-set-2.json",
+    "./data/ssc/sectional/ssc-cgl-set-3.json",
+    "./data/ssc/sectional/ssc-cgl-set-4.json",
+    "./data/railway/sectional/railway-set-1.json",
+    "./data/railway/sectional/railway-set-2.json",
+    "./data/railway/sectional/railway-set-3.json",
+    "./data/ssc/polity/making-of-constitution-set-1.json",
+    "./data/railway/polity/making-of-constitution-set-1.json",
+    "./data/railway/science/railway-science-set-1.json",
+    "./data/railway/science/railway-science-set-2.json",
+    "./data/ssc/polity/salient-features-of-the-constitution.json",
+    "./data/railway/polity/salient-features-of-the-constitution.json",
+    "./data/railway/sectional/railway-sectional-math-mock-1.json",
+    "./data/state-exams/up-police/full-mock/up-police-selection-mock-1-v3.json",
+    "./data/railway/rrb-ntpc/station-master-full-mock-1.json",
+    "./data/ssc/ssc-cgl/ssc-cgl-tier-1-full-mock-1.json",
+    "./data/ssc/ssc-cgl/ssc-cgl-tier-1-full-mock-2.json",
+    "./data/railway/rrb-alp/alp-cbt-2-expected-mock-1.json",
+    "./data/railway/rrb-ntpc/ntpc-cbt1-full-mock-2.json",
+    "./data/railway/rrb-ntpc/ntpc-cbt1-full-mock-3.json",
+    "./data/railway/rrb-ntpc/ntpc-cbt1-full-mock-4.json",
+    "./data/railway/rrb-ntpc/railway-ntpc-cbt-1.json"
+  ],
+  "tests": []
+}

@@ -1,0 +1,18 @@
+{
+  "exam": "SSC",
+  "section": "ssc",
+  "group": "gk",
+  "subSection": "polity",
+  "subject": "Polity",
+  "marking": {
+    "correct": 2,
+    "wrong": -0.5,
+    "unattempted": 0
+  },
+  "defaultDurationMinutes": 20,
+  "setFiles": [
+    "./data/ssc/polity/making-of-constitution-set-1.json",
+    "./data/ssc/polity/salient-features-of-the-constitution.json"
+  ],
+  "sets": []
+}

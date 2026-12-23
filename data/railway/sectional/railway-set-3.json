@@ -1,0 +1,613 @@
+{
+  "id": "railway-set-3",
+  "section": "railway",
+  "title": "RAILWAY SET 3",
+  "category": "Railway",
+  "group": "sectional",
+  "subSection": "sectional-test",
+  "durationMinutes": 25,
+  "positiveMarks": 1,
+  "negativeMarks": 0.33,
+  "questions": [
+    {
+      "id": 1,
+      "question_en": "In December 2026, which Railway PSU became India's 15th Maharatna CPSE and the first Railway CPSE to receive Maharatna status?",
+      "question_hi": "दिसंबर 2026 में कौन-सा रेलवे PSU भारत का 15वां महारत्न CPSE और महारत्न दर्जा पाने वाला पहला रेलवे CPSE बना?",
+      "options_en": [
+        "IRCTC",
+        "IRFC (Indian Railway Finance Corporation)",
+        "RVNL",
+        "CONCOR"
+      ],
+      "options_hi": [
+        "IRCTC",
+        "IRFC (भारतीय रेलवे वित्त निगम)",
+        "RVNL",
+        "CONCOR"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Indian Railway Finance Corporation (IRFC) was granted Maharatna status in December 2026, becoming India's 15th Maharatna CPSE and the first from Indian Railways.",
+      "explanation_hi": "भारतीय रेलवे वित्त निगम (IRFC) को दिसंबर 2026 में महारत्न का दर्जा दिया गया, जिससे यह भारत का 15वां महारत्न CPSE और रेलवे का पहला उपक्रम बन गया।"
+    },
+    {
+      "id": 2,
+      "question_en": "In December 2026, the Cabinet Committee on Economic Affairs (CCEA) approved the ₹5,451 crore Gumani–Malda Town 59 km rail project to add third and fourth lines across which two states?",
+      "question_hi": "दिसंबर 2026 में आर्थिक मामलों की मंत्रिमंडलीय समिति (CCEA) ने किन दो राज्यों में तीसरी और चौथी रेल लाइन जोड़ने के लिए ₹5,451 करोड़ की 59 km लंबी गुमानी–मालदा टाउन रेल परियोजना को मंजूरी दी?",
+      "options_en": [
+        "Bihar and Uttar Pradesh",
+        "Jharkhand and West Bengal",
+        "Odisha and Chhattisgarh",
+        "Assam and Arunachal Pradesh"
+      ],
+      "options_hi": [
+        "बिहार और उत्तर प्रदेश",
+        "झारखंड और पश्चिम बंगाल",
+        "ओडिशा और छत्तीसगढ़",
+        "असम और अरुणाचल प्रदेश"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The 59 km Gumani–Malda Town project spans three districts across Jharkhand and West Bengal and includes a new four-lane bridge over the Ganga river.",
+      "explanation_hi": "59 km लंबी गुमानी–मालदा टाउन परियोजना झारखंड और पश्चिम बंगाल के तीन जिलों में फैली है और इसमें गंगा नदी पर एक नया चार-लेन पुल शामिल है।"
+    },
+    {
+      "id": 3,
+      "question_en": "Which three operational routes of Vande Bharat Sleeper trains were running in India as per Ministry of Railways data released in December 2026?",
+      "question_hi": "दिसंबर 2026 में रेल मंत्रालय द्वारा जारी आंकड़ों के अनुसार, भारत में वंदे भारत स्लीपर ट्रेनों के कौन-से तीन मार्ग संचालित थे?",
+      "options_en": [
+        "Howrah–Kamakhya, Banaras–New Delhi, and Bengaluru–Mumbai",
+        "New Delhi–Patna, Mumbai–Ahmedabad, and Chennai–Bengaluru",
+        "Howrah–Puri, New Delhi–Varanasi, and Jaipur–Mumbai",
+        "Secunderabad–Visakhapatnam, Patna–New Delhi, and Pune–Nagpur"
+      ],
+      "options_hi": [
+        "हावड़ा–कामाख्या, बनारस–नई दिल्ली और बेंगलुरु–मुंबई",
+        "नई दिल्ली–पटना, मुंबई–अहमदाबाद और चेन्नई–बेंगलुरु",
+        "हावड़ा–पुरी, नई दिल्ली–वाराणसी और जयपुर–मुंबई",
+        "सिकंदराबाद–विशाखापत्तनम, पटना–नई दिल्ली और पुणे–नागपुर"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Indian Railways operated six Vande Bharat Sleeper services across three routes in 2026: Howrah–Kamakhya (started Jan 2026), Banaras–New Delhi (Oct 2026), and Bengaluru–Mumbai (Nov 2026).",
+      "explanation_hi": "भारतीय रेलवे ने 2026 में तीन मार्गों पर छह वंदे भारत स्लीपर सेवाएं संचालित कीं: हावड़ा–कामाख्या (जनवरी 2026), बनारस–नई दिल्ली (अक्टूबर 2026) और बेंगलुरु–मुंबई (नवंबर 2026)।"
+    },
+    {
+      "id": 4,
+      "question_en": "What is India's rank in the first edition of the IIAS Governance Index 2026 among 164 countries?",
+      "question_hi": "IIAS गवर्नेंस इंडेक्स 2026 के पहले संस्करण में 164 देशों में भारत की रैंक क्या है?",
+      "options_en": [
+        "38th",
+        "45th",
+        "52nd",
+        "64th"
+      ],
+      "options_hi": [
+        "38वीं",
+        "45वीं",
+        "52वीं",
+        "64वीं"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "India ranked 52nd out of 164 countries with a score of 0.708 (and 10th among 26 Asia-Pacific countries), while Denmark topped globally.",
+      "explanation_hi": "भारत 0.708 स्कोर के साथ 164 देशों में 52वें स्थान पर (और 26 एशिया-प्रशांत देशों में 10वें स्थान पर) रहा, जबकि डेनमार्क शीर्ष पर रहा।"
+    },
+    {
+      "id": 5,
+      "question_en": "In December 2026, the RBI Monetary Policy Committee raised the policy Repo Rate by 50 basis points to what level?",
+      "question_hi": "दिसंबर 2026 में RBI की मौद्रिक नीति समिति (MPC) ने नीतिगत रेपो दर को 50 आधार अंक बढ़ाकर किस स्तर पर कर दिया?",
+      "options_en": [
+        "5.50%",
+        "5.75%",
+        "6.00%",
+        "6.25%"
+      ],
+      "options_hi": [
+        "5.50%",
+        "5.75%",
+        "6.00%",
+        "6.25%"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "In December 2026, the RBI MPC raised the repo rate by 50 bps from 5.50% to 6.00% after inflation breached the upper tolerance band.",
+      "explanation_hi": "दिसंबर 2026 में मुद्रास्फीति के ऊपरी सहनशीलता स्तर से ऊपर जाने के बाद RBI MPC ने रेपो दर को 50 आधार अंक बढ़ाकर 5.50% से 6.00% कर दिया।"
+    },
+    {
+      "id": 6,
+      "question_en": "Which scheme promotes inland waterways cargo movement along NW-1, NW-2, and NW-16 through the Indo-Bangladesh Protocol route with a 35% incentive?",
+      "question_hi": "भारत-बांग्लादेश प्रोटोकॉल मार्ग के माध्यम से NW-1, NW-2 और NW-16 पर अंतर्देशीय जलमार्ग माल ढुलाई को 35% प्रोत्साहन के साथ बढ़ावा देने वाली योजना कौन-सी है?",
+      "options_en": [
+        "Sagarmala 2.0",
+        "Jalvahak",
+        "PM Gati Shakti",
+        "UDAN"
+      ],
+      "options_hi": [
+        "सागरमाला 2.0",
+        "जलवाहक (Jalvahak)",
+        "पीएम गति शक्ति",
+        "उड़ान (UDAN)"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The Jalvahak inland waterways cargo promotion scheme offers a 35% incentive on cargo moved along NW-1, NW-2, and NW-16 via the Indo-Bangladesh Protocol route.",
+      "explanation_hi": "जलवाहक अंतर्देशीय जलमार्ग माल ढुलाई प्रोत्साहन योजना भारत-बांग्लादेश प्रोटोकॉल मार्ग से NW-1, NW-2 और NW-16 पर माल परिवहन के लिए 35% प्रोत्साहन देती है।"
+    },
+    {
+      "id": 7,
+      "question_en": "Who was appointed the 54th Director General of the Geological Survey of India (GSI) in August 2026 as the first woman to head the organization?",
+      "question_hi": "अगस्त 2026 में भारतीय भूवैज्ञानिक सर्वेक्षण (GSI) का नेतृत्व करने वाली पहली महिला के रूप में 54वें महानिदेशक किसे नियुक्त किया गया?",
+      "options_en": [
+        "Varsha Ashok Aglawe",
+        "Monisha Chakraborty",
+        "Deepti Gaur Mukerjee",
+        "Shabnam Sinha"
+      ],
+      "options_hi": [
+        "वर्षा अशोक अग्लावे",
+        "मोनिशा चक्रवर्ती",
+        "दीप्ति गौर मुखर्जी",
+        "शबनम सिन्हा"
+      ],
+      "correctIndex": 0,
+      "explanation_en": "Varsha Ashok Aglawe became the 54th Director General of the Geological Survey of India (GSI) and the first woman to head it.",
+      "explanation_hi": "वर्षा अशोक अग्लावे भारतीय भूवैज्ञानिक सर्वेक्षण (GSI) की 54वीं महानिदेशक बनीं और संस्थान का नेतृत्व करने वाली पहली महिला हैं।"
+    },
+    {
+      "id": 8,
+      "question_en": "Which AI-powered anti-swarm drone interceptor system was unveiled by Zen Technologies at Raksha Expo 2026?",
+      "question_hi": "रक्षा एक्सपो 2026 में ज़ेन टेक्नोलॉजीज द्वारा किस एआई-आधारित एंटी-स्वार्म ड्रोन इंटरसेप्टर प्रणाली का अनावरण किया गया?",
+      "options_en": [
+        "AKASH-NG",
+        "VYOMRAK",
+        "PRALAY",
+        "NAGASTRA"
+      ],
+      "options_hi": [
+        "आकाश-NG",
+        "व्योमरक्षक (VYOMRAK)",
+        "प्रलय",
+        "नागास्त्र"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Zen Technologies unveiled the VYOMRAK interceptor at Raksha Expo 2026 to neutralize hostile drone swarms using multi-sensor inputs.",
+      "explanation_hi": "ज़ेन टेक्नोलॉजीज ने रक्षा एक्सपो 2026 में मल्टी-सेंसर इनपुट से शत्रु ड्रोन झुंड को निष्क्रिय करने के लिए VYOMRAK इंटरसेप्टर का अनावरण किया।"
+    },
+    {
+      "id": 9,
+      "question_en": "India handed over the Kimberley Process Chair for 2027 to which country in New Delhi in December 2026?",
+      "question_hi": "दिसंबर 2026 में नई दिल्ली में भारत ने 2027 के लिए किम्बरले प्रक्रिया (Kimberley Process) की अध्यक्षता किस देश को सौंपी?",
+      "options_en": [
+        "South Africa",
+        "Ghana",
+        "Botswana",
+        "Namibia"
+      ],
+      "options_hi": [
+        "दक्षिण अफ्रीका",
+        "घाना (Ghana)",
+        "बोत्सवाना",
+        "नामीबिया"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "In December 2026 in New Delhi, India handed over the Kimberley Process Chair to Ghana for 2027, with Armenia selected as vice-chair for 2027.",
+      "explanation_hi": "दिसंबर 2026 में नई दिल्ली में भारत ने 2027 के लिए किम्बरले प्रक्रिया की अध्यक्षता घाना को सौंपी, जबकि आर्मेनिया को 2027 के लिए उपाध्यक्ष चुना गया।"
+    },
+    {
+      "id": 10,
+      "question_en": "What was the slogan of International Universal Health Coverage Day observed on December 12, 2026?",
+      "question_hi": "12 दिसंबर 2026 को मनाए गए अंतर्राष्ट्रीय सार्वभौमिक स्वास्थ्य कवरेज दिवस का नारा (slogan) क्या था?",
+      "options_en": [
+        "Health for All: Time for Action",
+        "Affordable health care: right here, right now",
+        "Build the world we want",
+        "Leave no one's health behind"
+      ],
+      "options_hi": [
+        "सभी के लिए स्वास्थ्य: कार्रवाई का समय",
+        "किफायती स्वास्थ्य सेवा: यहीं, इसी समय (Affordable health care: right here, right now)",
+        "वह दुनिया बनाएं जो हम चाहते हैं",
+        "किसी के स्वास्थ्य को पीछे न छोड़ें"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "International Universal Health Coverage Day (December 12, 2026) carried the slogan 'Affordable health care: right here, right now'.",
+      "explanation_hi": "12 दिसंबर 2026 को मनाए गए अंतर्राष्ट्रीय सार्वभौमिक स्वास्थ्य कवरेज दिवस का नारा 'Affordable health care: right here, right now' रहा।"
+    },
+    {
+      "id": 11,
+      "question_en": "How many zones does Indian Railways currently operate across?",
+      "question_hi": "भारतीय रेलवे वर्तमान में कुल कितने ज़ोनों (Zones) में संचालित है?",
+      "options_en": [
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "options_hi": [
+        "16",
+        "17",
+        "18",
+        "19"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Indian Railways operates across 18 zones, with South Coast Railway (headquartered at Visakhapatnam) being the 18th zone.",
+      "explanation_hi": "भारतीय रेलवे कुल 18 ज़ोनों में संचालित है, जिनमें विशाखापत्तनम मुख्यालय वाला दक्षिण तटीय रेलवे (South Coast Railway) 18वां ज़ोन है।"
+    },
+    {
+      "id": 12,
+      "question_en": "Where is the headquarters of the South East Central Railway (SECR) zone located?",
+      "question_hi": "दक्षिण पूर्व मध्य रेलवे (SECR) ज़ोन का मुख्यालय कहाँ स्थित है?",
+      "options_en": [
+        "Raipur",
+        "Bilaspur",
+        "Nagpur",
+        "Jabalpur"
+      ],
+      "options_hi": [
+        "रायपुर",
+        "बिलासपुर (Bilaspur)",
+        "नागपुर",
+        "जबलपुर"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The headquarters of South East Central Railway (SECR) is located at Bilaspur in Chhattisgarh.",
+      "explanation_hi": "दक्षिण पूर्व मध्य रेलवे (SECR) का मुख्यालय छत्तीसगढ़ के बिलासपुर में स्थित है।"
+    },
+    {
+      "id": 13,
+      "question_en": "Which committee recommended the separation of the Railway Budget from the General Budget in 1924?",
+      "question_hi": "1924 में रेल बजट को आम बजट से अलग करने की सिफारिश किस समिति ने की थी?",
+      "options_en": [
+        "Kothari Commission",
+        "Acworth Committee",
+        "Santhanam Committee",
+        "Vohra Committee"
+      ],
+      "options_hi": [
+        "कोठारी आयोग",
+        "एकवर्थ समिति (Acworth Committee)",
+        "संथानम समिति",
+        "वोहरा समिति"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "On the recommendation of the Acworth Committee (1920–21), the Railway Budget was separated from the General Budget in 1924 and later merged back in 2017.",
+      "explanation_hi": "एकवर्थ समिति की सिफारिश पर 1924 में रेल बजट को आम बजट से अलग किया गया था और 2017 में इसे पुनः आम बजट में मिला दिया गया।"
+    },
+    {
+      "id": 14,
+      "question_en": "Where is the Rail Coach Factory (RCF) of Indian Railways located?",
+      "question_hi": "भारतीय रेलवे की रेल कोच फैक्ट्री (RCF) कहाँ स्थित है?",
+      "options_en": [
+        "Perambur",
+        "Kapurthala",
+        "Raebareli",
+        "Varanasi"
+      ],
+      "options_hi": [
+        "पेरम्बूर",
+        "कपूरथला (Kapurthala)",
+        "रायबरेली",
+        "वाराणसी"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Rail Coach Factory (RCF) is located at Kapurthala in Punjab, whereas Integral Coach Factory (ICF) is at Perambur (Chennai) and Modern Coach Factory (MCF) is at Raebareli.",
+      "explanation_hi": "रेल कोच फैक्ट्री (RCF) पंजाब के कपूरथला में स्थित है, जबकि इंटीग्रल कोच फैक्ट्री (ICF) पेरम्बूर (चेन्नई) में और मॉडर्न कोच फैक्ट्री (MCF) रायबरेली में है।"
+    },
+    {
+      "id": 15,
+      "question_en": "Which Article of the Constitution of India deals with the Annual Financial Statement (Union Budget)?",
+      "question_hi": "भारतीय संविधान का कौन-सा अनुच्छेद वार्षिक वित्तीय विवरण (केंद्रीय बजट) से संबंधित है?",
+      "options_en": [
+        "Article 110",
+        "Article 112",
+        "Article 116",
+        "Article 280"
+      ],
+      "options_hi": [
+        "अनुच्छेद 110",
+        "अनुच्छेद 112",
+        "अनुच्छेद 116",
+        "अनुच्छेद 280"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Article 112 of the Indian Constitution refers to the Union Budget as the 'Annual Financial Statement'.",
+      "explanation_hi": "भारतीय संविधान के अनुच्छेद 112 में केंद्रीय बजट को 'वार्षिक वित्तीय विवरण' के रूप में उल्लिखित किया गया है।"
+    },
+    {
+      "id": 16,
+      "question_en": "Under which Schedule of the Indian Constitution are the anti-defection provisions placed?",
+      "question_hi": "भारतीय संविधान की किस अनुसूची में दलबदल विरोधी प्रावधान रखे गए हैं?",
+      "options_en": [
+        "Eighth Schedule",
+        "Ninth Schedule",
+        "Tenth Schedule",
+        "Eleventh Schedule"
+      ],
+      "options_hi": [
+        "आठवीं अनुसूची",
+        "नौवीं अनुसूची",
+        "दसवीं अनुसूची",
+        "ग्यारहवीं अनुसूची"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "The Tenth Schedule was inserted by the 52nd Constitutional Amendment Act, 1985 and deals with disqualification on grounds of defection.",
+      "explanation_hi": "दसवीं अनुसूची को 52वें संविधान संशोधन अधिनियम, 1985 द्वारा जोड़ा गया था और यह दलबदल के आधार पर अयोग्यता से संबंधित है।"
+    },
+    {
+      "id": 17,
+      "question_en": "Who was the founder of the 'Servants of India Society' in 1905?",
+      "question_hi": "1905 में 'सर्वेंट्स ऑफ इंडिया सोसाइटी' के संस्थापक कौन थे?",
+      "options_en": [
+        "Bal Gangadhar Tilak",
+        "Gopal Krishna Gokhale",
+        "Lala Lajpat Rai",
+        "Dadabhai Naoroji"
+      ],
+      "options_hi": [
+        "बाल गंगाधर तिलक",
+        "गोपाल कृष्ण गोखले",
+        "लाला लाजपत राय",
+        "दादाभाई नौरोजी"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Gopal Krishna Gokhale founded the Servants of India Society in Pune in 1905 to train Indians for national service.",
+      "explanation_hi": "गोपाल कृष्ण गोखले ने 1905 में पुणे में देश सेवा के लिए भारतीयों को प्रशिक्षित करने हेतु सर्वेंट्स ऑफ इंडिया सोसाइटी की स्थापना की थी।"
+    },
+    {
+      "id": 18,
+      "question_en": "In which year did Mahatma Gandhi lead the Champaran Satyagraha against the tinkathia indigo system in Bihar?",
+      "question_hi": "महात्मा गांधी ने बिहार में तिनकठिया नील प्रणाली के विरुद्ध चंपारण सत्याग्रह का नेतृत्व किस वर्ष किया था?",
+      "options_en": [
+        "1915",
+        "1917",
+        "1918",
+        "1920"
+      ],
+      "options_hi": [
+        "1915",
+        "1917",
+        "1918",
+        "1920"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The Champaran Satyagraha of 1917 was Mahatma Gandhi's first Satyagraha movement in India.",
+      "explanation_hi": "1917 का चंपारण सत्याग्रह भारत में महात्मा गांधी का पहला सत्याग्रह आंदोलन था।"
+    },
+    {
+      "id": 19,
+      "question_en": "Which river is known as the 'Sorrow of Bihar' due to its frequent course changes and devastating floods?",
+      "question_hi": "बार-बार मार्ग बदलने और विनाशकारी बाढ़ के कारण किस नदी को 'बिहार का शोक' कहा जाता है?",
+      "options_en": [
+        "Gandak",
+        "Kosi",
+        "Son",
+        "Punpun"
+      ],
+      "options_hi": [
+        "गंडक",
+        "कोसी (Kosi)",
+        "सोन",
+        "पुनपुन"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The Kosi river carries heavy silt from Nepal and frequently shifts its course in North Bihar, earning the name 'Sorrow of Bihar'.",
+      "explanation_hi": "कोसी नदी नेपाल से भारी मात्रा में गाद लाती है और उत्तरी बिहार में बार-बार अपना मार्ग बदलती है, इसलिए इसे 'बिहार का शोक' कहा जाता है।"
+    },
+    {
+      "id": 20,
+      "question_en": "Which pass connects Srinagar with Leh across the Greater Himalayas?",
+      "question_hi": "कौन-सा दर्रा वृहद हिमालय के पार श्रीनगर को लेह से जोड़ता है?",
+      "options_en": [
+        "Banihal Pass",
+        "Zoji La",
+        "Rohtang Pass",
+        "Shipki La"
+      ],
+      "options_hi": [
+        "बनिहाल दर्रा",
+        "ज़ोजिला (Zoji La)",
+        "रोहतांग दर्रा",
+        "शिपकी ला"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Zoji La is a high mountain pass in Ladakh on the Srinagar–Leh highway (NH-1).",
+      "explanation_hi": "ज़ोजिला लद्दाख में श्रीनगर-लेह राजमार्ग (NH-1) पर स्थित एक प्रमुख पर्वतीय दर्रा है।"
+    },
+    {
+      "id": 21,
+      "question_en": "Which vitamin is essential for blood clotting and is synthesized by intestinal bacteria in the human body?",
+      "question_hi": "रक्त का थक्का जमने (blood clotting) के लिए कौन-सा विटामिन आवश्यक है?",
+      "options_en": [
+        "Vitamin A",
+        "Vitamin C",
+        "Vitamin D",
+        "Vitamin K"
+      ],
+      "options_hi": [
+        "विटामिन A",
+        "विटामिन C",
+        "विटामिन D",
+        "विटामिन K"
+      ],
+      "correctIndex": 3,
+      "explanation_en": "Vitamin K (Phylloquinone) is required for synthesizing clotting factors such as prothrombin in the liver.",
+      "explanation_hi": "विटामिन K (फिलोक्विनोन) यकृत में प्रोथ्रॉम्बिन जैसे रक्त स्कंदन कारकों के संश्लेषण के लिए आवश्यक है।"
+    },
+    {
+      "id": 22,
+      "question_en": "What is the pH value of pure water at 25°C?",
+      "question_hi": "25°C पर शुद्ध जल का pH मान कितना होता है?",
+      "options_en": [
+        "5.5",
+        "6.5",
+        "7.0",
+        "8.0"
+      ],
+      "options_hi": [
+        "5.5",
+        "6.5",
+        "7.0",
+        "8.0"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "Pure water is neutral at 25°C with equal concentrations of H⁺ and OH⁻ ions (10⁻⁷ M each), giving a pH of 7.0.",
+      "explanation_hi": "25°C पर शुद्ध जल उदासीन होता है जिसमें H⁺ और OH⁻ आयनों की सांद्रता बराबर (10⁻⁷ M) होती है, अतः pH मान 7.0 होता है।"
+    },
+    {
+      "id": 23,
+      "question_en": "Which gas is mainly responsible for the Greenhouse Effect and global warming from fossil fuel combustion?",
+      "question_hi": "जीवाश्म ईंधन के दहन से होने वाले ग्रीनहाउस प्रभाव और ग्लोबल वार्मिंग के लिए मुख्य रूप से कौन-सी गैस उत्तरदायी है?",
+      "options_en": [
+        "Nitrogen",
+        "Carbon dioxide (CO₂)",
+        "Argon",
+        "Hydrogen"
+      ],
+      "options_hi": [
+        "नाइट्रोजन",
+        "कार्बन डाइऑक्साइड (CO₂)",
+        "आर्गन",
+        "हाइड्रोजन"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Carbon dioxide (CO₂) is the primary anthropogenic greenhouse gas trapping outgoing infrared radiation in Earth's atmosphere.",
+      "explanation_hi": "कार्बन डाइऑक्साइड (CO₂) प्रमुख मानवजनित ग्रीनहाउस गैस है जो पृथ्वी के वायुमंडल में अवरक्त विकिरण को रोकती है।"
+    },
+    {
+      "id": 24,
+      "question_en": "What is the SI unit of electrical resistance?",
+      "question_hi": "विद्युत प्रतिरोध (electrical resistance) का SI मात्रक क्या है?",
+      "options_en": [
+        "Ampere",
+        "Volt",
+        "Ohm",
+        "Watt"
+      ],
+      "options_hi": [
+        "एम्पियर",
+        "वोल्ट",
+        "ओम (Ohm)",
+        "वाट"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "The SI unit of electrical resistance is the Ohm (Ω), defined as 1 Volt per Ampere.",
+      "explanation_hi": "विद्युत प्रतिरोध का SI मात्रक ओम (Ohm, Ω) है, जिसे 1 वोल्ट प्रति एम्पियर के रूप में परिभाषित किया जाता है।"
+    },
+    {
+      "id": 25,
+      "question_en": "Which blood group is known as the 'Universal Donor' for red blood cell transfusions?",
+      "question_hi": "लाल रक्त कोशिका आधान के लिए किस रक्त समूह को 'सार्वभौमिक दाता' (Universal Donor) कहा जाता है?",
+      "options_en": [
+        "AB positive",
+        "AB negative",
+        "O negative",
+        "A positive"
+      ],
+      "options_hi": [
+        "AB पॉजिटिव",
+        "AB नेगेटिव",
+        "O नेगेटिव (O negative)",
+        "A पॉजिटिव"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "O negative red blood cells lack A, B, and Rh antigens on their surface, minimizing immune reactions in recipients.",
+      "explanation_hi": "O नेगेटिव लाल रक्त कोशिकाओं की सतह पर A, B और Rh एंटीजन नहीं होते, जिससे यह सार्वभौमिक दाता कहलाता है।"
+    },
+    {
+      "id": 26,
+      "question_en": "In which state is the Konark Sun Temple, a UNESCO World Heritage Site built in the 13th century by King Narasimhadeva I, located?",
+      "question_hi": "13वीं शताब्दी में राजा नरसिंहदेव प्रथम द्वारा निर्मित यूनेस्को विश्व धरोहर स्थल कोणार्क सूर्य मंदिर किस राज्य में स्थित है?",
+      "options_en": [
+        "Tamil Nadu",
+        "Odisha",
+        "Karnataka",
+        "Madhya Pradesh"
+      ],
+      "options_hi": [
+        "तमिलनाडु",
+        "ओडिशा (Odisha)",
+        "कर्नाटक",
+        "मध्य प्रदेश"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The Konark Sun Temple is located in Puri district, Odisha and was built around 1250 CE by Eastern Ganga ruler Narasimhadeva I.",
+      "explanation_hi": "कोणार्क सूर्य मंदिर ओडिशा के पुरी जिले में स्थित है और इसका निर्माण लगभग 1250 ई. में पूर्वी गंग शासक नरसिंहदेव प्रथम ने करवाया था।"
+    },
+    {
+      "id": 27,
+      "question_en": "Who was the first Indian to win a Nobel Prize?",
+      "question_hi": "नोबेल पुरस्कार जीतने वाले प्रथम भारतीय कौन थे?",
+      "options_en": [
+        "C.V. Raman",
+        "Rabindranath Tagore",
+        "Hargobind Khorana",
+        "Amartya Sen"
+      ],
+      "options_hi": [
+        "सी.वी. रमन",
+        "रवींद्रनाथ टैगोर",
+        "हरगोविंद खुराना",
+        "अमर्त्य सेन"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Rabindranath Tagore won the Nobel Prize in Literature in 1913 for 'Gitanjali', becoming the first Indian and first non-European laureate.",
+      "explanation_hi": "रवींद्रनाथ टैगोर ने 1913 में 'गीतांजलि' के लिए साहित्य का नोबेल पुरस्कार जीता और वे पहले भारतीय नोबेल विजेता बने।"
+    },
+    {
+      "id": 28,
+      "question_en": "Where is the headquarters of the International Labour Organization (ILO) located?",
+      "question_hi": "अंतर्राष्ट्रीय श्रम संगठन (ILO) का मुख्यालय कहाँ स्थित है?",
+      "options_en": [
+        "Paris",
+        "Geneva",
+        "Vienna",
+        "New York"
+      ],
+      "options_hi": [
+        "पेरिस",
+        "जिनेवा (Geneva)",
+        "वियना",
+        "न्यूयॉर्क"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The International Labour Organization (ILO), founded in 1919, is headquartered in Geneva, Switzerland.",
+      "explanation_hi": "1919 में स्थापित अंतर्राष्ट्रीय श्रम संगठन (ILO) का मुख्यालय जिनेवा, स्विट्जरलैंड में स्थित है।"
+    },
+    {
+      "id": 29,
+      "question_en": "Which dance form is a classical dance of Kerala known for its elaborate facial makeup and storytelling from Hindu epics?",
+      "question_hi": "केरल का कौन-सा शास्त्रीय नृत्य अपनी भव्य मुखसज्जा और महाकाव्यों की कथा प्रस्तुति के लिए प्रसिद्ध है?",
+      "options_en": [
+        "Kuchipudi",
+        "Kathakali",
+        "Bharatanatyam",
+        "Odissi"
+      ],
+      "options_hi": [
+        "कुचिपुड़ी",
+        "कथकली (Kathakali)",
+        "भरतनाट्यम",
+        "ओडिसी"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Kathakali is a major classical dance-drama tradition from Kerala distinguished by vibrant makeup, costumes, and expressive mudras.",
+      "explanation_hi": "कथकली केरल की प्रमुख शास्त्रीय नृत्य-नाटिका परंपरा है जो अपनी विशिष्ट मुखसज्जा, वेशभूषा और भाव-मुद्राओं के लिए जानी जाती है।"
+    },
+    {
+      "id": 30,
+      "question_en": "On which date is 'National Voters' Day' celebrated annually in India to mark the foundation day of the Election Commission of India?",
+      "question_hi": "भारत निर्वाचन आयोग के स्थापना दिवस के उपलक्ष्य में प्रतिवर्ष किस तिथि को 'राष्ट्रीय मतदाता दिवस' मनाया जाता है?",
+      "options_en": [
+        "January 24",
+        "January 25",
+        "January 26",
+        "November 26"
+      ],
+      "options_hi": [
+        "24 जनवरी",
+        "25 जनवरी (January 25)",
+        "26 जनवरी",
+        "26 नवंबर"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "National Voters' Day is observed every year on January 25 to commemorate the establishment of the Election Commission of India on January 25, 1950.",
+      "explanation_hi": "25 जनवरी 1950 को भारत निर्वाचन आयोग की स्थापना के उपलक्ष्य में प्रतिवर्ष 25 जनवरी को राष्ट्रीय मतदाता दिवस मनाया जाता है।"
+    }
+  ]
+}

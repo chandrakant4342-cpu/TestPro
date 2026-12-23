@@ -1,0 +1,513 @@
+{
+  "id": "ssc-cgl-set-2",
+  "section": "ssc",
+  "title": "SSC CGL SET 2",
+  "category": "SSC",
+  "group": "sectional",
+  "subSection": "sectional-test",
+  "durationMinutes": 15,
+  "positiveMarks": 2,
+  "negativeMarks": 0.5,
+  "questions": [
+    {
+      "id": 1,
+      "question_en": "Which Schedule of the Constitution of India deals with the allocation of seats in the Rajya Sabha to States and Union Territories?",
+      "question_hi": "भारतीय संविधान की कौन-सी अनुसूची राज्यों और केंद्र शासित प्रदेशों को राज्यसभा में सीटों के आवंटन से संबंधित है?",
+      "options_en": [
+        "Third Schedule",
+        "Fourth Schedule",
+        "Sixth Schedule",
+        "Seventh Schedule"
+      ],
+      "options_hi": [
+        "तीसरी अनुसूची",
+        "चौथी अनुसूची",
+        "छठी अनुसूची",
+        "सातवीं अनुसूची"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The Fourth Schedule of the Indian Constitution specifies the allocation of seats in the Rajya Sabha across states and union territories.",
+      "explanation_hi": "भारतीय संविधान की चौथी अनुसूची राज्यों और केंद्र शासित प्रदेशों के बीच राज्यसभा में सीटों के आवंटन का विवरण देती है।"
+    },
+    {
+      "id": 2,
+      "question_en": "Who was the ruler of the Chola dynasty who led a naval expedition to Southeast Asia and conquered Srivijaya territories?",
+      "question_hi": "चोल राजवंश के वे कौन-से शासक थे जिन्होंने दक्षिण-पूर्व एशिया में नौसैनिक अभियान चलाया और श्रीविजय के क्षेत्रों को जीता?",
+      "options_en": [
+        "Rajaraja I",
+        "Rajendra I",
+        "Kulottunga I",
+        "Aditya I"
+      ],
+      "options_hi": [
+        "राजराज प्रथम",
+        "राजेंद्र प्रथम",
+        "कुलोत्तुंग प्रथम",
+        "आदित्य प्रथम"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Rajendra Chola I launched a powerful maritime campaign across the Bay of Bengal into Southeast Asia, expanding Chola naval influence.",
+      "explanation_hi": "राजेंद्र चोल प्रथम ने बंगाल की खाड़ी के पार दक्षिण-पूर्व एशिया में शक्तिशाली नौसैनिक अभियान चलाया और चोल समुद्री प्रभाव का विस्तार किया।"
+    },
+    {
+      "id": 3,
+      "question_en": "The 'Kuchipudi' classical dance originated in which Indian state?",
+      "question_hi": "'कुचिपुड़ी' शास्त्रीय नृत्य की उत्पत्ति भारत के किस राज्य में हुई?",
+      "options_en": [
+        "Tamil Nadu",
+        "Andhra Pradesh",
+        "Karnataka",
+        "Kerala"
+      ],
+      "options_hi": [
+        "तमिलनाडु",
+        "आंध्र प्रदेश",
+        "कर्नाटक",
+        "केरल"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Kuchipudi originated in the village of Kuchipudi in Andhra Pradesh and combines dance, music, and acting.",
+      "explanation_hi": "कुचिपुड़ी की उत्पत्ति आंध्र प्रदेश के कुचिपुड़ी गांव में हुई थी और इसमें नृत्य, संगीत तथा अभिनय का संगम होता है।"
+    },
+    {
+      "id": 4,
+      "question_en": "In India, which institution is responsible for issuing currency notes of ₹2 and above (except ₹1 note)?",
+      "question_hi": "भारत में ₹1 के नोट को छोड़कर ₹2 और उससे अधिक के करेंसी नोट जारी करने के लिए कौन-सी संस्था उत्तरदायी है?",
+      "options_en": [
+        "State Bank of India",
+        "Ministry of Finance",
+        "Reserve Bank of India",
+        "SEBI"
+      ],
+      "options_hi": [
+        "भारतीय स्टेट बैंक",
+        "वित्त मंत्रालय",
+        "भारतीय रिजर्व बैंक",
+        "सेबी (SEBI)"
+      ],
+      "correctIndex": 2,
+      "explanation_en": "The Reserve Bank of India (RBI) issues currency notes of ₹2 and above under the RBI Act, 1934, whereas the ₹1 note and coins are issued by the Government of India (Ministry of Finance).",
+      "explanation_hi": "भारतीय रिजर्व बैंक (RBI) RBI अधिनियम, 1934 के तहत ₹2 और उससे अधिक के नोट जारी करता है, जबकि ₹1 का नोट और सिक्के भारत सरकार (वित्त मंत्रालय) द्वारा जारी किए जाते हैं।"
+    },
+    {
+      "id": 5,
+      "question_en": "Which mountain pass connects Himachal Pradesh with Ladakh across the Zanskar range?",
+      "question_hi": "कौन-सा पर्वतीय दर्रा जांस्कर श्रेणी के पार हिमाचल प्रदेश को लद्दाख से जोड़ता है?",
+      "options_en": [
+        "Nathu La",
+        "Bara-lacha La",
+        "Lipulekh",
+        "Bomdi La"
+      ],
+      "options_hi": [
+        "नाथू ला",
+        "बारा-लाचा ला",
+        "लिपुलेख",
+        "बोमडी ला"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Bara-lacha La (Bara-lacha Pass) lies in the Zanskar range and connects Lahaul in Himachal Pradesh with Leh in Ladakh.",
+      "explanation_hi": "बारा-लाचा ला दर्रा जांस्कर श्रेणी में स्थित है और हिमाचल प्रदेश के लाहौल को लद्दाख के लेह से जोड़ता है।"
+    },
+    {
+      "id": 6,
+      "question_en": "Who founded the 'Atmiya Sabha' in 1815 in Calcutta to promote monotheism and social reform?",
+      "question_hi": "एकेश्वरवाद और सामाजिक सुधार को बढ़ावा देने के लिए 1815 में कलकत्ता में 'आत्मीय सभा' की स्थापना किसने की थी?",
+      "options_en": [
+        "Ishwar Chandra Vidyasagar",
+        "Raja Ram Mohan Roy",
+        "Debendranath Tagore",
+        "Keshab Chandra Sen"
+      ],
+      "options_hi": [
+        "ईश्वरचंद्र विद्यासागर",
+        "राजा राममोहन राय",
+        "देबेंद्रनाथ टैगोर",
+        "केशवचंद्र सेन"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Raja Ram Mohan Roy founded Atmiya Sabha in 1815 in Calcutta as a precursor to his broader reformist work and later the Brahmo Samaj.",
+      "explanation_hi": "राजा राममोहन राय ने 1815 में कलकत्ता में आत्मीय सभा की स्थापना की थी, जो आगे चलकर उनके सुधार आंदोलनों और ब्रह्म समाज की नींव बनी।"
+    },
+    {
+      "id": 7,
+      "question_en": "Which phenomenon explains the bending of light when it passes obliquely from one transparent medium to another?",
+      "question_hi": "जब प्रकाश एक पारदर्शी माध्यम से दूसरे पारदर्शी माध्यम में तिरछा प्रवेश करता है, तो उसके मुड़ने की घटना को क्या कहते हैं?",
+      "options_en": [
+        "Diffraction",
+        "Refraction",
+        "Polarization",
+        "Dispersion"
+      ],
+      "options_hi": [
+        "विवर्तन (Diffraction)",
+        "अपवर्तन (Refraction)",
+        "ध्रुवण (Polarization)",
+        "वर्ण विक्षेपण (Dispersion)"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Refraction occurs because the speed of light changes when moving between media of different optical densities.",
+      "explanation_hi": "अपवर्तन इसलिए होता है क्योंकि भिन्न प्रकाशिक घनत्व वाले माध्यमों में जाने पर प्रकाश की चाल बदल जाती है।"
+    },
+    {
+      "id": 8,
+      "question_en": "Under which Article of the Indian Constitution is the 'Finance Commission' constituted every five years by the President?",
+      "question_hi": "भारतीय संविधान के किस अनुच्छेद के अंतर्गत राष्ट्रपति द्वारा प्रत्येक पाँच वर्ष में 'वित्त आयोग' का गठन किया जाता है?",
+      "options_en": [
+        "Article 263",
+        "Article 280",
+        "Article 315",
+        "Article 324"
+      ],
+      "options_hi": [
+        "अनुच्छेद 263",
+        "अनुच्छेद 280",
+        "अनुच्छेद 315",
+        "अनुच्छेद 324"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Article 280 provides for the constitution of a Finance Commission by the President every fifth year or earlier to recommend tax devolution between the Union and States.",
+      "explanation_hi": "अनुच्छेद 280 के तहत राष्ट्रपति प्रत्येक पाँचवें वर्ष (या उससे पहले) केंद्र और राज्यों के बीच करों के बंटवारे की सिफारिश के लिए वित्त आयोग का गठन करते हैं।"
+    },
+    {
+      "id": 9,
+      "question_en": "Ustad Bismillah Khan is famously associated with which musical instrument?",
+      "question_hi": "उस्ताद बिस्मिल्लाह खान किस वाद्य यंत्र के लिए प्रसिद्ध हैं?",
+      "options_en": [
+        "Flute",
+        "Shehnai",
+        "Sitar",
+        "Veena"
+      ],
+      "options_hi": [
+        "बाँसुरी",
+        "शहनाई",
+        "सितार",
+        "वीणा"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Ustad Bismillah Khan was an iconic Shehnai maestro and a recipient of the Bharat Ratna.",
+      "explanation_hi": "उस्ताद बिस्मिल्लाह खान शहनाई के महान वादक थे और उन्हें भारत रत्न से सम्मानित किया गया था।"
+    },
+    {
+      "id": 10,
+      "question_en": "Which acid is present in ant sting and nettle leaves?",
+      "question_hi": "चींटी के डंक और बिच्छू बूटी (Nettle) की पत्तियों में कौन-सा अम्ल पाया जाता है?",
+      "options_en": [
+        "Acetic acid",
+        "Formic acid (Methanoic acid)",
+        "Citric acid",
+        "Tartaric acid"
+      ],
+      "options_hi": [
+        "एसिटिक अम्ल",
+        "फॉर्मिक अम्ल (मेथेनॉइक अम्ल)",
+        "सिट्रिक अम्ल",
+        "टार्टरिक अम्ल"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Formic acid (also called methanoic acid, HCOOH) causes the burning/stinging sensation in ant bites and nettle stings.",
+      "explanation_hi": "फॉर्मिक अम्ल (मेथेनॉइक अम्ल, HCOOH) चींटी के काटने या बिच्छू बूटी के डंक से होने वाली जलन के लिए जिम्मेदार होता है।"
+    },
+    {
+      "id": 11,
+      "question_en": "Which soil type in India is known as 'Regur soil' and is well-suited for cotton cultivation?",
+      "question_hi": "भारत में किस प्रकार की मृदा को 'रेगुर मृदा' कहा जाता है और यह कपास की खेती के लिए उपयुक्त मानी जाती है?",
+      "options_en": [
+        "Alluvial soil",
+        "Black cotton soil",
+        "Laterite soil",
+        "Arid soil"
+      ],
+      "options_hi": [
+        "जलोढ़ मृदा",
+        "काली कपास मृदा",
+        "लैटेराइट मृदा",
+        "शुष्क मृदा"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Black soil (found largely in the Deccan Trap region) is known as Regur soil and retains moisture well, making it ideal for cotton.",
+      "explanation_hi": "काली मृदा (जो मुख्यतः दक्कन ट्रैप क्षेत्र में पाई जाती है) को रेगुर मृदा कहते हैं; इसमें नमी धारण करने की क्षमता अधिक होती है और यह कपास के लिए उपयुक्त है।"
+    },
+    {
+      "id": 12,
+      "question_en": "Who introduced the 'Permanent Settlement' (Zamindari System) in Bengal in 1793?",
+      "question_hi": "1793 में बंगाल में 'स्थायी बंदोबस्त' (ज़मींदारी प्रणाली) किसने लागू की थी?",
+      "options_en": [
+        "Lord Wellesley",
+        "Lord Cornwallis",
+        "Warren Hastings",
+        "Lord Dalhousie"
+      ],
+      "options_hi": [
+        "लॉर्ड वेलेजली",
+        "लॉर्ड कॉर्नवालिस",
+        "वॉरेन हेस्टिंग्स",
+        "लॉर्ड डलहौजी"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Lord Cornwallis introduced the Permanent Settlement in 1793 in Bengal, Bihar, and Odisha, fixing land revenue with zamindars.",
+      "explanation_hi": "लॉर्ड कॉर्नवालिस ने 1793 में बंगाल, बिहार और ओडिशा में स्थायी बंदोबस्त लागू किया, जिसमें ज़मींदारों के साथ भू-राजस्व निश्चित किया गया।"
+    },
+    {
+      "id": 13,
+      "question_en": "What does 'Repo Rate' mean in monetary policy?",
+      "question_hi": "मौद्रिक नीति में 'रेपो रेट' (Repo Rate) का क्या अर्थ है?",
+      "options_en": [
+        "Rate at which commercial banks lend to MSMEs",
+        "Rate at which RBI lends short-term funds to commercial banks against government securities",
+        "Rate of interest on savings bank accounts",
+        "Rate of customs duty on imports"
+      ],
+      "options_hi": [
+        "वह दर जिस पर वाणिज्यिक बैंक MSME को ऋण देते हैं",
+        "वह दर जिस पर RBI सरकारी प्रतिभूतियों के बदले वाणिज्यिक बैंकों को अल्पकालिक ऋण देता है",
+        "बचत बैंक खातों पर मिलने वाली ब्याज दर",
+        "आयात पर लगने वाला सीमा शुल्क"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Repo (repurchase option) rate is the interest rate at which the central bank (RBI) lends money to commercial banks against eligible securities.",
+      "explanation_hi": "रेपो रेट वह ब्याज दर है जिस पर केंद्रीय बैंक (RBI) पात्र प्रतिभूतियों के बदले वाणिज्यिक बैंकों को अल्पकालिक धन उधार देता है।"
+    },
+    {
+      "id": 14,
+      "question_en": "Which part of the human brain regulates involuntary actions such as heartbeat, breathing, and blood pressure?",
+      "question_hi": "मानव मस्तिष्क का कौन-सा भाग हृदय गति, श्वसन और रक्तचाप जैसी अनैच्छिक क्रियाओं को नियंत्रित करता है?",
+      "options_en": [
+        "Cerebrum",
+        "Medulla oblongata",
+        "Corpus callosum",
+        "Hypothalamus"
+      ],
+      "options_hi": [
+        "प्रमस्तिष्क (Cerebrum)",
+        "मज्जा (Medulla oblongata)",
+        "कॉर्पस कैलोसम",
+        "हाइपोथैलेमस"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The medulla oblongata, located in the hindbrain/brainstem, controls vital autonomic functions like respiration, heart rate, and reflexes.",
+      "explanation_hi": "मेडुला ऑब्लांगेटा (Medulla oblongata) पश्च मस्तिष्क में स्थित होता है और श्वसन, हृदय गति तथा प्रतिवर्ती क्रियाओं जैसी महत्वपूर्ण अनैच्छिक क्रियाओं को नियंत्रित करता है।"
+    },
+    {
+      "id": 15,
+      "question_en": "Who is the constitutional head of a State in India?",
+      "question_hi": "भारत में किसी राज्य का संवैधानिक प्रमुख (Constitutional Head) कौन होता है?",
+      "options_en": [
+        "Chief Minister",
+        "Governor",
+        "Speaker of Legislative Assembly",
+        "Chief Justice of High Court"
+      ],
+      "options_hi": [
+        "मुख्यमंत्री",
+        "राज्यपाल",
+        "विधानसभा अध्यक्ष",
+        "उच्च न्यायालय के मुख्य न्यायाधीश"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Under Article 154, the executive power of the State is vested in the Governor, making the Governor the constitutional head of the state.",
+      "explanation_hi": "अनुच्छेद 154 के अनुसार राज्य की कार्यपालिका शक्ति राज्यपाल में निहित होती है, इसलिए राज्यपाल राज्य का संवैधानिक प्रमुख होता है।"
+    },
+    {
+      "id": 16,
+      "question_en": "'Bihu' is the major traditional festival of which Indian state?",
+      "question_hi": "'बिहू' भारत के किस राज्य का प्रमुख पारंपरिक त्योहार है?",
+      "options_en": [
+        "Odisha",
+        "Assam",
+        "West Bengal",
+        "Jharkhand"
+      ],
+      "options_hi": [
+        "ओडिशा",
+        "असम",
+        "पश्चिम बंगाल",
+        "झारखंड"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Bihu (Rongali/Bohag Bihu, Kongali/Kati Bihu, Bhogali/Magh Bihu) is celebrated with folk dance and music primarily in Assam.",
+      "explanation_hi": "बिहू (बोहाग/रोंगाली, काती और माघ बिहू) मुख्य रूप से असम में लोक नृत्य और संगीत के साथ मनाया जाने वाला प्रमुख त्योहार है।"
+    },
+    {
+      "id": 17,
+      "question_en": "Which instrument is used to measure atmospheric pressure?",
+      "question_hi": "वायुमंडलीय दाब मापने के लिए किस यंत्र का उपयोग किया जाता है?",
+      "options_en": [
+        "Hygrometer",
+        "Barometer",
+        "Anemometer",
+        "Galvanometer"
+      ],
+      "options_hi": [
+        "हाइग्रोमीटर",
+        "बैरोमीटर",
+        "एनीमोमीटर",
+        "गैल्वेनोमीटर"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "A barometer measures atmospheric pressure, whereas a hygrometer measures humidity and an anemometer measures wind speed.",
+      "explanation_hi": "बैरोमीटर से वायुमंडलीय दाब मापा जाता है, जबकि हाइग्रोमीटर से आर्द्रता और एनीमोमीटर से हवा की गति मापी जाती है।"
+    },
+    {
+      "id": 18,
+      "question_en": "Who wrote the historical Sanskrit text 'Rajatarangini', chronicling the kings of Kashmir?",
+      "question_hi": "कश्मीर के राजाओं का इतिहास वर्णित करने वाले प्रसिद्ध संस्कृत ग्रंथ 'राजतरंगिणी' के लेखक कौन थे?",
+      "options_en": [
+        "Banabhatta",
+        "Kalhana",
+        "Bilhana",
+        "Somadeva"
+      ],
+      "options_hi": [
+        "बाणभट्ट",
+        "कल्हण",
+        "बिल्हण",
+        "सोमदेव"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Kalhana composed 'Rajatarangini' in the 12th century in Sanskrit, narrating the history of Kashmir.",
+      "explanation_hi": "कल्हण ने 12वीं शताब्दी में संस्कृत भाषा में 'राजतरंगिणी' की रचना की, जिसमें कश्मीर के इतिहास का वर्णन है।"
+    },
+    {
+      "id": 19,
+      "question_en": "Which river is known as 'Dakshin Ganga' or 'Vriddha Ganga' in Peninsular India?",
+      "question_hi": "प्रायद्वीपीय भारत में किस नदी को 'दक्षिण गंगा' या 'वृद्ध गंगा' कहा जाता है?",
+      "options_en": [
+        "Cauvery",
+        "Godavari",
+        "Krishna",
+        "Tungabhadra"
+      ],
+      "options_hi": [
+        "कावेरी",
+        "गोदावरी",
+        "कृष्णा",
+        "तुंगभद्रा"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The Godavari is the longest peninsular river in India and is commonly referred to as 'Dakshin Ganga' or 'Vriddha Ganga'.",
+      "explanation_hi": "गोदावरी प्रायद्वीपीय भारत की सबसे लंबी नदी है और इसे 'दक्षिण गंगा' या 'वृद्ध गंगा' के रूप में जाना जाता है।"
+    },
+    {
+      "id": 20,
+      "question_en": "What is the primary objective of the 'Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB-PMJAY)'?",
+      "question_hi": "'आयुष्मान भारत प्रधानमंत्री जन आरोग्य योजना (AB-PMJAY)' का मुख्य उद्देश्य क्या है?",
+      "options_en": [
+        "Crop insurance for small farmers",
+        "Health insurance cover for secondary and tertiary hospitalization",
+        "Subsidized housing in urban areas",
+        "Skill training for college graduates"
+      ],
+      "options_hi": [
+        "छोटे किसानों के लिए फसल बीमा",
+        "द्वितीयक और तृतीयक अस्पताल में भर्ती होने के लिए स्वास्थ्य बीमा कवरेज",
+        "शहरी क्षेत्रों में सब्सिडीयुक्त आवास",
+        "कॉलेज स्नातकों के लिए कौशल प्रशिक्षण"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "AB-PMJAY provides health coverage for eligible low-income families for secondary and tertiary care hospitalization.",
+      "explanation_hi": "AB-PMJAY पात्र परिवारों को द्वितीयक और तृतीयक स्तर पर अस्पताल में भर्ती होने के उपचार के लिए स्वास्थ्य सुरक्षा प्रदान करती है।"
+    },
+    {
+      "id": 21,
+      "question_en": "In which year was the 'Quit India Movement' launched following the failure of the Cripps Mission?",
+      "question_hi": "क्रिप्स मिशन की विफलता के बाद 'भारत छोड़ो आंदोलन' किस वर्ष शुरू किया गया था?",
+      "options_en": [
+        "1940",
+        "1942",
+        "1945",
+        "1946"
+      ],
+      "options_hi": [
+        "1940",
+        "1942",
+        "1945",
+        "1946"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The Quit India resolution was passed in August 1942 during World War II, calling for an immediate end to British rule in India.",
+      "explanation_hi": "भारत छोड़ो प्रस्ताव अगस्त 1942 में द्वितीय विश्व युद्ध के दौरान पारित किया गया था, जिसमें भारत में ब्रिटिश शासन की तत्काल समाप्ति का आह्वान किया गया।"
+    },
+    {
+      "id": 22,
+      "question_en": "Which blood group is universally known as the 'Universal Donor' for red blood cell transfusions (in standard basic school/GK context)?",
+      "question_hi": "सामान्यतः किस रक्त समूह को लाल रक्त कोशिका आधान (RBC transfusion) के लिए 'सार्वभौमिक दाता' (Universal Donor) कहा जाता है?",
+      "options_en": [
+        "AB positive",
+        "O negative",
+        "A positive",
+        "B negative"
+      ],
+      "options_hi": [
+        "AB पॉजिटिव",
+        "O नेगेटिव",
+        "A पॉजिटिव",
+        "B नेगेटिव"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "O negative red blood cells lack A, B, and Rh antigens on their surface, making them compatible with recipients across ABO/Rh groups in emergencies.",
+      "explanation_hi": "O नेगेटिव लाल रक्त कोशिकाओं की सतह पर A, B और Rh एंटीजन नहीं होते, जिससे आपात स्थिति में इन्हें विभिन्न समूहों को दिया जा सकता है।"
+    },
+    {
+      "id": 23,
+      "question_en": "How many players are on the field at one time for each team in a standard game of Kabaddi (outdoor)?",
+      "question_hi": "पारंपरिक आउटडोर कबड्डी के एक मैच में प्रत्येक टीम के कितने खिलाड़ी एक समय में मैदान पर खेलते हैं?",
+      "options_en": [
+        "5",
+        "7",
+        "9",
+        "11"
+      ],
+      "options_hi": [
+        "5",
+        "7",
+        "9",
+        "11"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "In standard Kabaddi, each team has 7 players on the court at a time (with substitutes on the bench).",
+      "explanation_hi": "मानक कबड्डी में प्रत्येक टीम के 7 खिलाड़ी एक समय में कोर्ट पर खेलते हैं (और अतिरिक्त खिलाड़ी रिजर्व बेंच पर रहते हैं)।"
+    },
+    {
+      "id": 24,
+      "question_en": "Which layer of Earth's atmosphere contains the ozone layer that absorbs most of the Sun's harmful ultraviolet radiation?",
+      "question_hi": "पृथ्वी के वायुमंडल की किस परत में ओजोन परत पाई जाती है जो सूर्य की हानिकारक पराबैंगनी (UV) किरणों का अधिकांश भाग अवशोषित करती है?",
+      "options_en": [
+        "Troposphere",
+        "Stratosphere",
+        "Mesosphere",
+        "Thermosphere"
+      ],
+      "options_hi": [
+        "क्षोभमंडल (Troposphere)",
+        "समतापमंडल (Stratosphere)",
+        "मध्यमंडल (Mesosphere)",
+        "तापमंडल (Thermosphere)"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "The ozone layer is concentrated primarily in the lower part of the stratosphere, protecting life on Earth from UV-B and UV-C radiation.",
+      "explanation_hi": "ओजोन परत मुख्य रूप से समतापमंडल (Stratosphere) के निचले हिस्से में पाई जाती है और पृथ्वी पर जीवन को हानिकारक पराबैंगनी किरणों से बचाती है।"
+    },
+    {
+      "id": 25,
+      "question_en": "Who appoints the Chief Election Commissioner and other Election Commissioners of India?",
+      "question_hi": "भारत के मुख्य चुनाव आयुक्त और अन्य चुनाव आयुक्तों की नियुक्ति कौन करता है?",
+      "options_en": [
+        "Prime Minister",
+        "President of India",
+        "Chief Justice of India",
+        "Parliament"
+      ],
+      "options_hi": [
+        "प्रधानमंत्री",
+        "भारत के राष्ट्रपति",
+        "भारत के मुख्य न्यायाधीश",
+        "संसद"
+      ],
+      "correctIndex": 1,
+      "explanation_en": "Under Article 324 of the Constitution, the President of India appoints the Chief Election Commissioner and other Election Commissioners.",
+      "explanation_hi": "संविधान के अनुच्छेद 324 के तहत भारत के राष्ट्रपति द्वारा मुख्य चुनाव आयुक्त और अन्य चुनाव आयुक्तों की नियुक्ति की जाती है।"
+    }
+  ]
+}
