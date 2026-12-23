@@ -85,7 +85,18 @@ function titleCaseSegment(segment) {
     "static-gk": "Static GK",
     "current-affairs": "Current Affairs",
     sectional: "Sectional Test",
-    "full-mock": "FULL MOCK"
+    "full-mock": "FULL MOCK",
+    "ssc-cgl": "SSC CGL",
+    "ssc-chsl": "SSC CHSL",
+    "ssc-mts": "SSC MTS",
+    "ssc-cpo": "SSC CPO",
+    "ssc-gd": "SSC GD",
+    "ssc-steno": "SSC Steno",
+    "ssc-je": "SSC JE",
+    "rrb-ntpc": "RRB NTPC",
+    "rrb-alp": "RRB ALP",
+    "rpf-constable": "RPF CONSTABLE",
+    "group-d": "Group D"
   };
   const key = String(segment || "").trim().toLowerCase();
   if (special[key]) return special[key];
@@ -113,12 +124,27 @@ function inferDefaultsForDir(relDirPosix) {
     sectional: "sectional-test"
   };
   const subSection = subSectionMap[subjectSeg.toLowerCase()] || subjectSeg.toLowerCase();
+  const examFullMockFolders = new Set([
+    "full-mock",
+    "ssc-cgl",
+    "ssc-chsl",
+    "ssc-mts",
+    "ssc-cpo",
+    "ssc-gd",
+    "ssc-steno",
+    "ssc-je",
+    "rrb-ntpc",
+    "rrb-alp",
+    "rpf-constable",
+    "group-d"
+  ]);
+  const isFullMockFolder = examFullMockFolders.has(subSection);
   const group =
     subSection === "science"
       ? "science"
       : subSection === "sectional-test"
         ? "sectional"
-        : subSection === "full-mock"
+        : isFullMockFolder
           ? "full-mock"
           : subSection === "maths"
             ? "maths"
@@ -144,7 +170,7 @@ function inferDefaultsForDir(relDirPosix) {
     subject: titleCaseSegment(subjectSeg),
     marking,
     ...(isUpPolice ? { negative_marking: 0, negative_marking_enabled: false } : {}),
-    defaultDurationMinutes: subSection === "full-mock" ? (isRailway ? 90 : isStateExams ? 120 : 60) : 20
+    defaultDurationMinutes: isFullMockFolder ? (isRailway ? 90 : isStateExams ? 120 : 60) : 20
   };
 }
 
@@ -155,13 +181,16 @@ function scanTree(absDir) {
   let hasIndexJson = false;
 
   for (const entry of entries) {
-    if (entry.isDirectory()) {
+    const fullPath = path.join(absDir, entry.name);
+    const isDir = entry.isDirectory() || (!entry.isFile() && fs.statSync(fullPath).isDirectory());
+    if (isDir) {
       if (IGNORED_DIRS.has(entry.name) || entry.name.startsWith(".")) continue;
-      childResults.push(scanTree(path.join(absDir, entry.name)));
+      childResults.push(scanTree(fullPath));
       continue;
     }
 
-    if (!entry.isFile()) continue;
+    const isFile = entry.isFile() || fs.statSync(fullPath).isFile();
+    if (!isFile) continue;
     const lower = entry.name.toLowerCase();
     if (lower === "index.json") {
       hasIndexJson = true;
@@ -169,7 +198,6 @@ function scanTree(absDir) {
     }
     if (!lower.endsWith(".json") || IGNORED_JSON_FILES.has(lower)) continue;
 
-    const fullPath = path.join(absDir, entry.name);
     const parsed = safeReadJson(fullPath);
     if (isTestSetJson(parsed)) {
       testFiles.push({
